@@ -162,6 +162,11 @@ button:disabled{cursor:not-allowed;opacity:.55}
   transition:transform .08s,box-shadow .12s}
 .day.out{border:none;background:transparent;pointer-events:none}
 .day .dnum{font-size:12px;font-weight:700;line-height:1.15;color:var(--slate-600);text-align:left;padding-left:1px;font-variant-numeric:tabular-nums}
+/* V1.6.1: 날짜 숫자 오른쪽 같은 줄에 부천공장 기준 날씨 아이콘(작게) */
+.day .dhead{display:flex;align-items:center;gap:1px;min-width:0;line-height:1.15}
+.day .dhead .dnum{flex:none}
+.day .wico{flex:none;font-size:11px;line-height:1;font-weight:400;font-style:normal;letter-spacing:0;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.day.today .dhead .dnum{align-self:center;padding:0 4px}
 .day.sun .dnum{color:var(--sun)}
 .day.hol .dnum{color:var(--sun)}
 .day.sat .dnum{color:var(--sat)}
@@ -194,6 +199,10 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .gridstate{grid-column:1/-1;padding:34px 10px;text-align:center;color:var(--slate-500);font-size:13.5px;font-weight:600}
 .gridstate .spin{display:inline-block;width:22px;height:22px;border:3px solid var(--slate-200);border-top-color:var(--navy);border-radius:50%;animation:spin .8s linear infinite;margin-bottom:8px}
 .gridstate.err{color:#b91c1c}
+/* V1.6.1: 서버 일시 오류 안내 배너 — 로그인 화면 대신 앱 안에서 다시 시도 */
+.netwarn{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 4px 0;padding:9px 12px;border:1px solid #fde68a;background:#fffbeb;color:#92400e;border-radius:12px;font-size:12px;font-weight:700;line-height:1.4;word-break:keep-all}
+.netwarn[hidden]{display:none}
+.netwarn .ghost.small{flex:none}
 
 .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
   margin:14px 4px 0;font-size:11.5px;color:var(--slate-500);font-weight:600}
@@ -216,17 +225,12 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .sheet-total span{font-size:14px;font-weight:700;color:var(--slate-500)}
 .sheet-split{margin-top:2px;font-size:12.5px;font-weight:600;color:var(--slate-600)}
 .sheet-split b{color:var(--slate-800)}
-/* V1.6: 과거 날짜 실적 요약(상단) */
+/* V1.6.1: 과거 날짜 실적 요약(상단) — `실적 ○,○○○ ㎥` 한 줄만 (V1.6의 예정량·출하량·잔량 세부 박스 제거) */
 .sheet-actual{margin-top:6px;padding:9px 10px 9px;border:1px solid var(--slate-200);border-radius:12px;background:var(--slate-50);max-width:100%}
 .actual-main{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
 .actual-tag{font-size:11px;font-weight:800;color:#ffffff;background:#334155;border-radius:6px;padding:2px 7px;line-height:1.35;letter-spacing:-.01em;align-self:center}
 .actual-main strong{font-size:26px;font-weight:800;letter-spacing:-.03em;color:var(--slate-900);font-variant-numeric:tabular-nums;line-height:1.1}
 .actual-main .actual-unit{font-size:13px;font-weight:700;color:var(--slate-500)}
-.actual-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:6px}
-.actual-stats>div{background:var(--white);border:1px solid var(--slate-200);border-radius:9px;padding:5px 7px 5px;display:flex;flex-direction:column;gap:1px;min-width:0}
-.actual-stats span{font-size:10.5px;font-weight:700;color:var(--slate-500)}
-.actual-stats b{font-size:13.5px;font-weight:800;color:var(--slate-800);font-variant-numeric:tabular-nums;white-space:nowrap}
-.actual-stats i{font-style:normal;font-size:10px;font-weight:600;color:var(--slate-500);margin-left:1px}
 .closebtn{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--slate-200);background:var(--white);
   color:var(--slate-600);font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .closebtn:active{background:var(--slate-100)}
@@ -341,6 +345,9 @@ button:disabled{cursor:not-allowed;opacity:.55}
   .day{padding:3px 2px}
   .day .hname{font-size:7px;letter-spacing:-.05em}
   .rbadge{min-width:0;height:12px;font-size:8px;padding:0}
+  /* V1.6.1: 360px급 좁은 폰에서도 날짜 숫자+날씨 아이콘이 한 줄에 들어가게 */
+  .day .wico{font-size:10px}
+  .day.today .dhead .dnum{padding:0 2px}
 }
 @media (max-width:359px){
   .day{min-height:52px}
@@ -354,7 +361,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <!-- ============ 로그인 ============ -->
-<main id="lock" class="lock">
+<main id="lock" class="lock" hidden>
   <div class="lock-card">
     <div class="lock-logo" aria-hidden="true">
       <img src="icon-192.png?v=14b" alt="" width="192" height="192">
@@ -425,6 +432,12 @@ button:disabled{cursor:not-allowed;opacity:.55}
     </div>
   </header>
 
+  <!-- V1.6.1: 일시 통신 오류 안내 (로그인 화면으로 보내지 않고 여기서 다시 시도) -->
+  <div id="netWarn" class="netwarn" role="status" aria-live="polite" hidden>
+    <span id="netWarnMsg">서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.</span>
+    <button type="button" class="ghost small" id="netRetryBtn">다시 시도</button>
+  </div>
+
   <section class="controls" aria-label="월 이동">
     <div class="monthnav">
       <button class="navbtn" id="prevBtn" type="button" aria-label="이전 달">‹</button>
@@ -472,7 +485,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
   </section>
 
   <footer class="foot">
-    <span id="appVer">V1.6 · 제작자 : 이준규</span>
+    <span id="appVer">V1.6.1 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -488,11 +501,6 @@ button:disabled{cursor:not-allowed;opacity:.55}
         <div class="sheet-split" id="sheetSplit"></div>
         <div class="sheet-actual" id="sheetActual" hidden>
           <div class="actual-main"><span class="actual-tag">실적</span><strong id="actualShipped">0</strong><span class="actual-unit">㎥</span></div>
-          <div class="actual-stats">
-            <div><span>예정량</span><b><span id="actualPlanned">0</span><i>㎥</i></b></div>
-            <div><span>출하량</span><b><span id="actualShippedStat">0</span><i>㎥</i></b></div>
-            <div><span>잔량</span><b><span id="actualRemaining">0</span><i>㎥</i></b></div>
-          </div>
         </div>
       </div>
       <button class="closebtn" id="closeSheet" type="button" aria-label="닫기">✕</button>
@@ -514,7 +522,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V1.6';                         /* V1.6: 지난 날짜 실제 출하 실적(actuals) 배지·요약 + V1.5 RBAC·팀장 보고 유지 */
+var APP_VER = 'V1.6.1';                       /* V1.6.1: 로그인 화면 번쩍임 제거·IndexedDB 이중 보관·일시 오류 재시도 + V1.6 실적 배지·요약 유지 (팝업은 실적 한 줄만) */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -568,7 +576,7 @@ function toast(msg, ms){
   toast._tm = setTimeout(function(){ t.classList.remove('show'); }, ms || 2600);
 }
 function deviceName(){
-  try { return (screen.width + 'x' + screen.height + '|' + navigator.userAgent).slice(0, 70); }
+  try { return (navigator.userAgent || '').replace(/\s+/g, ' ').slice(0, 80); }
   catch (e) { return ''; }
 }
 /* KST(Asia/Seoul) 기준 오늘 날짜 YYYY-MM-DD — 브라우저 시간대와 무관하게 계산 */
@@ -813,10 +821,61 @@ $('backBtn').addEventListener('click', function(){
   stopTimer(); CHAL = ''; lockMsg(''); showStep(1);
 });
 
-/* ---------- 토큰 ---------- */
+/* ---------- 토큰 · IndexedDB 이중 보관 (V1.6.1) ----------
+   레미콘 영업지도와 같은 IndexedDB(hanilDB > kv)에 토큰 사본을 함께 둔다.
+   localStorage 가 비워지는 기기(iOS Safari ITP·카톡 인앱 등)에서도 다시 로그인하지 않고 복구된다.
+   localStorage 에 먼저 쓰고(동기), 같은 값을 IndexedDB 에도 비동기로 남긴다. */
+var IDB_NAME = 'hanilDB', IDB_STORE = 'kv';
+var CAL_CACHE_KEY = 'bcd_cal_cache_v1';       /* 마지막 getCalendarData 응답 — 로그인 화면 없이 즉시 달력 표시 */
+function idbOpen(cb){
+  var done = false; function once(db){ if (done) return; done = true; cb(db || null); }
+  try {
+    if (!window.indexedDB) { once(null); return; }
+    var rq = indexedDB.open(IDB_NAME, 1);
+    rq.onupgradeneeded = function(e){ var db = e.target.result; try { if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE); } catch (x) {} };
+    rq.onsuccess = function(e){ once(e.target.result); };
+    rq.onerror = function(){ once(null); };
+    rq.onblocked = function(){ once(null); };
+    setTimeout(function(){ once(null); }, 1500);     /* 사생활 보호 모드 등에서 응답이 없어도 부팅을 막지 않는다 */
+  } catch (e) { once(null); }
+}
+function idbSet(k, v){
+  idbOpen(function(db){
+    if (!db) return;
+    try {
+      var tx = db.transaction(IDB_STORE, 'readwrite');
+      tx.objectStore(IDB_STORE).put(v, k);
+      tx.oncomplete = function(){ try { db.close(); } catch (e) {} };
+      tx.onerror = function(){ try { db.close(); } catch (e) {} };
+      tx.onabort = function(){ try { db.close(); } catch (e) {} };
+    } catch (e) { try { db.close(); } catch (x) {} }
+  });
+}
+function idbDel(k){
+  idbOpen(function(db){
+    if (!db) return;
+    try {
+      var tx = db.transaction(IDB_STORE, 'readwrite');
+      tx.objectStore(IDB_STORE).delete(k);
+      tx.oncomplete = function(){ try { db.close(); } catch (e) {} };
+      tx.onerror = function(){ try { db.close(); } catch (e) {} };
+    } catch (e) { try { db.close(); } catch (x) {} }
+  });
+}
+function idbGet(k, cb){
+  idbOpen(function(db){
+    if (!db) { cb(null); return; }
+    try {
+      var g = db.transaction(IDB_STORE, 'readonly').objectStore(IDB_STORE).get(k);
+      g.onsuccess = function(){ var v = g.result || null; cb(v); try { db.close(); } catch (e) {} };
+      g.onerror = function(){ cb(null); try { db.close(); } catch (e) {} };
+    } catch (e) { cb(null); try { db.close(); } catch (x) {} }
+  });
+}
 function setToken(tok){
   TOK = tok || '';
   try { if (TOK) localStorage.setItem(TOK_KEY, TOK); else localStorage.removeItem(TOK_KEY); } catch (e) {}
+  if (TOK) idbSet(TOK_KEY, TOK); else idbDel(TOK_KEY);
 }
 /* 새 로그인·영업지도 토큰 채택 성공: 출하 달력 토큰과 영업지도 토큰 키(hanilTok)에 함께 저장한다 */
 function adoptToken(tok){
@@ -828,30 +887,109 @@ function adoptToken(tok){
       localStorage.removeItem(SKIP_SHARED_KEY);
     }
   } catch (e) {}
+  if (tok) { idbSet(SHARED_TOK_KEY, tok); idbDel(SKIP_SHARED_KEY); }
 }
 /* 출하 달력만 로그아웃: 서버 logout 을 부르지 않는다(레미콘 영업지도 세션은 그대로 유지).
-   지금 공유 토큰과 같은 토큰이면 '이미 로그아웃한 토큰'으로 기록해 다시 열어도 자동으로 들어가지 않게 한다. */
+   지금 공유 토큰과 같은 토큰이면 '이미 로그아웃한 토큰'으로 기록해 다시 열어도 자동으로 들어가지 않게 한다.
+   bcd_tok_v1 만 지우고 영업지도 토큰(hanilTok)은 보존한다. */
 function localLogout(){
   var t = TOK;
   try {
     var shared = localStorage.getItem(SHARED_TOK_KEY) || '';
-    if (t && shared && shared === t) localStorage.setItem(SKIP_SHARED_KEY, t);
+    if (t && shared && shared === t) {
+      localStorage.setItem(SKIP_SHARED_KEY, t);
+      idbSet(SKIP_SHARED_KEY, t);
+    }
   } catch (e) {}
   setToken('');
 }
+/* 특정 키(bcd_tok_v1 / hanilTok)를 localStorage·IndexedDB 양쪽에서 지운다 */
+function clearStoredToken(key){
+  try { localStorage.removeItem(key); } catch (e) {}
+  idbDel(key);
+}
+/* 값이 tok 인 토큰 사본을 저장소(localStorage·IndexedDB) 양쪽에서 정리한다 */
+function clearTokenCopies(tok){
+  if (!tok) return;
+  try { if ((localStorage.getItem(TOK_KEY) || '') === tok) localStorage.removeItem(TOK_KEY); } catch (e) {}
+  try { if ((localStorage.getItem(SHARED_TOK_KEY) || '') === tok) localStorage.removeItem(SHARED_TOK_KEY); } catch (e) {}
+  idbGet(TOK_KEY, function(v){ if (v === tok) idbDel(TOK_KEY); });
+  idbGet(SHARED_TOK_KEY, function(v){ if (v === tok) idbDel(SHARED_TOK_KEY); });
+}
+/* ---------- 달력 캐시 (V1.6.1) ---------- */
+function saveCalCache(data){
+  try { if (data && data.days) localStorage.setItem(CAL_CACHE_KEY, JSON.stringify({ saved: Date.now(), data: data })); } catch (e) {}
+}
+function loadCalCache(){
+  try {
+    var raw = localStorage.getItem(CAL_CACHE_KEY);
+    if (!raw) return null;
+    var o = JSON.parse(raw);
+    var d = (o && o.data) ? o.data : o;
+    if (d && d.days && d.days.length) return d;
+  } catch (e) {}
+  return null;
+}
+function clearCalCache(){ try { localStorage.removeItem(CAL_CACHE_KEY); } catch (e) {} }
 function lockScreen(msg){
   DATA = null; DAYS = {}; PERMS = null; REPORTS = {};
+  clearCalCache();
+  hideNetWarn();
+  clearNetRetryTimer();
+  NET_RETRY_ACTION = null;
   $('sheet').hidden = true;
   document.body.style.overflow = '';
   lockMsg(msg || '', msg ? '' : '');
   showLock(1);
 }
 
+/* ---------- V1.6.1 일시 오류 안내·재시도 (로그인 화면으로 보내지 않는다) ---------- */
+var NET_RETRY_ACTION = null, NET_RETRY_TM = null, NET_AUTO_TRIED = false, AUTH_FAILED = {};
+function clearNetRetryTimer(){ if (NET_RETRY_TM) { clearTimeout(NET_RETRY_TM); NET_RETRY_TM = null; } }
+function netErrText(e){
+  var m = (e && e.message) ? e.message : String(e || '');
+  if (m === 'AUTH_UNAVAILABLE') return '서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.';
+  return apiErrMsg(e);
+}
+function showNetWarn(msg){
+  var w = $('netWarn');
+  if (!w) return;
+  $('netWarnMsg').textContent = msg || '서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.';
+  w.hidden = false;
+  $('app').hidden = false;
+  $('lock').hidden = true;
+}
+function hideNetWarn(){
+  var w = $('netWarn');
+  if (w) w.hidden = true;
+}
+function scheduleNetRetry(action){
+  NET_RETRY_ACTION = action;
+  if (NET_AUTO_TRIED) return;
+  NET_AUTO_TRIED = true;
+  clearNetRetryTimer();
+  NET_RETRY_TM = setTimeout(function(){ NET_RETRY_TM = null; if (NET_RETRY_ACTION) NET_RETRY_ACTION(); }, 1500);
+}
+$('netRetryBtn').addEventListener('click', function(){
+  clearNetRetryTimer();
+  NET_AUTO_TRIED = false;
+  hideNetWarn();
+  if (NET_RETRY_ACTION) NET_RETRY_ACTION();
+});
+
 /* ---------- 앱 진입 ---------- */
+function ensureViewYM(){
+  if (!viewYM) {
+    var t = (getTodayStr() || (DATA && DATA.today) || '').split('-');
+    viewYM = { y: Number(t[0]) || new Date().getFullYear(), m: Number(t[1]) || (new Date().getMonth() + 1) };
+  }
+}
 function enterApp(){
   $('lock').hidden = true;
   $('app').hidden = false;
   $('userName').textContent = USER ? (USER.name + ' 님') : '';
+  NET_AUTO_TRIED = false;
+  initWeather();
   loadData(false);
 }
 
@@ -864,28 +1002,50 @@ function loadData(force){
   }
   dataApi('getCalendarData', [TOK, force ? 1 : 0, deviceName()]).then(function(res){
     rb.classList.remove('spin'); rb.disabled = false;
+    AUTH_FAILED = {};
+    NET_AUTO_TRIED = false;
+    hideNetWarn();
     DATA = res || { days: [], today: '' };
     PERMS = DATA.perms || null;
     REPORTS = DATA.reports || {};
     DAYS = {};
     (DATA.days || []).forEach(function(d){ DAYS[d.date] = d; });
-    if (!viewYM) {
-      var t = (getTodayStr() || DATA.today || '').split('-');
-      viewYM = { y: Number(t[0]) || new Date().getFullYear(), m: Number(t[1]) || (new Date().getMonth() + 1) };
-    }
+    ensureViewYM();
     $('syncInfo').textContent = DATA.generatedAt ? ('시트 확인 ' + DATA.generatedAt + ' · ' + (DATA.dayCount || 0) + '일치') : '';
+    saveCalCache(DATA);
     renderMonth();
     if (force) toast('새로 불러왔습니다.');
   }).catch(function(e){
     rb.classList.remove('spin'); rb.disabled = false;
     var m = (e && e.message) ? e.message : String(e || '');
-    if (m.indexOf('AUTH_REQUIRED') >= 0) { lockScreen('로그인이 만료되었습니다. 사내메일 아이디로 다시 로그인해 주세요.'); return; }
-    if (!DATA) $('grid').innerHTML = '<div class="gridstate err">불러오지 못했습니다.<br>' + esc(apiErrMsg(e)) + '</div>';
-    toast(apiErrMsg(e), 3400);
+    if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return; }
+    var msg = netErrText(e);
+    showNetWarn(msg);
+    if (!DATA) $('grid').innerHTML = '<div class="gridstate err">불러오지 못했습니다.<br>' + esc(msg) + '<br>잠시 뒤 자동으로 다시 시도합니다.</div>';
+    toast(msg, 3400);
+    scheduleNetRetry(function(){ loadData(false); });
   });
 }
 
-$('refreshBtn').addEventListener('click', function(){ loadData(true); });
+/* V1.6.1: 앱 사용 중 AUTH_REQUIRED — 실패한 토큰만 지우고 다른 후보(hanilTok 등)가 있으면 그 토큰으로 재시도, 없으면 로그인 화면 */
+function handleAuthRequiredInApp(){
+  var failed = TOK;
+  if (failed) AUTH_FAILED[failed] = true;
+  clearTokenCopies(failed);
+  collectCandidates(null, function(cands){
+    var next = null;
+    for (var i = 0; i < cands.length; i++) {
+      if (!AUTH_FAILED[cands[i].tok]) { next = cands[i]; break; }
+    }
+    if (!next) { AUTH_FAILED = {}; lockScreen('로그인이 만료되었습니다. 사내메일 아이디로 다시 로그인해 주세요.'); return; }
+    TOK = next.tok;
+    if (next.src === 'own') setToken(next.tok); else adoptToken(next.tok);
+    hideNetWarn();
+    loadData(false);
+  });
+}
+
+$('refreshBtn').addEventListener('click', function(){ NET_AUTO_TRIED = false; loadData(true); });
 $('todayBtn').addEventListener('click', function(){
   if (!DATA) return;
   var t = (getTodayStr() || DATA.today || '').split('-');
@@ -905,6 +1065,9 @@ function shiftMonth(delta){
 $('logoutBtn').addEventListener('click', function(){
   localLogout();
   USER = null; DATA = null; DAYS = {}; viewYM = null; PERMS = null; REPORTS = {};
+  clearCalCache();
+  AUTH_FAILED = {}; NET_AUTO_TRIED = false; clearNetRetryTimer(); NET_RETRY_ACTION = null; hideNetWarn();
+  $('sheet').hidden = true; document.body.style.overflow = '';
   $('pwInput').value = ''; $('codeInput').value = '';
   lockMsg('로그아웃했습니다. 다시 로그인해 주세요.', 'info');
   showLock(1);
@@ -914,6 +1077,73 @@ $('logoutBtn').addEventListener('click', function(){
 function dTotal(d){ return (d.sheetTotal == null) ? d.total : d.sheetTotal; }
 function dLeft(d){ return (d.sheetLeft == null) ? d.left : d.sheetLeft; }
 function dRight(d){ return (d.sheetRight == null) ? d.right : d.sheetRight; }
+
+/* ---------- V1.6.1 날씨 아이콘 — 부천공장(37.5294, 126.7706) 기준 Open-Meteo 일별 날씨 ----------
+   - past_days=31 + forecast_days=16: 과거 ~31일·미래 ~16일 자동 커버, 범위 밖 날짜는 아이콘 생략.
+   - localStorage 캐시 3시간 TTL 로 빠르게 표시. 실패 시 조용히 아이콘만 생략(달력 화면은 절대 막지 않는다). */
+var WEATHER_KEY = 'bcd_weather_v1';
+var WEATHER_TTL = 3 * 3600 * 1000;
+var WEATHER_URL = 'https://api.open-meteo.com/v1/forecast?latitude=37.5294&longitude=126.7706&daily=weather_code&timezone=Asia%2FSeoul&past_days=31&forecast_days=16';
+var WEATHER = {};            /* { 'YYYY-MM-DD': WMO weather_code } */
+var WEATHER_STARTED = false;
+function weatherFromCode(c){
+  c = Number(c);
+  if (!isFinite(c)) return null;
+  if (c === 0) return { icon: '☀️', label: '맑음' };
+  if (c === 1 || c === 2) return { icon: '⛅', label: '구름 조금' };
+  if (c === 3) return { icon: '☁️', label: '흐림' };
+  if (c === 45 || c === 48) return { icon: '☁️', label: '안개' };
+  if ((c >= 51 && c <= 67) || (c >= 80 && c <= 82) || (c >= 95 && c <= 99)) {
+    var lab = (c >= 51 && c <= 57) ? '이슬비' : (c >= 61 && c <= 67) ? '비' : (c >= 80 && c <= 82) ? '소나기' : '천둥번개';
+    return { icon: '🌧️', label: lab };
+  }
+  if ((c >= 71 && c <= 77) || c === 85 || c === 86) return { icon: '🌨️', label: '눈' };
+  return null;
+}
+function weatherIconHtml(ds){
+  var w = weatherFromCode(WEATHER[ds]);
+  if (!w) return '';
+  return '<span class="wico" role="img" title="' + w.label + '" aria-label="날씨 ' + w.label + '">' + w.icon + '</span>';
+}
+function weatherCacheRead(){
+  try {
+    var o = JSON.parse(localStorage.getItem(WEATHER_KEY) || 'null');
+    if (o && o.data && typeof o.data === 'object') return o;
+  } catch (e) {}
+  return null;
+}
+function weatherCacheWrite(map){
+  try { localStorage.setItem(WEATHER_KEY, JSON.stringify({ saved: Date.now(), data: map })); } catch (e) {}
+}
+function weatherParse(data){
+  var out = {};
+  try {
+    var dl = data && data.daily;
+    var t = (dl && dl.time) || [], w = (dl && dl.weather_code) || [];
+    for (var i = 0; i < t.length; i++) {
+      if (typeof t[i] === 'string' && w[i] != null && isFinite(Number(w[i]))) out[t[i]] = Number(w[i]);
+    }
+  } catch (e) {}
+  return out;
+}
+function initWeather(){
+  if (WEATHER_STARTED) return;
+  WEATHER_STARTED = true;
+  var cached = weatherCacheRead();
+  if (cached) {
+    WEATHER = cached.data;
+    if (Date.now() - (Number(cached.saved) || 0) < WEATHER_TTL) return;   /* 3시간 안이면 캐시만 사용 */
+  }
+  try {
+    fetch(WEATHER_URL, { method: 'GET' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+      var map = weatherParse(d);
+      if (!map || !Object.keys(map).length) return;     /* 실패·빈 응답 → 아이콘 생략(기존 캐시 유지) */
+      WEATHER = map;
+      weatherCacheWrite(map);
+      try { if (DATA) renderMonth(); } catch (e) {}
+    }).catch(function(){ /* 실패는 조용히 무시 — 달력 화면을 막지 않는다 */ });
+  } catch (e) {}
+}
 
 function renderMonth(){
   var y = viewYM.y, m = viewYM.m;
@@ -981,6 +1211,7 @@ function renderMonth(){
     var isPast = !!(todayStr && ds < todayStr);
     var hol = KR_HOLIDAYS[ds] || '';
     var holHtml = hol ? '<span class="hname">' + esc(hol) + '</span>' : '';
+    var dhead = '<span class="dhead"><span class="dnum">' + dayNum + '</span>' + weatherIconHtml(ds) + '</span>';
     var cls = 'day';
     if (wd === 0) cls += ' sun';
     if (wd === 6) cls += ' sat';
@@ -995,13 +1226,13 @@ function renderMonth(){
       if (act) {
         html += '<div class="' + cls + ' past actual" data-date="' + ds + '" data-past="1" role="button" tabindex="0" aria-label="' +
           (m) + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일' + pastHolAria + ', 실적 ' + fmt(act.shipped) + ' 세제곱미터, 상세 보기">' +
-          '<span class="dnum">' + dayNum + '</span>' + holHtml + reportBadgesHtml(ds) +
+          dhead + holHtml + reportBadgesHtml(ds) +
           '<span class="vol actual">' + fmt(act.shipped) + '</span></div>';
         continue;
       }
       html += '<div class="' + cls + ' past" data-date="' + ds + '" data-past="1" role="button" tabindex="0" aria-label="' +
         (m) + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일' + pastHolAria + ', 과거 날짜 (실적 반영 예정)">' +
-        '<span class="dnum">' + dayNum + '</span>' + holHtml + reportBadgesHtml(ds) + '</div>';
+        dhead + holHtml + reportBadgesHtml(ds) + '</div>';
       continue;
     }
     if (d2) {
@@ -1013,17 +1244,17 @@ function renderMonth(){
         /* V1.5 지시: 출하량 히트맵 제거 — 물량 배지는 한 가지 네이비 톤(#edf2f9 / #1e3a5f)으로 통일 */
         html += '<div class="' + cls + '" data-date="' + ds + '" role="button" tabindex="0" aria-label="' +
           (m) + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일' + holAria + ', ' + fmt(tt2) + ' 세제곱미터, 상세 보기">' +
-          '<span class="dnum">' + dayNum + '</span>' + holHtml + rbHtml +
+          dhead + holHtml + rbHtml +
           '<span class="vol">' + fmt(tt2) + '</span></div>';
       } else {
         html += '<div class="' + cls + '" data-date="' + ds + '" role="button" tabindex="0" aria-label="' +
           (m) + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일' + holAria + ', 0 세제곱미터, 상세 보기">' +
-          '<span class="dnum">' + dayNum + '</span>' + holHtml + rbHtml +
+          dhead + holHtml + rbHtml +
           '<span class="vol zero">0</span></div>';
       }
     } else {
       html += '<div class="' + cls + '"' + (hol ? ' aria-label="' + m + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일, ' + esc(hol) + '"' : '') + '>' +
-        '<span class="dnum">' + dayNum + '</span>' + holHtml + reportBadgesHtml(ds) + '</div>';
+        dhead + holHtml + reportBadgesHtml(ds) + '</div>';
     }
   }
   $('grid').innerHTML = html;
@@ -1069,6 +1300,7 @@ function adoptCalendar(cal){
   DAYS = {};
   (DATA.days || []).forEach(function(d){ DAYS[d.date] = d; });
   $('syncInfo').textContent = DATA.generatedAt ? ('시트 확인 ' + DATA.generatedAt + ' · ' + (DATA.dayCount || 0) + '일치') : '';
+  saveCalCache(DATA);                          /* V1.6.1: 쓰기 응답으로 받은 최신 달력도 캐시에 반영 */
 }
 function editErrMsg(e){
   var m = (e && e.message) ? e.message : String(e || '');
@@ -1262,12 +1494,9 @@ function renderSheet(resetScroll){
     if (totalWrap) totalWrap.hidden = true;
     var pastAct = dayActual(dateStr);
     if (pastAct) {
-      /* V1.6: 과거 날짜 실제 출하 실적 요약 — 실적(출하량) 큰 숫자 + 예정량·출하량·잔량 */
+      /* V1.6.1: 과거 날짜 실제 출하 실적 요약 — `실적 ○,○○○ ㎥` 한 줄만 (예정량·출하량·잔량 세부 박스 제거) */
       if (actualBox) actualBox.hidden = false;
       $('actualShipped').textContent = fmt(pastAct.shipped);
-      $('actualShippedStat').textContent = fmt(pastAct.shipped);
-      $('actualPlanned').textContent = fmt(pastAct.planned);
-      $('actualRemaining').textContent = fmt(pastAct.remaining);
       $('sheetSplit').hidden = true;
       $('sheetSplit').textContent = '';
     } else {
@@ -1435,7 +1664,7 @@ function onReportSubmit(ev){
     if (sb) { sb.disabled = false; sb.innerHTML = '완료'; }
     if (cb) cb.disabled = false;
     var m = (e && e.message) ? e.message : String(e || '');
-    if (m.indexOf('AUTH_REQUIRED') >= 0) { lockScreen('로그인이 만료되었습니다. 사내메일 아이디로 다시 로그인해 주세요.'); return; }
+    if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return; }
     var msg = reportErrMsg(e);
     showFormErr('reportErr', msg);
     toast(msg, 3200);
@@ -1494,7 +1723,7 @@ function onEditSubmit(ev){
     EDIT_BUSY = false;
     setFormBusy('edit', false);
     var m = (e && e.message) ? e.message : String(e || '');
-    if (m.indexOf('AUTH_REQUIRED') >= 0) { lockScreen('로그인이 만료되었습니다. 사내메일 아이디로 다시 로그인해 주세요.'); return; }
+    if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return; }
     var msg = editErrMsg(e);
     showFormErr('editErr', msg);
     toast(msg, 3200);
@@ -1529,7 +1758,7 @@ function onAddSubmit(ev){
     EDIT_BUSY = false;
     setFormBusy('add', false);
     var m = (e && e.message) ? e.message : String(e || '');
-    if (m.indexOf('AUTH_REQUIRED') >= 0) { lockScreen('로그인이 만료되었습니다. 사내메일 아이디로 다시 로그인해 주세요.'); return; }
+    if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return; }
     var msg = editErrMsg(e);
     showFormErr('addErr', msg);
     toast(msg, 3200);
@@ -1571,9 +1800,47 @@ document.addEventListener('keydown', function(ev){
 });
 
 /* ---------- 시작 ---------- */
+/* V1.6.1: 후보 수집 순서 고정 — ① localStorage bcd_tok_v1 ② IDB bcd_tok_v1 ③ localStorage hanilTok ④ IDB hanilTok
+   (IDB 읽기 1.5초 타임아웃 폴백) → 4개가 모두 비었을 때만 ⑤ 주소 ?k= 토큰.
+   같은 토큰이 여러 곳에 있으면 한 번만 시도하고, 로그아웃한 영업지도 토큰(skip)은 제외한다. */
+function collectCandidates(k, cb){
+  var lsOwn = '', lsShared = '', lsSkip = '';
+  try {
+    lsOwn = localStorage.getItem(TOK_KEY) || '';
+    lsShared = localStorage.getItem(SHARED_TOK_KEY) || '';
+    lsSkip = localStorage.getItem(SKIP_SHARED_KEY) || '';
+  } catch (e) {}
+  var done = false, pending = 3, idbOwn = '', idbShared = '', idbSkip = '';
+  function finish(){
+    if (done) return; done = true;
+    var skip = lsSkip || idbSkip || '';
+    var cands = [], seen = {};
+    function add(tok, src){
+      tok = tok || '';
+      if (!tok || seen[tok]) return;
+      if (src === 'shared' && tok === skip) return;
+      seen[tok] = true;
+      cands.push({ tok: tok, src: src });
+    }
+    add(lsOwn, 'own');
+    add(idbOwn, 'own');
+    add(lsShared, 'shared');
+    add(idbShared, 'shared');
+    if (!cands.length && k) add(k, 'url');
+    cb(cands);
+  }
+  function step(){ pending--; if (pending <= 0) finish(); }
+  idbGet(TOK_KEY, function(v){ idbOwn = v || ''; step(); });
+  idbGet(SHARED_TOK_KEY, function(v){ idbShared = v || ''; step(); });
+  idbGet(SKIP_SHARED_KEY, function(v){ idbSkip = v || ''; step(); });
+  setTimeout(finish, 1500);   /* IndexedDB 응답이 없어도 1.5초 뒤 localStorage 후보로 바로 부팅 */
+}
+
 function boot(){
   var verEl = $('appVer');
   if (verEl) verEl.textContent = APP_VER + ' · 제작자 : 이준규';
+  NET_AUTO_TRIED = false;
+  clearNetRetryTimer();
   var k = null;
   try {
     var u = new URL(location.href);
@@ -1581,54 +1848,87 @@ function boot(){
     if (k) { u.searchParams.delete('k'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
   } catch (e) {}
   try { $('idInput').value = localStorage.getItem(ID_KEY) || ''; } catch (e) {}
-  var own = '', shared = '', skip = '';
-  try {
-    own = localStorage.getItem(TOK_KEY) || '';
-    shared = localStorage.getItem(SHARED_TOK_KEY) || '';
-    skip = localStorage.getItem(SKIP_SHARED_KEY) || '';
-  } catch (e) {}
-  /* ① 출하 달력 자체 토큰 → ② 주소 ?k= 토큰 → ③ 레미콘 영업지도 토큰 자동 공유(로그아웃한 토큰은 제외) */
-  var cands = [];
-  if (own) cands.push({ tok: own, src: 'own' });
-  if (k && k !== own) cands.push({ tok: k, src: 'url' });
-  if (shared && shared !== skip && shared !== own && shared !== k) cands.push({ tok: shared, src: 'shared' });
-  if (!cands.length) { showLock(1); return; }
-  showLock();
-  lockMsg('로그인 상태를 확인하는 중…', 'info');
-  trySession(0);
 
-  function trySession(i){
-    if (i >= cands.length) {
-      setToken('');
-      lockMsg('로그인이 필요합니다. 사내메일 아이디로 로그인해 주세요.', 'info');
-      showLock(1);
-      return;
+  collectCandidates(k, function(cands){
+    if (!cands.length) { showLock(1); return; }
+
+    /* 후보가 있으면 로그인 화면을 절대 띄우지 않는다 — 즉시 앱 화면을 열고 조용히 세션을 확인한다 */
+    $('lock').hidden = true;
+    $('app').hidden = false;
+    hideNetWarn();
+    initWeather();
+    var cache = loadCalCache();
+    if (cache) {
+      /* 마지막 달력 캐시를 먼저 즉시 그린다 → 뒤에서 checkSession·최신 데이터로 조용히 갱신 */
+      adoptCalendar(cache);
+      ensureViewYM();
+      renderMonth();
+    } else {
+      DATA = null; DAYS = {}; PERMS = null; REPORTS = {};
+      $('userName').textContent = '';
+      $('syncInfo').textContent = '';
+      $('grid').innerHTML = '<div class="gridstate"><div class="spin"></div><div>출하 접수 일보를 불러오는 중…</div></div>';
     }
-    var c = cands[i];
-    TOK = c.tok;
-    authApi('checkSession', [c.tok, deviceName()]).then(function(res){
-      if (res && res.ok) {
-        if (c.src === 'own') setToken(c.tok);
-        else adoptToken(c.tok);
-        USER = { name: res.name, email: res.email };
-        lockMsg('');
-        if (res.mustChange) {
-          RESET_MODE = false;
-          $('setPwMsg').textContent = '본인만의 새 비밀번호를 정해 주세요.';
-          showLock(3);
-          $('app').hidden = true;
-        } else {
-          enterApp();
-        }
-      } else {
-        if (c.src === 'own') setToken('');
-        trySession(i + 1);
+    trySession(0);
+
+    function trySession(i){
+      if (i >= cands.length) {
+        /* 모든 후보가 AUTH_REQUIRED 로 실패한 경우에만 로그인 화면으로 */
+        TOK = '';
+        lockScreen('로그인이 필요합니다. 사내메일 아이디로 로그인해 주세요.');
+        return;
       }
-    }).catch(function(e){
-      lockMsg(apiErrMsg(e) + ' (다시 시도: 로그인 버튼)', '');
-      showLock(1);
-    });
-  }
+      var c = cands[i];
+      TOK = c.tok;
+      authApi('checkSession', [c.tok, deviceName()]).then(function(res){
+        if (res && res.ok) {
+          AUTH_FAILED = {};
+          NET_AUTO_TRIED = false;
+          hideNetWarn();
+          if (c.src === 'own') setToken(c.tok); else adoptToken(c.tok);
+          USER = { name: res.name, email: res.email };
+          lockMsg('');
+          if (res.mustChange) {
+            RESET_MODE = false;
+            $('setPwMsg').textContent = '본인만의 새 비밀번호를 정해 주세요.';
+            showLock(3);
+          } else {
+            enterApp();
+          }
+        } else if (res && res.error === 'AUTH_REQUIRED') {
+          dropCandidate(c);
+          trySession(i + 1);
+        } else {
+          softBootNetError(i, '서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.');
+        }
+      }).catch(function(e){
+        var m = (e && e.message) ? e.message : String(e || '');
+        if (m.indexOf('AUTH_REQUIRED') >= 0) { dropCandidate(c); trySession(i + 1); return; }
+        /* 네트워크·HTTP·AUTH_UNAVAILABLE·형식 오류 — 토큰·캐시를 유지하고 앱 안에서 다시 시도 */
+        softBootNetError(i, netErrText(e));
+      });
+    }
+
+    function dropCandidate(c){
+      if (!c) return;
+      if (c.src === 'own') clearStoredToken(TOK_KEY);
+      else if (c.src === 'shared') clearStoredToken(SHARED_TOK_KEY);
+      /* 같은 토큰 문자열이 다른 키에도 남아 있으면 함께 정리(재시도해도 어차피 실패) */
+      try { if ((localStorage.getItem(SHARED_TOK_KEY) || '') === c.tok) clearStoredToken(SHARED_TOK_KEY); } catch (e) {}
+      try { if ((localStorage.getItem(TOK_KEY) || '') === c.tok) clearStoredToken(TOK_KEY); } catch (e) {}
+      if (TOK === c.tok) TOK = '';
+    }
+
+    function softBootNetError(i, msg){
+      $('lock').hidden = true;
+      $('app').hidden = false;
+      showNetWarn(msg);
+      if (!DATA) {
+        $('grid').innerHTML = '<div class="gridstate err">불러오지 못했습니다.<br>' + esc(msg) + '<br>잠시 뒤 자동으로 다시 시도합니다.</div>';
+      }
+      scheduleNetRetry(function(){ trySession(i); });
+    }
+  });
 }
 boot();
 
