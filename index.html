@@ -128,8 +128,8 @@ button:disabled{cursor:not-allowed;opacity:.55}
 
 /* 월 요약 */
 .summary{background:var(--white);border:1px solid var(--slate-100);border-radius:var(--radius);
-  padding:14px 14px 12px;box-shadow:var(--shadow);margin-bottom:12px;position:relative;overflow:hidden}
-.summary::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(#2b4f80,#17304f)}
+  padding:14px 14px 12px;box-shadow:var(--shadow);margin-bottom:12px;position:relative;overflow:visible}
+.summary::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(#2b4f80,#17304f);border-radius:var(--radius) 0 0 var(--radius)}
 .sum-main{display:flex;align-items:baseline;gap:6px;padding-left:4px}
 .sum-main .lab{font-size:12.5px;font-weight:700;color:var(--slate-500)}
 .sum-main strong{margin-left:auto;font-size:27px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--slate-900)}
