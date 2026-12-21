@@ -70,7 +70,9 @@ button:disabled{cursor:not-allowed;opacity:.55}
   display:flex;align-items:center;justify-content:center;margin:0 auto 12px;box-shadow:0 8px 18px rgba(223,85,24,.28)}
 .lock-logo svg{width:32px;height:32px}
 .lock h1{margin:0;text-align:center;font-size:21px;font-weight:800;letter-spacing:-.02em;color:var(--slate-900)}
-.lock-sub{margin:4px 0 18px;text-align:center;font-size:13px;color:var(--slate-500);font-weight:500}
+.lock-sub{margin:4px 0 10px;text-align:center;font-size:13px;color:var(--slate-500);font-weight:500}
+.lock-share{margin:0 0 16px;padding:8px 10px;border-radius:10px;background:var(--orange-soft);color:var(--orange-dark);
+  text-align:center;font-size:12.5px;font-weight:700;line-height:1.4;word-break:keep-all;border:1px solid #fbd5bd}
 .lock-msg{min-height:0;margin:0 0 12px;padding:10px 12px;border-radius:12px;font-size:13px;font-weight:600;
   background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;word-break:keep-all}
 .lock-msg.info{background:var(--orange-soft);color:var(--orange-dark);border-color:#fbd5bd}
@@ -241,6 +243,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
     </div>
     <h1>부천공장 출하 달력</h1>
     <p class="lock-sub">레미콘 출하 접수 일보</p>
+    <p class="lock-share">레미콘 영업지도와 같은 아이디·비밀번호를 사용합니다.</p>
     <p id="lockMsg" class="lock-msg" hidden></p>
 
     <!-- 1단계: 아이디 · 비밀번호 -->
@@ -282,7 +285,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
       <button id="setPwBtn" type="submit" class="primary">저장하고 시작하기</button>
     </form>
 
-    <p class="hint">사내메일 6자리 인증 · 30일 자동 로그인 · PC·휴대폰 동시 사용 가능</p>
+    <p class="hint">영업지도에서 인증한 분은 같은 아이디·비밀번호로 바로 로그인<br>처음이면 초기 비밀번호 1212 + 사내메일 6자리 인증 · 30일 자동 로그인 · PC·휴대폰 동시 사용</p>
   </div>
 </main>
 
@@ -344,7 +347,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
   </section>
 
   <footer class="foot">
-    <span>V1.0 · 제작자 : 이준규</span>
+    <span>V1.1 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -370,11 +373,16 @@ button:disabled{cursor:not-allowed;opacity:.55}
 (function(){
 'use strict';
 
-/* ▼ Apps Script 웹앱 배포 주소 (배포 후 채운다) */
+/* ▼ Apps Script 웹앱 배포 주소
+   - EXEC_URL : 출하 달력 데이터 API (getCalendarData 만)
+   - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
+var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
+var SHARED_TOK_KEY = 'hanilTok';              /* 레미콘 영업지도(같은 kingslimes.github.io)가 쓰는 30일 토큰 키 */
+var SKIP_SHARED_KEY = 'bcd_skip_shared_v1';   /* 출하 달력에서 로그아웃한 토큰 — 영업지도 토큰 자동 재사용을 막는다 */
 var SEC_ORDER = ['본사분', '관수분', '공장분', '딜러분'];
 var WEEK_KO = ['일', '월', '화', '수', '목', '금', '토'];
 
@@ -403,8 +411,8 @@ function deviceName(){
 }
 
 /* ---------- 서버 호출 ---------- */
-function api(fn, args){
-  return fetch(EXEC_URL, {
+function api(url, fn, args){
+  return fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
     body: JSON.stringify({ fn: fn, args: args || [] })
@@ -416,6 +424,8 @@ function api(fn, args){
     throw new Error((d && d.error) || 'SERVER_ERROR');
   });
 }
+function authApi(fn, args){ return api(AUTH_API, fn, args); }   /* 로그인·인증·세션 → 레미콘 영업지도 */
+function dataApi(fn, args){ return api(EXEC_URL, fn, args); }   /* 달력 데이터 → 출하 달력 서버 */
 function apiErrMsg(e){
   var m = (e && e.message) ? e.message : String(e || '');
   if (m === 'Failed to fetch' || m.indexOf('NetworkError') >= 0 || m.indexOf('HTTP_') === 0) {
@@ -489,7 +499,7 @@ $('step1').addEventListener('submit', function(ev){
   LAST_ID = id; LAST_PW = pw; RESET_MODE = false;
   $('loginBtn').disabled = true;
   lockMsg('확인 중…', 'info');
-  api('loginStart', [id, pw, deviceName()]).then(function(res){
+  authApi('loginStart', [id, pw, deviceName()]).then(function(res){
     $('loginBtn').disabled = false;
     if (res && res.ok) {
       try { localStorage.setItem(ID_KEY, id); } catch (e) {}
@@ -511,7 +521,7 @@ $('forgotBtn').addEventListener('click', function(){
   LAST_ID = id; LAST_PW = ''; RESET_MODE = true;
   $('forgotBtn').disabled = true;
   lockMsg('재설정 인증번호를 보내는 중…', 'info');
-  api('loginForgotStart', [id, deviceName()]).then(function(res){
+  authApi('loginForgotStart', [id, deviceName()]).then(function(res){
     $('forgotBtn').disabled = false;
     if (res && res.ok) openCodeStep(res);
     else lockMsg((res && res.message) || '재설정 인증번호를 보내지 못했습니다.');
@@ -525,8 +535,8 @@ $('resendBtn').addEventListener('click', function(){
   if (!LAST_ID || Date.now() < RESEND_AT) return;
   $('resendBtn').disabled = true;
   var p;
-  if (RESET_MODE) p = api('loginForgotStart', [LAST_ID, deviceName()]);
-  else p = api('loginStart', [LAST_ID, LAST_PW, deviceName()]);
+  if (RESET_MODE) p = authApi('loginForgotStart', [LAST_ID, deviceName()]);
+  else p = authApi('loginStart', [LAST_ID, LAST_PW, deviceName()]);
   p.then(function(res){
     if (res && res.ok) { openCodeStep(res); toast('인증번호를 다시 보냈습니다.'); }
     else { lockMsg((res && res.message) || '다시 보내지 못했습니다.'); tick(); }
@@ -538,10 +548,10 @@ $('step2').addEventListener('submit', function(ev){
   var c = $('codeInput').value.replace(/\D/g, '');
   if (c.length !== 6) { lockMsg('6자리 인증번호를 입력해 주세요.'); $('codeInput').focus(); return; }
   $('verifyBtn').disabled = true;
-  api('loginVerify', [CHAL, c, deviceName()]).then(function(res){
+  authApi('loginVerify', [CHAL, c, deviceName()]).then(function(res){
     $('verifyBtn').disabled = false;
     if (res && res.ok) {
-      setToken(res.token);
+      adoptToken(res.token);
       USER = { name: res.name, email: res.email };
       if (res.mustChange) {
         stopTimer();
@@ -579,10 +589,11 @@ $('step3').addEventListener('submit', function(ev){
   if (a !== b) { lockMsg('새 비밀번호가 서로 다릅니다.'); $('newPw2').focus(); return; }
   $('setPwBtn').disabled = true;
   lockMsg('저장 중…', 'info');
-  api('setMyPass', [TOK, a, RESET_MODE ? 'reset' : '']).then(function(res){
+  authApi('setMyPass', [TOK, a, RESET_MODE ? 'reset' : '']).then(function(res){
     $('setPwBtn').disabled = false;
     lockMsg('');
     $('newPw').value = ''; $('newPw2').value = '';
+    if (TOK) adoptToken(TOK);
     toast('비밀번호를 저장했습니다.');
     enterApp();
   }).catch(function(e){
@@ -599,6 +610,27 @@ $('backBtn').addEventListener('click', function(){
 function setToken(tok){
   TOK = tok || '';
   try { if (TOK) localStorage.setItem(TOK_KEY, TOK); else localStorage.removeItem(TOK_KEY); } catch (e) {}
+}
+/* 새 로그인·영업지도 토큰 채택 성공: 출하 달력 토큰과 영업지도 토큰 키(hanilTok)에 함께 저장한다 */
+function adoptToken(tok){
+  tok = tok || '';
+  setToken(tok);
+  try {
+    if (tok) {
+      localStorage.setItem(SHARED_TOK_KEY, tok);
+      localStorage.removeItem(SKIP_SHARED_KEY);
+    }
+  } catch (e) {}
+}
+/* 출하 달력만 로그아웃: 서버 logout 을 부르지 않는다(레미콘 영업지도 세션은 그대로 유지).
+   지금 공유 토큰과 같은 토큰이면 '이미 로그아웃한 토큰'으로 기록해 다시 열어도 자동으로 들어가지 않게 한다. */
+function localLogout(){
+  var t = TOK;
+  try {
+    var shared = localStorage.getItem(SHARED_TOK_KEY) || '';
+    if (t && shared && shared === t) localStorage.setItem(SKIP_SHARED_KEY, t);
+  } catch (e) {}
+  setToken('');
 }
 function lockScreen(msg){
   DATA = null; DAYS = {};
@@ -623,7 +655,7 @@ function loadData(force){
     $('grid').innerHTML = '<div class="gridstate"><div class="spin"></div><div>출하 접수 일보를 불러오는 중…</div></div>';
     $('syncInfo').textContent = '';
   }
-  api('getCalendarData', [TOK, force ? 1 : 0]).then(function(res){
+  dataApi('getCalendarData', [TOK, force ? 1 : 0, deviceName()]).then(function(res){
     rb.classList.remove('spin'); rb.disabled = false;
     DATA = res || { days: [], today: '' };
     DAYS = {};
@@ -662,14 +694,11 @@ function shiftMonth(delta){
   renderMonth();
 }
 $('logoutBtn').addEventListener('click', function(){
-  var t = TOK;
-  api('logout', [t]).catch(function(){}).then(function(){
-    setToken('');
-    USER = null; DATA = null; DAYS = {}; viewYM = null;
-    $('pwInput').value = ''; $('codeInput').value = '';
-    lockMsg('로그아웃했습니다. 다시 로그인해 주세요.', 'info');
-    showLock(1);
-  });
+  localLogout();
+  USER = null; DATA = null; DAYS = {}; viewYM = null;
+  $('pwInput').value = ''; $('codeInput').value = '';
+  lockMsg('로그아웃했습니다. 다시 로그인해 주세요.', 'info');
+  showLock(1);
 });
 
 /* ---------- 달력 그리기 ---------- */
@@ -825,36 +854,55 @@ function boot(){
     k = u.searchParams.get('k');
     if (k) { u.searchParams.delete('k'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
   } catch (e) {}
-  var local = '';
-  try { local = localStorage.getItem(TOK_KEY) || ''; } catch (e) {}
-  var tok = local || k || '';
   try { $('idInput').value = localStorage.getItem(ID_KEY) || ''; } catch (e) {}
-  if (!tok) { showLock(1); return; }
-  if (!local) setToken(tok);
-  else TOK = tok;
+  var own = '', shared = '', skip = '';
+  try {
+    own = localStorage.getItem(TOK_KEY) || '';
+    shared = localStorage.getItem(SHARED_TOK_KEY) || '';
+    skip = localStorage.getItem(SKIP_SHARED_KEY) || '';
+  } catch (e) {}
+  /* ① 출하 달력 자체 토큰 → ② 주소 ?k= 토큰 → ③ 레미콘 영업지도 토큰 자동 공유(로그아웃한 토큰은 제외) */
+  var cands = [];
+  if (own) cands.push({ tok: own, src: 'own' });
+  if (k && k !== own) cands.push({ tok: k, src: 'url' });
+  if (shared && shared !== skip && shared !== own && shared !== k) cands.push({ tok: shared, src: 'shared' });
+  if (!cands.length) { showLock(1); return; }
   showLock();
   lockMsg('로그인 상태를 확인하는 중…', 'info');
-  api('checkSession', [TOK, deviceName()]).then(function(res){
-    if (res && res.ok) {
-      USER = { name: res.name, email: res.email };
-      lockMsg('');
-      if (res.mustChange) {
-        RESET_MODE = false;
-        $('setPwMsg').textContent = '본인만의 새 비밀번호를 정해 주세요.';
-        showLock(3);
-        $('app').hidden = true;
-      } else {
-        enterApp();
-      }
-    } else {
+  trySession(0);
+
+  function trySession(i){
+    if (i >= cands.length) {
       setToken('');
       lockMsg('로그인이 필요합니다. 사내메일 아이디로 로그인해 주세요.', 'info');
       showLock(1);
+      return;
     }
-  }).catch(function(e){
-    lockMsg(apiErrMsg(e) + ' (다시 시도: 로그인 버튼)', '');
-    showLock(1);
-  });
+    var c = cands[i];
+    TOK = c.tok;
+    authApi('checkSession', [c.tok, deviceName()]).then(function(res){
+      if (res && res.ok) {
+        if (c.src === 'own') setToken(c.tok);
+        else adoptToken(c.tok);
+        USER = { name: res.name, email: res.email };
+        lockMsg('');
+        if (res.mustChange) {
+          RESET_MODE = false;
+          $('setPwMsg').textContent = '본인만의 새 비밀번호를 정해 주세요.';
+          showLock(3);
+          $('app').hidden = true;
+        } else {
+          enterApp();
+        }
+      } else {
+        if (c.src === 'own') setToken('');
+        trySession(i + 1);
+      }
+    }).catch(function(e){
+      lockMsg(apiErrMsg(e) + ' (다시 시도: 로그인 버튼)', '');
+      showLock(1);
+    });
+  }
 }
 boot();
 
