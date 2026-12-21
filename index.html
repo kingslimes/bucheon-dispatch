@@ -239,7 +239,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .sheet-weather .swico svg{display:block;width:16px;height:16px;overflow:visible}
 .sheet-weather .wlab{font-weight:700;color:var(--slate-600)}
 .sheet-weather .wt{font-weight:800;color:var(--slate-800);font-variant-numeric:tabular-nums}
-/* V1.7: 과거 날짜 실적상세 — GPS영업 순서 그대로 평면 목록(구분 머리글 없음) */
+/* V1.7: 과거 날짜 실적상세 — 출하 순서 그대로 평면 목록(구분 머리글 없음) */
 .dlist{display:flex;flex-direction:column;border:1px solid var(--slate-200);border-radius:14px;overflow:hidden;background:var(--white);flex-shrink:0}
 .drow{display:flex;align-items:flex-start;gap:8px;padding:9px 11px 8px;border-top:1px solid var(--slate-100)}
 .drow:first-child{border-top:none}
@@ -372,7 +372,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
   font-size:12.5px;font-weight:800;padding:0;letter-spacing:-.02em}
 .segbtn.active{background:var(--navy-strong);color:#fff;border-color:var(--navy-strong);box-shadow:0 3px 8px rgba(23,48,79,.2)}
 
-/* ---------- V1.7: + 현장 추가 — GPS영업 자동완성·최근 규격 칩·혼화제 자동 입력 ---------- */
+/* ---------- V1.7: + 현장 추가 — 실적상세 자동완성·최근 규격 칩·혼화제 자동 입력 ---------- */
 .acwrap{position:relative}
 .aclist{display:flex;flex-direction:column;margin-top:4px;border:1px solid #c7d7ea;border-radius:11px;background:var(--white);overflow:hidden;max-height:188px;overflow-y:auto;box-shadow:0 6px 16px rgba(30,58,95,.08);-webkit-overflow-scrolling:touch}
 .acitem{display:flex;align-items:center;gap:6px;width:100%;padding:8px 10px;border:none;border-top:1px solid var(--slate-100);background:var(--white);text-align:left;font-family:inherit;line-height:1.3;color:var(--slate-900);font-size:12.5px;flex:none}
@@ -725,6 +725,57 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .m-empty-month{font-size:13px;font-weight:700;color:var(--slate-600);padding:18px 8px 4px}
 .m-empty-guide{font-size:11.5px;font-weight:600;color:var(--slate-500);text-align:center;line-height:1.5;padding-bottom:6px}
 .m-empty-guide .mglink{display:inline-flex;align-items:center;height:28px;margin-top:5px;padding:0 11px;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;border-radius:9px;font-family:inherit;font-size:11.5px;font-weight:800}
+/* ---------- V1.8.7: 상단 바 거래처 찾기 버튼 ---------- */
+.searchbtn{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 11px;border-radius:10px;flex:none;
+  border:1px solid var(--navy-strong);background:linear-gradient(180deg,#2b4f80,#17304f);color:#fff;
+  font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;
+  box-shadow:0 3px 8px rgba(23,48,79,.22);transition:filter .12s,transform .08s}
+.searchbtn:hover{filter:brightness(1.08)}
+.searchbtn:active{transform:scale(.97);filter:brightness(.95)}
+.searchbtn .sbico{font-size:12.5px;line-height:1;letter-spacing:0}
+@media (max-width:519px){
+  .controls{flex-wrap:wrap;row-gap:8px}
+  .actions{flex:1 1 100%;justify-content:flex-end}
+}
+/* ---------- V1.8.7: 거래처 찾기 모달 ---------- */
+#searchSheet{z-index:105}
+.smodal{max-width:560px}
+.search-sub{margin-top:2px;font-size:11.5px;font-weight:600;color:var(--slate-500);line-height:1.4;word-break:keep-all}
+.search-inwrap{position:relative;margin:12px 14px 0;flex:none}
+.sinput{width:100%;height:44px;border:1.5px solid var(--slate-200);border-radius:12px;padding:0 42px 0 12px;
+  background:var(--white);color:var(--slate-900);font-family:inherit;font-size:16px;font-weight:700;outline:none;letter-spacing:-.01em}
+.sinput:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(30,58,95,.13)}
+.sinput::placeholder{color:var(--slate-400);font-weight:500}
+.sinput::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.sclear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:none;border-radius:999px;
+  background:var(--slate-100);color:var(--slate-500);font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.sclear:active{background:var(--slate-200)}
+.search-meta{margin:8px 16px 0;flex:none;font-size:11.5px;font-weight:700;color:var(--slate-500);line-height:1.4;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.search-meta b{color:var(--navy);font-weight:800}
+.search-list{display:flex;flex-direction:column;border:1px solid var(--slate-200);border-radius:14px;overflow:hidden;background:var(--white);flex-shrink:0}
+.sres{display:flex;align-items:center;gap:8px;width:100%;padding:10px 12px;border:none;border-top:1px solid var(--slate-100);background:var(--white);text-align:left;font-family:inherit;color:var(--slate-900);line-height:1.3;flex:none}
+.sres:first-child{border-top:none}
+.sres:hover,.sres:active{background:var(--navy-soft)}
+.sres-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+.sres-name{font-size:13.5px;font-weight:800;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
+.sres-name .scl{font-weight:800}
+.sres-name .ssl{font-weight:600;color:var(--slate-600);font-size:12.5px}
+.sres-name .ssep{color:var(--slate-300);font-weight:600;margin:0 2px}
+.sres-sub{display:block;font-size:10.5px;font-weight:700;color:var(--slate-400);font-variant-numeric:tabular-nums;line-height:1.45}
+.sres-sub .stag{display:inline-flex;align-items:center;font-size:9.5px;font-weight:800;line-height:1.35;padding:1px 5px;border-radius:5px;white-space:nowrap;margin-right:3px;vertical-align:1px}
+.sres-sub .stsep{color:var(--slate-300);margin:0 4px}
+.sres-sub .stag.plan{background:#edf2f9;color:#1e3a5f;border:1px solid #d3dfee}
+.sres-sub .stag.actual{background:#334155;color:#fff}
+.sres-arrow{flex:none;color:var(--slate-400);font-weight:800;font-size:14px;line-height:1}
+mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
+/* V1.8.7: iPhone Safari 입력창 탭 시 화면 자동 확대(auto-zoom) 방지 — 입력 요소 글자 16px 이상 보장
+   (데스크톱·태블릿 레이아웃은 건드리지 않는다) */
+@supports (-webkit-touch-callout: none){
+  input,textarea,select{font-size:16px !important}
+}
+@media (max-width:480px){
+  input:not([type="checkbox"]):not([type="radio"]),textarea,select{font-size:16px !important}
+}
 </style>
 </head>
 <body>
@@ -819,6 +870,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
       <button class="ghost small" id="refreshBtn" type="button" aria-label="새로고침">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:3px"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>새로고침
       </button>
+      <button class="searchbtn" id="clientSearchBtn" type="button" aria-label="거래처 찾기"><span class="sbico" aria-hidden="true">🔍</span>거래처 찾기</button>
     </div>
   </section>
 
@@ -871,7 +923,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V1.8.6 · 제작자 : 이준규</span>
+    <span id="appVer">V1.8.7 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -917,6 +969,27 @@ button:disabled{cursor:not-allowed;opacity:.55}
   </div>
 </div>
 
+<!-- ============ V1.8.7 거래처 찾기 모달 ============ -->
+<div id="searchSheet" class="overlay" hidden>
+  <div class="backdrop" id="searchBackdrop"></div>
+  <div class="modal smodal" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+    <div class="sheet-head">
+      <div>
+        <h2 id="searchTitle">거래처 찾기</h2>
+        <div class="search-sub">거래처명 · 현장명으로 찾고, 누르면 1년치 출하 내역을 보여 드려요</div>
+      </div>
+      <button class="closebtn" id="closeSearch" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="search-inwrap">
+      <input class="sinput" id="searchInput" type="search" placeholder="거래처 · 현장명 검색 (예: 고척, 대우, SK)"
+        autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" aria-label="거래처 검색">
+      <button class="sclear" id="searchClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+    </div>
+    <div class="search-meta" id="searchMeta"><span id="searchMetaText"></span></div>
+    <div class="sheet-body" id="searchBody"></div>
+  </div>
+</div>
+
 <script>
 (function(){
 'use strict';
@@ -926,7 +999,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V1.8.6';                         /* V1.8.6: 하단 안내·화면 문구에서 내부 시스템명(GPS영업) 제거 — `매일 21:00 출하 실적 자동 업데이트` */
+var APP_VER = 'V1.8.7';                         /* V1.8.7: 상단 거래처 찾기 모달 + 아이폰 입력창 자동 확대 방지 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -1180,7 +1253,7 @@ function namesRelated(a, b){
   if (b.kind === 'detail' && a.kind === 'plan' && detailMatchesPlanName(b, fa)) return true;
   return false;
 }
-/* GPS영업 실적상세에서 (거래처, 현장) 고유 목록 — 최신 출하순. 각 항목 rows 는 최신순.
+/* 실적상세에서 (거래처, 현장) 고유 목록 — 최신 출하순. 각 항목 rows 는 최신순.
    V1.8.4: DATA.detailMeta 가 있으면 1년치 6,436행 대신 서버가 만들 경량 사전(entries 325개)으로 만든다.
    (meta 가 없으면 예전처럼 DATA.actualDetails 맵에서 생성 — 구 버전 모의 응답 호환) */
 function detailMetaEntries(){
@@ -1202,14 +1275,14 @@ function detailMetaEntries(){
   });
   return list;
 }
-var GPS_ENTRIES_CACHE = { src: null, list: null };
-function gpsEntries(){
+var CLIENT_ENTRIES_CACHE = { src: null, list: null };
+function clientEntries(){
   var src = detailSourceKey();
-  if (GPS_ENTRIES_CACHE.src === src && GPS_ENTRIES_CACHE.list) return GPS_ENTRIES_CACHE.list;
+  if (CLIENT_ENTRIES_CACHE.src === src && CLIENT_ENTRIES_CACHE.list) return CLIENT_ENTRIES_CACHE.list;
   var list = detailMetaEntries();
   if (list) {
     list.sort(function(a, b){ return a.lastDate !== b.lastDate ? (a.lastDate < b.lastDate ? 1 : -1) : (b.lastSeq - a.lastSeq); });
-    GPS_ENTRIES_CACHE = { src: src, list: list };
+    CLIENT_ENTRIES_CACHE = { src: src, list: list };
     return list;
   }
   var m = actualDetailsMap();
@@ -1239,7 +1312,7 @@ function gpsEntries(){
     e.rows.sort(function(a, b){ return a.date !== b.date ? (a.date < b.date ? 1 : -1) : (b.seq - a.seq); });
   });
   list2.sort(function(a, b){ return a.lastDate !== b.lastDate ? (a.lastDate < b.lastDate ? 1 : -1) : (b.lastSeq - a.lastSeq); });
-  GPS_ENTRIES_CACHE = { src: src, list: list2 };
+  CLIENT_ENTRIES_CACHE = { src: src, list: list2 };
   return list2;
 }
 /* ---------- V1.8.3: 예정 단축명 → 실적상세 풀네임 매칭 ----------
@@ -1249,7 +1322,7 @@ var PLAN_MATCH_CACHE = null;
 function planMatcherStore(){
   var src = detailSourceKey();
   if (!PLAN_MATCH_CACHE || PLAN_MATCH_CACHE.src !== src) {
-    PLAN_MATCH_CACHE = { src: src, list: gpsEntries(), byName: {} };
+    PLAN_MATCH_CACHE = { src: src, list: clientEntries(), byName: {} };
   }
   return PLAN_MATCH_CACHE;
 }
@@ -2884,7 +2957,7 @@ function addFormHtml(){
     var on = (ADD_SEC === k);
     return '<button type="button" class="segbtn' + (on ? ' active' : '') + '" data-addsec="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + k + '</button>';
   }).join('');
-  /* V1.7: GPS영업 실적상세 기반 자동완성 + 최근 규격·혼화제 칩 + 혼화제 자동 입력 */
+  /* V1.7: 실적상세 기반 자동완성 + 최근 규격·혼화제 칩 + 혼화제 자동 입력 */
   return '<section class="addcard" id="addCard">' +
     '<header class="sech"><span class="secname">새 현장 추가</span><span class="seccount">시트에 바로 저장됩니다</span></header>' +
     '<form class="addform" id="addForm" novalidate>' +
@@ -2901,11 +2974,11 @@ function addFormHtml(){
       '<div class="formbtns"><button type="submit" class="btn-primary" id="addSaveBtn">추가</button><button type="button" class="btn-ghost" id="addCancelBtn">취소</button></div>' +
     '</form></section>';
 }
-/* ---------- V1.7: + 현장 추가 — GPS영업 실적상세 기반 자동완성·최근 규격 칩·혼화제 자동 입력 ---------- */
-function gpsEntryStore(){
+/* ---------- V1.7: + 현장 추가 — 실적상세 기반 자동완성·최근 규격 칩·혼화제 자동 입력 ---------- */
+function clientEntryStore(){
   var src = detailSourceKey();
   if (!ADD_ENTRY_CACHE || ADD_ENTRY_CACHE.src !== src) {
-    var list = gpsEntries();
+    var list = clientEntries();
     var byKey = {};
     list.forEach(function(e){ byKey[e.key] = e; });
     ADD_ENTRY_CACHE = { src: src, list: list, byKey: byKey };
@@ -2929,10 +3002,10 @@ function specsMatch(a, b){
 var ADM_HISTORY_CACHE = null;
 function admHistoryStore(){
   var src = detailSourceKey();
-  if (!ADM_HISTORY_CACHE || ADM_HISTORY_CACHE.src !== src) ADM_HISTORY_CACHE = { src: src, list: gpsEntries() };
+  if (!ADM_HISTORY_CACHE || ADM_HISTORY_CACHE.src !== src) ADM_HISTORY_CACHE = { src: src, list: clientEntries() };
   return ADM_HISTORY_CACHE;
 }
-function entryOfGpsEntry(e){
+function entryOfClientEntry(e){
   if (!e) return null;
   if (e.kind) return e;
   return { kind: 'detail', client: e.normClient || '', site: e.normSite || '', full: e.full || ((e.normClient || '') + (e.normSite || '')) };
@@ -2983,7 +3056,7 @@ function latestMixFor(entry, specText){
     }
   }
   /* 2) 실적상세 1년 이력 — 스프레드시트 행 없이 detailMeta(또는 로드된 상세)의 항목별 최신 adm 순 */
-  var list = gpsEntries();
+  var list = clientEntries();
   for (var i = 0; i < list.length; i++) {
     var e = list[i];
     var de = { kind: 'detail', client: e.normClient, site: e.normSite, full: e.full };
@@ -3018,7 +3091,7 @@ function plannedAdm(it){
 }
 function entrySearch(query, limit){
   var q = normName(query);
-  var list = gpsEntryStore().list;
+  var list = clientEntryStore().list;
   var out = [], seen = {}, i, e;
   for (i = 0; i < list.length; i++) {
     e = list[i];
@@ -3048,7 +3121,7 @@ function entrySearch(query, limit){
 }
 function findEntryForName(name){
   var raw = String(name == null ? '' : name).trim();
-  var store = gpsEntryStore();
+  var store = clientEntryStore();
   if (ADD_SELECTED_KEY && store.byKey[ADD_SELECTED_KEY] && store.byKey[ADD_SELECTED_KEY].fill === raw) return store.byKey[ADD_SELECTED_KEY];
   var q = normName(raw);
   if (!q) return null;
@@ -3070,7 +3143,7 @@ function renderAddDropdown(){
   if (!inp || !listEl) return;
   var qRaw = inp.value.trim();
   var q = normName(qRaw);
-  var all = gpsEntryStore().list;
+  var all = clientEntryStore().list;
   if (!all.length) { listEl.hidden = true; listEl.innerHTML = ''; inp.setAttribute('aria-expanded', 'false'); return; }
   var matches = q ? entrySearch(qRaw, 8) : all.slice(0, 8);   /* 입력 전에는 최근 출하 8곳 */
   ADD_AC_MATCHES = matches;
@@ -3107,7 +3180,7 @@ function renderAddChips(entry){
   if (!entry) { fld.hidden = true; box.innerHTML = ''; ADD_CHIP_MATCHES = []; return; }
   /* V1.8.4: 칩의 혼화제도 최신 승계 기준으로 바꿔 보여 준다(예정에서 736 으로 바꿨으면 칩도 736) */
   var rawCombos = recentSpecCombos(entry, 8);
-  var de = entryOfGpsEntry(entry);
+  var de = entryOfClientEntry(entry);
   var combos = [], seenChip = {};
   rawCombos.forEach(function(c){
     var lm = de ? latestMixFor(de, c.spec) : null;
@@ -3221,7 +3294,7 @@ function applyAutoMixFromSpec(entry){
   if (ADD_MIX_MANUAL) return;              /* 사용자가 손으로 고친 혼화제는 덮어쓰지 않는다 */
   var cur = mixEl.value.trim();
   if (cur && cur !== ADD_MIX_AUTO) return; /* 다른 번호가 이미 있으면 그대로 둔다 */
-  var hit = entry ? latestMixFor(entryOfGpsEntry(entry), specEl.value.trim()) : null;
+  var hit = entry ? latestMixFor(entryOfClientEntry(entry), specEl.value.trim()) : null;
   if (hit && hit.adm) {
     mixEl.value = hit.adm;
     ADD_MIX_AUTO = hit.adm;
@@ -3255,7 +3328,7 @@ function initAddAssist(){
   listEl.addEventListener('click', function(ev){
     var b = ev.target.closest ? ev.target.closest('.acitem') : null;
     if (!b) return;
-    var e = gpsEntryStore().byKey[b.getAttribute('data-ac-key') || ''];
+    var e = clientEntryStore().byKey[b.getAttribute('data-ac-key') || ''];
     if (!e) return;
     ADD_SELECTED_KEY = e.key;
     nameEl.value = e.fill;
@@ -3296,7 +3369,7 @@ document.addEventListener('click', function(ev){
   var opener = ev.target.closest ? ev.target.closest('#addOpenBtn') : null;
   if (!w && !opener) { listEl.hidden = true; var ni = $('addName'); if (ni) ni.setAttribute('aria-expanded', 'false'); }
 });
-/* V1.7: 과거 날짜 실적상세 — 본사분·관수분·공장분·딜러분 구분 없이 GPS영업 seq 순서 그대로 평면 목록 */
+/* V1.7: 과거 날짜 실적상세 — 본사분·관수분·공장분·딜러분 구분 없이 출하 seq 순서 그대로 평면 목록 */
 function detailListHtml(rows){
   /* V1.8.1: 넓은 화면(520px+) 고정 열 컬럼 헤더 한 줄 — 거래처/현장명 | 규격 | 수량 | 혼화제 */
   var html = '<div class="dlist"><div class="dhead" aria-hidden="true"><span>거래처 / 현장명</span><span>규격</span><span>수량</span><span>혼화제</span></div>';
@@ -3335,7 +3408,7 @@ function buildSheetBody(d){
   var actView = isPast || dayShowsActual(SHEET_DATE);
   var html = '';
   if (actView) {
-    /* V1.7: 과거 날짜 — 실적 한 줄 요약 아래 GPS영업 순서 그대로 거래처별 출하 목록, 그 아래 인가 5명 팀장 보고
+    /* V1.7: 과거 날짜 — 실적 한 줄 요약 아래 출하 순서 그대로 거래처별 출하 목록, 그 아래 인가 5명 팀장 보고
        V1.8: 수량(shipped) 0 이하 행은 제외, 각 행은 규격 → 수량 → 혼화제 순서 */
     var det = dayDetails(SHEET_DATE);
     var detPos = det.filter(function(r){ return (Number(r.shipped) || 0) > 0 || (Number(r.trucks) || 0) > 0; });
@@ -3521,6 +3594,199 @@ function clientRowHtml(x){
     '<td class="cadm">' + (x.adm ? '<span class="adm-mini"><span class="adm-pre">혼화제</span>' + esc(x.adm) + '</span>' : '<span class="dim">–</span>') + '</td>' +
     '<td class="cnote">' + (x.note ? esc(x.note) : '<span class="dim">–</span>') + '</td>' +
   '</tr>';
+}
+/* ---------- V1.8.7: 거래처 찾기 — 실적상세 1년치 사전(detailMeta 325곳) + 현재 달 예정 항목 즉시 검색 ---------- */
+var SEARCH_LAST_FOCUS = null;
+var SEARCH_CACHE = { src: null, ym: null, list: null };
+var SEARCH_ROWS = [];
+var SEARCH_LIMIT_DEFAULT = 30;
+function mdLabel(ds){
+  var p = String(ds || '').split('-');
+  if (p.length < 3) return String(ds || '');
+  return Number(p[1]) + '/' + Number(p[2]);
+}
+function searchMonthVolumes(ym){
+  var det = actualDetailsMap(), out = {};
+  Object.keys(det).forEach(function(ds){
+    if (ym && String(ds).slice(0, 7) !== ym) return;
+    var arr = det[ds] || [];
+    for (var i = 0; i < arr.length; i++) {
+      var r = arr[i];
+      var key = normName(r.client) + '|' + normName(cleanSiteDisplay(r.site));
+      out[key] = (out[key] || 0) + (Number(r.shipped) || 0);
+    }
+  });
+  return out;
+}
+function searchPlanItems(){
+  var out = [];
+  var todayStr = getTodayStr();
+  var ym = viewYM ? (viewYM.y + '-' + pad2(viewYM.m)) : '';
+  Object.keys(DAYS).sort().forEach(function(ds){
+    if (ym && String(ds).slice(0, 7) !== ym) return;   /* 현재 보고 있는 달의 예정만 */
+    if (todayStr && ds < todayStr) return;             /* 예정은 오늘부터 */
+    var d = DAYS[ds]; if (!d) return;
+    (d.sections || []).forEach(function(sec){
+      (sec.items || []).forEach(function(it){
+        var nm = String(it.name == null ? '' : it.name).trim();
+        if (!nm) return;
+        var q = Number(it.qty) || 0;
+        if (!(q > 0)) return;
+        out.push({ name: nm, date: ds, qty: q });
+      });
+    });
+  });
+  return out;
+}
+function searchItems(){
+  var src = detailSourceKey();
+  var ym = viewYM ? (viewYM.y + '-' + pad2(viewYM.m)) : '';
+  if (SEARCH_CACHE.src === src && SEARCH_CACHE.ym === ym && SEARCH_CACHE.list) return SEARCH_CACHE.list;
+  var out = [], byKey = {};
+  var vols = searchMonthVolumes(ym);
+  (clientEntries() || []).forEach(function(e){
+    var key = 'd:' + e.key;
+    if (byKey[key]) return;
+    var it = { kind: 'detail', key: key, client: e.client, site: e.site, name: '',
+               normClient: e.normClient || '', normSite: e.normSite || '', norm: (e.normClient || '') + (e.normSite || ''),
+               date: e.lastDate || '', count: e.count || 0, vol: vols[e.key] || 0,
+               planDate: '', planQty: 0, planNames: [], hay: '', display: '' };
+    byKey[key] = it; out.push(it);
+  });
+  /* 현재 달 예정 항목 — 실적 항목과 이어지면 예정 표시만 합치고, 없으면 예정 전용 항목으로 추가 */
+  searchPlanItems().forEach(function(pi){
+    var pm = matchPlanEntry(pi.name);
+    if (pm) {
+      var mk = 'd:' + (pm.key || ((pm.normClient || '') + '|' + (pm.normSite || '')));
+      var hit = byKey[mk];
+      if (!hit) {
+        hit = { kind: 'detail', key: mk, client: pm.client || pi.name, site: pm.site || '', name: '',
+                normClient: pm.normClient || '', normSite: pm.normSite || '', norm: pm.full || '',
+                date: pm.lastDate || '', count: pm.count || 0, vol: vols[pm.key || ''] || 0,
+                planDate: '', planQty: 0, planNames: [], hay: '', display: '' };
+        byKey[mk] = hit; out.push(hit);
+      }
+      if (hit.planNames.indexOf(pi.name) < 0) hit.planNames.push(pi.name);
+      hit.planQty += pi.qty;
+      if (!hit.planDate || pi.date < hit.planDate) hit.planDate = pi.date;
+      return;
+    }
+    var pk = 'p:' + normName(pi.name);
+    var p = byKey[pk];
+    if (!p) {
+      p = { kind: 'plan', key: pk, client: '', site: '', name: pi.name,
+            normClient: '', normSite: '', norm: normName(pi.name), date: '', count: 0, vol: 0,
+            planDate: '', planQty: 0, planNames: [], hay: '', display: pi.name };
+      byKey[pk] = p; out.push(p);
+    }
+    p.planQty += pi.qty;
+    if (!p.planDate || pi.date < p.planDate) p.planDate = pi.date;
+  });
+  out.forEach(function(it){
+    it.display = (it.kind === 'detail') ? detailDisplay(it.client, it.site) : it.name;
+    it.hay = [it.client, it.site, it.name, it.display, it.normClient, it.normSite, it.norm, it.planNames.join(' ')].join(' ').toLowerCase();
+  });
+  SEARCH_CACHE = { src: src, ym: ym, list: out };
+  return out;
+}
+function searchHighlight(text, q){
+  var s = String(text == null ? '' : text);
+  if (!q) return esc(s);
+  var lo = s.toLowerCase(), ql = String(q).toLowerCase(), i = lo.indexOf(ql);
+  if (i < 0) return esc(s);
+  var out = '', pos = 0;
+  while (i >= 0) {
+    out += esc(s.slice(pos, i)) + '<mark class="shit">' + esc(s.slice(i, i + ql.length)) + '</mark>';
+    pos = i + ql.length;
+    i = lo.indexOf(ql, pos);
+  }
+  return out + esc(s.slice(pos));
+}
+function searchFilter(list, query){
+  var raw = String(query == null ? '' : query).trim();
+  if (!raw) return { q: '', rows: list };
+  var ql = raw.toLowerCase(), qn = normName(raw);
+  var rows = (list || []).filter(function(it){
+    if (it.hay.indexOf(ql) >= 0) return true;
+    if (qn && it.norm.indexOf(qn) >= 0) return true;
+    return false;
+  });
+  return { q: raw, rows: rows };
+}
+function searchResultHtml(it, q){
+  var isPlanOnly = (it.kind === 'plan');
+  var nameHtml;
+  if (isPlanOnly) {
+    nameHtml = '<span class="scl">' + searchHighlight(it.name, q) + '</span>';
+  } else {
+    nameHtml = '<span class="scl">' + searchHighlight(it.client, q) + '</span>' +
+      (it.site ? '<span class="ssep">/</span><span class="ssl">' + searchHighlight(it.site, q) + '</span>' : '');
+  }
+  var sub = [];
+  if (it.planDate) sub.push('<span class="stag plan">예정</span>' + mdLabel(it.planDate) + ' ' + fmt(it.planQty) + '㎥');
+  if (!isPlanOnly) {
+    if (it.date) sub.push('<span class="stag actual">최근 출하</span>' + mdLabel(it.date));
+    if (it.vol > 0) sub.push('이번 달 ' + fmt(it.vol) + '㎥');
+    if (it.count > 0) sub.push('연 ' + fmt(it.count) + '회');
+  }
+  return '<button type="button" class="sres" data-skey="' + esc(it.key) + '">' +
+    '<span class="sres-main"><span class="sres-name">' + nameHtml + '</span>' +
+    '<span class="sres-sub">' + sub.join('<span class="stsep">·</span>') + '</span></span>' +
+    '<span class="sres-arrow" aria-hidden="true">›</span></button>';
+}
+function renderSearchResults(){
+  var sheet = $('searchSheet');
+  if (!sheet || sheet.hidden) return;
+  var list = searchItems();
+  var raw = $('searchInput').value || '';
+  var f = searchFilter(list, raw);
+  var all = f.rows;
+  var rows = f.q ? all : all.slice(0, SEARCH_LIMIT_DEFAULT);
+  SEARCH_ROWS = rows;
+  var metaEl = $('searchMetaText');
+  if (metaEl) {
+    if (f.q) metaEl.innerHTML = '‘' + esc(f.q) + '’ 검색 결과 <b>' + fmt(all.length) + '</b>곳';
+    else metaEl.innerHTML = '최근 출하순 상위 <b>' + fmt(rows.length) + '</b>곳 <span style="font-weight:600;color:var(--slate-400)">· 전체 ' + fmt(list.length) + '곳</span>';
+  }
+  var body = $('searchBody');
+  if (!rows.length) {
+    body.innerHTML = '<div class="sheet-empty">' + (f.q ? ('‘' + esc(f.q) + '’과 일치하는 거래처가 없습니다.') : '검색할 거래처가 없습니다.') + '</div>';
+  } else {
+    var html = '<div class="search-list">';
+    for (var i = 0; i < rows.length; i++) html += searchResultHtml(rows[i], f.q);
+    body.innerHTML = html + '</div>';
+  }
+  body.scrollTop = 0;
+  var clr = $('searchClear');
+  if (clr) clr.hidden = !$('searchInput').value;
+}
+function openSearchModal(){
+  SEARCH_LAST_FOCUS = document.activeElement;
+  $('searchInput').value = '';
+  SEARCH_CACHE = { src: null, ym: null, list: null };
+  $('searchSheet').hidden = false;
+  try { document.body.style.overflow = 'hidden'; } catch (e) {}
+  renderSearchResults();
+  setTimeout(function(){ try { $('searchInput').focus({ preventScroll: true }); } catch (e) {} }, 40);
+}
+function closeSearchModal(keepScrollLock){
+  if ($('searchSheet').hidden) return;
+  $('searchSheet').hidden = true;
+  if (!keepScrollLock) {
+    try { document.body.style.overflow = ''; } catch (e) {}
+    if (SEARCH_LAST_FOCUS && SEARCH_LAST_FOCUS.focus) { try { SEARCH_LAST_FOCUS.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  SEARCH_LAST_FOCUS = null;
+}
+function openClientFromSearch(key){
+  var it = null;
+  for (var i = 0; i < SEARCH_ROWS.length; i++) { if (SEARCH_ROWS[i].key === key) { it = SEARCH_ROWS[i]; break; } }
+  if (!it) return;
+  var ymd = viewYM ? (viewYM.y + '-' + pad2(viewYM.m) + '-01') : getTodayStr();
+  closeSearchModal(true);
+  try { document.body.style.overflow = ''; } catch (e) {}
+  if (it.kind === 'detail') openClientModal({ date: ymd, client: it.client, site: it.site });
+  else openClientModal({ date: ymd, name: it.name });
 }
 function openClientModal(ctx){
   if (!ctx) return;
@@ -4002,8 +4268,24 @@ $('closeSheet').addEventListener('click', closeSheet);
 $('backdrop').addEventListener('click', closeSheet);
 $('closeClient').addEventListener('click', closeClientModal);
 $('clientBackdrop').addEventListener('click', closeClientModal);
+$('clientSearchBtn').addEventListener('click', openSearchModal);
+$('closeSearch').addEventListener('click', function(){ closeSearchModal(); });
+$('searchBackdrop').addEventListener('click', function(){ closeSearchModal(); });
+$('searchInput').addEventListener('input', function(){ renderSearchResults(); });
+$('searchInput').addEventListener('keydown', function(ev){ if (ev.key === 'Enter') ev.preventDefault(); });
+$('searchClear').addEventListener('click', function(){
+  $('searchInput').value = '';
+  renderSearchResults();
+  try { $('searchInput').focus(); } catch (e) {}
+});
+$('searchBody').addEventListener('click', function(ev){
+  var b = ev.target.closest ? ev.target.closest('.sres') : null;
+  if (!b) return;
+  openClientFromSearch(b.getAttribute('data-skey') || '');
+});
 document.addEventListener('keydown', function(ev){
   if (ev.key !== 'Escape') return;
+  if (!$('searchSheet').hidden) { closeSearchModal(); return; }
   if (!$('clientSheet').hidden) { closeClientModal(); return; }
   if (!$('sheet').hidden) closeSheet();
 });
