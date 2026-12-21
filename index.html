@@ -138,6 +138,16 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .sum-sub>div{background:var(--slate-50);border-radius:11px;padding:8px 8px 7px;display:flex;flex-direction:column;gap:2px}
 .sum-sub span{font-size:11px;font-weight:600;color:var(--slate-500)}
 .sum-sub b{font-size:14.5px;font-weight:800;color:var(--slate-800);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+/* V1.6: 실적 합계 · 월 합계(실적+예정) — 실적이 있는 달에만 표시 */
+.sum-actual{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;padding-left:4px}
+.sum-actual>div{background:var(--slate-100);border:1px solid var(--slate-200);border-radius:11px;padding:8px 10px 8px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.sum-actual>div.total{background:var(--navy-soft);border-color:#d3dfee}
+.sum-actual .lab{font-size:11px;font-weight:700;color:var(--slate-500);white-space:nowrap}
+.sum-actual em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--slate-400);margin-left:2px}
+.sum-actual .sa-val{font-size:15.5px;font-weight:800;color:var(--slate-800);font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+.sum-actual .sa-val .u{font-size:10.5px;font-weight:700;color:var(--slate-500);margin-left:2px}
+.sum-actual>div.total .sa-val{color:var(--navy-strong)}
+.sum-actual>div.total .sa-val .u{color:var(--navy)}
 
 /* 달력 */
 .calwrap{background:var(--white);border:1px solid var(--slate-100);border-radius:var(--radius);
@@ -171,6 +181,11 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .day.past.sun .dnum,.day.past.hol .dnum{color:#e99999}
 .day.past.sat .dnum,.day.past.sat.hol .dnum{color:#94b0e8}
 .day.past .hname{color:#e6a8a8}
+/* V1.6: 지난 날짜 실제 출하 실적 — 깨끗한 흰 칸 + 진슬레이트(#334155) 단일 색 배지(출하량 크기와 무관) */
+.day.past.actual{border-color:var(--slate-200);background:var(--white)}
+.day.past.actual .dnum{color:var(--slate-600)}
+.day.past .vol.actual{background:#334155;color:#ffffff;border:1px solid #334155;font-weight:800}
+.day .vol.actual{background:#334155;color:#ffffff;border:1px solid #334155;font-weight:800}
 .day.today{border:2px solid var(--navy);box-shadow:0 0 0 2px rgba(30,58,95,.18)}
 .day.today .dnum{color:#fff;background:var(--navy-strong);border-radius:7px;padding:0 5px;display:inline-block;align-self:flex-start}
 .day.today.sun .dnum,.day.today.sat .dnum{color:#fff}
@@ -194,12 +209,24 @@ button:disabled{cursor:not-allowed;opacity:.55}
   box-shadow:0 -10px 34px rgba(15,23,42,.22);overflow:hidden}
 .sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
   padding:18px 16px 14px 18px;border-bottom:1px solid var(--slate-100);background:linear-gradient(180deg,#f2f6fc,#fff)}
+.sheet-head>div:first-child{flex:1 1 auto;min-width:0}
 .sheet-head h2{margin:0;font-size:15px;font-weight:800;color:var(--slate-700);letter-spacing:-.01em}
 .sheet-total{display:flex;align-items:baseline;gap:4px;margin-top:2px}
 .sheet-total strong{font-size:30px;font-weight:800;letter-spacing:-.03em;color:var(--slate-900);font-variant-numeric:tabular-nums;line-height:1.15}
 .sheet-total span{font-size:14px;font-weight:700;color:var(--slate-500)}
 .sheet-split{margin-top:2px;font-size:12.5px;font-weight:600;color:var(--slate-600)}
 .sheet-split b{color:var(--slate-800)}
+/* V1.6: 과거 날짜 실적 요약(상단) */
+.sheet-actual{margin-top:6px;padding:9px 10px 9px;border:1px solid var(--slate-200);border-radius:12px;background:var(--slate-50);max-width:100%}
+.actual-main{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
+.actual-tag{font-size:11px;font-weight:800;color:#ffffff;background:#334155;border-radius:6px;padding:2px 7px;line-height:1.35;letter-spacing:-.01em;align-self:center}
+.actual-main strong{font-size:26px;font-weight:800;letter-spacing:-.03em;color:var(--slate-900);font-variant-numeric:tabular-nums;line-height:1.1}
+.actual-main .actual-unit{font-size:13px;font-weight:700;color:var(--slate-500)}
+.actual-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:6px}
+.actual-stats>div{background:var(--white);border:1px solid var(--slate-200);border-radius:9px;padding:5px 7px 5px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.actual-stats span{font-size:10.5px;font-weight:700;color:var(--slate-500)}
+.actual-stats b{font-size:13.5px;font-weight:800;color:var(--slate-800);font-variant-numeric:tabular-nums;white-space:nowrap}
+.actual-stats i{font-style:normal;font-size:10px;font-weight:600;color:var(--slate-500);margin-left:1px}
 .closebtn{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--slate-200);background:var(--white);
   color:var(--slate-600);font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .closebtn:active{background:var(--slate-100)}
@@ -417,6 +444,10 @@ button:disabled{cursor:not-allowed;opacity:.55}
       <span class="lab">이번 달 예정 합계</span>
       <strong id="sumTotal">0</strong><span class="unit">㎥</span>
     </div>
+    <div class="sum-actual" id="sumActualRow" hidden>
+      <div><span class="lab">실적 합계<em id="sumActualRange"></em></span><b class="sa-val"><span id="sumActual">0</span><span class="u">㎥</span></b></div>
+      <div class="total"><span class="lab">월 합계(실적+예정)</span><b class="sa-val"><span id="sumAll">0</span><span class="u">㎥</span></b></div>
+    </div>
     <div class="sum-sub">
       <div><span>출하 예정 일수</span><b id="sumDays">0일</b></div>
       <div><span>본사·관수</span><b id="sumLeft">0</b></div>
@@ -430,7 +461,8 @@ button:disabled{cursor:not-allowed;opacity:.55}
     </div>
     <div id="grid" class="grid"></div>
     <div class="calnote">
-      <span><i style="background:#edf2f9;border-radius:999px;border-color:#d3dfee"></i>배지 = 예정 물량(㎥)</span>
+      <span><i style="background:#334155;border-radius:999px;border-color:#334155"></i>실적</span>
+      <span><i style="background:#edf2f9;border-radius:999px;border-color:#d3dfee"></i>예정</span>
       <span><i style="background:#fff;border-style:dashed;border-color:#cbd5e1"></i>0</span>
       <span><i style="background:#f8fafc;border-color:#e2e8f0"></i>지난 날짜</span>
       <span><i style="background:#fff;border:2px solid #1e3a5f"></i>오늘</span>
@@ -440,7 +472,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
   </section>
 
   <footer class="foot">
-    <span id="appVer">V1.5 · 제작자 : 이준규</span>
+    <span id="appVer">V1.6 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -454,6 +486,14 @@ button:disabled{cursor:not-allowed;opacity:.55}
         <h2 id="sheetTitle"></h2>
         <div class="sheet-total"><strong id="sheetTotal">0</strong><span>㎥</span></div>
         <div class="sheet-split" id="sheetSplit"></div>
+        <div class="sheet-actual" id="sheetActual" hidden>
+          <div class="actual-main"><span class="actual-tag">실적</span><strong id="actualShipped">0</strong><span class="actual-unit">㎥</span></div>
+          <div class="actual-stats">
+            <div><span>예정량</span><b><span id="actualPlanned">0</span><i>㎥</i></b></div>
+            <div><span>출하량</span><b><span id="actualShippedStat">0</span><i>㎥</i></b></div>
+            <div><span>잔량</span><b><span id="actualRemaining">0</span><i>㎥</i></b></div>
+          </div>
+        </div>
       </div>
       <button class="closebtn" id="closeSheet" type="button" aria-label="닫기">✕</button>
     </div>
@@ -474,7 +514,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V1.5';                         /* V1.5: 부서별 권한(RBAC) + 영·품·관 팀장 보고 배지·보고작성 */
+var APP_VER = 'V1.6';                         /* V1.6: 지난 날짜 실제 출하 실적(actuals) 배지·요약 + V1.5 RBAC·팀장 보고 유지 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -585,6 +625,16 @@ function writableTeams(){ return (PERMS && PERMS.writableReportTeams) || []; }
 function editableFields(){ return (PERMS && PERMS.editableFields) || []; }
 function canAddDispatch(){ return !!(PERMS && PERMS.canAddDispatch); }
 function dayReports(ds){ return (REPORTS && REPORTS[ds]) || null; }
+/* V1.6: 실제 출하 실적(actuals) — 서버가 인증된 사용자 모두에게 내려준다. */
+function actualsMap(){ return (DATA && DATA.actuals && typeof DATA.actuals === 'object') ? DATA.actuals : {}; }
+function dayActual(ds){
+  var a = actualsMap()[ds];
+  if (!a) return null;
+  var planned = Number(a.planned) || 0, shipped = Number(a.shipped) || 0, remaining = Number(a.remaining) || 0;
+  if (shipped <= 0 && planned <= 0) return null;
+  return { planned: planned, shipped: shipped, remaining: remaining };
+}
+function dayActualBadge(ds){ var a = dayActual(ds); return (a && a.shipped > 0) ? a : null; }
 function reportBadgesHtml(ds){
   if (!canViewReports()) return '';
   var rb = REPORTS && REPORTS[ds];
@@ -888,6 +938,37 @@ function renderMonth(){
   $('sumDays').textContent = dayCnt + '일';
   $('sumLeft').textContent = fmt(left);
   $('sumRight').textContent = fmt(right);
+  /* V1.6: 오늘 이전 실제 출하 실적 합계 + 월 합계(실적+예정). 실적이 없는 달은 두 칸 숨김 */
+  var actualTotal = 0, actualFirst = '', amap = actualsMap();
+  Object.keys(amap).forEach(function(k){
+    if (k.indexOf(prefix) !== 0) return;
+    if (todayStr && k >= todayStr) return;
+    var sh = Number(amap[k] && amap[k].shipped) || 0;
+    if (!(sh > 0)) return;
+    actualTotal += sh;
+    if (!actualFirst || k < actualFirst) actualFirst = k;
+  });
+  var sumRow = $('sumActualRow');
+  if (sumRow) {
+    sumRow.hidden = !(actualTotal > 0);
+    if (actualTotal > 0) {
+      $('sumActual').textContent = fmt(actualTotal);
+      $('sumAll').textContent = fmt(total + actualTotal);
+      /* 기간: 그 달 첫 실적일 ~ 지난 날짜의 마지막 날(오늘이 속한 달이면 어제, 지난 달이면 말일) */
+      var rangeFirst = actualFirst;
+      var rangeLast = prefix + pad2(dim);
+      if (todayStr && todayStr.indexOf(prefix) === 0) {
+        var yest = new Date(y, m - 1, Number(todayStr.slice(8, 10)) - 1);
+        var dd0 = todayStr.slice(0, 8) + pad2(Number(todayStr.slice(8, 10)) - 1);
+        if (yest.getMonth() === m - 1) rangeLast = dd0;
+      }
+      if (rangeLast < rangeFirst) rangeLast = rangeFirst;
+      var af = rangeFirst.split('-'), al = rangeLast.split('-');
+      var rangeTxt = Number(af[1]) + '/' + Number(af[2]);
+      if (rangeFirst !== rangeLast) rangeTxt += '~' + Number(al[1]) + '/' + Number(al[2]);
+      $('sumActualRange').textContent = rangeTxt;
+    }
+  }
 
   var html = '';
   for (var i = 0; i < rows * 7; i++) {
@@ -906,10 +987,20 @@ function renderMonth(){
     if (hol) cls += ' hol';
     if (ds === todayStr) cls += ' today';
     if (isPast) {
-      /* V1.2: 과거 날짜는 예정 물량·배지·0 없이 은은한 빈 칸 (실적은 추후 반영). V1.3: 공휴일 이름만 작게 표시
-         V1.5: 인가된 5명에게는 팀장 보고(영·품·관) 미니 배지만 표시 */
+      /* V1.2: 과거 날짜는 예정 물량·배지·0 없이 은은한 빈 칸. V1.3: 공휴일 이름만 작게 표시
+         V1.5: 인가된 5명에게는 팀장 보고(영·품·관) 미니 배지만 표시
+         V1.6: 실제 출하 실적이 있는 과거 날짜(actuals[date].shipped > 0)는 흰 칸 + 진슬레이트 실적 배지 */
+      var act = dayActualBadge(ds);
+      var pastHolAria = hol ? ', ' + esc(hol) : '';
+      if (act) {
+        html += '<div class="' + cls + ' past actual" data-date="' + ds + '" data-past="1" role="button" tabindex="0" aria-label="' +
+          (m) + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일' + pastHolAria + ', 실적 ' + fmt(act.shipped) + ' 세제곱미터, 상세 보기">' +
+          '<span class="dnum">' + dayNum + '</span>' + holHtml + reportBadgesHtml(ds) +
+          '<span class="vol actual">' + fmt(act.shipped) + '</span></div>';
+        continue;
+      }
       html += '<div class="' + cls + ' past" data-date="' + ds + '" data-past="1" role="button" tabindex="0" aria-label="' +
-        (m) + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일' + (hol ? ', ' + esc(hol) : '') + ', 과거 날짜 (실적 반영 예정)">' +
+        (m) + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일' + pastHolAria + ', 과거 날짜 (실적 반영 예정)">' +
         '<span class="dnum">' + dayNum + '</span>' + holHtml + reportBadgesHtml(ds) + '</div>';
       continue;
     }
@@ -1166,11 +1257,28 @@ function renderSheet(resetScroll){
   var wd = WEEK_KO[new Date(y, m - 1, dd).getDay()];
   $('sheetTitle').textContent = y + '년 ' + m + '월 ' + dd + '일 (' + wd + ')';
   var totalWrap = document.querySelector('.sheet-total');
+  var actualBox = $('sheetActual');
   if (isPast) {
     if (totalWrap) totalWrap.hidden = true;
-    $('sheetSplit').textContent = '과거 날짜 · 출하 예정 물량은 숨김';
+    var pastAct = dayActual(dateStr);
+    if (pastAct) {
+      /* V1.6: 과거 날짜 실제 출하 실적 요약 — 실적(출하량) 큰 숫자 + 예정량·출하량·잔량 */
+      if (actualBox) actualBox.hidden = false;
+      $('actualShipped').textContent = fmt(pastAct.shipped);
+      $('actualShippedStat').textContent = fmt(pastAct.shipped);
+      $('actualPlanned').textContent = fmt(pastAct.planned);
+      $('actualRemaining').textContent = fmt(pastAct.remaining);
+      $('sheetSplit').hidden = true;
+      $('sheetSplit').textContent = '';
+    } else {
+      if (actualBox) actualBox.hidden = true;
+      $('sheetSplit').hidden = false;
+      $('sheetSplit').textContent = '과거 날짜 · 출하 예정 물량은 숨김';
+    }
   } else {
     if (totalWrap) totalWrap.hidden = false;
+    if (actualBox) actualBox.hidden = true;
+    $('sheetSplit').hidden = false;
     $('sheetTotal').textContent = fmt(dTotal(d));
     $('sheetSplit').innerHTML = '본사·관수 <b>' + fmt(dLeft(d)) + '</b> · 공장·딜러 <b>' + fmt(dRight(d)) + '</b>';
   }
@@ -1233,8 +1341,10 @@ function openDay(dateStr){
   if (!dateStr) return;
   var t = getTodayStr();
   var isPast = !!(t && dateStr < t);
-  if (isPast && !canViewReports()) {
-    /* V1.2: 과거 날짜는 예정 상세 팝업을 열지 않고 안내만 (V1.5: 인가된 5명만 팀장 보고 팝업이 열린다) */
+  var pastAct = isPast ? dayActual(dateStr) : null;
+  if (isPast && !pastAct && !canViewReports()) {
+    /* V1.2: 과거 날짜는 예정 상세 팝업을 열지 않고 안내만.
+       V1.5: 인가된 5명은 팀장 보고 팝업. V1.6: 실적(actuals)이 있는 과거 날짜는 모든 로그인 사용자가 실적 요약 팝업을 연다 */
     toast('과거 일정은 숨겨져 있습니다 (실적 반영 예정)', 2400);
     return;
   }
