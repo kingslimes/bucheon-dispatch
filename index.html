@@ -202,7 +202,6 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .day.today.sun .dnum,.day.today.sat .dnum,.day.today.hol .dnum{color:#1e3a5f}
 .calnote{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:9px 4px 0;font-size:11px;color:var(--slate-500);font-weight:500}
 .calnote i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;border:1px solid rgba(42,90,150,.30)}
-.calnote i.today-sw{background:#f8fafc;border:1px solid var(--slate-200);border-radius:3px;box-shadow:inset 3px 0 0 #1e3a5f}
 .gridstate{grid-column:1/-1;padding:34px 10px;text-align:center;color:var(--slate-500);font-size:13.5px;font-weight:600}
 .gridstate .spin{display:inline-block;width:22px;height:22px;border:3px solid var(--slate-200);border-top-color:var(--navy);border-radius:50%;animation:spin .8s linear infinite;margin-bottom:8px}
 .gridstate.err{color:#b91c1c}
@@ -292,7 +291,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .ctable td.cadm .adm-mini .adm-pre{display:none}
 .ctable td.cqty{text-align:right;font-weight:800;color:var(--slate-900);font-variant-numeric:tabular-nums;white-space:nowrap}
 .ctable td.cqty .u{font-size:9px;font-weight:600;color:var(--slate-500);margin-left:1px}
-.ctable td.cnote{font-size:11px;font-weight:500;color:var(--slate-500)}
+.ctable td.cnote{font-size:11px;font-weight:500;color:var(--slate-500);padding-left:20px} /* V1.8.5: 혼화제 배지와 비고 사이 간격 확보 */
 .ctable td.dim{color:var(--slate-300)}
 .actual-main{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
 .actual-tag{font-size:11px;font-weight:800;color:#ffffff;background:#334155;border-radius:6px;padding:2px 7px;line-height:1.35;letter-spacing:-.01em;align-self:center}
@@ -670,7 +669,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
   .ctable td.cadm .adm-mini{display:inline-flex;align-items:center;justify-content:center;width:100%;font-size:11px;line-height:1.35;background:#eff6ff;border:1px solid #bfdbfe;border-radius:7px;padding:2px 6px}
   .ctable td.cadm .adm-mini .adm-pre{display:inline;margin-right:3px}
   /* V1.8.1: 좁은 넓은 화면(520~639)에서 비고 칩이 수정 버튼을 침범하지 않도록 열 안에서 줄바꿈 */
-  .prow .chip.note{max-width:100%;white-space:normal;line-height:1.25}
+  .prow .chip.note{max-width:calc(100% - 14px);margin-left:14px;white-space:normal;line-height:1.25} /* V1.8.5: 혼화제 칩과 비고 칩 사이 간격 확보 */
 }
 /* V1.8.3: 768px+ 태블릿 — 예정 팝업도 풀네임이 한 줄에 들어오도록 이름 열을 넉넉히 */
 @media (min-width:768px){
@@ -862,8 +861,6 @@ button:disabled{cursor:not-allowed;opacity:.55}
       <span><i style="background:#334155;border-radius:999px;border-color:#334155"></i>실적(㎥)</span>
       <span><i style="background:#edf2f9;border-radius:999px;border-color:#d3dfee"></i>예정(㎥)</span>
       <span><i class="none-sw"></i>입력값 없음</span>
-      <span><i style="background:#f8fafc;border-color:#e2e8f0"></i>지난 날짜</span>
-      <span><i class="today-sw"></i>오늘</span>
       <span id="reportLegend" class="rlegend" hidden><span class="rbadge sales">영</span> 영업<span class="rsep">·</span><span class="rbadge quality">품</span> 품질<span class="rsep">·</span><span class="rbadge admin">관</span> 관리<span class="rsep">·</span><span class="rbadge etc">기</span> 기타</span>
       <span style="margin-left:auto">날짜를 누르면 현장별 상세</span>
     </div>
@@ -874,7 +871,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V1.8.4 · 제작자 : 이준규</span>
+    <span id="appVer">V1.8.5 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -929,7 +926,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V1.8.4';                         /* V1.8.4: 앱 이름 부천공장 출하현황 · 2026년 1~12월 실적 · 거래처 3칸 합계(이번 달|3개월|1년) · 오늘/입력값 없음/자동 업데이트 안내 · 주간회의 월 이동 바 · 규격 드롭다운·최신 혼화제 승계 */
+var APP_VER = 'V1.8.5';                         /* V1.8.5: 달력 하단 범례에서 `지난 날짜`·`오늘` 두 항목 제거(달력 칸의 22 오늘·왼쪽 남색 바·지난 날짜 배경 톤은 유지) */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
