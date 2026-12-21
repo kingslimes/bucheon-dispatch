@@ -3,12 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>부천공장 출하현황</title>
-<meta name="description" content="한일시멘트 부천공장 레미콘 출하 현황">
+<title>한일시멘트 부천공장 레미콘 업무보드</title>
+<meta name="description" content="한일시멘트 부천공장 레미콘 업무보드">
+<meta property="og:title" content="한일시멘트 부천공장 레미콘 업무보드">
+<meta property="og:description" content="한일시멘트 부천공장 레미콘 업무보드">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="한일시멘트 부천공장 레미콘 업무보드">
 <meta name="theme-color" content="#1e3a5f">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="출하현황">
+<meta name="apple-mobile-web-app-title" content="레미콘 업무보드">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=14b">
@@ -71,6 +75,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
   display:flex;align-items:center;justify-content:center;margin:0 auto 12px;box-shadow:0 8px 18px rgba(30,58,95,.28)}
 .lock-logo img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
 .lock h1{margin:0;text-align:center;font-size:21px;font-weight:800;letter-spacing:-.02em;color:var(--slate-900)}
+.lock-chip{display:block;width:max-content;margin:0 auto 7px;padding:3px 11px;border-radius:999px;background:var(--navy-soft);border:1px solid #c7d7ea;color:var(--navy);font-size:11.5px;font-weight:800;letter-spacing:.01em;line-height:1.4}
 .lock-sub{margin:4px 0 10px;text-align:center;font-size:13px;color:var(--slate-500);font-weight:500}
 .lock-share{margin:0 0 16px;padding:8px 10px;border-radius:10px;background:var(--navy-soft);color:var(--navy);
   text-align:center;font-size:12.5px;font-weight:700;line-height:1.4;word-break:keep-all;border:1px solid #c7d7ea}
@@ -105,8 +110,9 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .brand-logo{flex:none;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#2b4f80,#17304f);
   display:flex;align-items:center;justify-content:center;box-shadow:0 5px 12px rgba(30,58,95,.26)}
 .brand-logo img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
-.brand h1{margin:0;font-size:17px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand .sub{margin:0;font-size:11.5px;color:var(--slate-500);font-weight:500}
+.brand-txt{min-width:0;display:flex;flex-direction:column;gap:1px}
+.brand h1{margin:0;font-size:17px;line-height:1.18;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand .sub{margin:0;font-size:11px;line-height:1.2;color:var(--navy);font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .user{display:flex;align-items:center;gap:8px;flex:none}
 .uname{font-size:12.5px;font-weight:700;color:var(--slate-600);white-space:nowrap}
 .ghost{border:1px solid var(--slate-200);background:var(--white);color:var(--slate-700);border-radius:10px;
@@ -291,7 +297,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .ctable td.cadm .adm-mini .adm-pre{display:none}
 .ctable td.cqty{text-align:right;font-weight:800;color:var(--slate-900);font-variant-numeric:tabular-nums;white-space:nowrap}
 .ctable td.cqty .u{font-size:9px;font-weight:600;color:var(--slate-500);margin-left:1px}
-.ctable td.cnote{font-size:11px;font-weight:500;color:var(--slate-500);padding-left:20px} /* V1.8.5: 혼화제 배지와 비고 사이 간격 확보 */
+.ctable td.cnote{font-size:11px;font-weight:500;color:var(--slate-500);text-align:center;padding-left:10px;padding-right:10px} /* V1.8.8: 비고 헤더처럼 가운데 정렬 + 좌우 10px 여백 */
 .ctable td.dim{color:var(--slate-300)}
 .actual-main{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
 .actual-tag{font-size:11px;font-weight:800;color:#ffffff;background:#334155;border-radius:6px;padding:2px 7px;line-height:1.35;letter-spacing:-.01em;align-self:center}
@@ -658,13 +664,14 @@ button:disabled{cursor:not-allowed;opacity:.55}
   .dlist .dhead + .drow{border-top:none}
   .sec .phead .pedit{visibility:hidden;justify-self:end;font-size:11.5px;font-weight:800;line-height:1.3;letter-spacing:0;padding:3px 10px;border:1px solid transparent;border-radius:8px;white-space:nowrap}
   /* V1.8.1: 거래처 월간 모음 — 넓은 화면도 같은 고정 열(108/96/94) */
+  /* V1.8.8: 규격·수량·혼화제 열 너비와 좌우 패딩을 살짝 넓혀 세 열이 시원하게 떨어지게 */
   .ctable col.cc-date{width:58px}
-  .ctable col.cc-spec{width:108px}
-  .ctable col.cc-qty{width:96px}
-  .ctable col.cc-adm{width:94px}
-  .ctable th{padding:6px 4px 5px;text-align:center}
-  .ctable td{padding:8px 4px 7px}
-  .ctable td.cqty{padding-right:16px}
+  .ctable col.cc-spec{width:114px}
+  .ctable col.cc-qty{width:100px}
+  .ctable col.cc-adm{width:102px}
+  .ctable th{padding:6px 6px 5px;text-align:center}
+  .ctable td{padding:8px 6px 7px}
+  .ctable td.cqty{padding-right:18px}
   .ctable td.cspec .chip.spec{font-size:13px;padding:2px 8px;display:inline-flex}
   .ctable td.cadm .adm-mini{display:inline-flex;align-items:center;justify-content:center;width:100%;font-size:11px;line-height:1.35;background:#eff6ff;border:1px solid #bfdbfe;border-radius:7px;padding:2px 6px}
   .ctable td.cadm .adm-mini .adm-pre{display:inline;margin-right:3px}
@@ -676,6 +683,14 @@ button:disabled{cursor:not-allowed;opacity:.55}
   .prow{grid-template-columns:minmax(0,1fr) 102px 96px 94px 84px auto;column-gap:5px}
   .sec .phead{grid-template-columns:minmax(0,1fr) 102px 96px 94px 84px auto;column-gap:5px}
   .prow .itname{font-size:12.5px}
+  /* V1.8.8: 태블릿 — 넓은 비고 열의 여유를 규격·수량·혼화제 열과 패딩으로 나눠 준다 */
+  .ctable col.cc-date{width:62px}
+  .ctable col.cc-spec{width:166px}
+  .ctable col.cc-qty{width:126px}
+  .ctable col.cc-adm{width:122px}
+  .ctable th{padding:6px 10px 5px}
+  .ctable td{padding:9px 10px 8px}
+  .ctable td.cqty{padding-right:20px}
 }
 /* V1.8.2: 520~639px 좁은 넓은 화면 — 예정 팝업 6열이 넘치지 않도록 열 폭을 들쭉날쪽 조정 */
 @media (min-width:520px) and (max-width:639px){
@@ -787,8 +802,9 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
     <div class="lock-logo" aria-hidden="true">
       <img src="icon-192.png?v=14b" alt="" width="192" height="192">
     </div>
-    <h1>부천공장 출하현황</h1>
-    <p class="lock-sub">레미콘 출하 접수 일보</p>
+    <p class="lock-chip">한일시멘트 부천공장</p>
+    <h1>레미콘 업무보드</h1>
+    <p class="lock-sub">출하 접수 일보</p>
     <p class="lock-share">레미콘 영업지도와 같은 아이디·비밀번호를 사용합니다.</p>
     <p id="lockMsg" class="lock-msg" hidden></p>
 
@@ -842,9 +858,9 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
       <div class="brand-logo" aria-hidden="true">
         <img src="icon-192.png?v=14b" alt="" width="192" height="192">
       </div>
-      <div>
-        <h1>부천공장 출하현황</h1>
-        <p class="sub">레미콘 출하 접수 일보</p>
+      <div class="brand-txt">
+        <p class="sub">한일시멘트 부천공장</p>
+        <h1>레미콘 업무보드</h1>
       </div>
     </div>
     <div class="user">
@@ -923,7 +939,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V1.8.7 · 제작자 : 이준규</span>
+    <span id="appVer">V1.8.8 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -995,16 +1011,16 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 'use strict';
 
 /* ▼ Apps Script 웹앱 배포 주소
-   - EXEC_URL : 출하현황 데이터 API (getCalendarData 만)
+   - EXEC_URL : 레미콘 업무보드 데이터 API (getCalendarData 만)
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V1.8.7';                         /* V1.8.7: 상단 거래처 찾기 모달 + 아이폰 입력창 자동 확대 방지 */
+var APP_VER = 'V1.8.8';                         /* V1.8.8: 앱 이름 한일시멘트 부천공장 레미콘 업무보드로 개명 · 거래처 월간 모음 비고 가운데 정렬·열 간격 확대 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
 var SHARED_TOK_KEY = 'hanilTok';              /* 레미콘 영업지도(같은 kingslimes.github.io)가 쓰는 30일 토큰 키 */
-var SKIP_SHARED_KEY = 'bcd_skip_shared_v1';   /* 출하현황에서 로그아웃한 토큰 — 영업지도 토큰 자동 재사용을 막는다 */
+var SKIP_SHARED_KEY = 'bcd_skip_shared_v1';   /* 업무보드에서 로그아웃한 토큰 — 영업지도 토큰 자동 재사용을 막는다 */
 var SEC_ORDER = ['본사분', '관수분', '공장분', '딜러분'];
 var WEEK_KO = ['일', '월', '화', '수', '목', '금', '토'];
 /* 대한민국 법정공휴일 (대체공휴일·선거일 포함) — 2026~2027
@@ -1087,7 +1103,7 @@ function api(url, fn, args){
   });
 }
 function authApi(fn, args){ return api(AUTH_API, fn, args); }   /* 로그인·인증·세션 → 레미콘 영업지도 */
-function dataApi(fn, args){ return api(EXEC_URL, fn, args); }   /* 달력 데이터 → 출하현황 서버 */
+function dataApi(fn, args){ return api(EXEC_URL, fn, args); }   /* 달력 데이터 → 업무보드 서버 */
 function apiErrMsg(e){
   var m = (e && e.message) ? e.message : String(e || '');
   if (m === 'Failed to fetch' || m.indexOf('NetworkError') >= 0 || m.indexOf('HTTP_') === 0) {
@@ -1660,7 +1676,7 @@ function setToken(tok){
   try { if (TOK) localStorage.setItem(TOK_KEY, TOK); else localStorage.removeItem(TOK_KEY); } catch (e) {}
   if (TOK) idbSet(TOK_KEY, TOK); else idbDel(TOK_KEY);
 }
-/* 새 로그인·영업지도 토큰 채택 성공: 출하현황 토큰과 영업지도 토큰 키(hanilTok)에 함께 저장한다 */
+/* 새 로그인·영업지도 토큰 채택 성공: 업무보드 토큰과 영업지도 토큰 키(hanilTok)에 함께 저장한다 */
 function adoptToken(tok){
   tok = tok || '';
   setToken(tok);
@@ -1672,7 +1688,7 @@ function adoptToken(tok){
   } catch (e) {}
   if (tok) { idbSet(SHARED_TOK_KEY, tok); idbDel(SKIP_SHARED_KEY); }
 }
-/* 출하현황만 로그아웃: 서버 logout 을 부르지 않는다(레미콘 영업지도 세션은 그대로 유지).
+/* 업무보드만 로그아웃: 서버 logout 을 부르지 않는다(레미콘 영업지도 세션은 그대로 유지).
    지금 공유 토큰과 같은 토큰이면 '이미 로그아웃한 토큰'으로 기록해 다시 열어도 자동으로 들어가지 않게 한다.
    bcd_tok_v1 만 지우고 영업지도 토큰(hanilTok)은 보존한다. */
 function localLogout(){
