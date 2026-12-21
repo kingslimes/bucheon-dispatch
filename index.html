@@ -864,14 +864,14 @@ button:disabled{cursor:not-allowed;opacity:.55}
       <span id="reportLegend" class="rlegend" hidden><span class="rbadge sales">영</span> 영업<span class="rsep">·</span><span class="rbadge quality">품</span> 품질<span class="rsep">·</span><span class="rbadge admin">관</span> 관리<span class="rsep">·</span><span class="rbadge etc">기</span> 기타</span>
       <span style="margin-left:auto">날짜를 누르면 현장별 상세</span>
     </div>
-    <div class="calupd" id="calUpdateNote">매일 21:00 GPS영업 출하 실적 자동 업데이트</div>
+    <div class="calupd" id="calUpdateNote">매일 21:00 출하 실적 자동 업데이트</div>
   </section>
 
   <!-- V1.8: 주간회의 화면 (핵심 5명 전용) -->
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V1.8.5 · 제작자 : 이준규</span>
+    <span id="appVer">V1.8.6 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -926,7 +926,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V1.8.5';                         /* V1.8.5: 달력 하단 범례에서 `지난 날짜`·`오늘` 두 항목 제거(달력 칸의 22 오늘·왼쪽 남색 바·지난 날짜 배경 톤은 유지) */
+var APP_VER = 'V1.8.6';                         /* V1.8.6: 하단 안내·화면 문구에서 내부 시스템명(GPS영업) 제거 — `매일 21:00 출하 실적 자동 업데이트` */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -3075,7 +3075,7 @@ function renderAddDropdown(){
   var matches = q ? entrySearch(qRaw, 8) : all.slice(0, 8);   /* 입력 전에는 최근 출하 8곳 */
   ADD_AC_MATCHES = matches;
   if (!matches.length) {
-    listEl.innerHTML = '<div class="acempty">일치하는 GPS영업 거래처가 없습니다. 새 이름으로 입력해 주세요.</div>';
+    listEl.innerHTML = '<div class="acempty">일치하는 거래처가 없습니다. 새 이름으로 입력해 주세요.</div>';
   } else {
     listEl.innerHTML = matches.map(function(e, idx){
       var p = e.lastDate.split('-');
