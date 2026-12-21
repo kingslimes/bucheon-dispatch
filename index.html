@@ -160,6 +160,9 @@ button:disabled{cursor:not-allowed;opacity:.55}
   color:var(--slate-900);font-variant-numeric:tabular-nums;white-space:nowrap}
 .day.zero{border-style:dashed;border-color:var(--slate-200);background:var(--white) !important}
 .day.zero .vol{color:var(--slate-400);font-weight:700}
+.day.past{border-color:var(--slate-200);background:var(--slate-50);cursor:pointer}
+.day.past:active{transform:scale(.97)}
+.day.past .dnum,.day.past.sun .dnum,.day.past.sat .dnum{color:var(--slate-400)}
 .day.today{border:2px solid var(--orange);box-shadow:0 0 0 2px rgba(223,85,24,.16)}
 .day.today .dnum{color:#fff;background:var(--orange-strong);border-radius:7px;padding:0 5px;display:inline-block;align-self:flex-start}
 .day.today.sun .dnum,.day.today.sat .dnum{color:#fff}
@@ -323,7 +326,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
 
   <section class="summary" aria-label="이번 달 요약">
     <div class="sum-main">
-      <span class="lab">이번 달 총 출하량</span>
+      <span class="lab">이번 달 예정 합계</span>
       <strong id="sumTotal">0</strong><span class="unit">㎥</span>
     </div>
     <div class="sum-sub">
@@ -339,15 +342,16 @@ button:disabled{cursor:not-allowed;opacity:.55}
     </div>
     <div id="grid" class="grid"></div>
     <div class="calnote">
-      <span><i style="background:rgba(223,85,24,.22)"></i>칸 숫자 = 총 출하량(㎥) · 진할수록 물량 많음</span>
+      <span><i style="background:rgba(223,85,24,.22)"></i>칸 숫자 = 예정 물량(㎥) · 진할수록 많음</span>
       <span><i style="background:#fff;border-style:dashed;border-color:#cbd5e1"></i>0</span>
+      <span><i style="background:#f8fafc;border-color:#e2e8f0"></i>지난 날짜</span>
       <span><i style="background:#fff;border:2px solid #df5518"></i>오늘</span>
       <span style="margin-left:auto">날짜를 누르면 현장별 상세</span>
     </div>
   </section>
 
   <footer class="foot">
-    <span>V1.1 · 제작자 : 이준규</span>
+    <span id="appVer">V1.2 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -378,6 +382,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
+var APP_VER = 'V1.2';                         /* V1.2: KST 기준 오늘 이전 과거 일정 숨김(실적 반영 대비) */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -408,6 +413,21 @@ function toast(msg, ms){
 function deviceName(){
   try { return (screen.width + 'x' + screen.height + '|' + navigator.userAgent).slice(0, 70); }
   catch (e) { return ''; }
+}
+/* KST(Asia/Seoul) 기준 오늘 날짜 YYYY-MM-DD — 브라우저 시간대와 무관하게 계산 */
+function kstToday(){
+  try {
+    var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+    var o = {};
+    parts.forEach(function(p){ o[p.type] = p.value; });
+    if (o.year && o.month && o.day) return o.year + '-' + o.month + '-' + o.day;
+  } catch (e) {}
+  return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+}
+function getTodayStr(){
+  var t = kstToday();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(t)) return t;
+  return (DATA && DATA.today) || '';
 }
 
 /* ---------- 서버 호출 ---------- */
@@ -661,7 +681,7 @@ function loadData(force){
     DAYS = {};
     (DATA.days || []).forEach(function(d){ DAYS[d.date] = d; });
     if (!viewYM) {
-      var t = (DATA.today || '').split('-');
+      var t = (getTodayStr() || DATA.today || '').split('-');
       viewYM = { y: Number(t[0]) || new Date().getFullYear(), m: Number(t[1]) || (new Date().getMonth() + 1) };
     }
     $('syncInfo').textContent = DATA.generatedAt ? ('시트 확인 ' + DATA.generatedAt + ' · ' + (DATA.dayCount || 0) + '일치') : '';
@@ -679,7 +699,7 @@ function loadData(force){
 $('refreshBtn').addEventListener('click', function(){ loadData(true); });
 $('todayBtn').addEventListener('click', function(){
   if (!DATA) return;
-  var t = (DATA.today || '').split('-');
+  var t = (getTodayStr() || DATA.today || '').split('-');
   viewYM = { y: Number(t[0]), m: Number(t[1]) };
   renderMonth();
 });
@@ -713,9 +733,11 @@ function renderMonth(){
   var dim = new Date(y, m, 0).getDate();
   var rows = Math.ceil((first + dim) / 7);
   var prefix = y + '-' + pad2(m) + '-';
+  var todayStr = getTodayStr();
   var total = 0, left = 0, right = 0, dayCnt = 0, maxTotal = 0;
   Object.keys(DAYS).forEach(function(k){
     if (k.indexOf(prefix) !== 0) return;
+    if (todayStr && k < todayStr) return; /* V1.2: 오늘 이전 과거 일정은 합계에서 제외 */
     var d = DAYS[k];
     var tt = dTotal(d);
     total += tt; left += dLeft(d); right += dRight(d); dayCnt++;
@@ -726,7 +748,6 @@ function renderMonth(){
   $('sumLeft').textContent = fmt(left);
   $('sumRight').textContent = fmt(right);
 
-  var todayStr = DATA.today || '';
   var html = '';
   for (var i = 0; i < rows * 7; i++) {
     if (i < first) { html += '<div class="day out" aria-hidden="true"></div>'; continue; }
@@ -735,10 +756,18 @@ function renderMonth(){
     var ds = prefix + pad2(dayNum);
     var wd = i % 7;
     var d2 = DAYS[ds];
+    var isPast = !!(todayStr && ds < todayStr);
     var cls = 'day';
     if (wd === 0) cls += ' sun';
     if (wd === 6) cls += ' sat';
     if (ds === todayStr) cls += ' today';
+    if (isPast) {
+      /* V1.2: 과거 날짜는 예정 물량·배지·0 없이 은은한 빈 칸 (실적은 추후 반영) */
+      html += '<div class="' + cls + ' past" data-date="' + ds + '" data-past="1" role="button" tabindex="0" aria-label="' +
+        (m) + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일, 과거 날짜 (실적 반영 예정)">' +
+        '<span class="dnum">' + dayNum + '</span></div>';
+      continue;
+    }
     if (d2) {
       var tt2 = dTotal(d2);
       cls += tt2 === 0 ? ' zero' : ' has';
@@ -781,6 +810,13 @@ function qtyLabel(it){
   return it.qtyText;
 }
 function openDay(dateStr){
+  if (!dateStr) return;
+  var t = getTodayStr();
+  if (t && dateStr < t) {
+    /* V1.2: 과거 날짜는 예정 상세 팝업을 열지 않고 안내만 */
+    toast('과거 일정은 숨겨져 있습니다 (실적 반영 예정)', 2400);
+    return;
+  }
   var d = DAYS[dateStr];
   if (!d) return;
   lastFocus = document.activeElement;
@@ -848,6 +884,8 @@ document.addEventListener('keydown', function(ev){
 
 /* ---------- 시작 ---------- */
 function boot(){
+  var verEl = $('appVer');
+  if (verEl) verEl.textContent = APP_VER + ' · 제작자 : 이준규';
   var k = null;
   try {
     var u = new URL(location.href);
