@@ -2096,7 +2096,7 @@ function renderSheet(resetScroll){
     if (actualBox) actualBox.hidden = true;
     $('sheetSplit').hidden = false;
     $('sheetTotal').textContent = fmt(dTotal(d));
-    $('sheetSplit').innerHTML = '본사·관수 <b>' + fmt(dLeft(d)) + '</b> · 공장·딜러 <b>' + fmt(dRight(d)) + '</b>';
+    $('sheetSplit').innerHTML = '본사·관수 <b>' + fmt(dLeft(d)) + '</b> ㎥ · 공장·딜러 <b>' + fmt(dRight(d)) + '</b> ㎥';
   }
   var editable = !!(d && d.tab && dateStr >= t);
   var bodyEl = $('sheetBody');
