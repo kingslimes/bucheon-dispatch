@@ -195,14 +195,14 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .day.past.actual .dnum{color:var(--slate-600)}
 .day.past .vol.actual{background:#334155;color:#ffffff;border:1px solid #334155;font-weight:800}
 .day .vol.actual{background:#334155;color:#ffffff;border:1px solid #334155;font-weight:800}
-/* V1.8.1: 오늘 날짜 — 진남색 동그라미 + 왼쪽 포인트 바 (쨍한 오렌지 제거) */
+/* V1.8.2: 오늘 날짜 — 투명 원(남색 테두리) + 왼쪽 남색 포인트 바 */
 .day.today{border:1px solid var(--slate-200);background:#f8fafc;box-shadow:inset 3px 0 0 #1e3a5f;padding-left:5px}
 .day.today.zero{background:#f8fafc !important}
-.day.today .dnum{width:22px;height:22px;border-radius:999px;background:#1e3a5f;color:#fff;font-weight:800;padding:0;display:inline-flex;align-items:center;justify-content:center;line-height:1;flex:none;align-self:center;letter-spacing:0}
-.day.today.sun .dnum,.day.today.sat .dnum,.day.today.hol .dnum{color:#fff}
+.day.today .dnum{width:22px;height:22px;border-radius:999px;background:transparent;border:1.5px solid #1e3a5f;color:#1e3a5f;font-weight:800;padding:0;display:inline-flex;align-items:center;justify-content:center;line-height:1;flex:none;align-self:center;letter-spacing:0}
+.day.today.sun .dnum,.day.today.sat .dnum,.day.today.hol .dnum{color:#1e3a5f}
 .calnote{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:9px 4px 0;font-size:11px;color:var(--slate-500);font-weight:500}
 .calnote i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;border:1px solid rgba(42,90,150,.30)}
-.calnote i.today-sw{background:#1e3a5f;border:1px solid #1e3a5f;border-radius:999px}
+.calnote i.today-sw{background:transparent;border:1.5px solid #1e3a5f;border-radius:999px}
 .gridstate{grid-column:1/-1;padding:34px 10px;text-align:center;color:var(--slate-500);font-size:13.5px;font-weight:600}
 .gridstate .spin{display:inline-block;width:22px;height:22px;border:3px solid var(--slate-200);border-top-color:var(--navy);border-radius:50%;animation:spin .8s linear infinite;margin-bottom:8px}
 .gridstate.err{color:#b91c1c}
@@ -276,17 +276,19 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .ctable col.cc-spec{width:96px}
 .ctable col.cc-qty{width:62px}
 .ctable col.cc-adm{width:52px}
-.ctable th{font-size:10px;font-weight:700;color:var(--slate-400);text-align:left;padding:6px 4px 5px;background:#f8fafc;border-bottom:1px solid var(--slate-100);white-space:nowrap;line-height:1.3;letter-spacing:-.01em}
-.ctable th.num,.ctable td.num{text-align:right}
+.ctable th{font-size:10px;font-weight:700;color:var(--slate-400);text-align:center;padding:6px 4px 5px;background:#f8fafc;border-bottom:1px solid var(--slate-100);white-space:nowrap;line-height:1.3;letter-spacing:-.01em}
+.ctable th.num{text-align:center}
+.ctable td.num{text-align:right}
+.ctable td.cspec,.ctable td.cadm{text-align:center}
 .ctable td{padding:7px 4px 6px;border-top:1px solid var(--slate-100);font-size:11.5px;font-weight:600;color:var(--slate-700);vertical-align:top;word-break:keep-all;overflow-wrap:anywhere;line-height:1.35}
 .ctable tr:first-child td{border-top:none}
 .ctable td.cdate{white-space:nowrap}
 .ctable td.cdate .cd{display:block;font-size:11.5px;font-weight:800;color:var(--slate-800);font-variant-numeric:tabular-nums}
 .ctable td.cdate .cbadge{margin-top:2px}
 .ctable td.cspec{font-weight:800;color:var(--navy);font-size:11.5px}
-.ctable td.cspec .chip.spec{font-size:12px;padding:1px 7px;max-width:100%;overflow:hidden;text-overflow:ellipsis;display:inline-block;vertical-align:top}
+.ctable td.cspec .chip.spec{font-size:12px;padding:1px 7px;max-width:100%;width:100%;overflow:hidden;text-overflow:ellipsis;display:inline-block;vertical-align:top;text-align:center;white-space:nowrap}
 .ctable td.cadm{font-weight:800;color:#1d4ed8;font-variant-numeric:tabular-nums;white-space:nowrap}
-.ctable td.cadm .adm-mini{display:inline;font-size:11.5px;font-weight:800;color:#1d4ed8;letter-spacing:-.01em}
+.ctable td.cadm .adm-mini{display:inline-block;width:100%;text-align:center;font-size:11.5px;font-weight:800;color:#1d4ed8;letter-spacing:-.01em}
 .ctable td.cadm .adm-mini .adm-pre{display:none}
 .ctable td.cqty{text-align:right;font-weight:800;color:var(--slate-900);font-variant-numeric:tabular-nums;white-space:nowrap}
 .ctable td.cqty .u{font-size:9px;font-weight:600;color:var(--slate-500);margin-left:1px}
@@ -430,16 +432,20 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .vtab{flex:1;height:34px;border:none;border-radius:9px;background:transparent;color:var(--slate-600);font-size:13px;font-weight:800;letter-spacing:-.01em}
 .vtab.active{background:var(--white);color:var(--navy-strong);box-shadow:0 2px 6px rgba(15,23,42,.10);border:1px solid var(--slate-200)}
 /* 월 요약 — 출하 예상 + 목표/달성률/페이스 */
-.sum-target{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:3px 6px;margin:5px 0 0;padding-left:4px;font-size:12px;font-weight:700;color:var(--slate-600);font-variant-numeric:tabular-nums}
+.sum-target{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:5px 0 0;padding-left:4px;font-size:12px;font-weight:700;color:var(--slate-600);font-variant-numeric:tabular-nums}
 .sum-target b{font-weight:800;color:var(--slate-800)}
 .sum-target #sumRate{color:var(--navy-strong)}
-.sum-target #sumPace{color:#0f766e}
+.sum-target #sumPace{color:#047857}
 .sum-target .sep{color:var(--slate-300);font-weight:600}
-/* V1.8.1: 페이스 예상 ? 설명 버튼 + 말풍선 */
-.paceinfo{flex:none;display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;padding:0;margin-left:4px;border-radius:999px;border:1px solid var(--slate-300);background:var(--white);color:var(--slate-500);font-size:9.5px;font-weight:800;line-height:1;letter-spacing:0;vertical-align:1px}
-.paceinfo:active,.paceinfo.open{background:var(--slate-100);color:var(--slate-700);border-color:var(--slate-400)}
+/* V1.8.2: 페이스 예상 — 연초록 타원 배지(오른쪽 끝) 안에 ? 버튼까지 함께 */
+.pacepill{display:inline-flex;align-items:center;gap:2px;margin-left:auto;padding:3px 10px;border-radius:999px;background:#ecfdf5;border:1px solid #a7f3d0;color:#047857;font-size:12px;font-weight:800;line-height:1.4;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pacepill[hidden]{display:none}
+.pacepill #sumPace{color:#047857;font-weight:800}
+/* 페이스 예상 ? 설명 버튼 + 말풍선 */
+.paceinfo{flex:none;display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;padding:0;margin-left:3px;border-radius:999px;border:1px solid #6ee7b7;background:var(--white);color:#047857;font-size:9.5px;font-weight:800;line-height:1;letter-spacing:0;vertical-align:1px}
+.paceinfo:active,.paceinfo.open{background:#d1fae5;color:#065f46;border-color:#34d399}
 .paceinfo[hidden]{display:none}
-.pacetip{position:absolute;left:0;top:calc(100% + 8px);z-index:30;width:min(308px, calc(100vw - 52px));padding:10px 12px;border-radius:12px;background:var(--white);border:1px solid var(--slate-200);box-shadow:0 10px 24px rgba(15,23,42,.16);font-size:11.5px;font-weight:600;line-height:1.5;color:var(--slate-700);word-break:keep-all;white-space:normal;text-align:left}
+.pacetip{position:absolute;right:0;left:auto;top:calc(100% + 8px);z-index:30;width:min(308px, calc(100vw - 52px));padding:10px 12px;border-radius:12px;background:var(--white);border:1px solid var(--slate-200);box-shadow:0 10px 24px rgba(15,23,42,.16);font-size:11.5px;font-weight:600;line-height:1.5;color:var(--slate-700);word-break:keep-all;white-space:normal;text-align:left}
 .pacetip::before{content:"";position:absolute;left:var(--arrow-x, 16px);top:-6px;width:10px;height:10px;background:var(--white);border-left:1px solid var(--slate-200);border-top:1px solid var(--slate-200);transform:rotate(45deg)}
 .pacetip[hidden]{display:none}
 .pacetip p{margin:0}
@@ -552,6 +558,41 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .mchip.order{background:#fff7ed;color:#c2410c;border-color:#fed7aa}
 .mchip.order b{color:#c2410c}
 
+/* ---------- V1.8.2: 주간회의 편집 UI (인가자 6명) ---------- */
+.meditbtn{flex:none;margin-left:4px;height:26px;padding:0 9px;border:1px solid #cbd5e1;border-radius:8px;background:var(--white);color:var(--navy-strong);font-family:inherit;font-size:11px;font-weight:800;line-height:1;white-space:nowrap}
+.meditbtn:active{background:var(--slate-100)}
+.mbody.editing{padding-bottom:10px}
+.medit{display:flex;flex-direction:column;gap:8px;min-width:0}
+.meditcols{display:flex;flex-direction:column;gap:6px}
+.meditpart .meditcols{padding:8px 10px 9px}
+.mfield{display:flex;flex-direction:column;gap:3px;min-width:0;font-size:10.5px;font-weight:700;color:var(--slate-500);line-height:1.3}
+.mfield .mcollab{align-self:flex-start;margin-bottom:0}
+.minp{width:100%;height:32px;border:1.5px solid var(--slate-200);border-radius:8px;padding:0 8px;background:var(--white);color:var(--slate-900);font-family:inherit;font-size:12.5px;font-weight:600;outline:none;letter-spacing:-.01em}
+.minp:focus,.mta:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(30,58,95,.13)}
+.minp.num{font-variant-numeric:tabular-nums}
+.mta{width:100%;min-height:64px;border:1.5px solid var(--slate-200);border-radius:8px;padding:7px 8px;background:var(--white);color:var(--slate-900);font-family:inherit;font-size:12px;font-weight:500;line-height:1.5;resize:vertical;outline:none;white-space:pre-wrap}
+.meditgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px;min-width:0}
+.meditgrid .mspan2{grid-column:1/-1}
+.meditgoal{gap:7px}
+.meditrow{position:relative;border:1px solid var(--slate-200);border-radius:12px;padding:8px 9px 9px;background:var(--slate-50);display:flex;flex-direction:column;gap:6px;min-width:0}
+.meditrowhead{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.mrowdel{flex:none;height:24px;padding:0 8px;border:1px solid var(--slate-200);border-radius:7px;background:var(--white);color:var(--slate-500);font-family:inherit;font-size:11px;font-weight:800;line-height:1}
+.mrowdel:active{background:var(--slate-100)}
+.meditwdlist{display:flex;flex-direction:column;gap:6px}
+.meditwk{align-items:stretch;flex-direction:column;gap:6px;padding:8px 9px}
+.meditwktop{display:flex;align-items:flex-end;gap:8px}
+.meditwktop .mwkdate{flex:none;width:auto;padding-bottom:8px}
+.mfield-qty{flex:1 1 auto;margin-left:auto;max-width:130px}
+.meditwdrows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px}
+.maddbtn{border:1px dashed #94a3b8;border-radius:9px;background:var(--white);color:var(--navy-strong);height:32px;font-family:inherit;font-size:11.5px;font-weight:800}
+.maddbtn:active{background:var(--slate-100)}
+.meditfoot{display:flex;align-items:center;gap:6px;padding-top:2px}
+.meditfoot .mmsg{flex:1 1 auto;min-width:0;font-size:11px;font-weight:700;color:#b91c1c;line-height:1.35;word-break:keep-all}
+.mbtn{flex:none;height:32px;padding:0 13px;border-radius:9px;font-family:inherit;font-size:12px;font-weight:800;line-height:1}
+.mbtn.cancel{border:1px solid var(--slate-200);background:var(--white);color:var(--slate-600)}
+.mbtn.save{border:none;background:var(--navy);color:#fff}
+.mbtn:disabled{opacity:.55}
+
 @media (min-width:640px){
   #app{padding-top:8px}
   .topbar{padding-top:22px}
@@ -592,14 +633,23 @@ button:disabled{cursor:not-allowed;opacity:.55}
   .modal{max-width:680px}
   .drow,.prow{column-gap:8px;row-gap:0;padding:8px 11px}
   .items .item.prow{padding:8px 11px}
-  .drow{grid-template-columns:minmax(0,1fr) 108px 96px 94px;grid-template-areas:"name spec qty adm"}
-  .prow{grid-template-columns:minmax(0,1fr) 108px 96px 94px minmax(0,0.7fr) auto;grid-template-areas:"name spec qty adm note edit"}
+  /* V1.8.2: 규격을 왼쪽으로 당김(이름 열 최대 210px) + 수량·혼화제 사이 간격 확보(space-between + 수량 우측 여백) */
+  .drow{grid-template-columns:minmax(90px,210px) 108px 96px 94px;grid-template-areas:"name spec qty adm";justify-content:space-between}
+  .prow{grid-template-columns:minmax(90px,130px) 108px 96px 94px minmax(90px,1fr) auto;grid-template-areas:"name spec qty adm note edit";column-gap:6px;justify-content:normal}
+  .drow .dqty,.prow .dqty{padding-right:16px}
   .drow .dsname,.prow .itname{font-size:13px}
   .dlist .dhead,.sec .phead{display:grid;align-items:center;column-gap:8px;padding:5px 11px 4px;background:#f8fafc;
-    border-bottom:1px solid var(--slate-100);font-size:10px;font-weight:700;color:var(--slate-400);line-height:1.3;letter-spacing:-.01em;white-space:nowrap}
-  .dlist .dhead{grid-template-columns:minmax(0,1fr) 108px 96px 94px}
-  .sec .phead{grid-template-columns:minmax(0,1fr) 108px 96px 94px minmax(0,0.7fr) auto}
-  .dlist .dhead span:nth-child(3),.sec .phead span:nth-child(3){text-align:right}
+    border-bottom:1px solid var(--slate-100);font-size:10px;font-weight:700;color:var(--slate-400);line-height:1.3;letter-spacing:-.01em;white-space:nowrap;justify-content:space-between}
+  .dlist .dhead{grid-template-columns:minmax(90px,210px) 108px 96px 94px}
+  .sec .phead{grid-template-columns:minmax(90px,130px) 108px 96px 94px minmax(90px,1fr) auto;column-gap:6px}
+  /* V1.8.2: 컬럼 헤더 제목은 자기 열 가로 정중앙 (규격·혼화제 데이터 칩도 가운데, 수량 우측, 이름 좌측 유지) */
+  .dlist .dhead span,.sec .phead span{text-align:center}
+  /* V1.8.2: 칩을 가운데 정렬하되 모든 행이 같은 x에 놓이도록 고정 폭 */
+  .drow .chip.spec,.prow .chip.spec{justify-self:center;width:100px;justify-content:center;overflow:hidden;text-overflow:ellipsis}
+  .drow .adm,.prow .adm{justify-self:center;width:88px;justify-content:center}
+  /* V1.8.2: 실적 팝업 수량 위계 — ㎥ 숫자 크고 진하게, 대수 작고 연하게 */
+  .drow .dqty b{font-size:15px;font-weight:800;color:#0f172a}
+  .drow .dqty .dtr{font-size:10.5px;font-weight:500;color:#94a3b8}
   .dlist .dhead + .drow{border-top:none}
   .sec .phead .pedit{visibility:hidden;justify-self:end;font-size:11.5px;font-weight:800;line-height:1.3;letter-spacing:0;padding:3px 10px;border:1px solid transparent;border-radius:8px;white-space:nowrap}
   /* V1.8.1: 거래처 월간 모음 — 넓은 화면도 같은 고정 열(108/96/94) */
@@ -607,14 +657,28 @@ button:disabled{cursor:not-allowed;opacity:.55}
   .ctable col.cc-spec{width:108px}
   .ctable col.cc-qty{width:96px}
   .ctable col.cc-adm{width:94px}
-  .ctable th{padding:6px 4px 5px}
+  .ctable th{padding:6px 4px 5px;text-align:center}
   .ctable td{padding:8px 4px 7px}
+  .ctable td.cqty{padding-right:16px}
   .ctable td.cspec .chip.spec{font-size:13px;padding:2px 8px;display:inline-flex}
-  .ctable td.cadm .adm-mini{display:inline-flex;align-items:center;font-size:11px;line-height:1.35;background:#eff6ff;border:1px solid #bfdbfe;border-radius:7px;padding:2px 6px}
+  .ctable td.cadm .adm-mini{display:inline-flex;align-items:center;justify-content:center;width:100%;font-size:11px;line-height:1.35;background:#eff6ff;border:1px solid #bfdbfe;border-radius:7px;padding:2px 6px}
   .ctable td.cadm .adm-mini .adm-pre{display:inline;margin-right:3px}
   /* V1.8.1: 좁은 넓은 화면(520~639)에서 비고 칩이 수정 버튼을 침범하지 않도록 열 안에서 줄바꿈 */
   .prow .chip.note{max-width:100%;white-space:normal;line-height:1.25}
 }
+/* V1.8.2: 520~639px 좁은 넓은 화면 — 예정 팝업 6열이 넘치지 않도록 열 폭을 들쭉날쪽 조정 */
+@media (min-width:520px) and (max-width:639px){
+  .drow{grid-template-columns:minmax(0,1fr) 96px 84px 84px}
+  .prow{grid-template-columns:minmax(0,1fr) 96px 84px 84px minmax(36px,0.5fr) auto;column-gap:6px}
+  .dlist .dhead{grid-template-columns:minmax(0,1fr) 96px 84px 84px}
+  .sec .phead{grid-template-columns:minmax(0,1fr) 96px 84px 84px minmax(36px,0.5fr) auto;column-gap:6px}
+  .drow .dqty,.prow .dqty{padding-right:10px}
+  .drow .chip.spec,.prow .chip.spec{width:88px}
+  .drow .adm,.prow .adm{width:80px}
+}
+/* V1.8.2: 실적 팝업 수량 위계 — 모바일 포함 전 폭 공통 */
+.drow .dqty b{font-size:15px;font-weight:800;color:#0f172a}
+.drow .dqty .dtr{font-size:10.5px;font-weight:500;color:#94a3b8}
 </style>
 </head>
 <body>
@@ -725,8 +789,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
     </div>
     <div class="sum-target" id="sumTargetRow" hidden>
       <span id="sumTargetSeg">목표 <b id="sumTarget">0</b> ㎥ 대비 <b id="sumRate">0%</b></span>
-      <span class="sep" id="sumTargetSep" hidden>·</span>
-      <span id="sumPaceSeg">페이스 예상 <b id="sumPace">0</b> ㎥<button type="button" class="paceinfo" id="paceInfoBtn" aria-label="페이스 예상 설명" aria-expanded="false" aria-controls="paceTip" hidden>?</button></span>
+      <span id="sumPaceSeg" class="pacepill">페이스 예상 <b id="sumPace">0</b> ㎥<button type="button" class="paceinfo" id="paceInfoBtn" aria-label="페이스 예상 설명" aria-expanded="false" aria-controls="paceTip" hidden>?</button></span>
       <div class="pacetip" id="paceTip" role="tooltip" hidden>
         <p class="pt-head" id="paceTipHead">지금까지 나가는 속도대로 가면 이번 달 마감 예상 물량이에요.</p>
         <p class="pt-calc" id="paceTipCalc">계산: (실적 0 ÷ 0일) × 0일 = 0 ㎥</p>
@@ -766,7 +829,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V1.8.1 · 제작자 : 이준규</span>
+    <span id="appVer">V1.8.2 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -817,7 +880,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V1.8.1';                         /* V1.8: 기(기타) 보고 배지 + 공장장 지시사항(권한 있는 공장장만 수정) + 월 출하 예상·목표·페이스 + 주간회의 탭(핵심 5인) + 거래처 모달 규격·수량·혼화제 최신순 */
+var APP_VER = 'V1.8.2';                         /* V1.8.2: 주간회의 열람·수정 6인(현창섭 대리 twinx777 추가) + 주간회의 5섹션 편집·저장 + 페이스 예상 타원 배지 + 오늘 투명 원 + 팝업 열 정렬/수량 위계 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -919,6 +982,8 @@ var VIEW = 'calendar';                        /* V1.8: 'calendar' | 'meeting' (�
 var DIR_EDITING = false;                      /* V1.8: 공장장 지시사항 입력 중 여부 */
 var MEET_OPEN = null;
 var MEET_DATE = '';                            /* V1.8.1: 선택된 주간회의 날짜(비면 최신) */
+var MEET_EDIT = null;                          /* V1.8.2: 편집 중인 주간회의 섹션 { date, section, draft } */
+var MEET_BUSY = false;
 var TOK = '', USER = null, DATA = null, DAYS = {}, viewYM = null;
 var PERMS = null, REPORTS = {};               /* V1.5: 서버가 내려준 내 권한과 팀장 보고(인가된 5명만) */
 var CHAL = '', RESET_MODE = false, LAST_ID = '', LAST_PW = '', LOGIN_NAME = '';
@@ -929,6 +994,7 @@ var REPORT_TEAM_ORDER = ['sales', 'quality', 'admin', 'etc'];
 var REPORT_TEAM_LABEL = { sales: '영업', quality: '품질', admin: '관리', etc: '기타' };
 function canViewReports(){ return !!(PERMS && PERMS.canViewReports); }
 function canViewWeekly(){ return !!(PERMS && PERMS.canViewWeekly); }
+function canEditWeekly(){ return !!(PERMS && PERMS.canViewWeekly && PERMS.canEditWeeklyMeeting); }   /* V1.8.2: 인가자 6명 */
 function canEditDirectorNote(){ return !!(PERMS && PERMS.canEditDirectorNote); }
 function writableTeams(){ return (PERMS && PERMS.writableReportTeams) || []; }
 function editableFields(){ return (PERMS && PERMS.editableFields) || []; }
@@ -1340,7 +1406,7 @@ function loadCalCache(){
 function clearCalCache(){ try { localStorage.removeItem(CAL_CACHE_KEY); } catch (e) {} }
 function lockScreen(msg){
   DATA = null; DAYS = {}; PERMS = null; REPORTS = {};
-  DIR_EDITING = false; MEET_OPEN = null; MEET_DATE = ''; VIEW = 'calendar';
+  DIR_EDITING = false; MEET_OPEN = null; MEET_DATE = ''; MEET_EDIT = null; MEET_BUSY = false; VIEW = 'calendar';
   try { applyView('calendar'); } catch (e) {}
   clearCalCache();
   hideNetWarn();
@@ -1510,7 +1576,7 @@ function shiftMonth(delta){
 $('logoutBtn').addEventListener('click', function(){
   localLogout();
   USER = null; DATA = null; DAYS = {}; viewYM = null; PERMS = null; REPORTS = {};
-  DIR_EDITING = false; MEET_OPEN = null; MEET_DATE = ''; VIEW = 'calendar';
+  DIR_EDITING = false; MEET_OPEN = null; MEET_DATE = ''; MEET_EDIT = null; MEET_BUSY = false; VIEW = 'calendar';
   try { applyView('calendar'); } catch (e) {}
   clearCalCache();
   AUTH_FAILED = {}; NET_AUTO_TRIED = false; clearNetRetryTimer(); NET_RETRY_ACTION = null; hideNetWarn();
@@ -1711,7 +1777,6 @@ function renderMonth(){
     var hasT = target > 0, hasP = pace != null;
     tgtRow.hidden = !(hasT || hasP);
     $('sumTargetSeg').hidden = !hasT;
-    $('sumTargetSep').hidden = !(hasT && hasP);
     $('sumPaceSeg').hidden = !hasP;
     if (hasT) {
       $('sumTarget').textContent = fmt(target);
@@ -1945,6 +2010,270 @@ function goalCardHtml(g, title){
   return '<div class="mgoal"><div class="mgoaltop"><span class="mgoallab">' + esc(title || g.label || '') + '</span>' +
     '<span class="mgoalval">' + fmt(val) + '<span class="u">㎥</span></span></div>' + nums + diffs + '</div>';
 }
+/* ---------- V1.8.2: 주간회의 섹션 편집 (열람·수정 인가자 6명) ---------- */
+function meetNumInput(v){
+  if (v == null || v === '') return '';
+  var n = Number(String(v).replace(/[,\s]/g, ''));
+  return isFinite(n) ? fmt(n) : String(v);
+}
+function meetBigNum(v){
+  var t = String(v == null ? '' : v).replace(/[,\s]/g, '');
+  if (t === '') return 0;
+  if (!/^\d+(\.\d+)?$/.test(t)) return NaN;
+  return Number(t);
+}
+function meetBadFormula(s){ return /^\s*=/.test(String(s == null ? '' : s)); }
+function meetSplitLines(v){
+  return String(v == null ? '' : v).split(/\r?\n/).map(function(s){ return s.trim(); }).filter(function(s){ return s !== ''; });
+}
+function meetSectionValue(m, section){
+  if (!m) return null;
+  if (section === 'reports') return JSON.parse(JSON.stringify(m.reports || []));
+  if (section === 'targets') return JSON.parse(JSON.stringify(m.targets || {}));
+  if (section === 'weeklyDispatch') return JSON.parse(JSON.stringify(m.weeklyDispatch || { range: '', days: [] }));
+  if (section === 'personalContracts') return JSON.parse(JSON.stringify(m.personalContracts || []));
+  if (section === 'group1Sites') return JSON.parse(JSON.stringify(m.group1Sites || []));
+  return null;
+}
+function meetBlankPc(){ return { company: '', site: '', qty: '', manager: '', scale: '', distance: '', unitPrice: '' }; }
+function meetBlankG1(){ return { company: '', site: '', qty: '', manager: '', scale: '', distance: '', progress: '', orderStatus: '', hqManager: '', note: '' }; }
+function openMeetEdit(section){
+  if (MEET_BUSY || !canEditWeekly()) return;
+  var m = weeklyMeetingsMap()[MEET_DATE];
+  if (!m) return;
+  var draft = meetSectionValue(m, section);
+  if (section === 'reports' && (!draft || !draft.length)) { toast('편집할 업무보고 파트가 없습니다.', 2600); return; }
+  if (section === 'targets' && (!draft || (!draft.monthly && !draft.annual))) { toast('편집할 출하목표가 없습니다.', 2600); return; }
+  if (section === 'personalContracts' && (!draft || !draft.length)) draft = [meetBlankPc()];
+  if (section === 'group1Sites' && (!draft || !draft.length)) draft = [meetBlankG1()];
+  MEET_EDIT = { date: MEET_DATE, section: section, draft: draft };
+  renderMeetingView();
+}
+function cancelMeetEdit(){
+  if (MEET_BUSY) return;
+  MEET_EDIT = null;
+  renderMeetingView();
+}
+function meetShowErr(msg){
+  var el = document.getElementById('meetErr');
+  if (el) el.textContent = msg || '';
+}
+function meetEditFootHtml(){
+  return '<div class="meditfoot"><span class="mmsg" id="meetErr" role="alert"></span>' +
+    '<button type="button" class="mbtn cancel" data-meet-cancel' + (MEET_BUSY ? ' disabled' : '') + '>취소</button>' +
+    '<button type="button" class="mbtn save" data-meet-save' + (MEET_BUSY ? ' disabled' : '') + '>' + (MEET_BUSY ? '저장 중…' : '저장') + '</button></div>';
+}
+function meetReportsFormHtml(parts){
+  var h = '<div class="medit" data-meet-form="reports">';
+  (parts || []).forEach(function(r, i){
+    var al = (r.actual || []).join('\n'), pl = (r.plan || []).join('\n');
+    h += '<div class="mpart meditpart"><div class="mparthead"><span class="mpartname">' + esc(r.part || '-') + '</span><span class="mpartcnt">한 줄에 한 항목</span></div>' +
+      '<div class="meditcols">' +
+      '<label class="mfield"><span class="mcollab actual">전주</span><textarea class="mta" data-ractual="' + i + '" rows="' + Math.max(3, Math.min(10, (r.actual || []).length + 1)) + '" aria-label="' + esc((r.part || '') + ' 전주 업무보고') + '">' + esc(al) + '</textarea></label>' +
+      '<label class="mfield"><span class="mcollab plan">금주</span><textarea class="mta" data-rplan="' + i + '" rows="' + Math.max(3, Math.min(10, (r.plan || []).length + 1)) + '" aria-label="' + esc((r.part || '') + ' 금주 업무보고') + '">' + esc(pl) + '</textarea></label>' +
+      '</div></div>';
+  });
+  return h + meetEditFootHtml() + '</div>';
+}
+function meetGoalFormHtml(key, g){
+  if (!g) return '';
+  var label = g.label || (key === 'monthly' ? '월간' : '연간');
+  var h = '<div class="mgoal meditgoal"><div class="mgoaltop"><span class="mgoallab">' + esc(label) + '</span><span class="mchsub">' + (key === 'monthly' ? '월간' : '연간') + ' 출하목표</span></div><div class="meditgrid">';
+  h += '<label class="mfield"><span>예상/실적 (㎥)</span><input class="minp num" inputmode="numeric" data-tg="' + key + '.value" value="' + esc(meetNumInput(g.value)) + '"></label>';
+  if (key === 'monthly') h += '<label class="mfield"><span>주간 (㎥)</span><input class="minp num" inputmode="numeric" data-tg="monthly.weekly" value="' + esc(meetNumInput(g.weekly != null ? g.weekly : '')) + '"></label>';
+  h += '<label class="mfield"><span>전년 (㎥)</span><input class="minp num" inputmode="numeric" data-tg="' + key + '.prevYear" value="' + esc(meetNumInput(g.prevYear)) + '"></label>';
+  h += '<label class="mfield"><span>목표 (㎥)</span><input class="minp num" inputmode="numeric" data-tg="' + key + '.target" value="' + esc(meetNumInput(g.target)) + '"></label>';
+  h += '</div></div>';
+  return h;
+}
+function meetTargetsFormHtml(tg){
+  tg = tg || {};
+  return '<div class="medit" data-meet-form="targets">' + meetGoalFormHtml('monthly', tg.monthly) + meetGoalFormHtml('annual', tg.annual) + meetEditFootHtml() + '</div>';
+}
+function meetWeeklyFormHtml(wd){
+  wd = wd || { range: '', days: [] };
+  var h = '<div class="medit" data-meet-form="weeklyDispatch">' +
+    '<label class="mfield"><span>기간</span><input class="minp" data-wd="range" value="' + esc(wd.range || '') + '" placeholder="예: 12/21~12/25"></label><div class="meditwdlist">';
+  (wd.days || []).forEach(function(d, i){
+    var lbl = 'DAY ' + (i + 1);
+    if (d.date && /^\d{4}-\d{2}-\d{2}$/.test(d.date)) lbl = Number(String(d.date).slice(5, 7)) + '/' + Number(String(d.date).slice(8, 10)) + ' (' + meetingWeekday(d.date) + ')';
+    h += '<div class="mwk meditwk"><div class="meditwktop"><span class="mwkdate">' + esc(lbl) + '</span>' +
+      '<label class="mfield mfield-qty"><span>물량 (㎥)</span><input class="minp num" inputmode="numeric" data-wd-qty="' + i + '" value="' + esc(meetNumInput(d.qty)) + '"></label></div>' +
+      '<div class="meditwdrows"><label class="mfield"><span>1군</span><input class="minp" data-wd-g1="' + i + '" value="' + esc(d.group1 || '') + '"></label>' +
+      '<label class="mfield"><span>개인</span><input class="minp" data-wd-per="' + i + '" value="' + esc(d.personal || '') + '"></label></div></div>';
+  });
+  return h + '</div>' + meetEditFootHtml() + '</div>';
+}
+function meetPcFormHtml(list){
+  var h = '<div class="medit" data-meet-form="personalContracts">';
+  (list || []).forEach(function(x, i){
+    h += '<div class="meditrow" data-pc-row="' + i + '"><div class="meditrowhead"><span class="mgoallab">' + (i + 1) + '번 항목</span><button type="button" class="mrowdel" data-del-pc="' + i + '" aria-label="개인 계약 항목 삭제">✕</button></div><div class="meditgrid">' +
+      '<label class="mfield mspan2"><span>업체</span><input class="minp" data-pc="company" value="' + esc(x.company || '') + '"></label>' +
+      '<label class="mfield mspan2"><span>현장</span><input class="minp" data-pc="site" value="' + esc(x.site || '') + '"></label>' +
+      '<label class="mfield"><span>물량 (㎥)</span><input class="minp num" inputmode="numeric" data-pc="qty" value="' + esc(meetNumInput(x.qty)) + '"></label>' +
+      '<label class="mfield"><span>담당</span><input class="minp" data-pc="manager" value="' + esc(x.manager || '') + '"></label>' +
+      '<label class="mfield"><span>규모</span><input class="minp" data-pc="scale" value="' + esc(x.scale || '') + '"></label>' +
+      '<label class="mfield"><span>거리</span><input class="minp" data-pc="distance" value="' + esc(x.distance || '') + '"></label>' +
+      '<label class="mfield mspan2"><span>단가</span><input class="minp" data-pc="unitPrice" value="' + esc(x.unitPrice || '') + '"></label>' +
+      '</div></div>';
+  });
+  h += '<button type="button" class="maddbtn" data-add-row="pc"' + (MEET_BUSY ? ' disabled' : '') + '>+ 항목 추가</button>';
+  return h + meetEditFootHtml() + '</div>';
+}
+function meetG1FormHtml(list){
+  var h = '<div class="medit" data-meet-form="group1Sites">';
+  (list || []).forEach(function(x, i){
+    h += '<div class="meditrow" data-g1-row="' + i + '"><div class="meditrowhead"><span class="mgoallab">' + (i + 1) + '번 현장</span><button type="button" class="mrowdel" data-del-g1="' + i + '" aria-label="1군 현장 삭제">✕</button></div><div class="meditgrid">' +
+      '<label class="mfield mspan2"><span>업체</span><input class="minp" data-g1="company" value="' + esc(x.company || '') + '"></label>' +
+      '<label class="mfield mspan2"><span>현장</span><input class="minp" data-g1="site" value="' + esc(x.site || '') + '"></label>' +
+      '<label class="mfield"><span>물량 (㎥)</span><input class="minp num" inputmode="numeric" data-g1="qty" value="' + esc(meetNumInput(x.qty)) + '"></label>' +
+      '<label class="mfield"><span>담당</span><input class="minp" data-g1="manager" value="' + esc(x.manager || '') + '"></label>' +
+      '<label class="mfield"><span>규모</span><input class="minp" data-g1="scale" value="' + esc(x.scale || '') + '"></label>' +
+      '<label class="mfield"><span>거리</span><input class="minp" data-g1="distance" value="' + esc(x.distance || '') + '"></label>' +
+      '<label class="mfield"><span>진행</span><input class="minp" data-g1="progress" value="' + esc(x.progress || '') + '"></label>' +
+      '<label class="mfield"><span>발주</span><input class="minp" data-g1="orderStatus" value="' + esc(x.orderStatus || '') + '"></label>' +
+      '<label class="mfield"><span>본사</span><input class="minp" data-g1="hqManager" value="' + esc(x.hqManager || '') + '"></label>' +
+      '<label class="mfield mspan2"><span>비고</span><input class="minp" data-g1="note" value="' + esc(x.note || '') + '"></label>' +
+      '</div></div>';
+  });
+  h += '<button type="button" class="maddbtn" data-add-row="g1"' + (MEET_BUSY ? ' disabled' : '') + '>+ 현장 추가</button>';
+  return h + meetEditFootHtml() + '</div>';
+}
+function meetEditBtnHtml(section){
+  if (!canEditWeekly() || MEET_EDIT) return '';
+  return '<button type="button" class="meditbtn" data-meet-edit="' + section + '">수정</button>';
+}
+function meetCollectDraft(wrap, strict){
+  if (!MEET_EDIT) return null;
+  var section = MEET_EDIT.section, out, i;
+  var str = function(v){ var s = String(v == null ? '' : v).trim(); if (strict && meetBadFormula(s)) throw new Error('MEET_FORMULA'); return s; };
+  var num = function(v){ var n = meetBigNum(v); if (isNaN(n)) { if (strict) throw new Error('MEET_NUM'); return String(v == null ? '' : v).trim(); } return n; };
+  var fld = function(root, sel){ var el = root.querySelector(sel); return el ? el.value : ''; };
+  if (section === 'reports') {
+    out = [];
+    for (i = 0; i < MEET_EDIT.draft.length; i++) {
+      var al = meetSplitLines(fld(wrap, '[data-ractual="' + i + '"]'));
+      var pl = meetSplitLines(fld(wrap, '[data-rplan="' + i + '"]'));
+      if (strict) {
+        for (var a = 0; a < al.length; a++) if (meetBadFormula(al[a])) throw new Error('MEET_FORMULA');
+        for (var p = 0; p < pl.length; p++) if (meetBadFormula(pl[p])) throw new Error('MEET_FORMULA');
+      }
+      out.push({ part: MEET_EDIT.draft[i].part, actual: al, plan: pl });
+    }
+    return out;
+  }
+  if (section === 'targets') {
+    out = {};
+    var d = MEET_EDIT.draft || {};
+    if (d.monthly) out.monthly = { label: d.monthly.label || '', value: num(fld(wrap, '[data-tg="monthly.value"]')), weekly: num(fld(wrap, '[data-tg="monthly.weekly"]')), prevYear: num(fld(wrap, '[data-tg="monthly.prevYear"]')), target: num(fld(wrap, '[data-tg="monthly.target"]')) };
+    if (d.annual) out.annual = { label: d.annual.label || '', value: num(fld(wrap, '[data-tg="annual.value"]')), prevYear: num(fld(wrap, '[data-tg="annual.prevYear"]')), target: num(fld(wrap, '[data-tg="annual.target"]')) };
+    return out;
+  }
+  if (section === 'weeklyDispatch') {
+    var dd = MEET_EDIT.draft || { days: [] };
+    var days = [];
+    for (i = 0; i < (dd.days || []).length; i++) {
+      days.push({ date: dd.days[i].date, qty: num(fld(wrap, '[data-wd-qty="' + i + '"]')), group1: str(fld(wrap, '[data-wd-g1="' + i + '"]')), personal: str(fld(wrap, '[data-wd-per="' + i + '"]')) });
+    }
+    return { range: str(fld(wrap, '[data-wd="range"]')), days: days };
+  }
+  if (section === 'personalContracts') {
+    out = [];
+    Array.prototype.forEach.call(wrap.querySelectorAll('[data-pc-row]'), function(rw){
+      var q = function(k){ return fld(rw, '[data-pc="' + k + '"]'); };
+      var qraw = q('qty');
+      var item = { company: str(q('company')), site: str(q('site')), qty: qraw.trim() === '' ? 0 : num(qraw), manager: str(q('manager')), scale: str(q('scale')), distance: str(q('distance')), unitPrice: str(q('unitPrice')) };
+      if (item.company || item.site || item.qty || item.manager || item.scale || item.distance || item.unitPrice) out.push(item);
+    });
+    return out;
+  }
+  if (section === 'group1Sites') {
+    out = [];
+    Array.prototype.forEach.call(wrap.querySelectorAll('[data-g1-row]'), function(rw){
+      var q = function(k){ return fld(rw, '[data-g1="' + k + '"]'); };
+      var qraw = q('qty');
+      var item = { manager: str(q('manager')), company: str(q('company')), site: str(q('site')), qty: qraw.trim() === '' ? 0 : num(qraw), scale: str(q('scale')), distance: str(q('distance')), progress: str(q('progress')), orderStatus: str(q('orderStatus')), hqManager: str(q('hqManager')), note: str(q('note')) };
+      if (item.manager || item.company || item.site || item.qty || item.scale || item.distance || item.progress || item.orderStatus || item.hqManager || item.note) out.push(item);
+    });
+    return out;
+  }
+  return null;
+}
+function meetAddRow(kind){
+  if (!MEET_EDIT || MEET_BUSY) return;
+  var wrap = document.querySelector('#meetingView [data-meet-form]');
+  if (!wrap) return;
+  MEET_EDIT.draft = meetCollectDraft(wrap, false);
+  if (kind === 'pc' && MEET_EDIT.section === 'personalContracts') MEET_EDIT.draft.push(meetBlankPc());
+  if (kind === 'g1' && MEET_EDIT.section === 'group1Sites') MEET_EDIT.draft.push(meetBlankG1());
+  renderMeetingView();
+}
+function meetDelRow(kind, idx){
+  if (!MEET_EDIT || MEET_BUSY) return;
+  var wrap = document.querySelector('#meetingView [data-meet-form]');
+  if (wrap) MEET_EDIT.draft = meetCollectDraft(wrap, false);
+  if (Array.isArray(MEET_EDIT.draft)) {
+    MEET_EDIT.draft.splice(idx, 1);
+    if (!MEET_EDIT.draft.length) MEET_EDIT.draft = [kind === 'pc' ? meetBlankPc() : meetBlankG1()];
+  }
+  renderMeetingView();
+}
+function saveMeetEdit(){
+  if (!MEET_EDIT || MEET_BUSY) return;
+  var wrap = document.querySelector('#meetingView [data-meet-form]');
+  if (!wrap) return;
+  var section = MEET_EDIT.section, date = MEET_EDIT.date, value;
+  try { value = meetCollectDraft(wrap, true); }
+  catch (e) {
+    var em = (e && e.message) === 'MEET_NUM' ? '숫자 칸에는 숫자만 입력해 주세요.' : ((e && e.message) === 'MEET_FORMULA' ? '수식(=)으로 시작하는 내용은 저장할 수 없어요.' : '입력 내용을 확인해 주세요.');
+    meetShowErr(em); toast(em, 3200); return;
+  }
+  meetShowErr('');
+  MEET_BUSY = true;
+  Array.prototype.forEach.call(wrap.querySelectorAll('[data-meet-save], [data-meet-cancel], [data-add-row], .mrowdel'), function(b){ b.disabled = true; });
+  var sb = wrap.querySelector('[data-meet-save]'); if (sb) sb.innerHTML = '<span class="sp" aria-hidden="true"></span>저장 중…';
+  dataApi('saveWeeklyMeeting', [TOK, deviceName(), { date: date, section: section, value: value }]).then(function(res){
+    MEET_BUSY = false;
+    if (!res || res.ok === false) {
+      MEET_EDIT.draft = value; renderMeetingView();
+      var msg0 = '주간회의 자료를 저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+      meetShowErr(msg0); toast(msg0, 3200); return;
+    }
+    MEET_EDIT = null;
+    if (res.calendar) adoptCalendar(res.calendar);
+    MEET_DATE = date;
+    renderMeetingView();
+    toast('주간회의 자료를 저장했어요');
+  }).catch(function(e){
+    MEET_BUSY = false;
+    MEET_EDIT.draft = value; renderMeetingView();
+    var m = (e && e.message) ? e.message : String(e || '');
+    if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return; }
+    var msg = (m === 'FORBIDDEN') ? '주간회의를 수정할 권한이 없어요.' : (m === 'INPUT_INVALID' ? '수식(=)으로 시작하는 내용은 저장할 수 없어요.' : (m === 'BUSY' ? '다른 사람이 저장 중이에요. 잠시 뒤 다시 시도해 주세요.' : apiErrMsg(e)));
+    meetShowErr(msg); toast(msg, 3200);
+  });
+}
+/* 주간회의 화면 안의 편집 버튼·입력·행 추가/삭제 이벤트 위임 */
+(function(){
+  var wrap = $('meetingView');
+  if (!wrap) return;
+  wrap.addEventListener('click', function(ev){
+    var t = ev.target;
+    var eb = t.closest ? t.closest('[data-meet-edit]') : null;
+    if (eb) { ev.preventDefault(); openMeetEdit(eb.getAttribute('data-meet-edit')); return; }
+    var cb = t.closest ? t.closest('[data-meet-cancel]') : null;
+    if (cb) { ev.preventDefault(); cancelMeetEdit(); return; }
+    var sb = t.closest ? t.closest('[data-meet-save]') : null;
+    if (sb) { ev.preventDefault(); saveMeetEdit(); return; }
+    var ab = t.closest ? t.closest('[data-add-row]') : null;
+    if (ab) { ev.preventDefault(); meetAddRow(ab.getAttribute('data-add-row')); return; }
+    var dp = t.closest ? t.closest('[data-del-pc]') : null;
+    if (dp) { ev.preventDefault(); meetDelRow('pc', Number(dp.getAttribute('data-del-pc'))); return; }
+    var dg = t.closest ? t.closest('[data-del-g1]') : null;
+    if (dg) { ev.preventDefault(); meetDelRow('g1', Number(dg.getAttribute('data-del-g1'))); return; }
+  });
+})();
+
 function renderMeetingView(){
   var wrap = $('meetingView');
   if (!wrap) return;
@@ -1954,6 +2283,7 @@ function renderMeetingView(){
   var latest = meetingLatestDate();
   if (!dates.length) { MEET_OPEN = null; wrap.innerHTML = '<div class="mcard"><div class="mbody"><div class="sheet-empty">등록된 주간회의 자료가 없습니다.</div></div></div>'; return; }
   if (!MEET_DATE || dates.indexOf(MEET_DATE) < 0) MEET_DATE = latest;   /* V1.8.1: 기본 = 최신 날짜 */
+  if (MEET_EDIT && MEET_EDIT.date !== MEET_DATE) { MEET_EDIT = null; MEET_BUSY = false; }
   var m = map[MEET_DATE] || map[latest];
   MEET_OPEN = m;
   var html = '';
@@ -1965,13 +2295,13 @@ function renderMeetingView(){
   } else {
     var idx = dates.indexOf(MEET_DATE);
     html += '<span class="mblab">회의 자료</span>' +
-      '<button type="button" class="meetnav" id="meetPrev" aria-label="이전 주간회의"' + (idx <= 0 ? ' disabled' : '') + '>‹</button>' +
-      '<select class="meetselect" id="meetSelect" aria-label="주간회의 날짜 선택">';
+      '<button type="button" class="meetnav" id="meetPrev" aria-label="이전 주간회의"' + ((idx <= 0 || MEET_EDIT) ? ' disabled' : '') + '>‹</button>' +
+      '<select class="meetselect" id="meetSelect" aria-label="주간회의 날짜 선택"' + (MEET_EDIT ? ' disabled' : '') + '>';
     for (var di = dates.length - 1; di >= 0; di--) {
       html += '<option value="' + esc(dates[di]) + '"' + (dates[di] === MEET_DATE ? ' selected' : '') + '>' + esc(fmtMeetDate(dates[di], false)) + (dates[di] === latest ? ' · 최신' : '') + '</option>';
     }
     html += '</select>' +
-      '<button type="button" class="meetnav" id="meetNext" aria-label="다음 주간회의"' + (idx >= dates.length - 1 ? ' disabled' : '') + '>›</button>' +
+      '<button type="button" class="meetnav" id="meetNext" aria-label="다음 주간회의"' + ((idx >= dates.length - 1 || MEET_EDIT) ? ' disabled' : '') + '>›</button>' +
       '<span class="meetbadge latest"' + (MEET_DATE === latest ? '' : ' hidden') + '>최신</span>';
   }
   html += '</div>';
@@ -1979,59 +2309,80 @@ function renderMeetingView(){
     '<div class="mbody"><div class="mmeta"><b>' + esc(m.title || '주간 회의자료') + '</b>' + (m.plant ? ' · ' + esc(m.plant) : '') + '</div></div></div>';
   /* 1. 주요 업무보고 */
   var reps = m.reports || [];
+  var editingRep = !!(MEET_EDIT && MEET_EDIT.section === 'reports');
   /* V1.8.1: 주간보고 라벨 — 실적=전주, 계획=금주 */
-  html += '<div class="mcard"><div class="mchead"><span class="mchtitle">1. 주요 업무보고</span><span class="mchsub">전주 · 금주</span></div><div class="mbody">';
-  if (!reps.length) html += '<div class="mempty">등록된 업무보고가 없습니다.</div>';
-  reps.forEach(function(r){
-    html += '<div class="mpart"><div class="mparthead"><span class="mpartname">' + esc(r.part || '-') + '</span>' +
-      '<span class="mpartcnt">전주 ' + ((r.actual || []).length) + ' · 금주 ' + ((r.plan || []).length) + '</span></div><div class="mcols">' +
-      '<div class="mcol"><span class="mcollab actual">전주</span>' + meetingLinesHtml(r.actual) + '</div>' +
-      '<div class="mcol"><span class="mcollab plan">금주</span>' + meetingLinesHtml(r.plan) + '</div></div></div>';
-  });
+  html += '<div class="mcard"><div class="mchead"><span class="mchtitle">1. 주요 업무보고</span><span class="mchsub">전주 · 금주</span>' + meetEditBtnHtml('reports') + '</div><div class="mbody' + (editingRep ? ' editing' : '') + '">';
+  if (editingRep) {
+    html += meetReportsFormHtml(MEET_EDIT.draft);
+  } else {
+    if (!reps.length) html += '<div class="mempty">등록된 업무보고가 없습니다.</div>';
+    reps.forEach(function(r){
+      html += '<div class="mpart"><div class="mparthead"><span class="mpartname">' + esc(r.part || '-') + '</span>' +
+        '<span class="mpartcnt">전주 ' + ((r.actual || []).length) + ' · 금주 ' + ((r.plan || []).length) + '</span></div><div class="mcols">' +
+        '<div class="mcol"><span class="mcollab actual">전주</span>' + meetingLinesHtml(r.actual) + '</div>' +
+        '<div class="mcol"><span class="mcollab plan">금주</span>' + meetingLinesHtml(r.plan) + '</div></div></div>';
+    });
+  }
   html += '</div></div>';
   /* 2. 출하목표 */
   var tg = m.targets || {};
-  html += '<div class="mcard"><div class="mchead"><span class="mchtitle">2. 출하목표</span><span class="mchsub">' + esc(String(m.date || '').slice(0, 4) || '2026') + '년</span></div><div class="mbody">' +
-    goalCardHtml(tg.monthly, '12월') + goalCardHtml(tg.annual, '연간') + '</div></div>';
+  var editingTg = !!(MEET_EDIT && MEET_EDIT.section === 'targets');
+  html += '<div class="mcard"><div class="mchead"><span class="mchtitle">2. 출하목표</span><span class="mchsub">' + esc(String(m.date || '').slice(0, 4) || '2026') + '년</span>' + meetEditBtnHtml('targets') + '</div><div class="mbody' + (editingTg ? ' editing' : '') + '">' +
+    (editingTg ? meetTargetsFormHtml(MEET_EDIT.draft) : (goalCardHtml(tg.monthly, '12월') + goalCardHtml(tg.annual, '연간'))) + '</div></div>';
   /* 3. 주간 출하 예정 */
   var wkd = m.weeklyDispatch || { days: [] };
-  html += '<div class="mcard"><div class="mchead"><span class="mchtitle">3. 주간 출하 예정</span><span class="mchsub">' + esc(wkd.range || '') + ' · <b>' + fmt(wkd.total) + ' ㎥</b></span></div><div class="mbody">';
-  (wkd.days || []).forEach(function(d){
-    var q = Number(d.qty) || 0;
-    html += '<div class="mwk' + (q > 0 ? '' : ' zero') + '"><span class="mwkdate">' + Number(String(d.date).slice(5, 7)) + '/' + Number(String(d.date).slice(8, 10)) + ' (' + meetingWeekday(d.date) + ')</span>' +
-      '<span class="mwkqty">' + fmt(q) + '<span class="u">㎥</span></span><div class="mwkrows">' +
-      (d.group1 ? '<div class="mwkrow g1"><b>1군</b> ' + esc(d.group1) + '</div>' : '') +
-      (d.personal ? '<div class="mwkrow per"><b>개인</b> ' + esc(d.personal) + '</div>' : '') +
-      (!d.group1 && !d.personal ? '<div class="mwkrow">예정 없음</div>' : '') + '</div></div>';
-  });
+  var editingWd = !!(MEET_EDIT && MEET_EDIT.section === 'weeklyDispatch');
+  html += '<div class="mcard"><div class="mchead"><span class="mchtitle">3. 주간 출하 예정</span><span class="mchsub">' + esc(wkd.range || '') + ' · <b>' + fmt(wkd.total) + ' ㎥</b></span>' + meetEditBtnHtml('weeklyDispatch') + '</div><div class="mbody' + (editingWd ? ' editing' : '') + '">';
+  if (editingWd) {
+    html += meetWeeklyFormHtml(MEET_EDIT.draft);
+  } else {
+    (wkd.days || []).forEach(function(d){
+      var q = Number(d.qty) || 0;
+      html += '<div class="mwk' + (q > 0 ? '' : ' zero') + '"><span class="mwkdate">' + Number(String(d.date).slice(5, 7)) + '/' + Number(String(d.date).slice(8, 10)) + ' (' + meetingWeekday(d.date) + ')</span>' +
+        '<span class="mwkqty">' + fmt(q) + '<span class="u">㎥</span></span><div class="mwkrows">' +
+        (d.group1 ? '<div class="mwkrow g1"><b>1군</b> ' + esc(d.group1) + '</div>' : '') +
+        (d.personal ? '<div class="mwkrow per"><b>개인</b> ' + esc(d.personal) + '</div>' : '') +
+        (!d.group1 && !d.personal ? '<div class="mwkrow">예정 없음</div>' : '') + '</div></div>';
+    });
+  }
   html += '</div></div>';
   /* 4. 개인 계약현황(월간) */
   var pc = m.personalContracts || [];
-  html += '<div class="mcard"><div class="mchead"><span class="mchtitle">4. 개인 계약현황(월간)</span><span class="mchsub">' + pc.length + '건</span></div><div class="mbody">';
-  if (!pc.length) html += '<div class="mempty">등록된 항목 없음</div>';
-  else pc.forEach(function(x){
-    html += '<div class="msite"><div class="msitetop"><span class="msitettl">' + esc((x.company || '') + (x.site ? ' · ' + x.site : '')) + '</span><span class="msiteqty">' + fmt(x.qty) + '<span class="u">㎥</span></span></div><div class="msitechips">' +
-      (x.manager ? '<span class="mchip">담당<b>' + esc(x.manager) + '</b></span>' : '') +
-      (x.scale ? '<span class="mchip">규모<b>' + esc(x.scale) + '</b></span>' : '') +
-      (x.distance ? '<span class="mchip">거리<b>' + esc(x.distance) + '</b></span>' : '') +
-      (x.unitPrice ? '<span class="mchip">단가<b>' + esc(x.unitPrice) + '</b></span>' : '') + '</div></div>';
-  });
+  var editingPc = !!(MEET_EDIT && MEET_EDIT.section === 'personalContracts');
+  html += '<div class="mcard"><div class="mchead"><span class="mchtitle">4. 개인 계약현황(월간)</span><span class="mchsub">' + pc.length + '건</span>' + meetEditBtnHtml('personalContracts') + '</div><div class="mbody' + (editingPc ? ' editing' : '') + '">';
+  if (editingPc) {
+    html += meetPcFormHtml(MEET_EDIT.draft);
+  } else {
+    if (!pc.length) html += '<div class="mempty">등록된 항목 없음</div>';
+    else pc.forEach(function(x){
+      html += '<div class="msite"><div class="msitetop"><span class="msitettl">' + esc((x.company || '') + (x.site ? ' · ' + x.site : '')) + '</span><span class="msiteqty">' + fmt(x.qty) + '<span class="u">㎥</span></span></div><div class="msitechips">' +
+        (x.manager ? '<span class="mchip">담당<b>' + esc(x.manager) + '</b></span>' : '') +
+        (x.scale ? '<span class="mchip">규모<b>' + esc(x.scale) + '</b></span>' : '') +
+        (x.distance ? '<span class="mchip">거리<b>' + esc(x.distance) + '</b></span>' : '') +
+        (x.unitPrice ? '<span class="mchip">단가<b>' + esc(x.unitPrice) + '</b></span>' : '') + '</div></div>';
+    });
+  }
   html += '</div></div>';
   /* 5. 1군 발주 추진현장(당월) */
   var g1 = m.group1Sites || [];
   var g1sum = 0; g1.forEach(function(x){ g1sum += Number(x.qty) || 0; });
-  html += '<div class="mcard"><div class="mchead"><span class="mchtitle">5. 1군 발주 추진현장(당월)</span><span class="mchsub">' + g1.length + '건 · <b>' + fmt(g1sum) + ' ㎥</b></span></div><div class="mbody">';
-  if (!g1.length) html += '<div class="mempty">등록된 항목 없음</div>';
-  else g1.forEach(function(x){
-    html += '<div class="msite"><div class="msitetop"><span class="msitettl">' + esc((x.company || '') + (x.site ? ' · ' + x.site : '')) + '</span><span class="msiteqty">' + fmt(x.qty) + '<span class="u">㎥</span></span></div><div class="msitechips">' +
-      (x.manager ? '<span class="mchip">담당<b>' + esc(x.manager) + '</b></span>' : '') +
-      (x.scale ? '<span class="mchip">규모<b>' + esc(x.scale) + '</b></span>' : '') +
-      (x.distance ? '<span class="mchip">거리<b>' + esc(x.distance) + '</b></span>' : '') +
-      (x.progress ? '<span class="mchip status">진행<b>' + esc(x.progress) + '</b></span>' : '') +
-      (x.orderStatus ? '<span class="mchip order">발주<b>' + esc(x.orderStatus) + '</b></span>' : '') +
-      (x.hqManager ? '<span class="mchip">본사<b>' + esc(x.hqManager) + '</b></span>' : '') +
-      (x.note ? '<span class="mchip">비고<b>' + esc(x.note) + '</b></span>' : '') + '</div></div>';
-  });
+  var editingG1 = !!(MEET_EDIT && MEET_EDIT.section === 'group1Sites');
+  html += '<div class="mcard"><div class="mchead"><span class="mchtitle">5. 1군 발주 추진현장(당월)</span><span class="mchsub">' + g1.length + '건 · <b>' + fmt(g1sum) + ' ㎥</b></span>' + meetEditBtnHtml('group1Sites') + '</div><div class="mbody' + (editingG1 ? ' editing' : '') + '">';
+  if (editingG1) {
+    html += meetG1FormHtml(MEET_EDIT.draft);
+  } else {
+    if (!g1.length) html += '<div class="mempty">등록된 항목 없음</div>';
+    else g1.forEach(function(x){
+      html += '<div class="msite"><div class="msitetop"><span class="msitettl">' + esc((x.company || '') + (x.site ? ' · ' + x.site : '')) + '</span><span class="msiteqty">' + fmt(x.qty) + '<span class="u">㎥</span></span></div><div class="msitechips">' +
+        (x.manager ? '<span class="mchip">담당<b>' + esc(x.manager) + '</b></span>' : '') +
+        (x.scale ? '<span class="mchip">규모<b>' + esc(x.scale) + '</b></span>' : '') +
+        (x.distance ? '<span class="mchip">거리<b>' + esc(x.distance) + '</b></span>' : '') +
+        (x.progress ? '<span class="mchip status">진행<b>' + esc(x.progress) + '</b></span>' : '') +
+        (x.orderStatus ? '<span class="mchip order">발주<b>' + esc(x.orderStatus) + '</b></span>' : '') +
+        (x.hqManager ? '<span class="mchip">본사<b>' + esc(x.hqManager) + '</b></span>' : '') +
+        (x.note ? '<span class="mchip">비고<b>' + esc(x.note) + '</b></span>' : '') + '</div></div>';
+    });
+  }
   html += '</div></div>';
   wrap.innerHTML = html;
   /* V1.8.1: 주간회의 날짜 선택/이동 핸들러 */
