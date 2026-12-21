@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>부천공장 출하 달력</title>
+<meta name="description" content="한일시멘트 부천공장 레미콘 출하 접수 일보 달력">
+<meta name="theme-color" content="#df5518">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="출하달력">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --orange:#df5518;
+  --orange-strong:#c8470f;
+  --orange-dark:#9c3a0e;
+  --orange-soft:#fff3ec;
+  --slate-900:#0f172a;
+  --slate-800:#1e293b;
+  --slate-700:#334155;
+  --slate-600:#475569;
+  --slate-500:#64748b;
+  --slate-400:#94a3b8;
+  --slate-300:#cbd5e1;
+  --slate-200:#e2e8f0;
+  --slate-100:#f1f5f9;
+  --slate-50:#f8fafc;
+  --white:#ffffff;
+  --sun:#c81e1e;
+  --sat:#1d4ed8;
+  --radius:16px;
+  --shadow:0 1px 2px rgba(15,23,42,.05),0 6px 18px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+  background:var(--slate-50);
+  color:var(--slate-900);
+  font-size:15px;
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+button,input{font-family:inherit;font-size:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.55}
+
+/* ---------- 토스트 ---------- */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);
+  background:var(--slate-900);color:#fff;padding:10px 16px;border-radius:999px;
+  font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;
+  z-index:120;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 8px 22px rgba(15,23,42,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 로그인 ---------- */
+.lock{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;
+  background:radial-gradient(1200px 500px at 50% -10%,#ffe7d6 0%,rgba(255,231,214,0) 60%),var(--slate-50)}
+.lock-card{width:100%;max-width:400px;background:var(--white);border-radius:24px;padding:28px 22px 22px;
+  box-shadow:var(--shadow);border:1px solid var(--slate-100)}
+.lock-logo{width:58px;height:58px;border-radius:17px;background:linear-gradient(145deg,#e9662c,#c8470f);
+  display:flex;align-items:center;justify-content:center;margin:0 auto 12px;box-shadow:0 8px 18px rgba(223,85,24,.28)}
+.lock-logo svg{width:32px;height:32px}
+.lock h1{margin:0;text-align:center;font-size:21px;font-weight:800;letter-spacing:-.02em;color:var(--slate-900)}
+.lock-sub{margin:4px 0 18px;text-align:center;font-size:13px;color:var(--slate-500);font-weight:500}
+.lock-msg{min-height:0;margin:0 0 12px;padding:10px 12px;border-radius:12px;font-size:13px;font-weight:600;
+  background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;word-break:keep-all}
+.lock-msg.info{background:var(--orange-soft);color:var(--orange-dark);border-color:#fbd5bd}
+.lock-msg.ok{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
+.lstep{display:flex;flex-direction:column;gap:12px}
+.lstep label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--slate-700)}
+.lstep input{width:100%;height:48px;padding:0 14px;border:1.5px solid var(--slate-200);border-radius:12px;
+  background:var(--white);color:var(--slate-900);font-size:16px;font-weight:500;outline:none;transition:border-color .15s,box-shadow .15s}
+.lstep input::placeholder{color:var(--slate-400);font-weight:400}
+.lstep input:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(223,85,24,.14)}
+.stepmsg{margin:0;font-size:14px;color:var(--slate-700);line-height:1.5;word-break:keep-all}
+.stepmsg b{color:var(--slate-900)}
+.primary{width:100%;height:50px;border:none;border-radius:13px;background:var(--orange-strong);color:#fff;
+  font-size:16px;font-weight:800;letter-spacing:-.01em;box-shadow:0 6px 16px rgba(200,71,15,.25);transition:transform .08s,background .15s}
+.primary:active{transform:scale(.985);background:var(--orange-dark)}
+.primary.sm{height:44px;font-size:14px;border-radius:11px}
+.linkbtn{border:none;background:none;color:var(--orange-dark);font-size:13px;font-weight:700;
+  padding:6px 2px;text-decoration:underline;text-underline-offset:3px}
+.linkbtn:disabled{color:var(--slate-400);text-decoration:none}
+.timerow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:-4px}
+.timerow .timer{font-variant-numeric:tabular-nums;font-size:13px;font-weight:800;color:var(--orange-dark);
+  background:var(--orange-soft);padding:2px 8px;border-radius:999px}
+.hint{margin:14px 0 0;font-size:12px;color:var(--slate-500);text-align:center;line-height:1.5;word-break:keep-all}
+
+/* ---------- 앱 화면 ---------- */
+#app{max-width:760px;margin:0 auto;padding:0 12px calc(24px + env(safe-area-inset-bottom))}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 2px 10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-logo{flex:none;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#e9662c,#c8470f);
+  display:flex;align-items:center;justify-content:center;box-shadow:0 5px 12px rgba(223,85,24,.26)}
+.brand-logo svg{width:22px;height:22px}
+.brand h1{margin:0;font-size:17px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand .sub{margin:0;font-size:11.5px;color:var(--slate-500);font-weight:500}
+.user{display:flex;align-items:center;gap:8px;flex:none}
+.uname{font-size:12.5px;font-weight:700;color:var(--slate-600);white-space:nowrap}
+.ghost{border:1px solid var(--slate-200);background:var(--white);color:var(--slate-700);border-radius:10px;
+  font-weight:700;padding:0 10px;height:34px;font-size:12.5px;transition:background .12s,border-color .12s}
+.ghost:hover{background:var(--slate-100)}
+.ghost:active{background:var(--slate-200)}
+.ghost.small{height:32px;padding:0 10px}
+.ghost.spin svg{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* 달 이동 줄 */
+.controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 10px}
+.monthnav{display:flex;align-items:center;gap:4px}
+.navbtn{width:36px;height:36px;border-radius:11px;border:1px solid var(--slate-200);background:var(--white);
+  color:var(--slate-700);font-size:20px;line-height:1;font-weight:700;display:flex;align-items:center;justify-content:center}
+.navbtn:active{background:var(--slate-100)}
+.monthtitle{min-width:118px;text-align:center;font-size:17px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.actions{display:flex;gap:6px}
+
+/* 월 요약 */
+.summary{background:var(--white);border:1px solid var(--slate-100);border-radius:var(--radius);
+  padding:14px 14px 12px;box-shadow:var(--shadow);margin-bottom:12px;position:relative;overflow:hidden}
+.summary::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(#e9662c,#c8470f)}
+.sum-main{display:flex;align-items:baseline;gap:6px;padding-left:4px}
+.sum-main .lab{font-size:12.5px;font-weight:700;color:var(--slate-500)}
+.sum-main strong{margin-left:auto;font-size:27px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--slate-900)}
+.sum-main .unit{font-size:13px;font-weight:700;color:var(--slate-500)}
+.sum-sub{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;padding-left:4px}
+.sum-sub>div{background:var(--slate-50);border-radius:11px;padding:8px 8px 7px;display:flex;flex-direction:column;gap:2px}
+.sum-sub span{font-size:11px;font-weight:600;color:var(--slate-500)}
+.sum-sub b{font-size:14.5px;font-weight:800;color:var(--slate-800);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+
+/* 달력 */
+.calwrap{background:var(--white);border:1px solid var(--slate-100);border-radius:var(--radius);
+  padding:10px 8px 10px;box-shadow:var(--shadow)}
+.weekhead{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:5px}
+.weekhead span{text-align:center;font-size:11.5px;font-weight:700;color:var(--slate-500);padding:2px 0}
+.weekhead span.su{color:var(--sun)}
+.weekhead span.sa{color:var(--sat)}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.day{position:relative;min-height:58px;border-radius:11px;border:1px solid var(--slate-200);background:var(--white);
+  padding:4px 4px 4px;display:flex;flex-direction:column;align-items:stretch;min-width:0;
+  transition:transform .08s,box-shadow .12s}
+.day.out{border:none;background:transparent;pointer-events:none}
+.day .dnum{font-size:12px;font-weight:700;line-height:1.15;color:var(--slate-600);text-align:left;padding-left:1px;font-variant-numeric:tabular-nums}
+.day.sun .dnum{color:var(--sun)}
+.day.sat .dnum{color:var(--sat)}
+.day.has{cursor:pointer;border-color:rgba(223,85,24,.28)}
+.day.has:active{transform:scale(.97)}
+.day.has:focus-visible{outline:2px solid var(--orange);outline-offset:1px}
+.day .vol{margin-top:auto;text-align:center;font-size:12.5px;font-weight:800;letter-spacing:-.04em;line-height:1.15;
+  color:var(--slate-900);font-variant-numeric:tabular-nums;white-space:nowrap}
+.day.zero{border-style:dashed;border-color:var(--slate-200);background:var(--white) !important}
+.day.zero .vol{color:var(--slate-400);font-weight:700}
+.day.today{border:2px solid var(--orange);box-shadow:0 0 0 2px rgba(223,85,24,.16)}
+.day.today .dnum{color:#fff;background:var(--orange-strong);border-radius:7px;padding:0 5px;display:inline-block;align-self:flex-start}
+.day.today.sun .dnum,.day.today.sat .dnum{color:#fff}
+.calnote{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:9px 4px 0;font-size:11px;color:var(--slate-500);font-weight:500}
+.calnote i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;border:1px solid rgba(223,85,24,.28)}
+.gridstate{grid-column:1/-1;padding:34px 10px;text-align:center;color:var(--slate-500);font-size:13.5px;font-weight:600}
+.gridstate .spin{display:inline-block;width:22px;height:22px;border:3px solid var(--slate-200);border-top-color:var(--orange);border-radius:50%;animation:spin .8s linear infinite;margin-bottom:8px}
+.gridstate.err{color:#b91c1c}
+
+.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin:14px 4px 0;font-size:11.5px;color:var(--slate-500);font-weight:600}
+.foot #syncInfo{font-weight:500;color:var(--slate-400)}
+
+/* ---------- 날짜 상세 팝업 ---------- */
+.overlay{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center}
+.backdrop{position:absolute;inset:0;background:rgba(15,23,42,.45);animation:fade .18s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{transform:translateY(28px);opacity:.6}to{transform:translateY(0);opacity:1}}
+.modal{position:relative;width:100%;max-width:560px;max-height:88vh;background:var(--white);
+  border-radius:22px 22px 0 0;display:flex;flex-direction:column;animation:slideUp .22s cubic-bezier(.2,.8,.3,1);
+  box-shadow:0 -10px 34px rgba(15,23,42,.22);overflow:hidden}
+.sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+  padding:18px 16px 14px 18px;border-bottom:1px solid var(--slate-100);background:linear-gradient(180deg,#fff8f3,#fff)}
+.sheet-head h2{margin:0;font-size:15px;font-weight:800;color:var(--slate-700);letter-spacing:-.01em}
+.sheet-total{display:flex;align-items:baseline;gap:4px;margin-top:2px}
+.sheet-total strong{font-size:30px;font-weight:800;letter-spacing:-.03em;color:var(--slate-900);font-variant-numeric:tabular-nums;line-height:1.15}
+.sheet-total span{font-size:14px;font-weight:700;color:var(--slate-500)}
+.sheet-split{margin-top:2px;font-size:12.5px;font-weight:600;color:var(--slate-600)}
+.sheet-split b{color:var(--slate-800)}
+.closebtn{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--slate-200);background:var(--white);
+  color:var(--slate-600);font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.closebtn:active{background:var(--slate-100)}
+.sheet-body{overflow-y:auto;padding:12px 14px 6px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}
+.sec{border:1px solid var(--slate-200);border-radius:14px;overflow:hidden;background:var(--white)}
+.sech{display:flex;align-items:center;gap:6px;padding:9px 12px;background:var(--slate-50);border-bottom:1px solid var(--slate-100)}
+.secname{font-size:13.5px;font-weight:800;color:var(--slate-900);letter-spacing:-.01em}
+.seccount{font-size:11.5px;font-weight:600;color:var(--slate-500)}
+.secsum{margin-left:auto;font-size:13px;font-weight:800;color:var(--orange-dark);font-variant-numeric:tabular-nums}
+.items{list-style:none;margin:0;padding:0}
+.item{padding:9px 12px 8px;border-top:1px solid var(--slate-100)}
+.item:first-child{border-top:none}
+.itrow{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.itname{font-size:14.5px;font-weight:700;color:var(--slate-900);letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
+.itqty{flex:none;font-size:15px;font-weight:800;color:var(--slate-900);font-variant-numeric:tabular-nums}
+.itqty .u{font-size:10px;font-weight:600;color:var(--slate-500);margin-left:1px}
+.itchips{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.chip{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;line-height:1.35;padding:2px 7px;border-radius:7px;word-break:keep-all}
+.chip.spec{background:var(--slate-100);color:var(--slate-700)}
+.chip.mix{background:#eef2ff;color:#3730a3}
+.chip.note{background:var(--orange-soft);color:var(--orange-dark)}
+.sheet-empty{padding:26px 10px;text-align:center;font-size:13.5px;font-weight:600;color:var(--slate-500)}
+.sheet-foot{padding:8px 18px calc(14px + env(safe-area-inset-bottom));font-size:11.5px;color:var(--slate-500);font-weight:500;line-height:1.45}
+.sheet-foot.warn{color:#92400e;background:#fffbeb;border-top:1px solid #fde68a;padding-top:9px}
+.sheet-foot:empty{display:none}
+
+@media (min-width:640px){
+  #app{padding-top:8px}
+  .topbar{padding-top:22px}
+  .day{min-height:72px}
+  .day .vol{font-size:15.5px}
+  .overlay{align-items:center;padding:20px}
+  .modal{border-radius:22px;max-height:82vh;box-shadow:0 24px 60px rgba(15,23,42,.28)}
+  .sheet-foot{padding-bottom:14px}
+}
+@media (max-width:359px){
+  .day{min-height:52px}
+  .day .vol{font-size:11px}
+  .sum-main strong{font-size:23px}
+  .uname{display:none}
+}
+</style>
+</head>
+<body>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- ============ 로그인 ============ -->
+<main id="lock" class="lock">
+  <div class="lock-card">
+    <div class="lock-logo" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none"><rect x="4" y="7" width="24" height="21" rx="4" fill="#fff"/><rect x="4" y="7" width="24" height="7" rx="4" fill="#ffd9c2"/><rect x="4" y="11" width="24" height="3" fill="#ffd9c2"/><circle cx="11" cy="19" r="2" fill="#c8470f"/><circle cx="16" cy="19" r="2" fill="#c8470f"/><circle cx="21" cy="19" r="2" fill="#c8470f"/><circle cx="11" cy="24" r="2" fill="#f3a67f"/><circle cx="16" cy="24" r="2" fill="#f3a67f"/></svg>
+    </div>
+    <h1>부천공장 출하 달력</h1>
+    <p class="lock-sub">레미콘 출하 접수 일보</p>
+    <p id="lockMsg" class="lock-msg" hidden></p>
+
+    <!-- 1단계: 아이디 · 비밀번호 -->
+    <form id="step1" class="lstep" autocomplete="on" novalidate>
+      <label for="idInput">사내메일 아이디
+        <input id="idInput" name="username" type="text" inputmode="email" autocapitalize="none" autocomplete="username" placeholder="예) hn2008">
+      </label>
+      <label for="pwInput">비밀번호
+        <input id="pwInput" name="password" type="password" autocomplete="current-password" placeholder="처음이면 1212">
+      </label>
+      <button id="loginBtn" type="submit" class="primary">로그인</button>
+      <button id="forgotBtn" type="button" class="linkbtn">비밀번호를 잊었어요</button>
+      <p class="hint">처음 로그인하면 본인 사내메일로 받은 6자리 인증번호를 확인한 뒤 새 비밀번호를 정합니다.</p>
+    </form>
+
+    <!-- 2단계: 6자리 인증번호 -->
+    <form id="step2" class="lstep" hidden novalidate>
+      <p class="stepmsg" id="codeMsg"></p>
+      <label for="codeInput">6자리 인증번호
+        <input id="codeInput" name="code" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" placeholder="000000">
+      </label>
+      <div class="timerow">
+        <span class="timer" id="timer">10:00</span>
+        <button id="resendBtn" type="button" class="linkbtn">인증번호 다시 받기</button>
+      </div>
+      <button id="verifyBtn" type="submit" class="primary">인증하기</button>
+      <button id="backBtn" type="button" class="linkbtn">처음으로</button>
+    </form>
+
+    <!-- 3단계: 새 비밀번호 -->
+    <form id="step3" class="lstep" hidden novalidate>
+      <p class="stepmsg" id="setPwMsg">본인만의 새 비밀번호를 정해 주세요.</p>
+      <label for="newPw">새 비밀번호 (4자 이상)
+        <input id="newPw" type="password" autocomplete="new-password" placeholder="처음 비밀번호 1212 는 사용할 수 없습니다">
+      </label>
+      <label for="newPw2">새 비밀번호 확인
+        <input id="newPw2" type="password" autocomplete="new-password" placeholder="한 번 더 입력">
+      </label>
+      <button id="setPwBtn" type="submit" class="primary">저장하고 시작하기</button>
+    </form>
+
+    <p class="hint">사내메일 6자리 인증 · 30일 자동 로그인 · PC·휴대폰 동시 사용 가능</p>
+  </div>
+</main>
+
+<!-- ============ 달력 ============ -->
+<div id="app" hidden>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><rect x="4" y="7" width="24" height="21" rx="4" fill="#fff"/><rect x="4" y="7" width="24" height="7" rx="4" fill="#ffd9c2"/><rect x="4" y="11" width="24" height="3" fill="#ffd9c2"/><circle cx="11" cy="19" r="2" fill="#c8470f"/><circle cx="16" cy="19" r="2" fill="#c8470f"/><circle cx="21" cy="19" r="2" fill="#c8470f"/><circle cx="11" cy="24" r="2" fill="#f3a67f"/><circle cx="16" cy="24" r="2" fill="#f3a67f"/></svg>
+      </div>
+      <div>
+        <h1>부천공장 출하 달력</h1>
+        <p class="sub">레미콘 출하 접수 일보</p>
+      </div>
+    </div>
+    <div class="user">
+      <span class="uname" id="userName"></span>
+      <button class="ghost small" id="logoutBtn" type="button">로그아웃</button>
+    </div>
+  </header>
+
+  <section class="controls" aria-label="월 이동">
+    <div class="monthnav">
+      <button class="navbtn" id="prevBtn" type="button" aria-label="이전 달">‹</button>
+      <div class="monthtitle" id="monthTitle">-</div>
+      <button class="navbtn" id="nextBtn" type="button" aria-label="다음 달">›</button>
+    </div>
+    <div class="actions">
+      <button class="ghost small" id="todayBtn" type="button">오늘</button>
+      <button class="ghost small" id="refreshBtn" type="button" aria-label="새로고침">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:3px"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>새로고침
+      </button>
+    </div>
+  </section>
+
+  <section class="summary" aria-label="이번 달 요약">
+    <div class="sum-main">
+      <span class="lab">이번 달 총 출하량</span>
+      <strong id="sumTotal">0</strong><span class="unit">㎥</span>
+    </div>
+    <div class="sum-sub">
+      <div><span>출하 예정 일수</span><b id="sumDays">0일</b></div>
+      <div><span>본사·관수</span><b id="sumLeft">0</b></div>
+      <div><span>공장·딜러</span><b id="sumRight">0</b></div>
+    </div>
+  </section>
+
+  <section class="calwrap" aria-label="출하 달력">
+    <div class="weekhead">
+      <span class="su">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sa">토</span>
+    </div>
+    <div id="grid" class="grid"></div>
+    <div class="calnote">
+      <span><i style="background:rgba(223,85,24,.22)"></i>칸 숫자 = 총 출하량(㎥) · 진할수록 물량 많음</span>
+      <span><i style="background:#fff;border-style:dashed;border-color:#cbd5e1"></i>0</span>
+      <span><i style="background:#fff;border:2px solid #df5518"></i>오늘</span>
+      <span style="margin-left:auto">날짜를 누르면 현장별 상세</span>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>V1.0 · 제작자 : 이준규</span>
+    <span id="syncInfo"></span>
+  </footer>
+</div>
+
+<!-- ============ 날짜 상세 팝업 ============ -->
+<div id="sheet" class="overlay" hidden>
+  <div class="backdrop" id="backdrop"></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <div>
+        <h2 id="sheetTitle"></h2>
+        <div class="sheet-total"><strong id="sheetTotal">0</strong><span>㎥</span></div>
+        <div class="sheet-split" id="sheetSplit"></div>
+      </div>
+      <button class="closebtn" id="closeSheet" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+    <div class="sheet-foot" id="sheetFoot"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ▼ Apps Script 웹앱 배포 주소 (배포 후 채운다) */
+var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
+
+var TOK_KEY = 'bcd_tok_v1';
+var ID_KEY = 'bcd_last_id';
+var SEC_ORDER = ['본사분', '관수분', '공장분', '딜러분'];
+var WEEK_KO = ['일', '월', '화', '수', '목', '금', '토'];
+
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function fmt(n){
+  if (n == null || isNaN(n)) return '0';
+  var v = Math.round(Number(n) * 10) / 10;
+  return v.toLocaleString('ko-KR');
+}
+function toast(msg, ms){
+  var t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast._tm);
+  toast._tm = setTimeout(function(){ t.classList.remove('show'); }, ms || 2600);
+}
+function deviceName(){
+  try { return (screen.width + 'x' + screen.height + '|' + navigator.userAgent).slice(0, 70); }
+  catch (e) { return ''; }
+}
+
+/* ---------- 서버 호출 ---------- */
+function api(fn, args){
+  return fetch(EXEC_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ fn: fn, args: args || [] })
+  }).then(function(res){
+    if (!res.ok) throw new Error('HTTP_' + res.status);
+    return res.json();
+  }).then(function(d){
+    if (d && d.ok) return d.result;
+    throw new Error((d && d.error) || 'SERVER_ERROR');
+  });
+}
+function apiErrMsg(e){
+  var m = (e && e.message) ? e.message : String(e || '');
+  if (m === 'Failed to fetch' || m.indexOf('NetworkError') >= 0 || m.indexOf('HTTP_') === 0) {
+    return '서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.';
+  }
+  return m;
+}
+
+/* ---------- 상태 ---------- */
+var TOK = '', USER = null, DATA = null, DAYS = {}, viewYM = null;
+var CHAL = '', RESET_MODE = false, LAST_ID = '', LAST_PW = '', LOGIN_NAME = '';
+var CODE_EXP = 0, RESEND_AT = 0, TIMER_TM = null;
+
+/* ---------- 로그인 화면 ---------- */
+function lockMsg(text, kind){
+  var el = $('lockMsg');
+  if (!text) { el.hidden = true; el.textContent = ''; return; }
+  el.hidden = false;
+  el.className = 'lock-msg' + (kind ? ' ' + kind : '');
+  el.textContent = text;
+}
+function showStep(n){
+  $('step1').hidden = (n !== 1);
+  $('step2').hidden = (n !== 2);
+  $('step3').hidden = (n !== 3);
+  if (n !== 2) stopTimer();
+}
+function showLock(screen){
+  $('app').hidden = true;
+  $('lock').hidden = false;
+  if (screen !== undefined) showStep(screen);
+}
+function startTimer(minutes){
+  CODE_EXP = Date.now() + (minutes || 10) * 60000;
+  RESEND_AT = Date.now() + 60000;
+  stopTimer();
+  tick();
+  TIMER_TM = setInterval(tick, 1000);
+}
+function stopTimer(){
+  if (TIMER_TM) { clearInterval(TIMER_TM); TIMER_TM = null; }
+}
+function tick(){
+  var now = Date.now();
+  var left = Math.max(0, Math.ceil((CODE_EXP - now) / 1000));
+  var m = Math.floor(left / 60), s = left % 60;
+  $('timer').textContent = (left > 0) ? (pad2(m) + ':' + pad2(s)) : '만료됨';
+  var rl = Math.max(0, Math.ceil((RESEND_AT - now) / 1000));
+  $('resendBtn').disabled = rl > 0;
+  $('resendBtn').textContent = rl > 0 ? ('인증번호 다시 받기 (' + rl + '초)') : '인증번호 다시 받기';
+}
+
+function openCodeStep(res){
+  CHAL = res.challenge;
+  LOGIN_NAME = res.name || '';
+  $('codeMsg').innerHTML = '<b>' + esc(res.name || '') + '</b> 님의 사내메일(<b>' + esc(res.email || '') + '</b>)로 ' +
+    (RESET_MODE ? '비밀번호 재설정 ' : '') + '6자리 인증번호를 보냈습니다.';
+  $('codeInput').value = '';
+  lockMsg('');
+  showStep(2);
+  startTimer(res.minutes || 10);
+  setTimeout(function(){ try { $('codeInput').focus(); } catch (e) {} }, 60);
+}
+
+$('step1').addEventListener('submit', function(ev){
+  ev.preventDefault();
+  var id = $('idInput').value.trim();
+  var pw = $('pwInput').value;
+  if (!id) { lockMsg('사내메일 아이디를 입력해 주세요.'); $('idInput').focus(); return; }
+  if (!pw) { lockMsg('비밀번호를 입력해 주세요.'); $('pwInput').focus(); return; }
+  LAST_ID = id; LAST_PW = pw; RESET_MODE = false;
+  $('loginBtn').disabled = true;
+  lockMsg('확인 중…', 'info');
+  api('loginStart', [id, pw, deviceName()]).then(function(res){
+    $('loginBtn').disabled = false;
+    if (res && res.ok) {
+      try { localStorage.setItem(ID_KEY, id); } catch (e) {}
+      openCodeStep(res);
+    } else {
+      var m = (res && res.message) || '로그인하지 못했습니다.';
+      if (res && res.error === 'BAD_PASS') { $('pwInput').value = ''; $('pwInput').focus(); }
+      lockMsg(m);
+    }
+  }).catch(function(e){
+    $('loginBtn').disabled = false;
+    lockMsg(apiErrMsg(e));
+  });
+});
+
+$('forgotBtn').addEventListener('click', function(){
+  var id = $('idInput').value.trim();
+  if (!id) { lockMsg('비밀번호를 찾을 사내메일 아이디를 먼저 입력해 주세요.'); $('idInput').focus(); return; }
+  LAST_ID = id; LAST_PW = ''; RESET_MODE = true;
+  $('forgotBtn').disabled = true;
+  lockMsg('재설정 인증번호를 보내는 중…', 'info');
+  api('loginForgotStart', [id, deviceName()]).then(function(res){
+    $('forgotBtn').disabled = false;
+    if (res && res.ok) openCodeStep(res);
+    else lockMsg((res && res.message) || '재설정 인증번호를 보내지 못했습니다.');
+  }).catch(function(e){
+    $('forgotBtn').disabled = false;
+    lockMsg(apiErrMsg(e));
+  });
+});
+
+$('resendBtn').addEventListener('click', function(){
+  if (!LAST_ID || Date.now() < RESEND_AT) return;
+  $('resendBtn').disabled = true;
+  var p;
+  if (RESET_MODE) p = api('loginForgotStart', [LAST_ID, deviceName()]);
+  else p = api('loginStart', [LAST_ID, LAST_PW, deviceName()]);
+  p.then(function(res){
+    if (res && res.ok) { openCodeStep(res); toast('인증번호를 다시 보냈습니다.'); }
+    else { lockMsg((res && res.message) || '다시 보내지 못했습니다.'); tick(); }
+  }).catch(function(e){ lockMsg(apiErrMsg(e)); tick(); });
+});
+
+$('step2').addEventListener('submit', function(ev){
+  ev.preventDefault();
+  var c = $('codeInput').value.replace(/\D/g, '');
+  if (c.length !== 6) { lockMsg('6자리 인증번호를 입력해 주세요.'); $('codeInput').focus(); return; }
+  $('verifyBtn').disabled = true;
+  api('loginVerify', [CHAL, c, deviceName()]).then(function(res){
+    $('verifyBtn').disabled = false;
+    if (res && res.ok) {
+      setToken(res.token);
+      USER = { name: res.name, email: res.email };
+      if (res.mustChange) {
+        stopTimer();
+        $('setPwMsg').textContent = RESET_MODE
+          ? '사내메일 인증을 마쳤습니다. 본인만의 새 비밀번호를 정해 주세요.'
+          : '첫 로그인입니다. 1212 대신 본인만의 새 비밀번호를 정해 주세요.';
+        $('newPw').value = ''; $('newPw2').value = '';
+        lockMsg('');
+        showStep(3);
+        setTimeout(function(){ try { $('newPw').focus(); } catch (e) {} }, 60);
+      } else {
+        $('pwInput').value = '';
+        enterApp();
+      }
+    } else {
+      var m = (res && res.message) || '인증하지 못했습니다.';
+      lockMsg(m);
+      if (res && (res.error === 'CODE_EXPIRED' || res.error === 'TOO_MANY_TRY')) {
+        showStep(1);
+      } else {
+        $('codeInput').select();
+      }
+    }
+  }).catch(function(e){
+    $('verifyBtn').disabled = false;
+    lockMsg(apiErrMsg(e));
+  });
+});
+
+$('step3').addEventListener('submit', function(ev){
+  ev.preventDefault();
+  var a = $('newPw').value, b = $('newPw2').value;
+  if (a.length < 4) { lockMsg('새 비밀번호는 4자 이상으로 정해 주세요.'); $('newPw').focus(); return; }
+  if (a === '1212') { lockMsg('처음 비밀번호(1212) 말고 본인만의 비밀번호로 정해 주세요.'); $('newPw').focus(); return; }
+  if (a !== b) { lockMsg('새 비밀번호가 서로 다릅니다.'); $('newPw2').focus(); return; }
+  $('setPwBtn').disabled = true;
+  lockMsg('저장 중…', 'info');
+  api('setMyPass', [TOK, a, RESET_MODE ? 'reset' : '']).then(function(res){
+    $('setPwBtn').disabled = false;
+    lockMsg('');
+    $('newPw').value = ''; $('newPw2').value = '';
+    toast('비밀번호를 저장했습니다.');
+    enterApp();
+  }).catch(function(e){
+    $('setPwBtn').disabled = false;
+    lockMsg(apiErrMsg(e));
+  });
+});
+
+$('backBtn').addEventListener('click', function(){
+  stopTimer(); CHAL = ''; lockMsg(''); showStep(1);
+});
+
+/* ---------- 토큰 ---------- */
+function setToken(tok){
+  TOK = tok || '';
+  try { if (TOK) localStorage.setItem(TOK_KEY, TOK); else localStorage.removeItem(TOK_KEY); } catch (e) {}
+}
+function lockScreen(msg){
+  DATA = null; DAYS = {};
+  $('sheet').hidden = true;
+  document.body.style.overflow = '';
+  lockMsg(msg || '', msg ? '' : '');
+  showLock(1);
+}
+
+/* ---------- 앱 진입 ---------- */
+function enterApp(){
+  $('lock').hidden = true;
+  $('app').hidden = false;
+  $('userName').textContent = USER ? (USER.name + ' 님') : '';
+  loadData(false);
+}
+
+function loadData(force){
+  var rb = $('refreshBtn');
+  rb.classList.add('spin'); rb.disabled = true;
+  if (!DATA) {
+    $('grid').innerHTML = '<div class="gridstate"><div class="spin"></div><div>출하 접수 일보를 불러오는 중…</div></div>';
+    $('syncInfo').textContent = '';
+  }
+  api('getCalendarData', [TOK, force ? 1 : 0]).then(function(res){
+    rb.classList.remove('spin'); rb.disabled = false;
+    DATA = res || { days: [], today: '' };
+    DAYS = {};
+    (DATA.days || []).forEach(function(d){ DAYS[d.date] = d; });
+    if (!viewYM) {
+      var t = (DATA.today || '').split('-');
+      viewYM = { y: Number(t[0]) || new Date().getFullYear(), m: Number(t[1]) || (new Date().getMonth() + 1) };
+    }
+    $('syncInfo').textContent = DATA.generatedAt ? ('시트 확인 ' + DATA.generatedAt + ' · ' + (DATA.dayCount || 0) + '일치') : '';
+    renderMonth();
+    if (force) toast('새로 불러왔습니다.');
+  }).catch(function(e){
+    rb.classList.remove('spin'); rb.disabled = false;
+    var m = (e && e.message) ? e.message : String(e || '');
+    if (m.indexOf('AUTH_REQUIRED') >= 0) { lockScreen('로그인이 만료되었습니다. 사내메일 아이디로 다시 로그인해 주세요.'); return; }
+    if (!DATA) $('grid').innerHTML = '<div class="gridstate err">불러오지 못했습니다.<br>' + esc(apiErrMsg(e)) + '</div>';
+    toast(apiErrMsg(e), 3400);
+  });
+}
+
+$('refreshBtn').addEventListener('click', function(){ loadData(true); });
+$('todayBtn').addEventListener('click', function(){
+  if (!DATA) return;
+  var t = (DATA.today || '').split('-');
+  viewYM = { y: Number(t[0]), m: Number(t[1]) };
+  renderMonth();
+});
+$('prevBtn').addEventListener('click', function(){ shiftMonth(-1); });
+$('nextBtn').addEventListener('click', function(){ shiftMonth(1); });
+function shiftMonth(delta){
+  if (!viewYM) return;
+  var m = viewYM.m + delta, y = viewYM.y;
+  if (m < 1) { m = 12; y--; }
+  if (m > 12) { m = 1; y++; }
+  viewYM = { y: y, m: m };
+  renderMonth();
+}
+$('logoutBtn').addEventListener('click', function(){
+  var t = TOK;
+  api('logout', [t]).catch(function(){}).then(function(){
+    setToken('');
+    USER = null; DATA = null; DAYS = {}; viewYM = null;
+    $('pwInput').value = ''; $('codeInput').value = '';
+    lockMsg('로그아웃했습니다. 다시 로그인해 주세요.', 'info');
+    showLock(1);
+  });
+});
+
+/* ---------- 달력 그리기 ---------- */
+function dTotal(d){ return (d.sheetTotal == null) ? d.total : d.sheetTotal; }
+function dLeft(d){ return (d.sheetLeft == null) ? d.left : d.sheetLeft; }
+function dRight(d){ return (d.sheetRight == null) ? d.right : d.sheetRight; }
+
+function renderMonth(){
+  var y = viewYM.y, m = viewYM.m;
+  $('monthTitle').textContent = y + '년 ' + m + '월';
+  var first = new Date(y, m - 1, 1).getDay();
+  var dim = new Date(y, m, 0).getDate();
+  var rows = Math.ceil((first + dim) / 7);
+  var prefix = y + '-' + pad2(m) + '-';
+  var total = 0, left = 0, right = 0, dayCnt = 0, maxTotal = 0;
+  Object.keys(DAYS).forEach(function(k){
+    if (k.indexOf(prefix) !== 0) return;
+    var d = DAYS[k];
+    var tt = dTotal(d);
+    total += tt; left += dLeft(d); right += dRight(d); dayCnt++;
+    if (tt > maxTotal) maxTotal = tt;
+  });
+  $('sumTotal').textContent = fmt(total);
+  $('sumDays').textContent = dayCnt + '일';
+  $('sumLeft').textContent = fmt(left);
+  $('sumRight').textContent = fmt(right);
+
+  var todayStr = DATA.today || '';
+  var html = '';
+  for (var i = 0; i < rows * 7; i++) {
+    if (i < first) { html += '<div class="day out" aria-hidden="true"></div>'; continue; }
+    var dayNum = i - first + 1;
+    if (dayNum > dim) { html += '<div class="day out" aria-hidden="true"></div>'; continue; }
+    var ds = prefix + pad2(dayNum);
+    var wd = i % 7;
+    var d2 = DAYS[ds];
+    var cls = 'day';
+    if (wd === 0) cls += ' sun';
+    if (wd === 6) cls += ' sat';
+    if (ds === todayStr) cls += ' today';
+    if (d2) {
+      var tt2 = dTotal(d2);
+      cls += tt2 === 0 ? ' zero' : ' has';
+      if (tt2 > 0) {
+        var ratio = maxTotal > 0 ? Math.min(1, tt2 / maxTotal) : 0;
+        var alpha = (0.05 + 0.21 * Math.pow(ratio, 0.75)).toFixed(3);
+        html += '<div class="' + cls + '" data-date="' + ds + '" role="button" tabindex="0" aria-label="' +
+          (m) + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일, ' + fmt(tt2) + ' 세제곱미터, 상세 보기" style="background:rgba(223,85,24,' + alpha + ')">' +
+          '<span class="dnum">' + dayNum + '</span>' +
+          '<span class="vol">' + fmt(tt2) + '</span></div>';
+      } else {
+        html += '<div class="' + cls + '" data-date="' + ds + '" role="button" tabindex="0" aria-label="' +
+          (m) + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일, 0 세제곱미터, 상세 보기">' +
+          '<span class="dnum">' + dayNum + '</span>' +
+          '<span class="vol">0</span></div>';
+      }
+    } else {
+      html += '<div class="' + cls + '"><span class="dnum">' + dayNum + '</span></div>';
+    }
+  }
+  $('grid').innerHTML = html;
+}
+
+$('grid').addEventListener('click', function(ev){
+  var cell = ev.target.closest ? ev.target.closest('[data-date]') : null;
+  if (cell) openDay(cell.getAttribute('data-date'));
+});
+$('grid').addEventListener('keydown', function(ev){
+  if (ev.key !== 'Enter' && ev.key !== ' ') return;
+  var cell = ev.target.closest ? ev.target.closest('[data-date]') : null;
+  if (cell) { ev.preventDefault(); openDay(cell.getAttribute('data-date')); }
+});
+
+/* ---------- 날짜 상세 팝업 ---------- */
+var lastFocus = null;
+function qtyLabel(it){
+  if (it.qtyText === '' || it.qtyText == null) return '–';
+  var clean = String(it.qtyText).replace(/[\s,]/g, '');
+  if (/^-?\d+(\.\d+)?$/.test(clean)) return fmt(it.qty);
+  return it.qtyText;
+}
+function openDay(dateStr){
+  var d = DAYS[dateStr];
+  if (!d) return;
+  lastFocus = document.activeElement;
+  var p = dateStr.split('-');
+  var y = Number(p[0]), m = Number(p[1]), dd = Number(p[2]);
+  var wd = WEEK_KO[new Date(y, m - 1, dd).getDay()];
+  $('sheetTitle').textContent = y + '년 ' + m + '월 ' + dd + '일 (' + wd + ')';
+  $('sheetTotal').textContent = fmt(dTotal(d));
+  $('sheetSplit').innerHTML = '본사·관수 <b>' + fmt(dLeft(d)) + '</b> · 공장·딜러 <b>' + fmt(dRight(d)) + '</b>';
+
+  var secs = (d.sections || []).filter(function(s){ return s.items && s.items.length > 0; });
+  secs.sort(function(a, b){
+    var az = (a.sum > 0 ? 0 : 1), bz = (b.sum > 0 ? 0 : 1);
+    if (az !== bz) return az - bz;
+    return SEC_ORDER.indexOf(a.key) - SEC_ORDER.indexOf(b.key);
+  });
+
+  var body = '';
+  if (!secs.length) {
+    body = '<div class="sheet-empty">이 날짜에는 등록된 출하 접수 내역이 없습니다.</div>';
+  }
+  secs.forEach(function(sec){
+    var itemsHtml = '';
+    sec.items.forEach(function(it){
+      var name = it.name ? esc(it.name) : '<span style="color:#94a3b8">(현장명 없음)</span>';
+      var chips = '';
+      if (it.spec) chips += '<span class="chip spec">' + esc(it.spec) + '</span>';
+      if (it.mix) chips += '<span class="chip mix">혼화제 ' + esc(it.mix) + '</span>';
+      if (it.note) chips += '<span class="chip note">비고 ' + esc(it.note) + '</span>';
+      itemsHtml += '<li class="item"><div class="itrow"><span class="itname">' + name + '</span>' +
+        '<span class="itqty">' + esc(qtyLabel(it)) + '<span class="u">㎥</span></span></div>' +
+        (chips ? '<div class="itchips">' + chips + '</div>' : '') + '</li>';
+    });
+    body += '<section class="sec"><header class="sech"><span class="secname">' + esc(sec.key) + '</span>' +
+      '<span class="seccount">' + sec.items.length + '건</span>' +
+      '<span class="secsum">' + fmt(sec.sum) + ' ㎥</span></header>' +
+      '<ul class="items">' + itemsHtml + '</ul></section>';
+  });
+  $('sheetBody').innerHTML = body;
+
+  var foot = $('sheetFoot');
+  if (d.mismatch) {
+    foot.className = 'sheet-foot warn';
+    foot.textContent = '참고: 시트 총 합계(' + fmt(dTotal(d)) + ' ㎥)와 항목 합계(' + fmt(d.total) + ' ㎥)가 다릅니다. 시트 원본을 확인해 주세요.';
+  } else {
+    foot.className = 'sheet-foot';
+    foot.textContent = '';
+  }
+  $('sheet').hidden = false;
+  document.body.style.overflow = 'hidden';
+  $('sheetBody').scrollTop = 0;
+  try { $('closeSheet').focus({ preventScroll: true }); } catch (e) {}
+}
+function closeSheet(){
+  if ($('sheet').hidden) return;
+  $('sheet').hidden = true;
+  document.body.style.overflow = '';
+  if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+}
+$('closeSheet').addEventListener('click', closeSheet);
+$('backdrop').addEventListener('click', closeSheet);
+document.addEventListener('keydown', function(ev){
+  if (ev.key === 'Escape' && !$('sheet').hidden) closeSheet();
+});
+
+/* ---------- 시작 ---------- */
+function boot(){
+  var k = null;
+  try {
+    var u = new URL(location.href);
+    k = u.searchParams.get('k');
+    if (k) { u.searchParams.delete('k'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
+  } catch (e) {}
+  var local = '';
+  try { local = localStorage.getItem(TOK_KEY) || ''; } catch (e) {}
+  var tok = local || k || '';
+  try { $('idInput').value = localStorage.getItem(ID_KEY) || ''; } catch (e) {}
+  if (!tok) { showLock(1); return; }
+  if (!local) setToken(tok);
+  else TOK = tok;
+  showLock();
+  lockMsg('로그인 상태를 확인하는 중…', 'info');
+  api('checkSession', [TOK, deviceName()]).then(function(res){
+    if (res && res.ok) {
+      USER = { name: res.name, email: res.email };
+      lockMsg('');
+      if (res.mustChange) {
+        RESET_MODE = false;
+        $('setPwMsg').textContent = '본인만의 새 비밀번호를 정해 주세요.';
+        showLock(3);
+        $('app').hidden = true;
+      } else {
+        enterApp();
+      }
+    } else {
+      setToken('');
+      lockMsg('로그인이 필요합니다. 사내메일 아이디로 로그인해 주세요.', 'info');
+      showLock(1);
+    }
+  }).catch(function(e){
+    lockMsg(apiErrMsg(e) + ' (다시 시도: 로그인 버튼)', '');
+    showLock(1);
+  });
+}
+boot();
+
+})();
+</script>
+</body>
+</html>

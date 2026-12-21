@@ -1,0 +1,16 @@
+{
+  "name": "부천공장 출하 달력",
+  "short_name": "출하달력",
+  "description": "한일시멘트 부천공장 레미콘 출하 접수 일보 달력",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8fafc",
+  "theme_color": "#df5518",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
