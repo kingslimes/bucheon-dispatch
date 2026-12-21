@@ -1,7 +1,7 @@
 {
-  "name": "부천공장 출하 달력",
-  "short_name": "출하달력",
-  "description": "한일시멘트 부천공장 레미콘 출하 접수 일보 달력",
+  "name": "부천공장 출하현황",
+  "short_name": "출하현황",
+  "description": "한일시멘트 부천공장 레미콘 출하 현황",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",

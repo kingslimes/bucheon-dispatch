@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>부천공장 출하 달력</title>
-<meta name="description" content="한일시멘트 부천공장 레미콘 출하 접수 일보 달력">
+<title>부천공장 출하현황</title>
+<meta name="description" content="한일시멘트 부천공장 레미콘 출하 현황">
 <meta name="theme-color" content="#1e3a5f">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="출하달력">
+<meta name="apple-mobile-web-app-title" content="출하현황">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=14b">
@@ -691,6 +691,41 @@ button:disabled{cursor:not-allowed;opacity:.55}
 /* V1.8.2: 실적 팝업 수량 위계 — 모바일 포함 전 폭 공통 */
 .drow .dqty b{font-size:15px;font-weight:800;color:#0f172a}
 .drow .dqty .dtr{font-size:10.5px;font-weight:500;color:#94a3b8}
+/* ---------- V1.8.4 ---------- */
+/* 오늘 날짜 숫자 옆 작은 `오늘` 텍스트 (동그라미 없이 왼쪽 남색 포인트 바 유지) */
+.day .dtoday{flex:none;align-self:center;margin-left:3px;font-size:9.5px;font-weight:800;line-height:1.05;color:#1e3a5f;letter-spacing:-.03em;white-space:nowrap}
+/* `입력값 없음` 점선 알약 — 오늘~+14일 평일 중 데이터 없음/0 인 칸에만 */
+.day .vol.none{background:#f8fafc;color:#64748b;border:1px dashed #cbd5e1;font-weight:700;font-size:9.5px;letter-spacing:-.04em;padding:2px 5px}
+.day.noneinput{border-style:dashed;border-color:var(--slate-200);background:var(--white)}
+.calnote i.none-sw{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:999px}
+.calupd{margin:7px 4px 0;font-size:10.5px;font-weight:600;color:var(--slate-400);display:flex;align-items:center;gap:5px;letter-spacing:-.01em}
+.calupd:before{content:"";width:5px;height:5px;border-radius:50%;background:#22c55e;flex:none}
+/* 거래처 팝업 3칸 KPI — 이번 달 | 3개월 | 1년 */
+.client-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:7px}
+.ckpi{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:11px;padding:7px 8px 6px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.ckpi.mid{background:var(--navy-soft);border-color:#d3dfee}
+.ckpi .lab{font-size:10.5px;font-weight:700;color:var(--slate-500);white-space:nowrap}
+.ckpi b{font-size:15.5px;font-weight:800;color:var(--slate-800);font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+.ckpi.mid b{color:var(--navy-strong)}
+.ckpi b .u{font-size:9.5px;font-weight:700;color:var(--slate-500);margin-left:1px}
+.ckpi em{font-style:normal;font-size:9.5px;font-weight:600;color:var(--slate-400);white-space:nowrap}
+.cfilters{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+.cfchip{border:1px solid var(--slate-200);background:var(--white);color:var(--slate-600);border-radius:999px;height:28px;padding:0 10px;font-family:inherit;font-size:11.5px;font-weight:800;line-height:1}
+.cfchip.active{background:var(--navy);border-color:var(--navy);color:#fff}
+/* 규격 스크롤 드롭다운 */
+.specdrop{display:flex;flex-direction:column;margin-top:4px;border:1px solid #c7d7ea;border-radius:11px;background:var(--white);max-height:180px;overflow-y:auto;-webkit-overflow-scrolling:touch;box-shadow:0 6px 16px rgba(30,58,95,.08)}
+.specdrop[hidden]{display:none}
+.specitem{display:flex;align-items:center;gap:6px;width:100%;padding:7px 10px;border:none;border-top:1px solid var(--slate-100);background:var(--white);text-align:left;font-family:inherit;font-size:12.5px;font-weight:800;color:var(--slate-900);line-height:1.3;flex:none}
+.specitem:first-child{border-top:none}
+.specitem:active,.specitem:hover{background:var(--navy-soft)}
+.specitem .spown{flex:none;font-size:9.5px;font-weight:800;color:#1d4ed8;background:#eff6ff;border:1px solid #bfdbfe;border-radius:5px;padding:0 4px;line-height:1.5}
+.specitem .spcnt{margin-left:auto;flex:none;font-size:10px;font-weight:700;color:var(--slate-400);font-variant-numeric:tabular-nums}
+.specitem .specname{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.specdrop .specempty{padding:8px 10px;font-size:11.5px;font-weight:600;color:var(--slate-400)}
+/* 주간회의 빈 달 안내 */
+.m-empty-month{font-size:13px;font-weight:700;color:var(--slate-600);padding:18px 8px 4px}
+.m-empty-guide{font-size:11.5px;font-weight:600;color:var(--slate-500);text-align:center;line-height:1.5;padding-bottom:6px}
+.m-empty-guide .mglink{display:inline-flex;align-items:center;height:28px;margin-top:5px;padding:0 11px;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;border-radius:9px;font-family:inherit;font-size:11.5px;font-weight:800}
 </style>
 </head>
 <body>
@@ -702,7 +737,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
     <div class="lock-logo" aria-hidden="true">
       <img src="icon-192.png?v=14b" alt="" width="192" height="192">
     </div>
-    <h1>부천공장 출하 달력</h1>
+    <h1>부천공장 출하현황</h1>
     <p class="lock-sub">레미콘 출하 접수 일보</p>
     <p class="lock-share">레미콘 영업지도와 같은 아이디·비밀번호를 사용합니다.</p>
     <p id="lockMsg" class="lock-msg" hidden></p>
@@ -758,7 +793,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
         <img src="icon-192.png?v=14b" alt="" width="192" height="192">
       </div>
       <div>
-        <h1>부천공장 출하 달력</h1>
+        <h1>부천공장 출하현황</h1>
         <p class="sub">레미콘 출하 접수 일보</p>
       </div>
     </div>
@@ -803,7 +838,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
       <span id="sumTargetSeg">목표 <b id="sumTarget">0</b> ㎥ 대비 <b id="sumRate">0%</b></span>
       <span id="sumPaceSeg" class="pacepill">페이스 예상 <b id="sumPace">0</b> ㎥<button type="button" class="paceinfo" id="paceInfoBtn" aria-label="페이스 예상 설명" aria-expanded="false" aria-controls="paceTip" hidden>?</button></span>
       <div class="pacetip" id="paceTip" role="tooltip" hidden>
-        <p class="pt-head" id="paceTipHead">지금까지 나가는 속도대로 가면 이번 달 마감 예상 물량이에요.</p>
+        <p class="pt-head" id="paceTipHead">지금까지 나가는 속도대로 가면 예상되는 이번 달 마감 물량이에요.</p>
         <p class="pt-calc" id="paceTipCalc">계산: (실적 0 ÷ 0일) × 0일 = 0 ㎥</p>
         <p class="pt-foot" id="paceTipFoot"></p>
         <p class="pt-note" id="paceTipNote">※ 한파·동절기 기상 변수는 미반영</p>
@@ -818,7 +853,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
     </div>
   </section>
 
-  <section class="calwrap" aria-label="출하 달력">
+  <section class="calwrap" aria-label="출하 현황 달력">
     <div class="weekhead">
       <span class="su">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sa">토</span>
     </div>
@@ -826,19 +861,20 @@ button:disabled{cursor:not-allowed;opacity:.55}
     <div class="calnote">
       <span><i style="background:#334155;border-radius:999px;border-color:#334155"></i>실적(㎥)</span>
       <span><i style="background:#edf2f9;border-radius:999px;border-color:#d3dfee"></i>예정(㎥)</span>
-      <span><i style="background:#fff;border-style:dashed;border-color:#cbd5e1"></i>0(㎥)</span>
+      <span><i class="none-sw"></i>입력값 없음</span>
       <span><i style="background:#f8fafc;border-color:#e2e8f0"></i>지난 날짜</span>
       <span><i class="today-sw"></i>오늘</span>
       <span id="reportLegend" class="rlegend" hidden><span class="rbadge sales">영</span> 영업<span class="rsep">·</span><span class="rbadge quality">품</span> 품질<span class="rsep">·</span><span class="rbadge admin">관</span> 관리<span class="rsep">·</span><span class="rbadge etc">기</span> 기타</span>
       <span style="margin-left:auto">날짜를 누르면 현장별 상세</span>
     </div>
+    <div class="calupd" id="calUpdateNote">매일 21:00 GPS영업 출하 실적 자동 업데이트</div>
   </section>
 
   <!-- V1.8: 주간회의 화면 (핵심 5명 전용) -->
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V1.8.3 · 제작자 : 이준규</span>
+    <span id="appVer">V1.8.4 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -864,14 +900,18 @@ button:disabled{cursor:not-allowed;opacity:.55}
   </div>
 </div>
 
-<!-- ============ V1.7 거래처 이번 달 출하 모음 팝업 ============ -->
+<!-- ============ V1.7 거래처 출하 모음 팝업 → V1.8.4 3칸 KPI(이번 달 | 3개월 | 1년) ============ -->
 <div id="clientSheet" class="overlay overlay-top" hidden>
   <div class="backdrop" id="clientBackdrop"></div>
   <div class="modal cmodal" role="dialog" aria-modal="true" aria-labelledby="clientTitle">
     <div class="sheet-head">
       <div>
         <h2 id="clientTitle"></h2>
-        <div class="client-sum"><span class="lab">이번 달 합계</span><strong id="clientTotal">0</strong><span class="u">㎥</span></div>
+        <div class="client-kpis" id="clientKpis">
+          <div class="ckpi"><span class="lab">이번 달 합계</span><b><span id="clientTotal">0</span><span class="u">㎥</span></b><em id="clientMonthSub"></em></div>
+          <div class="ckpi mid"><span class="lab">3개월 합계</span><b><span id="client3mTotal">0</span><span class="u">㎥</span></b><em id="client3mSub"></em></div>
+          <div class="ckpi"><span class="lab">1년 합계</span><b><span id="clientYearTotal">0</span><span class="u">㎥</span></b><em id="clientYearSub"></em></div>
+        </div>
         <div class="client-sub" id="clientSub"></div>
       </div>
       <button class="closebtn" id="closeClient" type="button" aria-label="닫기">✕</button>
@@ -885,16 +925,16 @@ button:disabled{cursor:not-allowed;opacity:.55}
 'use strict';
 
 /* ▼ Apps Script 웹앱 배포 주소
-   - EXEC_URL : 출하 달력 데이터 API (getCalendarData 만)
+   - EXEC_URL : 출하현황 데이터 API (getCalendarData 만)
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V1.8.3';                         /* V1.8.3: 실적상세·예정·검색 풀네임 통일 + 태블릿 우선 모달 레이아웃 + 페이스 팁 한파 안내 + 주간회의 머리 중복 제거 + 오늘 날짜 동그라미 제거 */
+var APP_VER = 'V1.8.4';                         /* V1.8.4: 앱 이름 부천공장 출하현황 · 2026년 1~12월 실적 · 거래처 3칸 합계(이번 달|3개월|1년) · 오늘/입력값 없음/자동 업데이트 안내 · 주간회의 월 이동 바 · 규격 드롭다운·최신 혼화제 승계 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
 var SHARED_TOK_KEY = 'hanilTok';              /* 레미콘 영업지도(같은 kingslimes.github.io)가 쓰는 30일 토큰 키 */
-var SKIP_SHARED_KEY = 'bcd_skip_shared_v1';   /* 출하 달력에서 로그아웃한 토큰 — 영업지도 토큰 자동 재사용을 막는다 */
+var SKIP_SHARED_KEY = 'bcd_skip_shared_v1';   /* 출하현황에서 로그아웃한 토큰 — 영업지도 토큰 자동 재사용을 막는다 */
 var SEC_ORDER = ['본사분', '관수분', '공장분', '딜러분'];
 var WEEK_KO = ['일', '월', '화', '수', '목', '금', '토'];
 /* 대한민국 법정공휴일 (대체공휴일·선거일 포함) — 2026~2027
@@ -977,7 +1017,7 @@ function api(url, fn, args){
   });
 }
 function authApi(fn, args){ return api(AUTH_API, fn, args); }   /* 로그인·인증·세션 → 레미콘 영업지도 */
-function dataApi(fn, args){ return api(EXEC_URL, fn, args); }   /* 달력 데이터 → 출하 달력 서버 */
+function dataApi(fn, args){ return api(EXEC_URL, fn, args); }   /* 달력 데이터 → 출하현황 서버 */
 function apiErrMsg(e){
   var m = (e && e.message) ? e.message : String(e || '');
   if (m === 'Failed to fetch' || m.indexOf('NetworkError') >= 0 || m.indexOf('HTTP_') === 0) {
@@ -1030,9 +1070,57 @@ function dayShowsActual(ds){
   if (!t || !ds || ds > t) return false;
   return !!dayActualBadge(ds);
 }
-/* V1.7: 거래처별 출하 상세(actualDetails) — 서버가 인증된 사용자 모두에게 내려준다. */
+/* V1.7: 거래처별 출하 상세(actualDetails) — 서버가 인증된 사용자 모두에게 내려준다.
+   V1.8.4: 6,436행(1~12월)을 매번 통째로 내려받지 않도록, 보이는 달의 상세만 받아
+   DETAIL_MONTHS 에 표시해 둔 달은 다시 받지 않는다. 1년치 사전은 DATA.detailMeta. */
+var DETAIL_MONTHS = {}, DETAIL_FETCHING = {}, DETAIL_FETCH_FAILED = {};
+function monthKeyOf(ds){ return String(ds == null ? '' : ds).slice(0, 7); }
 function actualDetailsMap(){ return (DATA && DATA.actualDetails && typeof DATA.actualDetails === 'object') ? DATA.actualDetails : {}; }
 function dayDetails(ds){ var m = actualDetailsMap(); return (m && m[ds] && m[ds].length) ? m[ds] : []; }
+function detailMetaObj(){ var m = DATA && DATA.detailMeta; return (m && typeof m === 'object' && Array.isArray(m.entries)) ? m : null; }
+function detailSourceKey(){ return (DATA && (DATA.detailMeta || DATA.actualDetails)) || null; }
+function markLoadedDetailMonths(details){
+  if (!details || typeof details !== 'object') return;
+  Object.keys(details).forEach(function(k){ if (details[k] && details[k].length) DETAIL_MONTHS[monthKeyOf(k)] = true; });
+}
+/* 쓰기·보고 저장 응답의 calendar 에는 그 날짜의 달 상세만 들어 있다 — 이미 가진 다른 달 상세는 유지한다 */
+function mergeCalendarDetails(cal){
+  if (!cal || typeof cal !== 'object') return cal;
+  var prev = (DATA && DATA.actualDetails && typeof DATA.actualDetails === 'object') ? DATA.actualDetails : null;
+  var inc = (cal.actualDetails && typeof cal.actualDetails === 'object') ? cal.actualDetails : null;
+  if (inc && prev) {
+    var merged = {};
+    Object.keys(prev).forEach(function(k){ merged[k] = prev[k]; });
+    Object.keys(inc).forEach(function(k){ merged[k] = inc[k]; });
+    cal.actualDetails = merged;
+  } else if (!inc && prev) {
+    cal.actualDetails = prev;
+  }
+  markLoadedDetailMonths(inc);
+  return cal;
+}
+/* 보이는 달의 실적상세가 아직 없으면 getMonthDetails 로 따로 읽는다 */
+function ensureMonthDetails(ym){
+  if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return;
+  if (DETAIL_MONTHS[ym] || DETAIL_FETCHING[ym] || DETAIL_FETCH_FAILED[ym]) return;
+  if (!TOK || !DATA) return;
+  DETAIL_FETCHING[ym] = true;
+  dataApi('getMonthDetails', [TOK, deviceName(), ym]).then(function(res){
+    DETAIL_FETCHING[ym] = false;
+    var det = (res && res.details && typeof res.details === 'object') ? res.details : null;
+    if (!det) { DETAIL_FETCH_FAILED[ym] = true; return; }
+    if (!DATA) return;
+    if (!DATA.actualDetails || typeof DATA.actualDetails !== 'object') DATA.actualDetails = {};
+    Object.keys(det).forEach(function(ds){ DATA.actualDetails[ds] = det[ds]; });
+    DETAIL_MONTHS[ym] = true;
+    try { saveCalCache(DATA); } catch (e) {}
+    if (viewYM && (viewYM.y + '-' + pad2(viewYM.m)) === ym) { try { renderMonth(); } catch (e) {} }
+    try { if (!$('sheet').hidden && SHEET_DATE && monthKeyOf(SHEET_DATE) === ym) renderSheet(false); } catch (e) {}
+  }).catch(function(e){
+    DETAIL_FETCHING[ym] = false;
+    DETAIL_FETCH_FAILED[ym] = true;
+  });
+}
 function cleanSiteDisplay(s){
   var t = String(s == null ? '' : s).trim();
   if (!t || t === '-' || t === '_') return '';
@@ -1095,10 +1183,40 @@ function namesRelated(a, b){
   if (b.kind === 'detail' && a.kind === 'plan' && detailMatchesPlanName(b, fa)) return true;
   return false;
 }
-/* GPS영업 실적상세에서 (거래처, 현장) 고유 목록 — 최신 출하순. 각 항목 rows 는 최신순. */
+/* GPS영업 실적상세에서 (거래처, 현장) 고유 목록 — 최신 출하순. 각 항목 rows 는 최신순.
+   V1.8.4: DATA.detailMeta 가 있으면 1년치 6,436행 대신 서버가 만들 경량 사전(entries 325개)으로 만든다.
+   (meta 가 없으면 예전처럼 DATA.actualDetails 맵에서 생성 — 구 버전 모의 응답 호환) */
+function detailMetaEntries(){
+  var meta = detailMetaObj();
+  if (!meta) return null;
+  var list = [];
+  meta.entries.forEach(function(me){
+    var c = String(me.client == null ? '' : me.client).trim();
+    var s = cleanSiteDisplay(me.site);
+    var e = { key: me.key || (normName(c) + '|' + normName(s)), client: c, site: s,
+              normClient: normName(c), normSite: normName(s), full: normName(c) + normName(s),
+              display: detailDisplay(c, s), fill: detailFillName(c, s),
+              count: Number(me.count) || 0, lastDate: String(me.lastDate || ''), lastSeq: Number(me.lastSeq) || 0, rows: [] };
+    e.rows = (me.specs || []).map(function(sp){
+      return { date: String(sp.admDate || me.lastDate || ''), seq: Number(sp.admSeq) || 0,
+               spec: String(sp.spec == null ? '' : sp.spec), adm: String(sp.adm == null ? '' : sp.adm), count: Number(sp.count) || 0 };
+    });
+    list.push(e);
+  });
+  return list;
+}
+var GPS_ENTRIES_CACHE = { src: null, list: null };
 function gpsEntries(){
+  var src = detailSourceKey();
+  if (GPS_ENTRIES_CACHE.src === src && GPS_ENTRIES_CACHE.list) return GPS_ENTRIES_CACHE.list;
+  var list = detailMetaEntries();
+  if (list) {
+    list.sort(function(a, b){ return a.lastDate !== b.lastDate ? (a.lastDate < b.lastDate ? 1 : -1) : (b.lastSeq - a.lastSeq); });
+    GPS_ENTRIES_CACHE = { src: src, list: list };
+    return list;
+  }
   var m = actualDetailsMap();
-  var map = {}, list = [];
+  var map = {}, list2 = [];
   var dates = Object.keys(m).sort();
   for (var di = 0; di < dates.length; di++) {
     var ds = dates[di], arr = m[ds] || [];
@@ -1110,27 +1228,29 @@ function gpsEntries(){
       var e = map[key];
       if (!e) {
         e = { key: key, client: c, site: s, normClient: normName(c), normSite: normName(s), full: normName(c) + normName(s),
-              display: detailDisplay(c, s), fill: detailFillName(c, s), rows: [], lastDate: ds, lastSeq: Number(r.seq) || 0 };
-        map[key] = e; list.push(e);
+              display: detailDisplay(c, s), fill: detailFillName(c, s), count: 0, rows: [], lastDate: ds, lastSeq: Number(r.seq) || 0 };
+        map[key] = e; list2.push(e);
       }
+      e.count++;
       var seq = Number(r.seq) || 0;
       e.rows.push({ date: ds, seq: seq, spec: String(r.spec == null ? '' : r.spec), adm: String(r.adm == null ? '' : r.adm),
                     planned: Number(r.planned) || 0, shipped: Number(r.shipped) || 0, remaining: Number(r.remaining) || 0, trucks: Number(r.trucks) || 0 });
       if (ds > e.lastDate || (ds === e.lastDate && seq > e.lastSeq)) { e.lastDate = ds; e.lastSeq = seq; }
     }
   }
-  list.forEach(function(e){
+  list2.forEach(function(e){
     e.rows.sort(function(a, b){ return a.date !== b.date ? (a.date < b.date ? 1 : -1) : (b.seq - a.seq); });
   });
-  list.sort(function(a, b){ return a.lastDate !== b.lastDate ? (a.lastDate < b.lastDate ? 1 : -1) : (b.lastSeq - a.lastSeq); });
-  return list;
+  list2.sort(function(a, b){ return a.lastDate !== b.lastDate ? (a.lastDate < b.lastDate ? 1 : -1) : (b.lastSeq - a.lastSeq); });
+  GPS_ENTRIES_CACHE = { src: src, list: list2 };
+  return list2;
 }
 /* ---------- V1.8.3: 예정 단축명 → 실적상세 풀네임 매칭 ----------
    실적상세가 풀네임으로 바뀌면서 예정 행(원본 시트 단축명)을 풀네임 사전에 견준다.
    확실한 경우만 매칭하고, 동점·근접 후보가 있으면 원본 단축명을 그대로 둔다(오매칭 방지).*/
 var PLAN_MATCH_CACHE = null;
 function planMatcherStore(){
-  var src = (DATA && DATA.actualDetails) ? DATA.actualDetails : null;
+  var src = detailSourceKey();
   if (!PLAN_MATCH_CACHE || PLAN_MATCH_CACHE.src !== src) {
     PLAN_MATCH_CACHE = { src: src, list: gpsEntries(), byName: {} };
   }
@@ -1225,7 +1345,7 @@ function matchPlanEntry(planName){
   }
   scored.sort(function(a, b){
     if (b.s !== a.s) return b.s - a.s;
-    return (b.e.rows ? b.e.rows.length : 0) - (a.e.rows ? a.e.rows.length : 0);
+    return (b.e.count || 0) - (a.e.count || 0);
   });
   var res = null;
   if (scored.length) {
@@ -1470,7 +1590,7 @@ function setToken(tok){
   try { if (TOK) localStorage.setItem(TOK_KEY, TOK); else localStorage.removeItem(TOK_KEY); } catch (e) {}
   if (TOK) idbSet(TOK_KEY, TOK); else idbDel(TOK_KEY);
 }
-/* 새 로그인·영업지도 토큰 채택 성공: 출하 달력 토큰과 영업지도 토큰 키(hanilTok)에 함께 저장한다 */
+/* 새 로그인·영업지도 토큰 채택 성공: 출하현황 토큰과 영업지도 토큰 키(hanilTok)에 함께 저장한다 */
 function adoptToken(tok){
   tok = tok || '';
   setToken(tok);
@@ -1482,7 +1602,7 @@ function adoptToken(tok){
   } catch (e) {}
   if (tok) { idbSet(SHARED_TOK_KEY, tok); idbDel(SKIP_SHARED_KEY); }
 }
-/* 출하 달력만 로그아웃: 서버 logout 을 부르지 않는다(레미콘 영업지도 세션은 그대로 유지).
+/* 출하현황만 로그아웃: 서버 logout 을 부르지 않는다(레미콘 영업지도 세션은 그대로 유지).
    지금 공유 토큰과 같은 토큰이면 '이미 로그아웃한 토큰'으로 기록해 다시 열어도 자동으로 들어가지 않게 한다.
    bcd_tok_v1 만 지우고 영업지도 토큰(hanilTok)은 보존한다. */
 function localLogout(){
@@ -1595,7 +1715,10 @@ function loadData(force){
     $('grid').innerHTML = '<div class="gridstate"><div class="spin"></div><div>출하 접수 일보를 불러오는 중…</div></div>';
     $('syncInfo').textContent = '';
   }
-  dataApi('getCalendarData', [TOK, force ? 1 : 0, deviceName()]).then(function(res){
+  ensureViewYM();
+  var reqYM = viewYM.y + '-' + pad2(viewYM.m);
+  /* V1.8.4: 보이는 달의 실적상세만 요청(6,436행 통째 다운로드 방지) — 1년치 사전 detailMeta 가 함께 온다 */
+  dataApi('getCalendarData', [TOK, force ? 1 : 0, deviceName(), reqYM]).then(function(res){
     rb.classList.remove('spin'); rb.disabled = false;
     AUTH_FAILED = {};
     NET_AUTO_TRIED = false;
@@ -1606,6 +1729,9 @@ function loadData(force){
     DAYS = {};
     (DATA.days || []).forEach(function(d){ DAYS[d.date] = d; });
     ensureViewYM();
+    DETAIL_MONTHS = {}; DETAIL_FETCHING = {}; DETAIL_FETCH_FAILED = {};
+    markLoadedDetailMonths(DATA.actualDetails);
+    DETAIL_MONTHS[reqYM] = true;   /* 요청한 달은 이 응답이 기준(상세가 비어 있어도 다시 요청하지 않는다) */
     $('syncInfo').textContent = DATA.generatedAt ? ('시트 확인 ' + DATA.generatedAt + ' · ' + (DATA.dayCount || 0) + '일치') : '';
     saveCalCache(DATA);
     renderMonth();
@@ -1697,6 +1823,7 @@ $('logoutBtn').addEventListener('click', function(){
   localLogout();
   USER = null; DATA = null; DAYS = {}; viewYM = null; PERMS = null; REPORTS = {};
   DIR_EDITING = false; MEET_OPEN = null; MEET_DATE = ''; MEET_EDIT = null; MEET_BUSY = false; VIEW = 'calendar';
+  DETAIL_MONTHS = {}; DETAIL_FETCHING = {}; DETAIL_FETCH_FAILED = {}; CLIENT_HISTORY_CACHE = {}; CLIENT_CTX = null;
   try { applyView('calendar'); } catch (e) {}
   clearCalCache();
   AUTH_FAILED = {}; NET_AUTO_TRIED = false; clearNetRetryTimer(); NET_RETRY_ACTION = null; hideNetWarn();
@@ -1842,6 +1969,7 @@ function initWeather(){
 function renderMonth(){
   var y = viewYM.y, m = viewYM.m;
   $('monthTitle').textContent = y + '년 ' + m + '월';
+  ensureMonthDetails(y + '-' + pad2(m));   /* V1.8.4: 보이는 달의 실적상세가 없으면 getMonthDetails 로 읽어 온다 */
   var lg = $('reportLegend');
   if (lg) lg.hidden = !canViewReports();
   var first = new Date(y, m - 1, 1).getDay();
@@ -1872,7 +2000,8 @@ function renderMonth(){
     if (!actualLast || k > actualLast) actualLast = k;
   });
   var forecast = total + actualTotal;
-  $('sumMainLabel').textContent = m + '월 출하 예상';
+  var isPastMonth = !!(todayStr && (y < Number(todayStr.slice(0, 4)) || (y === Number(todayStr.slice(0, 4)) && m < Number(todayStr.slice(5, 7)))));
+  $('sumMainLabel').textContent = isPastMonth ? (m + '월 출하 실적') : (m + '월 출하 예상');
   $('sumAll').textContent = fmt(forecast);
   $('sumTotal').textContent = fmt(total);
   $('sumActual').textContent = fmt(actualTotal);
@@ -1889,7 +2018,7 @@ function renderMonth(){
   var ym = y + '-' + pad2(m);
   var target = monthTarget(ym);
   var totalDays = dispatchDayCount(y, m), elapsedDays = elapsedDispatchDays(y, m, todayStr);
-  var pace = (actualTotal > 0 && elapsedDays > 0 && totalDays > 0) ? Math.round(actualTotal / elapsedDays * totalDays) : null;
+  var pace = (!isPastMonth && actualTotal > 0 && elapsedDays > 0 && totalDays > 0) ? Math.round(actualTotal / elapsedDays * totalDays) : null;
   var tgtRow = $('sumTargetRow');
   if (tgtRow) {
     var hasT = target > 0, hasP = pace != null;
@@ -1910,7 +2039,7 @@ function renderMonth(){
         ptip.hidden = true;
         if (pbtn) { pbtn.setAttribute('aria-expanded', 'false'); pbtn.classList.remove('open'); }
       } else {
-        $('paceTipHead').textContent = '지금까지 나가는 속도대로 가면 이번 달 마감 예상 물량이에요.';
+        $('paceTipHead').textContent = '지금까지 나가는 속도대로 가면 예상되는 이번 달 마감 물량이에요.';
         $('paceTipCalc').textContent = '계산: (실적 ' + fmt(actualTotal) + ' ÷ ' + elapsedDays + '일) × ' + totalDays + '일 = ' + fmt(pace) + ' ㎥';
         $('paceTipFoot').textContent = '‘' + m + '월 출하 예상’은 이미 잡힌 실적 + 예정 합계예요.';
       }
@@ -1931,10 +2060,11 @@ function renderMonth(){
     var wd = i % 7;
     var d2 = DAYS[ds];
     var isPast = !!(todayStr && ds < todayStr);
+    var withinHorizon = withinNoInputHorizon(ds, todayStr);
     var hol = KR_HOLIDAYS[ds] || '';
     var holHtml = hol ? '<span class="hname">' + esc(hol) + '</span>' : '';
     var holAria = hol ? ', ' + esc(hol) : '';
-    var dhead = '<span class="dhead"><span class="dnum">' + dayNum + '</span>' + weatherIconHtml(ds) + '</span>';
+    var dhead = '<span class="dhead"><span class="dnum">' + dayNum + '</span>' + ((ds === todayStr) ? '<span class="dtoday">오늘</span>' : '') + weatherIconHtml(ds) + '</span>';
     var wtmp = weatherCellTempHtml(ds);
     var cls = 'day';
     if (wd === 0) cls += ' sun';
@@ -1971,26 +2101,53 @@ function renderMonth(){
     }
     if (d2) {
       var tt2 = dTotal(d2);
-      cls += tt2 === 0 ? ' zero' : ' has';
       var rbHtml = reportBadgesHtml(ds);
       if (tt2 > 0) {
+        cls += ' has';
         /* V1.5 지시: 출하량 히트맵 제거 — 물량 배지는 한 가지 네이비 톤(#edf2f9 / #1e3a5f)으로 통일 */
         html += '<div class="' + cls + '" data-date="' + ds + '" role="button" tabindex="0" aria-label="' +
           (m) + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일' + holAria + ', ' + fmt(tt2) + ' 세제곱미터, 상세 보기">' +
           dhead + wtmp + holHtml + rbHtml +
           '<span class="vol">' + fmt(tt2) + '</span></div>';
-      } else {
+      } else if (withinHorizon) {
+        /* V1.8.4: 오늘~+14일 평일 중 데이터 0 — 점선 알약 `입력값 없음` */
+        cls += ' zero noneinput';
         html += '<div class="' + cls + '" data-date="' + ds + '" role="button" tabindex="0" aria-label="' +
-          (m) + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일' + holAria + ', 0 세제곱미터, 상세 보기">' +
+          (m) + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일' + holAria + ', 입력값 없음, 상세 보기">' +
           dhead + wtmp + holHtml + rbHtml +
-          '<span class="vol zero">0</span></div>';
+          '<span class="vol none">입력값 없음</span></div>';
+      } else {
+        /* V1.8.4: 2주를 넘는 먼 미래의 0 — 배지 없는 빈 칸 유지(탭은 열림) */
+        html += '<div class="' + cls + '" data-date="' + ds + '" role="button" tabindex="0" aria-label="' +
+          (m) + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일' + holAria + ', 입력값 없음, 상세 보기">' +
+          dhead + wtmp + holHtml + rbHtml + '</div>';
       }
+    } else if (withinHorizon) {
+      /* V1.8.4: 오늘~+14일 평일인데 데이터가 없는 날 — 점선 알약 `입력값 없음` */
+      cls += ' zero noneinput';
+      html += '<div class="' + cls + '" aria-label="' +
+        (m) + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일' + holAria + ', 입력값 없음">' +
+        dhead + wtmp + holHtml + reportBadgesHtml(ds) +
+        '<span class="vol none">입력값 없음</span></div>';
     } else {
       html += '<div class="' + cls + '"' + (hol ? ' aria-label="' + m + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일, ' + esc(hol) + '"' : '') + '>' +
         dhead + wtmp + holHtml + reportBadgesHtml(ds) + '</div>';
     }
   }
   $('grid').innerHTML = html;
+}
+/* V1.8.4: 오늘~오늘+14일(2주 이내) 평일(주말·공휴일 제외) 여부 — `입력값 없음` 점선 알약 표시 범위 */
+function addDaysStr(ds, n){
+  var p = String(ds || '').split('-');
+  if (p.length !== 3) return '';
+  var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]) + n);
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+}
+function withinNoInputHorizon(ds, todayStr){
+  if (!ds || !todayStr) return false;
+  if (ds < todayStr) return false;
+  if (ds > addDaysStr(todayStr, 14)) return false;
+  return isDispatchDay(ds);
 }
 
 /* ---------- V1.8: 출하일수·페이스 보조, 공장장 지시사항, 주간회의 화면 ---------- */
@@ -2397,10 +2554,36 @@ function renderMeetingView(){
   if (!wrap) return;
   if (!canViewWeekly()) { wrap.innerHTML = ''; return; }
   var map = weeklyMeetingsMap();
-  var dates = meetingDates();
-  var latest = meetingLatestDate();
-  if (!dates.length) { MEET_OPEN = null; wrap.innerHTML = '<div class="mcard"><div class="mbody"><div class="sheet-empty">등록된 주간회의 자료가 없습니다.</div></div></div>'; return; }
-  if (!MEET_DATE || dates.indexOf(MEET_DATE) < 0) MEET_DATE = latest;   /* V1.8.1: 기본 = 최신 날짜 */
+  var allDates = meetingDates();
+  var latestAll = meetingLatestDate();
+  if (!allDates.length) { MEET_OPEN = null; wrap.innerHTML = '<div class="mcard"><div class="mbody"><div class="sheet-empty">등록된 주간회의 자료가 없습니다.</div></div></div>'; return; }
+  /* V1.8.4: 상단 월 이동 바(< 2026년 12월 >)를 주간회의 탭과 공유 — 보이는 달의 자료만 보여준다 */
+  var todayStr = getTodayStr();
+  ensureViewYM();
+  var viewYm = viewYM.y + '-' + pad2(viewYM.m);
+  var dates = allDates.filter(function(k){ return k.indexOf(viewYm) === 0; });
+  if (!dates.length) {
+    MEET_OPEN = null; MEET_EDIT = null; MEET_BUSY = false; MEET_DATE = '';
+    var hint = latestAll
+      ? '<div class="m-empty-guide">최신 자료는 ' + esc(fmtMeetDate(latestAll, true)) + ' 에 있습니다.<br><button type="button" class="mglink" id="meetGoLatest">최신 자료 보기</button><br>‹ › 로 다른 달을 넘겨 볼 수도 있어요.</div>'
+      : '<div class="m-empty-guide">‹ › 로 다른 달을 넘겨 볼 수 있어요.</div>';
+    wrap.innerHTML = '<div class="mcard"><div class="mbody"><div class="sheet-empty m-empty-month">이 달의 주간회의 자료가 없습니다.</div>' + hint + '</div></div>';
+    var glb = $('meetGoLatest');
+    if (glb) glb.addEventListener('click', function(){
+      var p = latestAll.split('-');
+      viewYM = { y: Number(p[0]), m: Number(p[1]) };
+      MEET_DATE = latestAll;
+      renderMonth();
+    });
+    return;
+  }
+  var latest = latestAll;
+  if (!MEET_DATE || dates.indexOf(MEET_DATE) < 0) {
+    /* 이 달 안에서 오늘(<= today)까지의 최신 날짜, 없으면 이 달의 마지막 날짜 */
+    var pickMeet = '';
+    for (var mi = dates.length - 1; mi >= 0; mi--) { if (!todayStr || dates[mi] <= todayStr) { pickMeet = dates[mi]; break; } }
+    MEET_DATE = pickMeet || dates[dates.length - 1];
+  }
   if (MEET_EDIT && MEET_EDIT.date !== MEET_DATE) { MEET_EDIT = null; MEET_BUSY = false; }
   var m = map[MEET_DATE] || map[latest];
   MEET_OPEN = m;
@@ -2409,7 +2592,9 @@ function renderMeetingView(){
   html += '<div class="meetbar" id="meetBar">';
   if (dates.length <= 1) {
     html += '<span class="mblab">회의 자료</span><span class="meetdate-static">' + esc(fmtMeetDate(MEET_DATE, true)) + '</span>' +
-      '<span class="meetbadge latest">최신</span><span class="meethint">이전 자료 없음</span>';
+      (MEET_DATE === latest
+        ? '<span class="meetbadge latest">최신</span><span class="meethint">이전 자료 없음</span>'
+        : '<span class="meethint">이 달 자료 1건</span>');
   } else {
     var idx = dates.indexOf(MEET_DATE);
     html += '<span class="mblab">회의 자료</span>' +
@@ -2514,7 +2699,8 @@ function renderMeetingView(){
 function applyView(v){
   if (v === 'meeting' && !canViewWeekly()) v = 'calendar';
   VIEW = v;
-  var calEls = document.querySelectorAll('.controls, .summary, .calwrap');
+  /* V1.8.4: 월 이동 바(.controls)는 주간회의 탭에서도 그대로 보인다 — 달력 본문만 숨긴다 */
+  var calEls = document.querySelectorAll('.summary, .calwrap');
   Array.prototype.forEach.call(calEls, function(el){ el.hidden = (v === 'meeting'); });
   var mv = $('meetingView'); if (mv) mv.hidden = (v !== 'meeting');
   var tc = $('tabCalendar'), tm = $('tabMeeting');
@@ -2564,9 +2750,11 @@ function findItemByRow(d, row, secKey){
   });
   return found;
 }
-/* V1.4: 서버가 준 최신 달력 데이터(getCalendarData 결과)로 화면 데이터를 갈아끼운다 (V1.5: 권한·보고 포함) */
+/* V1.4: 서버가 준 최신 달력 데이터(getCalendarData 결과)로 화면 데이터를 갈아끼운다 (V1.5: 권한·보고 포함)
+   V1.8.4: 쓰기 응답의 calendar 에는 그 날짜  달 상세만 들어 있으므로 이미 가진 다른 달 상세는 병합해 유지한다. */
 function adoptCalendar(cal){
   if (!cal) return;
+  mergeCalendarDetails(cal);
   DATA = cal;
   PERMS = DATA.perms || PERMS;
   REPORTS = DATA.reports || {};
@@ -2626,6 +2814,7 @@ function setFormBusy(kind, busy){
   if (cb) cb.disabled = !!busy;
 }
 /* V1.5: 권한(editableFields)에 따라 편집 가능한 칸만 열고 나머지는 읽기 전용으로 둔다 */
+var EDIT_MIX_AUTO = '';      /* V1.8.4: 수정 폼에서 자동으로 채운 혼화제 값(사용자가 직접 고치면 해제) */
 function editFormHtml(sec, it){
   var qtyVal = (it.qtyText != null && it.qtyText !== '') ? it.qtyText : (it.qty != null ? String(it.qty) : '');
   var fields = editableFields();
@@ -2635,14 +2824,15 @@ function editFormHtml(sec, it){
     var pa = plannedAdm(it);
     if (pa) { mixVal = pa.adm; mixAuto = !!pa.auto; }
   }
+  EDIT_MIX_AUTO = mixAuto ? mixVal : '';
   function ro(f){ return fields.indexOf(f) >= 0 ? '' : ' readonly aria-readonly="true"'; }
   return '<li class="item editing" data-row="' + it.row + '" data-sec="' + esc(sec.key) + '">' +
     '<form class="editform" id="editForm" data-row="' + it.row + '" data-sec="' + esc(sec.key) + '" novalidate>' +
       '<div class="fgrid">' +
         '<div class="fld full"><label for="editName">현장명(거래처)</label><input id="editName" type="text" maxlength="80" value="' + esc(it.name || '') + '" placeholder="현장명을 입력하세요" autocomplete="off"' + ro('name') + '></div>' +
-        '<div class="fld"><label for="editSpec">규격</label><input id="editSpec" type="text" maxlength="60" value="' + esc(it.spec || '') + '" placeholder="예) 27-150" autocomplete="off"' + ro('spec') + '></div>' +
+        '<div class="fld"><label for="editSpec">규격</label><div class="acwrap"><input id="editSpec" type="text" maxlength="60" value="' + esc(it.spec || '') + '" placeholder="예) 25-300-15" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="editSpecList"' + ro('spec') + '><div class="specdrop" id="editSpecList" role="listbox" hidden></div></div></div>' +
         '<div class="fld"><label for="editQty">물량 (㎥)</label><input id="editQty" type="text" inputmode="decimal" maxlength="12" value="' + esc(qtyVal) + '" placeholder="숫자" autocomplete="off"' + ro('qty') + '></div>' +
-        '<div class="fld full"><label for="editMix">혼화제' + (mixAuto ? ' <span class="autohint" id="editMixAuto">과거 기준 자동 입력</span>' : '') + '</label><input id="editMix" type="text" maxlength="60" value="' + esc(mixVal) + '" placeholder="혼화제 (없으면 비워 두세요)" autocomplete="off"' + ro('mix') + '></div>' +
+        '<div class="fld full"><label for="editMix">혼화제' + (fields.indexOf('mix') >= 0 ? ' <span class="autohint" id="editMixAuto"' + (mixAuto ? '' : ' hidden') + '>과거 기준 자동 입력</span>' : '') + '</label><input id="editMix" type="text" maxlength="60" value="' + esc(mixVal) + '" placeholder="혼화제 (없으면 비워 두세요)" autocomplete="off"' + ro('mix') + '></div>' +
         '<div class="fld full"><label for="editNote">비고</label><input id="editNote" type="text" maxlength="200" value="' + esc(it.note || '') + '" placeholder="비고 (없으면 비워 두세요)" autocomplete="off"' + ro('note') + '</div>' +
       '</div>' +
       '<p class="formerr" id="editErr" hidden></p>' +
@@ -2705,7 +2895,7 @@ function addFormHtml(){
       '<div class="fld"><label for="addName">현장명</label><div class="acwrap"><input id="addName" type="text" maxlength="80" placeholder="거래처·현장명 (단축명·풀네임 검색)" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="addNameList"><div class="aclist" id="addNameList" role="listbox" hidden></div></div></div>' +
       '<div class="fld" id="addChipsFld" hidden><span class="flab">최근 규격 · 혼화제</span><div class="addchips" id="addSpecChips"></div></div>' +
       '<div class="fgrid">' +
-        '<div class="fld"><label for="addSpec">규격</label><input id="addSpec" type="text" maxlength="60" placeholder="예) 27-150" autocomplete="off"></div>' +
+        '<div class="fld"><label for="addSpec">규격</label><div class="acwrap"><input id="addSpec" type="text" maxlength="60" placeholder="예) 25-300-15" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="addSpecList"><div class="specdrop" id="addSpecList" role="listbox" hidden></div></div></div>' +
         '<div class="fld"><label for="addQty">물량 (㎥)</label><input id="addQty" type="text" inputmode="decimal" maxlength="12" placeholder="숫자" autocomplete="off"></div>' +
       '</div>' +
       '<div class="fld"><label for="addMix">혼화제 <span class="autohint" id="addMixHint" hidden>과거 기준 자동 입력</span></label><input id="addMix" type="text" maxlength="60" placeholder="혼화제 (선택)" autocomplete="off"></div>' +
@@ -2716,7 +2906,7 @@ function addFormHtml(){
 }
 /* ---------- V1.7: + 현장 추가 — GPS영업 실적상세 기반 자동완성·최근 규격 칩·혼화제 자동 입력 ---------- */
 function gpsEntryStore(){
-  var src = (DATA && DATA.actualDetails) ? DATA.actualDetails : null;
+  var src = detailSourceKey();
   if (!ADD_ENTRY_CACHE || ADD_ENTRY_CACHE.src !== src) {
     var list = gpsEntries();
     var byKey = {};
@@ -2735,39 +2925,99 @@ function specsMatch(a, b){
   var sh = x.length <= y.length ? x : y, lo = x.length <= y.length ? y : x;
   return sh.length >= 3 && lo.slice(-sh.length) === sh;      /* 끝부분 일치: 25-33-150 ↔ 33-150, 몰탈 1:3 ↔ 1:3 */
 }
-/* ---------- V1.8: 예정 행 혼화제 자동 매칭 — 실적상세를 최신 날짜→역순으로 훑어
-   같은 현장(정규화+부분 포함 하이브리드) + 같은 규격(정규화)의 가장 최근 adm 을 찾는다. `00` 앞 0 보존. ---------- */
+/* ---------- V1.8.4: 최신 혼화제 자동 승계 — (거래처/현장 + 규격)의 가장 최근 혼화제 ----------
+   실적상세 1년 이력 + 저장·수정된 예정 항목(오늘 이후 날짜 탭, `수정`으로 바꾼 mix 포함)을 모두 보고
+   날짜가 가장 최근인 값을 고른다. 같은 날짜면 예정 항목(나중에 저장된 값)이 실적보다 우선.
+   예: 중간에 735 → 736 으로 한 번 바꾸면 그 뒤 날짜 추가·예정에는 자동으로 736 이 꽂힌다. ---------- */
 var ADM_HISTORY_CACHE = null;
 function admHistoryStore(){
-  var src = (DATA && DATA.actualDetails) ? DATA.actualDetails : null;
+  var src = detailSourceKey();
   if (!ADM_HISTORY_CACHE || ADM_HISTORY_CACHE.src !== src) ADM_HISTORY_CACHE = { src: src, list: gpsEntries() };
   return ADM_HISTORY_CACHE;
 }
-function findRecentAdm(planName, specText){
-  if (!planName || !specText) return null;
-  var pe = entryFromPlanName(planName);
-  var list = admHistoryStore().list || [];
-  var matched = matchPlanEntry(planName);       /* V1.8.3: 풀네임 매칭이 확실하면 그 현장만 본다 */
-  var cands = matched ? [matched] : list;
-  for (var i = 0; i < cands.length; i++) {               /* gpsEntries 는 최신 출하순 */
-    var e = cands[i];
-    if (!matched) {
-      var de = { kind: 'detail', client: e.normClient, site: e.normSite, full: e.full };
-      if (!namesRelated(pe, de)) continue;
-    }
-    for (var j = 0; j < e.rows.length; j++) {            /* 같은 현장 rows 도 최신 날짜·seq 순 */
-      var r = e.rows[j];
-      if (!r.adm) continue;
-      if (specsMatch(r.spec, specText)) return { adm: r.adm, date: r.date, seq: r.seq, spec: r.spec };
-    }
+function entryOfGpsEntry(e){
+  if (!e) return null;
+  if (e.kind) return e;
+  return { kind: 'detail', client: e.normClient || '', site: e.normSite || '', full: e.full || ((e.normClient || '') + (e.normSite || '')) };
+}
+function entryOfPlanName(name){
+  var raw = String(name == null ? '' : name).trim();
+  if (!raw) return null;
+  var m = matchPlanEntry(raw);
+  if (m) return { kind: 'detail', client: m.normClient, site: m.normSite, full: m.full };   /* V1.8.3: 확실한 풀네임 매칭 우선 */
+  return entryFromPlanName(raw);
+}
+function detailEntryOfTarget(t){
+  if (!t) return null;
+  if (t.kind) return t;
+  if (t.client !== undefined || t.site !== undefined) {
+    var c = normName(t.client), s = normName(cleanSiteDisplay(t.site));
+    return { kind: 'detail', client: c, site: s, full: c + s };
+  }
+  if (t.normClient !== undefined || t.normSite !== undefined) {
+    return { kind: 'detail', client: t.normClient || '', site: t.normSite || '', full: t.full || ((t.normClient || '') + (t.normSite || '')) };
   }
   return null;
+}
+function latestMixFor(entry, specText){
+  var target = detailEntryOfTarget(entry);
+  if (!target || !specText) return null;
+  var best = null;
+  var todayStr = getTodayStr();
+  /* 1) 예정 항목 — 저장·수정된 mix (오늘 이후 날짜) */
+  var days = Object.keys(DAYS || {}).sort();
+  for (var di = 0; di < days.length; di++) {
+    var ds = days[di];
+    if (todayStr && ds < todayStr) continue;
+    var d = DAYS[ds]; if (!d) continue;
+    var ord = 0, secs = d.sections || [];
+    for (var si = 0; si < secs.length; si++) {
+      var items = secs[si].items || [];
+      for (var ii = 0; ii < items.length; ii++) {
+        var it = items[ii]; ord++;
+        var mix = String(it.mix == null ? '' : it.mix).trim();
+        if (!mix || !it.name || !it.spec) continue;
+        if (!specsMatch(it.spec, specText)) continue;
+        var ei = entryOfPlanName(it.name);
+        if (!ei || !namesRelated(target, ei)) continue;
+        var rank = Number(it.row) || ord;
+        if (!best || ds > best.date || (ds === best.date && rank >= best.rank)) best = { adm: mix, date: ds, rank: rank, source: 'plan' };
+      }
+    }
+  }
+  /* 2) 실적상세 1년 이력 — 스프레드시트 행 없이 detailMeta(또는 로드된 상세)의 항목별 최신 adm 순 */
+  var list = gpsEntries();
+  for (var i = 0; i < list.length; i++) {
+    var e = list[i];
+    var de = { kind: 'detail', client: e.normClient, site: e.normSite, full: e.full };
+    if (!namesRelated(target, de)) continue;
+    var rows = e.rows || [];
+    for (var j = 0; j < rows.length; j++) {
+      var r = rows[j];
+      if (!r.adm) continue;
+      if (!specsMatch(r.spec, specText)) continue;
+      if (!best || r.date > best.date) best = { adm: r.adm, date: r.date, seq: r.seq, source: 'actual' };
+      break;
+    }
+  }
+  return best;
+}
+function latestMixForName(name, specText){
+  var e = entryOfPlanName(name);
+  if (!e) return null;
+  return latestMixFor(e, specText);
+}
+function findRecentAdm(planName, specText){
+  if (!planName || !specText) return null;
+  var hit = latestMixForName(planName, specText);
+  if (!hit) return null;
+  return { adm: hit.adm, date: hit.date, seq: hit.seq || 0, source: hit.source };
 }
 function plannedAdm(it){
   var saved = String(it && it.mix != null ? it.mix : '').trim();
   if (saved) return { adm: saved, auto: false };
-  var hit = findRecentAdm(it && it.name, it && it.spec);
-  return hit ? { adm: hit.adm, auto: true, date: hit.date } : null;
+  var hit = latestMixForName(it && it.name, String(it && it.spec == null ? '' : it.spec).trim());
+  return hit ? { adm: hit.adm, auto: true, date: hit.date, source: hit.source } : null;
 }
 function entrySearch(query, limit){
   var q = normName(query);
@@ -2858,7 +3108,18 @@ function renderAddChips(entry){
   var fld = $('addChipsFld'), box = $('addSpecChips');
   if (!fld || !box) return;
   if (!entry) { fld.hidden = true; box.innerHTML = ''; ADD_CHIP_MATCHES = []; return; }
-  var combos = recentSpecCombos(entry, 8);
+  /* V1.8.4: 칩의 혼화제도 최신 승계 기준으로 바꿔 보여 준다(예정에서 736 으로 바꿨으면 칩도 736) */
+  var rawCombos = recentSpecCombos(entry, 8);
+  var de = entryOfGpsEntry(entry);
+  var combos = [], seenChip = {};
+  rawCombos.forEach(function(c){
+    var lm = de ? latestMixFor(de, c.spec) : null;
+    var adm = lm ? lm.adm : c.adm;
+    var ck = specCompact(c.spec) + '|' + adm;
+    if (seenChip[ck]) return;
+    seenChip[ck] = true;
+    combos.push({ spec: c.spec, adm: adm, date: lm ? lm.date : c.date });
+  });
   ADD_CHIP_MATCHES = combos;
   if (!combos.length) { fld.hidden = true; box.innerHTML = ''; return; }
   var curSpec = $('addSpec') ? $('addSpec').value.trim() : '';
@@ -2875,6 +3136,82 @@ function findRecentSpecRow(entry, specText){
   for (var i = 0; i < rows.length; i++) if (rows[i].spec && specsMatch(rows[i].spec, specText)) return rows[i];
   return null;
 }
+/* ---------- V1.8.4: 규격 스크롤 드롭다운 — 1년치 이력의 고유 규격 목록 ----------
+   해당 현장 사용 규격 우선(사용 횟수순) + 전체 빈도순. 항목을 탭하면 즉시 채워진다. */
+function specCatalog(){
+  var meta = detailMetaObj();
+  if (meta && Array.isArray(meta.specs)) {
+    return meta.specs.map(function(s){ return { spec: String(s.spec == null ? '' : s.spec).trim(), count: Number(s.count) || 0 }; })
+      .filter(function(s){ return !!s.spec; });
+  }
+  var counts = {};
+  var det = actualDetailsMap();
+  Object.keys(det).forEach(function(ds){
+    (det[ds] || []).forEach(function(r){ var sp = String(r.spec == null ? '' : r.spec).trim(); if (sp) counts[sp] = (counts[sp] || 0) + 1; });
+  });
+  return Object.keys(counts).map(function(k){ return { spec: k, count: counts[k] }; })
+    .sort(function(a, b){ return b.count !== a.count ? b.count - a.count : (a.spec < b.spec ? -1 : 1); });
+}
+function specSuggestions(entry, query){
+  var q = specCompact(query);
+  var out = [], seen = {};
+  function push(sp, count, own){
+    sp = String(sp == null ? '' : sp).trim();
+    if (!sp) return;
+    var k = specCompact(sp);
+    if (!k || seen[k]) return;
+    if (q && k.indexOf(q) < 0) return;
+    seen[k] = 1;
+    out.push({ spec: sp, count: count || 0, own: !!own });
+  }
+  if (entry) {
+    var own = (entry.rows || []).map(function(r){ return { spec: r.spec, count: r.count || 0 }; });
+    own.sort(function(a, b){ return (b.count || 0) - (a.count || 0); });
+    own.forEach(function(x){ push(x.spec, x.count, true); });
+  }
+  specCatalog().forEach(function(s){ push(s.spec, s.count, false); });
+  return out.slice(0, 40);
+}
+function renderSpecDrop(input, drop, entry){
+  if (!input || !drop) return;
+  if (input.readOnly) { drop.hidden = true; drop.innerHTML = ''; return; }
+  var q = input.value.trim();
+  var items = specSuggestions(entry, q);
+  /* 입력값이 이력에 없는 규격이어도 포커스하면 목록은 보여 준다 */
+  if (!items.length && q) items = specSuggestions(entry, '');
+  if (!items.length) { drop.hidden = true; drop.innerHTML = ''; return; }
+  drop.innerHTML = items.map(function(x){
+    return '<button type="button" class="specitem" role="option" data-spec="' + esc(x.spec) + '">' +
+      '<span class="specname">' + esc(x.spec) + '</span>' +
+      (x.own ? '<span class="spown">이 현장</span>' : '') +
+      '<span class="spcnt">' + fmt(x.count) + '회</span></button>';
+  }).join('');
+  drop.hidden = false;
+}
+function bindSpecDropdown(input, drop, getEntry){
+  if (!input || !drop) return;
+  function refresh(){ renderSpecDrop(input, drop, getEntry ? getEntry() : null); }
+  input.addEventListener('focus', refresh);
+  input.addEventListener('input', refresh);
+  input.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') drop.hidden = true; });
+  drop.addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('.specitem') : null;
+    if (!b) return;
+    ev.preventDefault();
+    input.value = b.getAttribute('data-spec') || '';
+    drop.hidden = true;
+    try { input.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {}
+  });
+}
+document.addEventListener('click', function(ev){
+  var drops = document.querySelectorAll('.specdrop');
+  Array.prototype.forEach.call(drops, function(d){
+    if (d.hidden) return;
+    var w = d.parentNode;
+    if (w && w.contains && w.contains(ev.target)) return;
+    d.hidden = true;
+  });
+});
 function setAddMixHint(on){
   var h = $('addMixHint');
   if (!h) return;
@@ -2887,10 +3224,10 @@ function applyAutoMixFromSpec(entry){
   if (ADD_MIX_MANUAL) return;              /* 사용자가 손으로 고친 혼화제는 덮어쓰지 않는다 */
   var cur = mixEl.value.trim();
   if (cur && cur !== ADD_MIX_AUTO) return; /* 다른 번호가 이미 있으면 그대로 둔다 */
-  var row = findRecentSpecRow(entry, specEl.value.trim());
-  if (row && row.adm) {
-    mixEl.value = row.adm;
-    ADD_MIX_AUTO = row.adm;
+  var hit = entry ? latestMixFor(entryOfGpsEntry(entry), specEl.value.trim()) : null;
+  if (hit && hit.adm) {
+    mixEl.value = hit.adm;
+    ADD_MIX_AUTO = hit.adm;
     setAddMixHint(true);
   } else {
     if (ADD_MIX_AUTO && mixEl.value.trim() === ADD_MIX_AUTO) mixEl.value = '';
@@ -2930,6 +3267,8 @@ function initAddAssist(){
     refreshAddAssist(e);
   });
   var specEl = $('addSpec'), mixEl = $('addMix');
+  var addSpecDrop = $('addSpecList');
+  if (specEl && addSpecDrop) bindSpecDropdown(specEl, addSpecDrop, function(){ return ADD_CURRENT_ENTRY; });
   if (specEl) specEl.addEventListener('input', function(){
     if (chipsEl) Array.prototype.forEach.call(chipsEl.querySelectorAll('.aspecchip'), function(ch){
       var i = Number(ch.getAttribute('data-chip-idx')), c = ADD_CHIP_MATCHES[i];
@@ -3088,25 +3427,46 @@ function buildSheetBody(d){
   });
   return html;
 }
-/* ---------- V1.7: 거래처 탭 → 이번 달 출하 모음 팝업 (실적상세 + 예정 행을 거래처·현장 매칭으로 모음) ---------- */
-function collectClientMonth(entry, ym){
+/* ---------- V1.7: 거래처 탭 → 출하 모음 팝업 ----------
+   V1.8.4: 상단 3칸 KPI — `이번 달 합계 | 3개월 합계 | 1년 합계`, 상세 내역은 getClientHistory 로 1년치를 받아
+   필터 칩(`이번 달 | 최근 3개월 | 전체(1년)`, 기본 최근 3개월)으로 나눠 본다. ---------- */
+var CLIENT_HISTORY_CACHE = {};
+var CLIENT_LOAD_SEQ = 0;
+function clientEntryKey(entry){
+  if (!entry) return '';
+  if (entry.kind === 'detail') return 'd:' + (entry.client || '') + '|' + (entry.site || '');
+  return 'p:' + (entry.name || entry.full || '');
+}
+function ymShift(ym, delta){
+  var p = String(ym).split('-'); var y = Number(p[0]), m = Number(p[1]) + delta;
+  while (m < 1) { m += 12; y--; }
+  while (m > 12) { m -= 12; y++; }
+  return y + '-' + pad2(m);
+}
+function clientFilterMonths(ym, filter){
+  if (filter === 'month') return [ym];
+  if (filter === '3m') return [ymShift(ym, -2), ymShift(ym, -1), ym];
+  var y = String(ym).slice(0, 4), out = [];
+  for (var m = 1; m <= 12; m++) out.push(y + '-' + pad2(m));
+  return out;
+}
+function collectClientActualItems(entry, rows){
   var out = [];
-  var det = actualDetailsMap();
-  Object.keys(det).sort().forEach(function(ds){
-    if (ds.indexOf(ym) !== 0) return;
-    var arr = det[ds] || [];
-    for (var i = 0; i < arr.length; i++) {
-      var r = arr[i];
-      if (!namesRelated(entry, entryFromDetail(r))) continue;
-      var sh = Number(r.shipped) || 0;
-      var tr = Number(r.trucks) || 0;
-      if (!(sh > 0 || tr > 0)) continue;          /* V1.8: shipped<=0 이어도 trucks>=1 이면 포함 */
-      out.push({ date: ds, kind: 'actual', ord: i, spec: String(r.spec == null ? '' : r.spec), adm: String(r.adm == null ? '' : r.adm), qty: sh, note: '' });
-    }
-  });
+  var arr = rows || [];
+  for (var i = 0; i < arr.length; i++) {
+    var r = arr[i];
+    if (!namesRelated(entry, entryFromDetail(r))) continue;
+    var sh = Number(r.shipped) || 0, tr = Number(r.trucks) || 0;
+    if (!(sh > 0 || tr > 0)) continue;          /* V1.8: shipped<=0 이어도 trucks>=1 이면 포함 */
+    out.push({ date: r.date, kind: 'actual', ord: Number(r.seq) || i, spec: String(r.spec == null ? '' : r.spec),
+               adm: String(r.adm == null ? '' : r.adm), qty: sh, note: '' });
+  }
+  return out;
+}
+function collectClientPlanItems(entry){
+  var out = [];
   var todayStr = getTodayStr();
   Object.keys(DAYS).sort().forEach(function(ds){
-    if (ds.indexOf(ym) !== 0) return;
     if (todayStr && ds < todayStr) return;      /* 예정은 오늘부터 (과거는 실적상세로) */
     if (dayShowsActual(ds)) return;             /* V1.8.1: 오늘 실적이 있으면 예정행은 중복이므로 제외 */
     var d = DAYS[ds]; if (!d) return;
@@ -3128,13 +3488,29 @@ function collectClientMonth(entry, ym){
       });
     });
   });
-  /* V1.8: 최신 일자가 맨 위로(date 내림차순), 같은 날 안에서는 seq(ord) 오름차순 — 실적 → 예정 */
-  out.sort(function(a, b){
+  return out;
+}
+function sortClientRows(rows){
+  rows.sort(function(a, b){
     if (a.date !== b.date) return a.date < b.date ? 1 : -1;
     if (a.kind !== b.kind) return a.kind === 'actual' ? -1 : 1;
     return a.ord - b.ord;
   });
-  return out;
+  return rows;
+}
+function clientRowsFor(actualRows, entry){
+  return sortClientRows(collectClientActualItems(entry, actualRows).concat(collectClientPlanItems(entry)));
+}
+function clientKpiSums(allRows, ym){
+  var months3 = clientFilterMonths(ym, '3m'), y = String(ym).slice(0, 4);
+  var mSum = 0, m3 = 0, ySum = 0, mAct = 0, mPlan = 0;
+  (allRows || []).forEach(function(x){
+    var dt = String(x.date || ''), mo = dt.slice(0, 7), q = Number(x.qty) || 0;
+    if (mo === ym) { mSum += q; if (x.kind === 'actual') mAct += q; else mPlan += q; }
+    if (months3.indexOf(mo) >= 0) m3 += q;
+    if (dt.slice(0, 4) === y) ySum += q;
+  });
+  return { month: mSum, month3: m3, year: ySum, monthActual: mAct, monthPlan: mPlan };
 }
 function clientRowHtml(x){
   var p = x.date.split('-');
@@ -3168,30 +3544,92 @@ function openClientModal(ctx){
     }
   }
   var ym = String(ctx.date || SHEET_DATE || getTodayStr()).slice(0, 7);
-  var rows = collectClientMonth(entry, ym);
-  var actSum = 0, planSum = 0;
-  rows.forEach(function(x){ if (x.kind === 'actual') actSum += x.qty; else planSum += x.qty; });
-  CLIENT_CTX = { entry: entry, ym: ym, rows: rows };
+  CLIENT_CTX = { entry: entry, ym: ym, rows: [], actualRows: [], filter: '3m', loading: true, error: '' };
   $('clientTitle').textContent = title;
-  $('clientTotal').textContent = fmt(actSum + planSum);
-  $('clientSub').innerHTML = '<span class="cbadge actual">실적</span> ' + fmt(actSum) + ' ㎥<span class="sep">·</span><span class="cbadge plan">예정</span> ' + fmt(planSum) + ' ㎥';
-  var body;
-  if (!rows.length) {
-    body = '<div class="sheet-empty">이번 달 출하 내역이 없습니다.</div>';
-  } else {
-    body = '<div class="ctablewrap"><table class="ctable"><colgroup><col class="cc-date"><col class="cc-spec"><col class="cc-qty"><col class="cc-adm"><col class="cc-note"></colgroup><thead><tr><th>날짜</th><th>규격</th><th class="num">수량</th><th>혼화제</th><th>비고</th></tr></thead><tbody>' +
-      rows.map(clientRowHtml).join('') + '</tbody></table></div>';
-  }
-  $('clientBody').innerHTML = body;
-  $('clientBody').scrollTop = 0;
+  $('clientTotal').textContent = '0'; $('client3mTotal').textContent = '0'; $('clientYearTotal').textContent = '0';
+  $('clientMonthSub').textContent = ''; $('client3mSub').textContent = ''; $('clientYearSub').textContent = '';
+  $('clientSub').innerHTML = '';
+  $('clientBody').innerHTML = '<div class="sheet-empty">출하 내역을 불러오는 중…</div>';
   lastClientFocus = document.activeElement;
   $('clientSheet').hidden = false;
   try { $('closeClient').focus({ preventScroll: true }); } catch (e) {}
+  var key = clientEntryKey(entry);
+  if (Object.prototype.hasOwnProperty.call(CLIENT_HISTORY_CACHE, key)) {
+    renderClientModal(CLIENT_HISTORY_CACHE[key]);
+    return;
+  }
+  var seq = ++CLIENT_LOAD_SEQ;
+  dataApi('getClientHistory', [TOK, deviceName(), { client: ctx.client || '', site: ctx.site || '', name: ctx.name || '' }]).then(function(res){
+    if (seq !== CLIENT_LOAD_SEQ || !CLIENT_CTX) return;
+    var rows = (res && Array.isArray(res.rows)) ? res.rows : [];
+    CLIENT_HISTORY_CACHE[key] = rows;
+    renderClientModal(rows);
+  }).catch(function(e){
+    if (seq !== CLIENT_LOAD_SEQ || !CLIENT_CTX) return;
+    /* 새 액션을 모르는 서버·일시 오류 → 이미 받아 둔 상세(보이는 달)로 대체 */
+    var localRows = [];
+    var det = actualDetailsMap();
+    Object.keys(det).forEach(function(ds){
+      (det[ds] || []).forEach(function(r){ localRows.push({ date: ds, seq: r.seq, client: r.client, site: r.site, spec: r.spec, adm: r.adm, shipped: r.shipped, trucks: r.trucks }); });
+    });
+    if (localRows.length) { renderClientModal(localRows); return; }
+    if (!CLIENT_CTX) return;
+    CLIENT_CTX.loading = false;
+    CLIENT_CTX.error = '출하 내역을 불러오지 못했어요.';
+    renderClientBody();
+  });
+}
+function renderClientModal(actualRows){
+  if (!CLIENT_CTX) return;
+  var entry = CLIENT_CTX.entry, ym = CLIENT_CTX.ym;
+  CLIENT_CTX.actualRows = actualRows || [];
+  CLIENT_CTX.rows = clientRowsFor(CLIENT_CTX.actualRows, entry);
+  CLIENT_CTX.loading = false;
+  CLIENT_CTX.error = '';
+  var k = clientKpiSums(CLIENT_CTX.rows, ym);
+  var mp = String(ym).split('-');
+  $('clientTotal').textContent = fmt(k.month);
+  $('client3mTotal').textContent = fmt(k.month3);
+  $('clientYearTotal').textContent = fmt(k.year);
+  $('clientMonthSub').textContent = Number(mp[1]) + '월';
+  var m3 = clientFilterMonths(ym, '3m');
+  var a3 = m3[0].split('-'), b3 = m3[2].split('-');
+  $('client3mSub').textContent = (a3[0] === b3[0]) ? (Number(a3[1]) + '~' + Number(b3[1]) + '월') : (a3[0] + '.' + Number(a3[1]) + '~' + b3[0] + '.' + Number(b3[1]));
+  $('clientYearSub').textContent = mp[0] + '년';
+  $('clientSub').innerHTML = '<span class="cbadge actual">실적</span> ' + fmt(k.monthActual) + ' ㎥<span class="sep">·</span><span class="cbadge plan">예정</span> ' + fmt(k.monthPlan) + ' ㎥';
+  renderClientBody();
+}
+function renderClientBody(){
+  if (!CLIENT_CTX) return;
+  var ym = CLIENT_CTX.ym, filter = CLIENT_CTX.filter || '3m';
+  var months = clientFilterMonths(ym, filter);
+  var rows = (CLIENT_CTX.rows || []).filter(function(x){ return months.indexOf(String(x.date).slice(0, 7)) >= 0; });
+  var html = '<div class="cfilters" role="group" aria-label="기간 선택">' +
+    '<button type="button" class="cfchip' + (filter === 'month' ? ' active' : '') + '" data-cfilter="month" aria-pressed="' + (filter === 'month' ? 'true' : 'false') + '">이번 달</button>' +
+    '<button type="button" class="cfchip' + (filter === '3m' ? ' active' : '') + '" data-cfilter="3m" aria-pressed="' + (filter === '3m' ? 'true' : 'false') + '">최근 3개월</button>' +
+    '<button type="button" class="cfchip' + (filter === 'year' ? ' active' : '') + '" data-cfilter="year" aria-pressed="' + (filter === 'year' ? 'true' : 'false') + '">전체(1년)</button>' +
+    '</div>';
+  var emptyTxt = (filter === 'month') ? '이번 달' : ((filter === '3m') ? '최근 3개월' : '이 기간');
+  if (CLIENT_CTX.error) html += '<div class="sheet-empty">' + esc(CLIENT_CTX.error) + '</div>';
+  else if (!rows.length) html += '<div class="sheet-empty">' + emptyTxt + ' 출하 내역이 없습니다.</div>';
+  else html += '<div class="ctablewrap"><table class="ctable"><colgroup><col class="cc-date"><col class="cc-spec"><col class="cc-qty"><col class="cc-adm"><col class="cc-note"></colgroup><thead><tr><th>날짜</th><th>규격</th><th class="num">수량</th><th>혼화제</th><th>비고</th></tr></thead><tbody>' +
+      rows.map(clientRowHtml).join('') + '</tbody></table></div>';
+  var bodyEl = $('clientBody');
+  bodyEl.innerHTML = html;
+  Array.prototype.forEach.call(bodyEl.querySelectorAll('.cfchip'), function(b){
+    b.addEventListener('click', function(){
+      if (!CLIENT_CTX) return;
+      CLIENT_CTX.filter = b.getAttribute('data-cfilter') || '3m';
+      renderClientBody();
+    });
+  });
+  bodyEl.scrollTop = 0;
 }
 function closeClientModal(){
   if ($('clientSheet').hidden) return;
   $('clientSheet').hidden = true;
   CLIENT_CTX = null;
+  CLIENT_LOAD_SEQ++;
   if (lastClientFocus && lastClientFocus.focus && !$('sheet').hidden) { try { lastClientFocus.focus({ preventScroll: true }); } catch (e) {} }
   lastClientFocus = null;
 }
@@ -3287,6 +3725,31 @@ function renderSheet(resetScroll){
     if (ef) ef.addEventListener('submit', onEditSubmit);
     var ec = $('editCancelBtn');
     if (ec) ec.addEventListener('click', cancelEdit);
+    /* V1.8.4: 수정 모달 규격 스크롤 드롭다운 + 규격을 바꾸면 최신 혼화제 자동 승계 */
+    var es = $('editSpec'), ed = $('editSpecList'), em = $('editMix');
+    if (es && ed) bindSpecDropdown(es, ed, function(){ return findEntryForName(($('editName') || {}).value || ''); });
+    if (es) es.addEventListener('input', function(){ applyEditAutoMix(); });
+    if (em) em.addEventListener('input', function(){ EDIT_MIX_AUTO = ''; setEditMixHint(false); });
+  }
+}
+function setEditMixHint(on){
+  var h = $('editMixAuto');
+  if (h) h.hidden = !on;
+}
+function applyEditAutoMix(){
+  var specEl = $('editSpec'), mixEl = $('editMix'), nameEl = $('editName');
+  if (!specEl || !mixEl || !nameEl || mixEl.readOnly) return;
+  var cur = mixEl.value.trim();
+  if (cur && cur !== EDIT_MIX_AUTO) return;   /* 사용자가 직접 넣은 값은 덮어쓰지 않는다 */
+  var hit = latestMixForName(nameEl.value.trim(), specEl.value.trim());
+  if (hit && hit.adm) {
+    mixEl.value = hit.adm;
+    EDIT_MIX_AUTO = hit.adm;
+    setEditMixHint(true);
+  } else {
+    if (EDIT_MIX_AUTO && cur === EDIT_MIX_AUTO) mixEl.value = '';
+    EDIT_MIX_AUTO = '';
+    setEditMixHint(false);
   }
 }
 function openDay(dateStr){
