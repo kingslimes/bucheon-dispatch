@@ -364,10 +364,14 @@ html.kb-open .sheet-head{flex-shrink:0}
 
 /* ---------- V1.4 팝업에서 규격·물량·비고 수정 / 새 현장 추가 ---------- */
 /* V1.7: 팀장 보고 카드 아래(본문 안)에 + 현장 추가 버튼 */
-.sheet-tools{padding:0;display:flex;flex-shrink:0}
+.sheet-tools{padding:0;display:flex;gap:8px;flex-shrink:0}
 .addopen{flex:1;height:40px;border:1px dashed #9db6d4;background:var(--navy-soft);color:var(--navy);border-radius:11px;
   font-size:13.5px;font-weight:800;letter-spacing:-.01em;transition:background .12s}
 .addopen:active{background:#dce7f5}
+/* V2.0: 예정 날짜 팝업 `ERP 복사` 버튼 — + 현장 추가 오른쪽에 나란히, 네이비 아웃라인·같은 높이·줄바꿈 없음 */
+.sheet-tools .erpcopy{flex:none;height:40px;padding:0 14px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:11px;
+  font-size:13px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+.erpcopy:active{background:var(--navy-soft)}
 /* V1.9.8: 예정 오더 행 `수정` 옆 `삭제` 버튼 — 같은 톤의 작은 버튼, 삭제는 차분한 빨강 아웃라인/텍스트 */
 .editbtn,.delbtn{flex:none;font-size:11px;font-weight:800;line-height:1.3;padding:3px 7px;border-radius:8px;white-space:nowrap;letter-spacing:-.01em}
 .editbtn{margin-left:auto;border:1px solid #c7d7ea;background:var(--navy-soft);color:var(--navy)}
@@ -1075,7 +1079,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V1.9.9 · 제작자 : 이준규</span>
+    <span id="appVer">V2.0 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -1163,7 +1167,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V1.9.9';                         /* V1.9.9: 예정 오더 행 현장명 아래 거래처 코드 + 삭제 확인 팝업 버튼 스타일 */
+var APP_VER = 'V2.0';                         /* V2.0: 예정 날짜 팝업 `ERP 복사`(유니 ERP 일괄 입력용 TSV) 버튼 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -3905,8 +3909,15 @@ function buildSheetBody(d){
   var editable = !!(d.tab && SHEET_DATE && SHEET_DATE >= t);
   var fields = editableFields();
   var editLabel = (fields.length === 1 && fields[0] === 'mix') ? '혼화제 수정' : '수정';
-  if (!ADD_OPEN && editable && addAllowed) {
-    html += '<div class="sheet-tools"><button class="addopen" id="addOpenBtn" type="button">＋ 현장 추가</button></div>';
+  /* V2.0: 예정 날짜 팝업(오늘 이후, 오더 1건 이상) + 삭제 권한(영업팀·관리자)일 때 `ERP 복사` 버튼 노출 */
+  var erpOrderN = 0;
+  (d.sections || []).forEach(function(s){ (s.items || []).forEach(function(it){ if ((Number(it.qty) || 0) > 0) erpOrderN++; }); });
+  var erpCopyOk = !!(editable && SHEET_DATE && erpOrderN > 0 && canDeleteDispatch());
+  if ((!ADD_OPEN && editable && addAllowed) || erpCopyOk) {
+    html += '<div class="sheet-tools">' +
+      ((!ADD_OPEN && editable && addAllowed) ? '<button class="addopen" id="addOpenBtn" type="button">＋ 현장 추가</button>' : '') +
+      (erpCopyOk ? '<button class="erpcopy" id="erpCopyBtn" type="button" title="이 날짜 예정 오더를 유니 ERP 일괄 입력용 TSV로 복사" aria-label="이 날짜 예정 오더 ERP 복사">ERP 복사</button>' : '') +
+      '</div>';
   }
   if (ADD_OPEN && addAllowed) html += addFormHtml();
   /* V1.8: 수량(qty) 0 이하 행은 당일·예정 팝업에서도 제외 (건수·합계도 필터 후 기준) */
@@ -4972,6 +4983,8 @@ function applySaveResult(res, kind){
   toast('시트에 저장했어요');
 }
 $('sheetBody').addEventListener('click', function(ev){
+  var erpBtn = ev.target.closest ? ev.target.closest('#erpCopyBtn') : null;
+  if (erpBtn) { copyErpTsv(); return; }
   var openBtn = ev.target.closest ? ev.target.closest('#addOpenBtn') : null;
   if (openBtn) { onAddOpen(); return; }
   var ab = ev.target.closest ? ev.target.closest('.admbtn') : null;
@@ -5339,6 +5352,81 @@ function planRowCode(rawName, planMatch){
   if (!/^[0-9]{7}$/.test(code)) code = String(clientCodeHint(rawName) || '').trim();
   return /^[0-9]{7}$/.test(code) ? code : '';
 }
+/* ---------- V2.0: 예정 오더 → 유니 ERP 일괄 입력용 TSV 복사 ----------
+   1행(헤더): BUCHEON_ERP_V1<TAB>YYYY-MM-DD
+   2행부터 오더 1건당 1줄: 거래처코드 · 품목코드 · 수량 · 단가유형(구분) · 비고(입력) · 혼화제 3자리 · 현장명
+   - 정렬: 거래처코드 오름차순(코드 없음 맨 뒤) → 구분(본사분·관수분·공장분·딜러분) → 규격
+   - 비고(참고) 내부 메모는 넣지 않는다. 셀 안의 탭·줄바꿈은 공백으로 치환해 열이 밀리지 않게 한다. */
+var ERP_HEADER_TAG = 'BUCHEON_ERP_V1';
+function erpCleanCell(v){
+  return String(v == null ? '' : v).replace(/[\t\r\n]+/g, ' ').trim();
+}
+function erpAdmixCode(it){
+  var pa = plannedAdm(it);
+  if (!pa || !pa.adm) return '';
+  var dg = String(pa.adm).replace(/[^0-9]/g, '');
+  return dg ? dg.slice(-3) : '';
+}
+function buildErpTsv(dateStr){
+  var out = { text: '', n: 0, nocode: 0, rows: [] };
+  var d = DAYS[dateStr];
+  if (!d) return out;
+  var rows = [];
+  (d.sections || []).forEach(function(s){
+    var secKey = String(s.key == null ? '' : s.key);
+    var secRank = SEC_ORDER.indexOf(secKey); if (secRank < 0) secRank = 99;
+    (s.items || []).forEach(function(it, idx){
+      var q = Number(String(it.qty == null ? '' : it.qty).replace(/,/g, '').trim()) || 0;
+      if (!(q > 0)) return;
+      var pm = it.name ? matchPlanEntry(it.name) : null;
+      var code = it.name ? planRowCode(it.name, pm) : '';
+      rows.push({
+        code: code, secKey: secKey, secRank: secRank,
+        itemCode: erpCleanCell(formatSpecR(it.spec)),
+        qty: String(q),
+        note: erpCleanCell(it.note),
+        admix: erpAdmixCode(it),
+        rawName: erpCleanCell(it.name),
+        _row: Number(it.row) || 0, _idx: idx
+      });
+    });
+  });
+  rows.sort(function(a, b){
+    if (a.code !== b.code) {
+      if (!a.code) return 1;
+      if (!b.code) return -1;
+      return a.code < b.code ? -1 : 1;
+    }
+    if (a.secRank !== b.secRank) return a.secRank - b.secRank;
+    if (a.itemCode !== b.itemCode) return a.itemCode < b.itemCode ? -1 : 1;
+    if (a._row !== b._row) return a._row - b._row;
+    return a._idx - b._idx;
+  });
+  var lines = [ERP_HEADER_TAG + '\t' + dateStr];
+  var nocode = 0;
+  rows.forEach(function(r){
+    if (!r.code) nocode++;
+    lines.push([r.code, r.itemCode, r.qty, erpCleanCell(r.secKey), r.note, r.admix, r.rawName].join('\t'));
+  });
+  out.text = lines.join('\n');
+  out.n = rows.length; out.nocode = nocode; out.rows = rows;
+  return out;
+}
+function copyErpTsv(){
+  if (!SHEET_DATE || !canDeleteDispatch()) return;
+  var erp = buildErpTsv(SHEET_DATE);
+  if (!erp.n) return;
+  var msg = 'ERP용 ' + erp.n + '건 복사됨' + (erp.nocode > 0 ? ' (코드 없음 ' + erp.nocode + '건 확인)' : '');
+  var done = function(){ toast(msg); };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(erp.text).then(done).catch(function(){ if (legacyCopyText(erp.text)) done(); else toast('복사하지 못했어요', 2000); });
+      return;
+    }
+  } catch (e) {}
+  if (legacyCopyText(erp.text)) done(); else toast('복사하지 못했어요', 2000);
+}
+
 function codeHintSet(prefix, code){
   var wrap = $(prefix + 'CodeHint'), val = $(prefix + 'CodeVal');
   if (!wrap || !val) return;
