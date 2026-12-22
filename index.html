@@ -6135,6 +6135,18 @@ function applySummaryShots(ds, shots){
   }
   renderSummaryModal();
 }
+function summaryBlobUrlFromDataUrl(dataUrl){
+  try {
+    var parts = String(dataUrl || '').split(',');
+    if (parts.length < 2) return '';
+    var m = /^data:([^;]+)(;base64)?/i.exec(parts[0]);
+    if (!m) return '';
+    var bin = m[2] ? atob(parts[1]) : decodeURIComponent(parts[1]);
+    var arr = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return URL.createObjectURL(new Blob([arr], { type: m[1] || 'image/jpeg' }));
+  } catch (e) { return ''; }
+}
 function loadSummaryImageFor(shot){
   var img = $('summaryShotImg'), ld = $('summaryShotImgLoading'), er = $('summaryShotErr');
   if (!img || !ld || !er) return;
@@ -6147,8 +6159,10 @@ function loadSummaryImageFor(shot){
     if (req !== SUMMARY_UI.imgReq) return;
     var url = (typeof res === 'string') ? res : (res && (res.dataUrl || res.data) || '');
     if (!url || url.indexOf('data:') !== 0) throw new Error('IMAGE_EMPTY');
-    SUMMARY_IMG_CACHE[shot.fileId] = url;
-    img.src = url; img.hidden = false; ld.hidden = true; er.hidden = true;
+    var blobUrl = summaryBlobUrlFromDataUrl(url);
+    var use = blobUrl || url;
+    SUMMARY_IMG_CACHE[shot.fileId] = use;
+    img.src = use; img.hidden = false; ld.hidden = true; er.hidden = true;
   }).catch(function(e){
     if (req !== SUMMARY_UI.imgReq) return;
     var m = (e && e.message) ? e.message : String(e || '');
@@ -6319,7 +6333,10 @@ function onSummaryFileChosen(ev){
     if (!res || res.ok === false) throw new Error((res && res.error) || 'UPLOAD_FAILED');
     var shots = (res && Array.isArray(res.shots)) ? res.shots.slice() : [];
     if (!shots.length && res && res.shot) shots = [res.shot];
-    if (res && res.shot && res.shot.fileId && uploadedUrl) SUMMARY_IMG_CACHE[res.shot.fileId] = uploadedUrl;
+    if (res && res.shot && res.shot.fileId && uploadedUrl) {
+      var upBlobUrl = summaryBlobUrlFromDataUrl(uploadedUrl);
+      SUMMARY_IMG_CACHE[res.shot.fileId] = upBlobUrl || uploadedUrl;
+    }
     SUMMARY_CACHE[ds] = { shots: shots.slice(), loadedAt: Date.now(), loading: false, promise: null };
     if (SUMMARY_UI.date === ds) {
       SUMMARY_UI.list = shots;
