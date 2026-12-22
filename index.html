@@ -368,9 +368,13 @@ html.kb-open .sheet-head{flex-shrink:0}
 .addopen{flex:1;height:40px;border:1px dashed #9db6d4;background:var(--navy-soft);color:var(--navy);border-radius:11px;
   font-size:13.5px;font-weight:800;letter-spacing:-.01em;transition:background .12s}
 .addopen:active{background:#dce7f5}
-.editbtn{flex:none;margin-left:auto;border:1px solid #c7d7ea;background:var(--navy-soft);color:var(--navy);
-  font-size:11.5px;font-weight:800;line-height:1.3;padding:3px 10px;border-radius:8px}
+/* V1.9.8: 예정 오더 행 `수정` 옆 `삭제` 버튼 — 같은 톤의 작은 버튼, 삭제는 차분한 빨강 아웃라인/텍스트 */
+.editbtn,.delbtn{flex:none;font-size:11px;font-weight:800;line-height:1.3;padding:3px 7px;border-radius:8px;white-space:nowrap;letter-spacing:-.01em}
+.editbtn{margin-left:auto;border:1px solid #c7d7ea;background:var(--navy-soft);color:var(--navy)}
 .editbtn:active{background:#dce7f5}
+.delbtn{border:1px solid #fca5a5;background:#fff;color:#dc2626}
+.delbtn:active{background:#fee2e2}
+.delbtn:disabled,.editbtn:disabled{opacity:.5}
 .item.editing{background:#f6f9fd}
 .editform,.addform{display:flex;flex-direction:column;gap:8px;min-width:0}
 .addcard{border:1.5px solid #b9cde4;border-radius:14px;overflow:hidden;background:#fbfdff;flex-shrink:0}
@@ -690,6 +694,9 @@ html.kb-open .sheet-head{flex-shrink:0}
 .prow .chip.refnote{grid-area:refnote;justify-self:start}
 .chip.refnote{background:#f5f3ff;color:#5b21b6;border:1px solid #ddd6fe}
 .prow .editbtn{grid-area:edit;justify-self:end;align-self:center;margin:0}
+/* V1.9.8: `수정`·`삭제` 버튼 묶음 — 한 칸(edit 영역) 안에 나란히, 줄바꿈 없음 */
+.prow .prowact{grid-area:edit;justify-self:end;align-self:center;margin:0;display:inline-flex;flex-wrap:nowrap;align-items:center;gap:3px}
+.prow .prowact .editbtn{margin-left:0}
 @media (min-width:520px){
   /* V1.8.3: 태블릿 우선 — 모달 최대 폭 760px, 1열(거래처/현장명)에 풀네임이 시원하게 들어오도록 */
   .overlay{padding:12px}
@@ -697,14 +704,14 @@ html.kb-open .sheet-head{flex-shrink:0}
   .drow,.prow{column-gap:8px;row-gap:0;padding:8px 11px}
   .items .item.prow{padding:8px 11px}
   .drow{grid-template-columns:minmax(0,1fr) 108px 96px 94px;grid-template-areas:"name spec qty adm";column-gap:10px;justify-content:normal}
-  .prow{grid-template-columns:minmax(0,1fr) 104px 90px 92px minmax(60px,88px) minmax(60px,88px) auto;grid-template-areas:"name spec qty adm note refnote edit";column-gap:6px;justify-content:normal}
+  .prow{grid-template-columns:minmax(0,1fr) 96px 84px 88px minmax(44px,64px) minmax(44px,64px) 84px;grid-template-areas:"name spec qty adm note refnote edit";column-gap:6px;justify-content:normal}
   .prow .notewrap{display:contents}
   .drow .dqty,.prow .dqty{padding-right:16px}
   .drow .dsname,.prow .itname{font-size:13px}
   .dlist .dhead,.sec .phead{display:grid;align-items:center;column-gap:10px;padding:5px 11px 4px;background:#f8fafc;
     border-bottom:1px solid var(--slate-100);font-size:10px;font-weight:700;color:var(--slate-400);line-height:1.3;letter-spacing:-.01em;white-space:nowrap;justify-content:normal}
   .dlist .dhead{grid-template-columns:minmax(0,1fr) 108px 96px 94px}
-  .sec .phead{display:grid;grid-template-columns:minmax(0,1fr) 104px 90px 92px minmax(60px,88px) minmax(60px,88px) auto;column-gap:6px;padding:0 11px;min-height:32px}
+  .sec .phead{display:grid;grid-template-columns:minmax(0,1fr) 96px 84px 88px minmax(44px,64px) minmax(44px,64px) 84px;column-gap:6px;padding:0 11px;min-height:32px}
   .sec .phead > span{display:block}
   .sec .phead .psorth{display:inline-flex;width:100%;min-height:30px;padding:0;justify-content:center}
   .sec .phead .psorth[data-psort="qty"]{padding-right:0}
@@ -717,7 +724,7 @@ html.kb-open .sheet-head{flex-shrink:0}
   .drow .dqty b{font-size:15px;font-weight:800;color:#0f172a}
   .drow .dqty .dtr{font-size:10.5px;font-weight:500;color:#94a3b8}
   .dlist .dhead + .drow{border-top:none}
-  .sec .phead .pedit{visibility:hidden;justify-self:end;font-size:11.5px;font-weight:800;line-height:1.3;letter-spacing:0;padding:3px 10px;border:1px solid transparent;border-radius:8px;white-space:nowrap}
+  .sec .phead .pedit{visibility:hidden;justify-self:end;font-size:11px;font-weight:800;line-height:1.3;letter-spacing:0;padding:3px 7px;border:1px solid transparent;border-radius:8px;white-space:nowrap;overflow:hidden;max-width:100%}
   /* V1.8.1: 거래처 월간 모음 — 넓은 화면도 같은 고정 열(108/96/94) */
   /* V1.8.8: 규격·수량·혼화제 열 너비와 좌우 패딩을 살짝 넓혀 세 열이 시원하게 떨어지게 */
   .ctable col.cc-date{width:58px}
@@ -735,8 +742,10 @@ html.kb-open .sheet-head{flex-shrink:0}
 }
 /* V1.8.3: 768px+ 태블릿 — 예정 팝업도 풀네임이 한 줄에 들어오도록 이름 열을 넉넉히 */
 @media (min-width:768px){
-  .prow{grid-template-columns:minmax(0,1fr) 92px 86px 88px minmax(56px,86px) minmax(56px,86px) auto;column-gap:5px}
-  .sec .phead{grid-template-columns:minmax(0,1fr) 92px 86px 88px minmax(56px,86px) minmax(56px,86px) auto;column-gap:5px}
+  .prow{grid-template-columns:minmax(0,1fr) 84px 80px 82px minmax(44px,64px) minmax(44px,64px) 80px;column-gap:5px}
+  .sec .phead{grid-template-columns:minmax(0,1fr) 84px 80px 82px minmax(44px,64px) minmax(44px,64px) 80px;column-gap:5px}
+  .prow .chip.spec{width:84px}
+  .prow .adm{width:76px}
   .prow .itname{font-size:12.5px}
   /* V1.8.8: 태블릿 — 넓은 비고 열의 여유를 규격·수량·혼화제 열과 패딩으로 나눠 준다 */
   .ctable col.cc-date{width:62px}
@@ -750,9 +759,11 @@ html.kb-open .sheet-head{flex-shrink:0}
 /* V1.8.2: 520~639px 좁은 넓은 화면 — 예정 팝업 7열이 넘치지 않도록 열 폭을 들쭉날쪽 조정 */
 @media (min-width:520px) and (max-width:639px){
   .drow{grid-template-columns:minmax(0,1fr) 96px 84px 84px}
-  .prow{grid-template-columns:minmax(0,1fr) 88px 76px 78px minmax(40px,0.6fr) minmax(40px,0.6fr) auto;column-gap:5px}
+  .prow{grid-template-columns:minmax(0,1fr) 84px 72px 76px minmax(22px,0.5fr) minmax(22px,0.5fr) 84px;column-gap:5px}
   .dlist .dhead{grid-template-columns:minmax(0,1fr) 96px 84px 84px}
-  .sec .phead{grid-template-columns:minmax(0,1fr) 88px 76px 78px minmax(40px,0.6fr) minmax(40px,0.6fr) auto;column-gap:5px}
+  .sec .phead{grid-template-columns:minmax(0,1fr) 84px 72px 76px minmax(22px,0.5fr) minmax(22px,0.5fr) 84px;column-gap:5px}
+  .prow .chip.spec{width:78px}
+  .prow .adm{width:70px}
   .drow .dqty,.prow .dqty{padding-right:10px}
   .drow .chip.spec,.prow .chip.spec{width:88px}
   .drow .adm,.prow .adm{width:80px}
@@ -1052,7 +1063,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V1.9.7 · 제작자 : 이준규</span>
+    <span id="appVer">V1.9.8 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -1140,7 +1151,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V1.9.7';                         /* V1.9.7: 키보드 가림 방지 + Enter 다음 칸 이동 */
+var APP_VER = 'V1.9.8';                         /* V1.9.8: 예정 오더 행별 삭제 버튼 + 삭제 확인 팝업(승인/취소) */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -1263,6 +1274,8 @@ function canEditDirectorNote(){ return !!(PERMS && PERMS.canEditDirectorNote); }
 function writableTeams(){ return (PERMS && PERMS.writableReportTeams) || []; }
 function editableFields(){ return (PERMS && PERMS.editableFields) || []; }
 function canAddDispatch(){ return !!(PERMS && PERMS.canAddDispatch); }
+/* V1.9.8: 서버 deleteDispatchItem 의 삭제 허용 조건과 동일 — 현장명(name) 수정 권한(영업팀·관리자)만 */
+function canDeleteDispatch(){ return editableFields().indexOf('name') >= 0; }
 function dayReports(ds){ return (REPORTS && REPORTS[ds]) || null; }
 /* V1.8: 월 목표(월목표 탭)·공장장 지시사항(설정 탭)·주간회의(주간회의 탭) */
 function monthTargetsMap(){ return (DATA && DATA.monthTargets && typeof DATA.monthTargets === 'object') ? DATA.monthTargets : {}; }
@@ -3945,15 +3958,19 @@ function buildSheetBody(d){
       var noteHtml = '<span class="notewrap">' + noteChips + '</span>';
       var editBtn = (editable && it.row && fields.length > 0) ? '<button type="button" class="editbtn" data-edit-row="' + it.row + '" data-edit-sec="' + esc(sec.key) +
         '" aria-label="' + esc((it.name || '현장') + (editLabel === '수정' ? ' 거래처·규격·물량·혼화제·비고 수정' : ' 혼화제 수정')) + '">' + editLabel + '</button>' : '';
+      /* V1.9.8: 삭제 버튼 — 서버 deleteDispatchItem 과 같은 권한(현장명 수정 가능: 영업팀·관리자)만, 예정(오늘 이후) 행에만 노출 */
+      var delBtn = (editable && it.row && canDeleteDispatch()) ? '<button type="button" class="delbtn" data-del-row="' + it.row + '" data-del-sec="' + esc(sec.key) +
+        '" aria-label="' + esc((it.name || '현장') + ' 예정 물량 삭제') + '">삭제</button>' : '';
+      var actHtml = (editBtn || delBtn) ? '<span class="prowact">' + editBtn + delBtn + '</span>' : '';
       itemsHtml += '<li class="item prow" data-row="' + (it.row || '') + '" data-sec="' + esc(sec.key) + '">' +
-        '<div class="prowtop">' + name + editBtn + '</div>' +
+        '<div class="prowtop">' + name + actHtml + '</div>' +
         '<div class="dsub">' + specChip + qtyHtml + admHtml + noteHtml + '</div></li>';
     });
     var anyEdit = !!(editable && fields.length > 0 && sec.items.some(function(x){ return !!x.row; }));
     html += '<section class="sec"><header class="sech"><span class="secname">' + esc(sec.key) + '</span>' +
       '<span class="seccount">' + sec.items.length + '건</span>' +
       '<span class="secsum">' + fmt(sec.sum) + ' ㎥</span></header>' +
-      '<div class="phead">' + pheadBtnHtml('name', '거래처 / 현장명', '거래처/현장명순 정렬') + '<span>규격</span>' + pheadBtnHtml('qty', '수량', '수량순 정렬') + '<span>혼화제</span><span>비고(입력)</span><span>비고(참고)</span>' + (anyEdit ? '<span class="pedit">' + esc(editLabel) + '</span>' : '<span></span>') + '</div>' +
+      '<div class="phead">' + pheadBtnHtml('name', '거래처 / 현장명', '거래처/현장명순 정렬') + '<span>규격</span>' + pheadBtnHtml('qty', '수량', '수량순 정렬') + '<span>혼화제</span><span>비고(입력)</span><span>비고(참고)</span>' + (anyEdit ? '<span class="pedit">' + esc(canDeleteDispatch() ? '수정 삭제' : editLabel) + '</span>' : '<span></span>') + '</div>' +
       '<ul class="items">' + itemsHtml + '</ul></section>';
   });
   return html;
@@ -4725,46 +4742,70 @@ function onReportSubmit(ev){
   });
 }
 /* ---------- V1.9.2: 수정 모드에서 현장명을 비워 저장하면 삭제 확인 경고 → 승인했을 때만 삭제 ----------
-   - 저장을 누를 때 현장명이 비어 있으면 서버를 부르지 않고 이 확인 모달을 먼저 띄운다.
-   - [취소] → 입력 중이던 수정 화면 그대로(값·원래 현장명 유지). [삭제] → deleteDispatchItem 실행. */
+   V1.9.8: 예정 오더 행의 `삭제` 버튼용 확인 모달도 같은 모달을 쓴다.
+   - 수정 모드(edit): 문구·버튼 `취소`/`삭제` 그대로 유지(기존 동작).
+   - 행 삭제(row): 문구 `삭제하시겠습니까?` · 대상 요약(구분 · 현장명 · 규격 · 수량 ㎥) · 버튼 `취소`/`승인`.
+   - [취소]/Esc/배경 클릭 → 팝업만 닫고 API 호출 없음. [승인]/[삭제] → deleteDispatchItem 로 해당 오더만 삭제. */
 var DEL_TARGET = null;
-function openDeleteConfirm(found, secKey, row){
+var DEL_MODE = 'edit';                 /* 'edit' | 'row' */
+function openDeleteConfirm(found, secKey, row, mode){
+  DEL_MODE = (mode === 'row') ? 'row' : 'edit';
   DEL_TARGET = { secKey: secKey, row: row, name: String(found && found.name || ''), spec: String(found && found.spec || ''), qty: Number(found && found.qty) || 0 };
   var sub = $('delSub');
-  if (sub) sub.textContent = [DEL_TARGET.name, DEL_TARGET.spec, fmt(DEL_TARGET.qty) + ' ㎥'].filter(function(x){ return !!x; }).join(' · ');
   var msg = $('delMsg');
-  if (msg) msg.textContent = '현장명을 비워 두셨어요. 이 현장 예정 물량을 삭제할까요?';
+  if (DEL_MODE === 'row') {
+    if (sub) sub.textContent = [secKey, DEL_TARGET.name, DEL_TARGET.spec, fmt(DEL_TARGET.qty) + ' ㎥'].filter(function(x){ return !!x; }).join(' · ');
+    if (msg) msg.textContent = '삭제하시겠습니까?';
+  } else {
+    if (sub) sub.textContent = [DEL_TARGET.name, DEL_TARGET.spec, fmt(DEL_TARGET.qty) + ' ㎥'].filter(function(x){ return !!x; }).join(' · ');
+    if (msg) msg.textContent = '현장명을 비워 두셨어요. 이 현장 예정 물량을 삭제할까요?';
+  }
   var err = $('delErr'); if (err) { err.hidden = true; err.textContent = ''; }
   var cb = $('delCancelBtn'), db = $('delConfirmBtn');
   if (cb) cb.disabled = false;
-  if (db) { db.disabled = false; db.textContent = '삭제'; }
+  if (db) { db.disabled = false; db.textContent = (DEL_MODE === 'row') ? '승인' : '삭제'; }
   var el = $('delConfirm'); if (el) el.hidden = false;
   try { if (cb) cb.focus({ preventScroll: true }); } catch (e) {}
 }
 function closeDeleteConfirm(refocus){
   var el = $('delConfirm'); if (el) el.hidden = true;
+  var wasEdit = (DEL_MODE === 'edit');
   /* 취소로 닫을 때는 삭제하지 않고 수정 화면을 그대로 유지 — 비워 둔 현장명 칸에는 원래 현장명을 되돌리고 다른 입력값은 건드리지 않는다 */
-  if (refocus && DEL_TARGET) { try { var n = $('editName'); if (n) n.value = DEL_TARGET.name; } catch (e) {} }
+  if (refocus && wasEdit && DEL_TARGET) { try { var n = $('editName'); if (n) n.value = DEL_TARGET.name; } catch (e) {} }
   DEL_TARGET = null;
-  if (refocus) { try { var ni = $('editName'); if (ni) ni.focus({ preventScroll: true }); } catch (e) {} }
+  DEL_MODE = 'edit';
+  if (refocus && wasEdit) { try { var ni = $('editName'); if (ni) ni.focus({ preventScroll: true }); } catch (e) {} }
+}
+/* V1.9.8: 예정 오더 행의 `삭제` 버튼 → 확인 모달(승인/취소) */
+function startRowDelete(row, secKey){
+  if (EDIT_BUSY || !canDeleteDispatch() || !SHEET_DATE) return;
+  var d = DAYS[SHEET_DATE];
+  if (!d || !d.tab || SHEET_DATE < getTodayStr()) return;
+  var found = findItemByRow(d, row, secKey);
+  if (!found) return;
+  openDeleteConfirm(found.it, secKey, row, 'row');
 }
 function onDeleteConfirm(){
   if (!DEL_TARGET || EDIT_BUSY || !SHEET_DATE) return;
   var d = DAYS[SHEET_DATE];
   if (!d || !d.tab) return;
+  var mode = DEL_MODE;
   var row = DEL_TARGET.row, secKey = DEL_TARGET.secKey;
   var errEl = $('delErr');
   if (errEl) { errEl.hidden = true; errEl.textContent = ''; }
   EDIT_BUSY = true;
   var db = $('delConfirmBtn'), cb = $('delCancelBtn');
-  if (db) { db.disabled = true; db.textContent = '삭제 중…'; }
+  var doneLabel = (mode === 'row') ? '승인' : '삭제';
+  if (db) { db.disabled = true; db.textContent = (mode === 'row') ? '처리 중…' : '삭제 중…'; }
   if (cb) cb.disabled = true;
   dataApi('deleteDispatchItem', [TOK, deviceName(), { date: SHEET_DATE, sheetName: d.tab, sectionKey: secKey, rowNumber: row }]).then(function(res){
     EDIT_BUSY = false;
-    if (db) { db.disabled = false; db.textContent = '삭제'; }
+    if (db) { db.disabled = false; db.textContent = doneLabel; }
     if (cb) cb.disabled = false;
     if (!res || res.ok === false || !res.calendar) {
-      if (errEl) { errEl.hidden = false; errEl.textContent = '삭제하지 못했어요. 잠시 뒤 다시 시도해 주세요.'; }
+      var failMsg = '삭제하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+      if (errEl) { errEl.hidden = false; errEl.textContent = failMsg; }
+      if (mode === 'row') toast(failMsg, 3200);
       return;
     }
     adoptCalendar(res.calendar);
@@ -4772,10 +4813,10 @@ function onDeleteConfirm(){
     EDIT_ROW = 0; EDIT_SEC = ''; ADD_OPEN = false; EDIT_BUSY = false;
     renderMonth();
     renderSheet(false);
-    toast('현장 예정 물량을 삭제했어요');
+    toast(mode === 'row' ? '삭제되었습니다' : '현장 예정 물량을 삭제했어요');
   }).catch(function(e){
     EDIT_BUSY = false;
-    if (db) { db.disabled = false; db.textContent = '삭제'; }
+    if (db) { db.disabled = false; db.textContent = doneLabel; }
     if (cb) cb.disabled = false;
     var m = (e && e.message) ? e.message : String(e || '');
     if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return; }
@@ -4921,6 +4962,14 @@ $('sheetBody').addEventListener('click', function(ev){
   if (ab) { startEdit(Number(ab.getAttribute('data-edit-row')), ab.getAttribute('data-edit-sec'), 'mix'); return; }
   var b = ev.target.closest ? ev.target.closest('.editbtn') : null;
   if (b) { startEdit(Number(b.getAttribute('data-edit-row')), b.getAttribute('data-edit-sec')); return; }
+  /* V1.9.8: 오더 행 `삭제` 버튼 — 현장명 클릭(.cbtn)과 섞이지 않게 먼저 가로채고 전파를 막는다 */
+  var dlb = ev.target.closest ? ev.target.closest('.delbtn') : null;
+  if (dlb) {
+    ev.preventDefault();
+    if (ev.stopPropagation) ev.stopPropagation();
+    startRowDelete(Number(dlb.getAttribute('data-del-row')), dlb.getAttribute('data-del-sec') || '');
+    return;
+  }
   var cb = ev.target.closest ? ev.target.closest('.cbtn') : null;
   if (cb) {
     openClientModal({
