@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>한일시멘트 부천공장 레미콘 업무보드</title>
 <meta name="description" content="한일시멘트 부천공장 레미콘 업무보드">
 <meta property="og:title" content="한일시멘트 부천공장 레미콘 업무보드">
@@ -234,6 +234,22 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .modal{position:relative;width:100%;max-width:560px;max-height:88vh;background:var(--white);
   border-radius:22px 22px 0 0;display:flex;flex-direction:column;animation:slideUp .22s cubic-bezier(.2,.8,.3,1);
   box-shadow:0 -10px 34px rgba(15,23,42,.22);overflow:hidden}
+/* ---------- V1.9.7: 모바일·태블릿 키보드 가림 방지 ----------
+   JS가 visualViewport를 보고 html에 --kb(키보드 높이) · --vvh(보이는 높이) · --vvtop(보이는 영역 위쪽 오프셋)와 .kb-open 을 붙인다.
+   키보드가 올라와 있는 동안에는 모든 팝업(.overlay)의 아래 끝을 키보드 위로 올리고,
+   팝업 최대 높이를 보이는 영역 안으로 줄여 저장/취소 버튼까지 스크롤로 닿게 한다. */
+:root{--kb:0px;--vvh:100vh;--vvtop:0px}
+html.kb-open .overlay{top:var(--vvtop);bottom:var(--kb);align-items:flex-start;padding-top:8px;padding-bottom:8px}
+html.kb-open .modal{max-height:calc(var(--vvh) - 16px)}
+html.kb-open .sheet-head{flex-shrink:0}
+/* V1.9.7: Enter 이동용 자동완성 항목 하이라이트(↑/↓ 키) */
+.acitem.active,.specitem.active{background:var(--navy-soft);box-shadow:inset 0 0 0 1.5px var(--navy)}
+/* V1.9.7: 현장명 입력칸 바로 아래 고정 표식 — 매칭된 7자리 거래처(현장) 코드 (드롭다운을 닫아도 남는 슬림한 한 줄) */
+.codehint{display:flex;align-items:center;gap:6px;margin-top:1px;min-height:24px;font-size:11.5px;font-weight:700;color:var(--slate-600);line-height:1.3;flex-wrap:wrap}
+.codehint .ck{font-weight:700;color:var(--slate-500)}
+.codehint .cv{display:inline-flex;align-items:center;padding:2px 8px;border-radius:7px;background:var(--slate-100);border:1px solid var(--slate-200);color:var(--slate-800);font-size:12px;font-weight:700;letter-spacing:.02em;font-variant-numeric:tabular-nums;-webkit-user-select:all;user-select:all;cursor:text}
+.codehint .ccopy{flex:none;height:22px;padding:0 8px;border:1px solid var(--slate-200);border-radius:7px;background:var(--white);color:var(--navy);font-family:inherit;font-size:10.5px;font-weight:800;line-height:1}
+.codehint .ccopy:active{background:var(--navy-soft)}
 .sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
   padding:18px 16px 14px 18px;border-bottom:1px solid var(--slate-100);background:linear-gradient(180deg,#f2f6fc,#fff)}
 .sheet-head>div:first-child{flex:1 1 auto;min-width:0}
@@ -1036,7 +1052,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V1.9.6 · 제작자 : 이준규</span>
+    <span id="appVer">V1.9.7 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -1124,7 +1140,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V1.9.6';                         /* V1.9.6: 달력 스와이프 감도 밸런스 조정 */
+var APP_VER = 'V1.9.7';                         /* V1.9.7: 키보드 가림 방지 + Enter 다음 칸 이동 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -3160,7 +3176,8 @@ function editFormHtml(sec, it){
   return '<li class="item editing" data-row="' + it.row + '" data-sec="' + esc(sec.key) + '">' +
     '<form class="editform" id="editForm" data-row="' + it.row + '" data-sec="' + esc(sec.key) + '" novalidate>' +
       '<div class="fgrid">' +
-        '<div class="fld full"><label for="editName">현장명(거래처)</label><div class="acwrap"><input id="editName" type="text" maxlength="80" value="' + esc(it.name || '') + '" placeholder="거래처·현장명·7자리 코드 검색" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="editNameList"' + ro('name') + '><div class="aclist" id="editNameList" role="listbox" hidden></div></div></div>' +
+        '<div class="fld full"><label for="editName">현장명(거래처)</label><div class="acwrap"><input id="editName" type="text" maxlength="80" value="' + esc(it.name || '') + '" placeholder="거래처·현장명·7자리 코드 검색" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="editNameList"' + ro('name') + '><div class="aclist" id="editNameList" role="listbox" hidden></div></div>' +
+          '<div class="codehint" id="editCodeHint" aria-live="polite" hidden><span class="ck">거래처 코드</span><span class="cv" id="editCodeVal"></span><button type="button" class="ccopy" id="editCodeCopy" aria-label="거래처 코드 복사">복사</button></div></div>' +
         '<div class="fld"><label for="editSpec">규격</label><div class="acwrap"><input id="editSpec" type="text" maxlength="60" value="' + esc(it.spec || '') + '" placeholder="예: R2518008 (25-18-008 입력 시 자동 변환)" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="editSpecList"' + ro('spec') + '><div class="specdrop" id="editSpecList" role="listbox" hidden></div></div><span class="fldhint">예: R2518008 (25-18-008 입력 시 자동 변환)</span></div></div>' +
         '<div class="fld"><label for="editQty">물량 (㎥)</label><input id="editQty" type="text" inputmode="decimal" maxlength="12" value="' + esc(qtyVal) + '" placeholder="숫자" autocomplete="off"' + ro('qty') + '></div>' +
         '<div class="fld full"><label for="editMix">혼화제' + (fields.indexOf('mix') >= 0 ? ' <span class="autohint" id="editMixAuto"' + (mixAuto ? '' : ' hidden') + '>과거 기준 자동 입력</span>' : '') + '</label><input id="editMix" type="text" maxlength="60" value="' + esc(mixVal) + '" placeholder="혼화제 (없으면 비워 두세요)" autocomplete="off"' + ro('mix') + '></div>' +
@@ -3226,7 +3243,8 @@ function addFormHtml(){
     '<header class="sech"><span class="secname">새 현장 추가</span><span class="seccount">시트에 바로 저장됩니다</span></header>' +
     '<form class="addform" id="addForm" novalidate>' +
       '<div class="fld"><span class="flab" id="addSecLabel">구분</span><div class="seg" role="group" aria-labelledby="addSecLabel">' + seg + '</div></div>' +
-      '<div class="fld"><label for="addName">현장명</label><div class="acwrap"><input id="addName" type="text" maxlength="80" placeholder="거래처·현장명·7자리 코드 검색 (단축명·풀네임)" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="addNameList"><div class="aclist" id="addNameList" role="listbox" hidden></div></div></div>' +
+      '<div class="fld"><label for="addName">현장명</label><div class="acwrap"><input id="addName" type="text" maxlength="80" placeholder="거래처·현장명·7자리 코드 검색 (단축명·풀네임)" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="addNameList"><div class="aclist" id="addNameList" role="listbox" hidden></div></div>' +
+        '<div class="codehint" id="addCodeHint" aria-live="polite" hidden><span class="ck">거래처 코드</span><span class="cv" id="addCodeVal"></span><button type="button" class="ccopy" id="addCodeCopy" aria-label="거래처 코드 복사">복사</button></div></div>' +
       '<div class="fld" id="addChipsFld" hidden><span class="flab">최근 규격 · 혼화제</span><div class="addchips" id="addSpecChips"></div></div>' +
       '<div class="fgrid">' +
         '<div class="fld"><label for="addSpec">규격</label><div class="acwrap"><input id="addSpec" type="text" maxlength="60" placeholder="예: R2518008 (25-18-008 입력 시 자동 변환)" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="addSpecList"><div class="specdrop" id="addSpecList" role="listbox" hidden></div></div><span class="fldhint">예: R2518008 (25-18-008 입력 시 자동 변환)</span></div>' +
@@ -3503,9 +3521,10 @@ function initEditNameAssist(){
   var inp = $('editName'), listEl = $('editNameList');
   if (!inp || !listEl) return;
   EDIT_SELECTED_KEY = ''; EDIT_AC_MATCHES = [];
+  updateCodeHint('edit');   /* V1.9.7: 수정 폼을 열 때 기존/매칭 코드 바로 표시(읽기전용 칸도) */
   if (inp.readOnly) { listEl.hidden = true; inp.setAttribute('aria-expanded', 'false'); return; }
   inp.addEventListener('focus', function(){ renderEditNameDropdown(); });
-  inp.addEventListener('input', function(){ EDIT_SELECTED_KEY = ''; renderEditNameDropdown(); applyEditAutoMix(); });
+  inp.addEventListener('input', function(){ EDIT_SELECTED_KEY = ''; renderEditNameDropdown(); applyEditAutoMix(); updateCodeHint('edit'); });
   inp.addEventListener('keydown', function(ev){
     if (ev.key === 'Escape') { listEl.hidden = true; inp.setAttribute('aria-expanded', 'false'); }
   });
@@ -3518,6 +3537,7 @@ function initEditNameAssist(){
     inp.value = e.fill;
     listEl.hidden = true; inp.setAttribute('aria-expanded', 'false');
     applyEditAutoMix();
+    updateCodeHint('edit');
   });
 }
 document.addEventListener('click', function(ev){
@@ -3686,6 +3706,7 @@ function initAddAssist(){
     ADD_SELECTED_KEY = '';
     renderAddDropdown();
     refreshAddAssist();
+    updateCodeHint('add');   /* V1.9.7: 현장명 아래 고정 거래처 코드 */
   });
   nameEl.addEventListener('keydown', function(ev){
     if (ev.key === 'Escape') { listEl.hidden = true; nameEl.setAttribute('aria-expanded', 'false'); }
@@ -3703,6 +3724,7 @@ function initAddAssist(){
     ADD_MIX_MANUAL = false; ADD_MIX_AUTO = ''; setAddMixHint(false);
     listEl.hidden = true; nameEl.setAttribute('aria-expanded', 'false');
     refreshAddAssist(e);
+    updateCodeHint('add');
   });
   var specEl = $('addSpec'), mixEl = $('addMix');
   var addSpecDrop = $('addSpecList');
@@ -3727,6 +3749,7 @@ function initAddAssist(){
     Array.prototype.forEach.call(chipsEl.querySelectorAll('.aspecchip'), function(ch){ ch.classList.toggle('active', ch === b); });
   });
   refreshAddAssist();
+  updateCodeHint('add');
   if (document.activeElement === nameEl) renderAddDropdown();
 }
 document.addEventListener('click', function(ev){
@@ -4554,6 +4577,7 @@ function renderSheet(resetScroll){
       });
     });
     initAddAssist();
+    bindFormEnterNav($('addForm'));   /* V1.9.7: Enter → 다음 칸 이동 + enterkeyhint */
   }
   if (EDIT_ROW) {
     var ef = $('editForm');
@@ -4562,6 +4586,7 @@ function renderSheet(resetScroll){
     if (ec) ec.addEventListener('click', cancelEdit);
     /* V1.9.2: 수정 모달 현장명(거래처) 입력칸 — 7자리 코드·거래처명 자동완성 */
     initEditNameAssist();
+    bindFormEnterNav($('editForm'));   /* V1.9.7: Enter → 다음 칸 이동 + enterkeyhint */
     /* V1.8.4: 수정 모달 규격 스크롤 드롭다운 + 규격을 바꾸면 최신 혼화제 자동 승계 */
     var es = $('editSpec'), ed = $('editSpecList'), em = $('editMix');
     if (es && ed) bindSpecDropdown(es, ed, function(){ return findEntryForName(($('editName') || {}).value || ''); });
@@ -4942,6 +4967,360 @@ document.addEventListener('keydown', function(ev){
   if (!$('clientSheet').hidden) { closeClientModal(); return; }
   if (!$('sheet').hidden) closeSheet();
 });
+
+/* ---------- V1.9.7: 모바일·태블릿 키보드 가림 방지 ----------
+   - visualViewport(지금 보이는 영역)와 window.innerHeight의 차이로 키보드 높이(kb)를 계산해
+     html의 CSS 변수(--kb / --vvh / --vvtop)와 .kb-open 클래스를 붙인다.
+   - 키보드가 올라와 있으면 열린 팝업(.overlay)의 아래 끝을 키보드 위로 올린다(위치는 CSS).
+   - 팝업 안 입력칸에 포커스가 가면 키보드 애니메이션이 끝날 무렵 그 칸이
+     스크롤 영역의 위쪽 1/4쯤에 오도록 부드럽게 스크롤한다(아래 자동완성 목록 자리 확보).
+   - 키보드가 내려가면(kb <= 80px) 변수·클래스를 원래대로 되돌린다. */
+var KB = { open: false, lastFocus: null, timer: 0, kb: 0, vvh: 0, vtop: 0 };
+var KB_MIN = 80;
+var KB_MODAL_IDS = ['delConfirm', 'clientSheet', 'searchSheet', 'sheet'];
+function kbMetrics(){
+  var vv = window.visualViewport;
+  var ih = Math.round(window.innerHeight || 0);
+  if (!vv) return { kb: 0, vvh: ih, vtop: 0 };
+  var vh = Math.round(vv.height || ih);
+  var vtop = Math.max(0, Math.round(vv.offsetTop || 0));
+  return { kb: Math.max(0, Math.round(ih - vh - vtop)), vvh: vh, vtop: vtop };
+}
+function kbOverlayOf(el){
+  if (!el || !el.closest) return null;
+  var ov = el.closest('.overlay');
+  return (ov && !ov.hidden) ? ov : null;
+}
+function kbScrollParent(el, modal){
+  var n = el ? el.parentElement : null;
+  while (n && n !== modal) {
+    if (n.scrollHeight > n.clientHeight + 1) {
+      var oy = getComputedStyle(n).overflowY;
+      if (oy === 'auto' || oy === 'scroll') return n;
+    }
+    n = n.parentElement;
+  }
+  return null;
+}
+/* 스크롤 영역 안에서 el을 키보드 위 보이는 영역 안으로 부드럽게 옮긴다.
+   alignTop=true 면 el 위쪽을 영역의 1/4쯤에 두어(아래 자동완성 목록 자리 남김), 아니면 영역 가운데. */
+function kbScrollElIntoView(el, alignTop){
+  if (!el || !document.body.contains(el)) return false;
+  var ov = kbOverlayOf(el);
+  if (!ov) return false;
+  var modal = ov.querySelector('.modal');
+  if (!modal) return false;
+  var scroller = kbScrollParent(el, modal);
+  if (!scroller) return false;
+  var sr = scroller.getBoundingClientRect();
+  var tr = el.getBoundingClientRect();
+  var visTop = Math.max(sr.top, 0);
+  var visBottom = Math.min(sr.bottom, window.innerHeight || sr.bottom);
+  var visH = visBottom - visTop;
+  if (visH <= 24) return false;
+  var wantTop;
+  if (alignTop) wantTop = visTop + Math.min(96, Math.max(8, (visH - tr.height) * 0.22));
+  else wantTop = visTop + Math.max(0, (visH - tr.height) / 2);
+  var delta = tr.top - wantTop;
+  var maxTop = scroller.scrollHeight - scroller.clientHeight;
+  var next = Math.max(0, Math.min(maxTop, Math.round(scroller.scrollTop + delta)));
+  if (Math.abs(next - scroller.scrollTop) < 2) return true;
+  var reduce = false;
+  try { reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+  try { scroller.scrollTo({ top: next, behavior: reduce ? 'auto' : 'smooth' }); }
+  catch (e) { scroller.scrollTop = next; }
+  return true;
+}
+function kbScheduleFocusScroll(delay){
+  if (KB.timer) { clearTimeout(KB.timer); KB.timer = 0; }
+  KB.timer = setTimeout(function(){
+    KB.timer = 0;
+    if (!document.documentElement.classList.contains('kb-open')) return;
+    var el = KB.lastFocus;
+    if (!el || !kbOverlayOf(el)) {
+      var a = document.activeElement;
+      if (a && kbOverlayOf(a)) el = a;
+    }
+    if (!el) return;
+    var box = (el.closest && el.closest('.fld')) || el;
+    kbScrollElIntoView(box, true);
+  }, (delay == null ? 140 : delay));
+}
+function kbApply(){
+  var m = kbMetrics();
+  var root = document.documentElement;
+  var was = KB.open;
+  var changed = (m.kb !== KB.kb || m.vvh !== KB.vvh || m.vtop !== KB.vtop);
+  KB.kb = m.kb; KB.vvh = m.vvh; KB.vtop = m.vtop;
+  if (m.kb > KB_MIN) {
+    root.style.setProperty('--kb', m.kb + 'px');
+    root.style.setProperty('--vvh', m.vvh + 'px');
+    root.style.setProperty('--vvtop', m.vtop + 'px');
+    if (!root.classList.contains('kb-open')) root.classList.add('kb-open');
+    KB.open = true;
+    if (KB.lastFocus && kbOverlayOf(KB.lastFocus)) {
+      kbScheduleFocusScroll((was && !changed) ? 60 : 140);
+    } else if (!was) {
+      var a = document.activeElement;
+      if (a && kbOverlayOf(a) && a.tagName && a.tagName.toLowerCase() === 'input') { KB.lastFocus = a; kbScheduleFocusScroll(140); }
+    }
+  } else {
+    root.classList.remove('kb-open');
+    root.style.setProperty('--kb', '0px');
+    root.style.setProperty('--vvtop', '0px');
+    root.style.setProperty('--vvh', Math.round(window.innerHeight || m.vvh || 0) + 'px');
+    KB.open = false;
+    if (KB.timer) { clearTimeout(KB.timer); KB.timer = 0; }
+  }
+}
+function initKbAvoid(){
+  var root = document.documentElement;
+  root.style.setProperty('--kb', '0px');
+  root.style.setProperty('--vvtop', '0px');
+  root.style.setProperty('--vvh', Math.round(window.innerHeight || 0) + 'px');
+  var vv = window.visualViewport;
+  if (vv) {
+    try { vv.addEventListener('resize', kbApply); vv.addEventListener('scroll', kbApply); } catch (e) {}
+  }
+  window.addEventListener('resize', kbApply);
+  window.addEventListener('orientationchange', function(){ setTimeout(kbApply, 250); });
+  document.addEventListener('focusin', function(ev){
+    var t = ev.target;
+    if (!t || !t.tagName) return;
+    var tag = t.tagName.toLowerCase();
+    if (tag !== 'input' && tag !== 'textarea' && tag !== 'select') return;
+    if (!kbOverlayOf(t)) return;
+    KB.lastFocus = t;
+    if (root.classList.contains('kb-open')) kbScheduleFocusScroll(90);
+  });
+  document.addEventListener('focusout', function(ev){
+    if (ev.target !== KB.lastFocus) return;
+    setTimeout(function(){
+      var a = document.activeElement;
+      var tag = (a && a.tagName) ? a.tagName.toLowerCase() : '';
+      if (!a || tag === 'body' || tag === 'button' || !kbOverlayOf(a)) KB.lastFocus = null;
+      else KB.lastFocus = a;
+    }, 60);
+  });
+  kbApply();
+}
+
+/* ---------- V1.9.7: 현장 추가·수정 폼 Enter → 다음 칸 이동 ----------
+   - 입력칸(input/textarea/select, 읽기전용·숨김·비활성 제외)을 DOM 순서대로 훑어
+     중간 칸은 enterkeyhint="next", 마지막 칸은 enterkeyhint="done" 을 붙인다.
+   - Enter(한글 IME 조합 중 isComposing/keyCode 229 제외, Shift/Ctrl/Alt/Meta 조합 제외)를 누르면
+      ① 지금 칸의 자동완성 목록에 하이라이트된 항목(.active)이 있으면 그 항목을 선택
+      ② 없으면 입력값을 그대로 확정(규격은 R2518008 형식으로 변환하고 input/change 이벤트 실행)
+      ③ 다음 입력칸으로 포커스 이동(키보드 회피 스크롤이 따라옴)
+     마지막 칸에서는 자동 저장하지 않고 키보드만 닫은 뒤 저장 버튼이 보이도록 스크롤한다.
+   - Shift+Enter·Tab·Escape·자동완성 클릭·한글 조합 Enter 는 건드리지 않는다. */
+function formNavFields(form){
+  if (!form) return [];
+  var all = form.querySelectorAll('input, textarea, select');
+  var out = [];
+  for (var i = 0; i < all.length; i++) {
+    var el = all[i];
+    if (el.disabled || el.readOnly) continue;
+    if (el.type === 'hidden') continue;
+    if (el.hidden || (el.closest && el.closest('[hidden]'))) continue;
+    out.push(el);
+  }
+  return out;
+}
+function syncEnterKeyHints(form){
+  var f = formNavFields(form);
+  for (var i = 0; i < f.length; i++) f[i].setAttribute('enterkeyhint', i === f.length - 1 ? 'done' : 'next');
+}
+function formAutoList(el){
+  var wrap = (el && el.closest) ? el.closest('.acwrap') : null;
+  if (!wrap) return null;
+  return wrap.querySelector('.aclist, .specdrop');
+}
+function formAutoActive(el){
+  var list = formAutoList(el);
+  if (!list || list.hidden) return null;
+  return list.querySelector('.acitem.active, .specitem.active, .acitem[aria-selected="true"], .specitem[aria-selected="true"]');
+}
+function formMoveHighlight(el, dir){
+  var list = formAutoList(el);
+  if (!list || list.hidden) return false;
+  var items = list.querySelectorAll('.acitem, .specitem');
+  if (!items.length) return false;
+  var cur = -1;
+  for (var i = 0; i < items.length; i++) if (items[i].classList.contains('active')) cur = i;
+  var next = cur + dir;
+  if (next < 0) next = items.length - 1;
+  if (next >= items.length) next = 0;
+  for (var j = 0; j < items.length; j++) {
+    items[j].classList.toggle('active', j === next);
+    items[j].setAttribute('aria-selected', j === next ? 'true' : 'false');
+  }
+  try { items[next].scrollIntoView({ block: 'nearest' }); } catch (e) {}
+  return true;
+}
+function commitFormField(el){
+  if (!el) return;
+  var act = formAutoActive(el);
+  if (act) { try { act.click(); } catch (e) {} }
+  if (el.id === 'addSpec' || el.id === 'editSpec') {
+    var v = formatSpecR(String(el.value || '').trim());
+    if (v !== el.value) {
+      el.value = v;
+      try { el.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {}
+    }
+  }
+  /* 확정과 함께 자동완성 목록은 닫는다(항목 선택 뒤 input 이벤트로 다시 열린 경우 포함) */
+  var list = formAutoList(el);
+  if (list) { list.hidden = true; try { el.setAttribute('aria-expanded', 'false'); } catch (e) {} }
+  try { el.dispatchEvent(new Event('change', { bubbles: true })); } catch (e) {}
+}
+function bindFormEnterNav(form){
+  if (!form) return;
+  syncEnterKeyHints(form);
+  form.addEventListener('keydown', function(ev){
+    var el = ev.target;
+    if (!el || !el.tagName) return;
+    var tag = el.tagName.toLowerCase();
+    if (tag !== 'input' && tag !== 'textarea' && tag !== 'select') return;
+    if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
+      if (formAutoList(el) && formMoveHighlight(el, ev.key === 'ArrowDown' ? 1 : -1)) ev.preventDefault();
+      return;
+    }
+    if (ev.key !== 'Enter' && ev.keyCode !== 13) return;
+    if (ev.isComposing || ev.keyCode === 229 || ev.which === 229) return;   /* 한글 IME 조합 중 Enter — 건드리지 않음 */
+    if (ev.shiftKey || ev.ctrlKey || ev.altKey || ev.metaKey) return;       /* Shift+Enter 등은 기존 동작 유지 */
+    if (el.readOnly || el.disabled) return;
+    ev.preventDefault();
+    var fields = formNavFields(form);
+    var idx = fields.indexOf(el);
+    commitFormField(el);
+    if (idx >= 0 && idx < fields.length - 1) {
+      var nx = fields[idx + 1];
+      try { nx.focus({ preventScroll: true }); } catch (e) { try { nx.focus(); } catch (e2) {} }
+      var nb = (nx.closest && nx.closest('.fld')) || nx;
+      if (document.documentElement.classList.contains('kb-open')) kbScheduleFocusScroll(80);
+      else kbScrollElIntoView(nb, true);
+      return;
+    }
+    /* 마지막 칸: 자동 저장하지 않고 키보드만 닫는다 → 저장 버튼이 보이게 스크롤 */
+    try { el.blur(); } catch (e) {}
+    var btn = form.querySelector('button[type="submit"]');
+    if (btn) {
+      kbScrollElIntoView(btn, false);
+      setTimeout(function(){ kbScrollElIntoView(btn, false); }, 160);
+    }
+  });
+}
+/* ---------- V1.9.7: 현장명 아래 고정 거래처 코드 표시 ----------
+   - 자동완성 목록이 닫혀도 매칭된 7자리 거래처(현장) 코드를 현장명 밑에 한 줄로 계속 보여 준다.
+   - 코드 칸은 user-select:all로 한 번에 선택/복사, 옆에 `복사` 버튼, 컨테이너에 data-client-code 속성.
+   - 자동완성 항목 선택 / 직접 입력(정확 일치 또는 한 코드로만 유일하게 매칭) → 표시,
+     매칭 없음·빈칸·여러 코드에 걸치면 → 숨김(오매칭 방지). */
+function codeHintUnique(arr){
+  var seen = {}, out = [];
+  for (var i = 0; i < arr.length; i++) {
+    var c = String(arr[i].clientCode == null ? '' : arr[i].clientCode).trim();
+    if (!c || seen[c]) continue;
+    seen[c] = 1; out.push(c);
+  }
+  return out;
+}
+function clientCodeHint(raw){
+  var v = String(raw == null ? '' : raw).trim();
+  if (!v) return '';
+  var store = clientEntryStore();
+  var list = store.list || [];
+  var i, e;
+  /* ① 자동완성에서 고른 항목 */
+  if (ADD_SELECTED_KEY && store.byKey[ADD_SELECTED_KEY] && store.byKey[ADD_SELECTED_KEY].fill === v) return String(store.byKey[ADD_SELECTED_KEY].clientCode || '').trim();
+  if (EDIT_SELECTED_KEY && store.byKey[EDIT_SELECTED_KEY] && store.byKey[EDIT_SELECTED_KEY].fill === v) return String(store.byKey[EDIT_SELECTED_KEY].clientCode || '').trim();
+  /* ② 7자리 코드를 그대로 입력 */
+  if (/^[0-9]{7}$/.test(v)) {
+    for (i = 0; i < list.length; i++) if (String(list[i].clientCode || '').trim() === v) return v;
+    return '';
+  }
+  var q = normName(v);
+  if (!q) return '';
+  /* ③ 풀네임·거래처명·현장명 정확 일치(코드가 하나로만 좁혀질 때) */
+  var exact = [];
+  for (i = 0; i < list.length; i++) {
+    e = list[i];
+    if (e.fill === v || e.full === q || e.normClient === q || e.normSite === q) exact.push(e);
+  }
+  var ce = codeHintUnique(exact);
+  if (ce.length === 1) return ce[0];
+  if (ce.length > 1) return '';
+  /* ④ 부분 입력 — 정확히 한 거래처 코드로만 매칭될 때만 표시 */
+  var part = [];
+  if (q.length >= 2) {
+    for (i = 0; i < list.length; i++) {
+      e = list[i];
+      if (e.full.indexOf(q) >= 0 || e.normClient.indexOf(q) === 0 || e.normSite.indexOf(q) === 0) part.push(e);
+    }
+  }
+  var pc = codeHintUnique(part);
+  if (pc.length === 1) return pc[0];
+  if (pc.length > 1) return '';
+  /* ⑤ 예정 현장명 매칭 규칙(확신도 높은 한 건만) */
+  var pm = matchPlanEntry(v);
+  if (pm && pm.clientCode) return String(pm.clientCode).trim();
+  return '';
+}
+function codeHintSet(prefix, code){
+  var wrap = $(prefix + 'CodeHint'), val = $(prefix + 'CodeVal');
+  if (!wrap || !val) return;
+  code = String(code == null ? '' : code).trim();
+  if (!code) {
+    wrap.hidden = true;
+    wrap.removeAttribute('data-client-code');
+    val.textContent = '';
+    return;
+  }
+  val.textContent = code;
+  wrap.setAttribute('data-client-code', code);
+  wrap.hidden = false;
+}
+function updateCodeHint(prefix){
+  if (prefix === 'add' || !prefix) {
+    var an = $('addName');
+    if (an && $('addCodeHint')) codeHintSet('add', clientCodeHint(an.value));
+  }
+  if (prefix === 'edit' || !prefix) {
+    var en = $('editName');
+    if (en && $('editCodeHint')) codeHintSet('edit', clientCodeHint(en.value));
+  }
+}
+function legacyCopyText(text){
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, text.length);
+    var ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return !!ok;
+  } catch (e) { return false; }
+}
+function copyCodeHint(prefix){
+  var wrap = $(prefix + 'CodeHint');
+  var code = wrap ? String(wrap.getAttribute('data-client-code') || '') : '';
+  if (!code) return;
+  var done = function(){ toast('거래처 코드 ' + code + ' 복사됨'); };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(done).catch(function(){ if (legacyCopyText(code)) done(); else toast('복사하지 못했어요', 2000); });
+      return;
+    }
+  } catch (e) {}
+  if (legacyCopyText(code)) done(); else toast('복사하지 못했어요', 2000);
+}
+document.addEventListener('click', function(ev){
+  var b = ev.target.closest ? ev.target.closest('#addCodeCopy, #editCodeCopy') : null;
+  if (!b) return;
+  copyCodeHint(b.id === 'addCodeCopy' ? 'add' : 'edit');
+});
+initKbAvoid();
 
 /* ---------- 시작 ---------- */
 /* V1.6.1: 후보 수집 순서 고정 — ① localStorage bcd_tok_v1 ② IDB bcd_tok_v1 ③ localStorage hanilTok ④ IDB hanilTok
