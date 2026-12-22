@@ -834,6 +834,29 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .ctable td.cqty.ret{color:#dc2626}
 .ctable td.cqty.ret .u{color:#dc2626}
 .ctable td.cqty .cbadge.ret{display:flex;width:max-content;margin:2px 0 0 auto}
+/* ---------- V1.9.2: 7자리 거래처 코드 배지 · 비고 칸 가운데 정렬 · 삭제 확인 모달 ---------- */
+.ccode{display:inline-flex;align-items:center;flex:none;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:10px;font-weight:700;line-height:1.3;letter-spacing:.02em;color:#64748b;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:5px;padding:1px 5px;vertical-align:middle;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ccode[hidden]{display:none}
+.sres-name .ccode{margin-left:6px;font-size:10px}
+.acitem .ccode{font-size:9.5px;padding:0 4px}
+.ctitle-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.ctitle-row #clientTitle{min-width:0}
+.ccode-lg{font-size:11px;padding:2px 7px;border-radius:6px;background:#eef2f6;color:#475569}
+/* V1.9.2: 예정 팝업 비고(입력) · 비고(참고) 칸 — 헤더·셀 모두 가운데 정렬 */
+.prow .notewrap{justify-self:center;justify-content:center;text-align:center}
+.prow .chip.note,.prow .chip.refnote{justify-self:center;justify-content:center;text-align:center}
+@media (min-width:520px){
+  .prow .notewrap{display:contents}
+}
+/* V1.9.2: 예정 항목 삭제 확인 모달 */
+#delConfirm{z-index:115}
+.dmodal{max-width:420px;padding:18px 18px 14px;gap:8px;display:flex;flex-direction:column}
+.dmodal h2{margin:0;font-size:15px;font-weight:800;color:var(--slate-900);letter-spacing:-.01em}
+.dmsg{margin:0;font-size:13px;font-weight:600;color:var(--slate-700);line-height:1.55;word-break:keep-all}
+.dsub2{margin:0;font-size:11.5px;font-weight:700;color:var(--slate-500);line-height:1.5;word-break:keep-all}
+.dbtns{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+.btn-danger{border:none;background:#dc2626;color:#fff;box-shadow:0 4px 10px rgba(220,38,38,.22)}
+.btn-danger:active{background:#b91c1c}
 </style>
 </head>
 <body>
@@ -981,7 +1004,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V1.9.1 · 제작자 : 이준규</span>
+    <span id="appVer">V1.9.2 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -1013,7 +1036,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <div class="modal cmodal" role="dialog" aria-modal="true" aria-labelledby="clientTitle">
     <div class="sheet-head">
       <div>
-        <h2 id="clientTitle"></h2>
+        <div class="ctitle-row"><h2 id="clientTitle"></h2><span id="clientCodeBadge" class="ccode ccode-lg" title="7자리 거래처 코드" hidden></span></div>
         <div class="client-kpis" id="clientKpis">
           <div class="ckpi"><span class="lab">이번 달 합계</span><b><span id="clientTotal">0</span><span class="u">㎥</span></b><em id="clientMonthSub"></em></div>
           <div class="ckpi mid"><span class="lab">3개월 합계</span><b><span id="client3mTotal">0</span><span class="u">㎥</span></b><em id="client3mSub"></em></div>
@@ -1027,6 +1050,18 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   </div>
 </div>
 
+<!-- ============ V1.9.2: 예정 항목 삭제 확인 모달 ============ -->
+<div id="delConfirm" class="overlay overlay-top" hidden>
+  <div class="backdrop" id="delBackdrop"></div>
+  <div class="modal dmodal" role="alertdialog" aria-modal="true" aria-labelledby="delTitle" aria-describedby="delMsg">
+    <h2 id="delTitle">현장 예정 물량 삭제</h2>
+    <p class="dmsg" id="delMsg">현장명을 비워 두셨어요. 이 현장 예정 물량을 삭제할까요?</p>
+    <p class="dsub2" id="delSub"></p>
+    <p class="formerr" id="delErr" hidden></p>
+    <div class="dbtns"><button type="button" class="btn-ghost" id="delCancelBtn">취소</button><button type="button" class="btn-danger" id="delConfirmBtn">삭제</button></div>
+  </div>
+</div>
+
 <!-- ============ V1.8.7 거래처 찾기 모달 ============ -->
 <div id="searchSheet" class="overlay" hidden>
   <div class="backdrop" id="searchBackdrop"></div>
@@ -1034,12 +1069,12 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
     <div class="sheet-head">
       <div>
         <h2 id="searchTitle">거래처 찾기</h2>
-        <div class="search-sub">거래처명 · 현장명으로 찾고, 누르면 1년치 출하 내역을 보여 드려요</div>
+        <div class="search-sub">거래처명 · 현장명 · 7자리 코드로 찾고, 누르면 1년치 출하 내역을 보여 드려요</div>
       </div>
       <button class="closebtn" id="closeSearch" type="button" aria-label="닫기">✕</button>
     </div>
     <div class="search-inwrap">
-      <input class="sinput" id="searchInput" type="search" placeholder="거래처 · 현장명 검색 (예: 고척, 대우, SK)"
+      <input class="sinput" id="searchInput" type="search" placeholder="거래처 · 현장명 · 코드 검색 (예: 고척, 대우, 1035528)"
         autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" aria-label="거래처 검색">
       <button class="sclear" id="searchClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
     </div>
@@ -1057,7 +1092,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V1.9.1';                         /* V1.9.1: 반품(음수 shipped) 행 표시 · 순수 0(shipped 0 & trucks 0)만 제외 */
+var APP_VER = 'V1.9.2';                         /* V1.9.2: 7자리 거래처 코드(clientCode) 연동 — 검색·자동완성·코드 우선 매칭·혼화제 추천 · 비고 중복 라벨 제거·가운데 정렬 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -1285,7 +1320,7 @@ function detailFillName(client, site){
 }
 function entryFromDetail(r){
   var c = normName(r && r.client), s = normName(cleanSiteDisplay(r && r.site));
-  return { kind: 'detail', client: c, site: s, full: c + s };
+  return { kind: 'detail', client: c, site: s, full: c + s, clientCode: String(r && r.clientCode != null ? r.clientCode : '').trim() };
 }
 function entryFromPlanName(name){
   var n = normName(name);
@@ -1331,6 +1366,7 @@ function detailMetaEntries(){
     var s = cleanSiteDisplay(me.site);
     var e = { key: me.key || (normName(c) + '|' + normName(s)), client: c, site: s,
               normClient: normName(c), normSite: normName(s), full: normName(c) + normName(s),
+              clientCode: String(me.clientCode == null ? '' : me.clientCode).trim(),
               display: detailDisplay(c, s), fill: detailFillName(c, s),
               count: Number(me.count) || 0, lastDate: String(me.lastDate || ''), lastSeq: Number(me.lastSeq) || 0, rows: [] };
     e.rows = (me.specs || []).map(function(sp){
@@ -1364,9 +1400,11 @@ function clientEntries(){
       var e = map[key];
       if (!e) {
         e = { key: key, client: c, site: s, normClient: normName(c), normSite: normName(s), full: normName(c) + normName(s),
+              clientCode: String(r.clientCode == null ? '' : r.clientCode).trim(),
               display: detailDisplay(c, s), fill: detailFillName(c, s), count: 0, rows: [], lastDate: ds, lastSeq: Number(r.seq) || 0 };
         map[key] = e; list2.push(e);
       }
+      if (!e.clientCode && r.clientCode) e.clientCode = String(r.clientCode).trim();   /* V1.9.2: 코드 보존 */
       e.count++;
       var seq = Number(r.seq) || 0;
       e.rows.push({ date: ds, seq: seq, spec: String(r.spec == null ? '' : r.spec), adm: String(r.adm == null ? '' : r.adm),
@@ -2870,6 +2908,7 @@ var ADD_SECS = ['본사분', '공장분', '관수분', '딜러분'];
 var CLIENT_CTX = null;
 var ADD_SELECTED_KEY = '', ADD_MIX_AUTO = '', ADD_MIX_MANUAL = false;
 var ADD_CURRENT_ENTRY = null, ADD_CHIP_MATCHES = [], ADD_AC_MATCHES = [], ADD_ENTRY_CACHE = null;
+var EDIT_SELECTED_KEY = '', EDIT_AC_MATCHES = [];   /* V1.9.2: 수정 모달 거래처 자동완성 */
 function qtyLabel(it){
   if (it.qtyText === '' || it.qtyText == null) return '–';
   var clean = String(it.qtyText).replace(/[\s,]/g, '');
@@ -2966,7 +3005,7 @@ function editFormHtml(sec, it){
   return '<li class="item editing" data-row="' + it.row + '" data-sec="' + esc(sec.key) + '">' +
     '<form class="editform" id="editForm" data-row="' + it.row + '" data-sec="' + esc(sec.key) + '" novalidate>' +
       '<div class="fgrid">' +
-        '<div class="fld full"><label for="editName">현장명(거래처)</label><input id="editName" type="text" maxlength="80" value="' + esc(it.name || '') + '" placeholder="현장명을 입력하세요" autocomplete="off"' + ro('name') + '></div>' +
+        '<div class="fld full"><label for="editName">현장명(거래처)</label><div class="acwrap"><input id="editName" type="text" maxlength="80" value="' + esc(it.name || '') + '" placeholder="거래처·현장명·7자리 코드 검색" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="editNameList"' + ro('name') + '><div class="aclist" id="editNameList" role="listbox" hidden></div></div></div>' +
         '<div class="fld"><label for="editSpec">규격</label><div class="acwrap"><input id="editSpec" type="text" maxlength="60" value="' + esc(it.spec || '') + '" placeholder="예: R2518008 (25-18-008 입력 시 자동 변환)" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="editSpecList"' + ro('spec') + '><div class="specdrop" id="editSpecList" role="listbox" hidden></div></div><span class="fldhint">예: R2518008 (25-18-008 입력 시 자동 변환)</span></div></div>' +
         '<div class="fld"><label for="editQty">물량 (㎥)</label><input id="editQty" type="text" inputmode="decimal" maxlength="12" value="' + esc(qtyVal) + '" placeholder="숫자" autocomplete="off"' + ro('qty') + '></div>' +
         '<div class="fld full"><label for="editMix">혼화제' + (fields.indexOf('mix') >= 0 ? ' <span class="autohint" id="editMixAuto"' + (mixAuto ? '' : ' hidden') + '>과거 기준 자동 입력</span>' : '') + '</label><input id="editMix" type="text" maxlength="60" value="' + esc(mixVal) + '" placeholder="혼화제 (없으면 비워 두세요)" autocomplete="off"' + ro('mix') + '></div>' +
@@ -3032,7 +3071,7 @@ function addFormHtml(){
     '<header class="sech"><span class="secname">새 현장 추가</span><span class="seccount">시트에 바로 저장됩니다</span></header>' +
     '<form class="addform" id="addForm" novalidate>' +
       '<div class="fld"><span class="flab" id="addSecLabel">구분</span><div class="seg" role="group" aria-labelledby="addSecLabel">' + seg + '</div></div>' +
-      '<div class="fld"><label for="addName">현장명</label><div class="acwrap"><input id="addName" type="text" maxlength="80" placeholder="거래처·현장명 (단축명·풀네임 검색)" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="addNameList"><div class="aclist" id="addNameList" role="listbox" hidden></div></div></div>' +
+      '<div class="fld"><label for="addName">현장명</label><div class="acwrap"><input id="addName" type="text" maxlength="80" placeholder="거래처·현장명·7자리 코드 검색 (단축명·풀네임)" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="addNameList"><div class="aclist" id="addNameList" role="listbox" hidden></div></div></div>' +
       '<div class="fld" id="addChipsFld" hidden><span class="flab">최근 규격 · 혼화제</span><div class="addchips" id="addSpecChips"></div></div>' +
       '<div class="fgrid">' +
         '<div class="fld"><label for="addSpec">규격</label><div class="acwrap"><input id="addSpec" type="text" maxlength="60" placeholder="예: R2518008 (25-18-008 입력 시 자동 변환)" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="addSpecList"><div class="specdrop" id="addSpecList" role="listbox" hidden></div></div><span class="fldhint">예: R2518008 (25-18-008 입력 시 자동 변환)</span></div>' +
@@ -3100,13 +3139,13 @@ function admHistoryStore(){
 function entryOfClientEntry(e){
   if (!e) return null;
   if (e.kind) return e;
-  return { kind: 'detail', client: e.normClient || '', site: e.normSite || '', full: e.full || ((e.normClient || '') + (e.normSite || '')) };
+  return { kind: 'detail', client: e.normClient || '', site: e.normSite || '', full: e.full || ((e.normClient || '') + (e.normSite || '')), clientCode: String(e.clientCode == null ? '' : e.clientCode).trim() };
 }
 function entryOfPlanName(name){
   var raw = String(name == null ? '' : name).trim();
   if (!raw) return null;
   var m = matchPlanEntry(raw);
-  if (m) return { kind: 'detail', client: m.normClient, site: m.normSite, full: m.full };   /* V1.8.3: 확실한 풀네임 매칭 우선 */
+  if (m) return { kind: 'detail', client: m.normClient, site: m.normSite, full: m.full, clientCode: m.clientCode || '' };   /* V1.8.3: 확실한 풀네임 매칭 우선 */
   return entryFromPlanName(raw);
 }
 function detailEntryOfTarget(t){
@@ -3114,16 +3153,16 @@ function detailEntryOfTarget(t){
   if (t.kind) return t;
   if (t.client !== undefined || t.site !== undefined) {
     var c = normName(t.client), s = normName(cleanSiteDisplay(t.site));
-    return { kind: 'detail', client: c, site: s, full: c + s };
+    return { kind: 'detail', client: c, site: s, full: c + s, clientCode: String(t.clientCode == null ? '' : t.clientCode).trim() };
   }
   if (t.normClient !== undefined || t.normSite !== undefined) {
-    return { kind: 'detail', client: t.normClient || '', site: t.normSite || '', full: t.full || ((t.normClient || '') + (t.normSite || '')) };
+    return { kind: 'detail', client: t.normClient || '', site: t.normSite || '', full: t.full || ((t.normClient || '') + (t.normSite || '')), clientCode: String(t.clientCode == null ? '' : t.clientCode).trim() };
   }
   return null;
 }
-function latestMixFor(entry, specText){
-  var target = detailEntryOfTarget(entry);
-  if (!target || !specText) return null;
+/* V1.9.2: 한 번의 탐색 — codeOnly=true 면 (clientCode 일치)만, false 면 기존 이름 기준(namesRelated) */
+function latestMixForPass(target, specText, codeOnly){
+  var code = codeOnly ? String(target.clientCode || '').trim() : '';
   var best = null;
   var todayStr = getTodayStr();
   /* 1) 예정 항목 — 저장·수정된 mix (오늘 이후 날짜) */
@@ -3141,7 +3180,9 @@ function latestMixFor(entry, specText){
         if (!mix || !it.name || !it.spec) continue;
         if (!specsMatch(it.spec, specText)) continue;
         var ei = entryOfPlanName(it.name);
-        if (!ei || !namesRelated(target, ei)) continue;
+        if (!ei) continue;
+        if (codeOnly) { if (String(ei.clientCode || '').trim() !== code) continue; }
+        else if (!namesRelated(target, ei)) continue;
         var rank = Number(it.row) || ord;
         if (!best || ds > best.date || (ds === best.date && rank >= best.rank)) best = { adm: mix, date: ds, rank: rank, source: 'plan' };
       }
@@ -3151,8 +3192,9 @@ function latestMixFor(entry, specText){
   var list = clientEntries();
   for (var i = 0; i < list.length; i++) {
     var e = list[i];
-    var de = { kind: 'detail', client: e.normClient, site: e.normSite, full: e.full };
-    if (!namesRelated(target, de)) continue;
+    var de = { kind: 'detail', client: e.normClient, site: e.normSite, full: e.full, clientCode: String(e.clientCode || '').trim() };
+    if (codeOnly) { if (de.clientCode !== code) continue; }
+    else if (!namesRelated(target, de)) continue;
     var rows = e.rows || [];
     for (var j = 0; j < rows.length; j++) {
       var r = rows[j];
@@ -3163,6 +3205,18 @@ function latestMixFor(entry, specText){
     }
   }
   return best;
+}
+function latestMixFor(entry, specText){
+  var target = detailEntryOfTarget(entry);
+  if (!target || !specText) return null;
+  /* V1.9.2: clientCode 가 있으면 (clientCode + 정규화 규격) 기준 가장 최근 날짜 혼화제를 우선 추천 */
+  var code = String(target.clientCode || '').trim();
+  if (code) {
+    var byCode = latestMixForPass(target, specText, true);
+    if (byCode) return byCode;
+  }
+  /* 없으면 기존 이름 기준 fallback */
+  return latestMixForPass(target, specText, false);
 }
 function latestMixForName(name, specText){
   var e = entryOfPlanName(name);
@@ -3181,20 +3235,28 @@ function plannedAdm(it){
   var hit = latestMixForName(it && it.name, String(it && it.spec == null ? '' : it.spec).trim());
   return hit ? { adm: hit.adm, auto: true, date: hit.date, source: hit.source } : null;
 }
+function entrySearchRank(e, q, codeQ){
+  if (codeQ && e.clientCode) {
+    if (e.clientCode === codeQ) return 0;
+    if (e.clientCode.indexOf(codeQ) === 0) return 1;
+  }
+  if (q && (e.normClient.indexOf(q) === 0 || e.normSite.indexOf(q) === 0 || e.full.indexOf(q) === 0)) return 2;
+  return 3;
+}
 function entrySearch(query, limit){
-  var q = normName(query);
+  var raw = String(query == null ? '' : query).trim();
+  var q = normName(raw);
+  var digits = raw.replace(/[^0-9]/g, '');
+  var codeQ = (/^[0-9][0-9\s-]*$/.test(raw) && digits.length >= 2) ? digits : '';   /* V1.9.2: 숫자만 입력하면 7자리 거래처 코드로 찾는다 */
   var list = clientEntryStore().list;
   var out = [], seen = {}, i, e;
   for (i = 0; i < list.length; i++) {
     e = list[i];
-    if (!q || e.normClient.indexOf(q) >= 0 || e.normSite.indexOf(q) >= 0 || e.full.indexOf(q) >= 0) { out.push(e); seen[e.key] = 1; }
+    var codeHit = codeQ && e.clientCode && e.clientCode.indexOf(codeQ) >= 0;
+    if (codeHit || !q || e.normClient.indexOf(q) >= 0 || e.normSite.indexOf(q) >= 0 || e.full.indexOf(q) >= 0) { out.push(e); seen[e.key] = 1; }
   }
-  if (q) {
-    out.sort(function(a, b){
-      var ap = (a.normClient.indexOf(q) === 0 || a.normSite.indexOf(q) === 0 || a.full.indexOf(q) === 0) ? 0 : 1;
-      var bp = (b.normClient.indexOf(q) === 0 || b.normSite.indexOf(q) === 0 || b.full.indexOf(q) === 0) ? 0 : 1;
-      return ap - bp;
-    });
+  if (q || codeQ) {
+    out.sort(function(a, b){ return entrySearchRank(a, q, codeQ) - entrySearchRank(b, q, codeQ); });
   }
   /* V1.8.3: 단축명·약칭 조합도 풀네임 사전 유사 매칭으로 찾는다 */
   var lim = limit || 8;
@@ -3215,6 +3277,11 @@ function findEntryForName(name){
   var raw = String(name == null ? '' : name).trim();
   var store = clientEntryStore();
   if (ADD_SELECTED_KEY && store.byKey[ADD_SELECTED_KEY] && store.byKey[ADD_SELECTED_KEY].fill === raw) return store.byKey[ADD_SELECTED_KEY];
+  if (EDIT_SELECTED_KEY && store.byKey[EDIT_SELECTED_KEY] && store.byKey[EDIT_SELECTED_KEY].fill === raw) return store.byKey[EDIT_SELECTED_KEY];
+  /* V1.9.2: 7자리 코드를 그대로 입력해도 공식 풀네임 항목으로 해석한다 */
+  if (/^[0-9]{7}$/.test(raw)) {
+    for (var ci = 0; ci < store.list.length; ci++) if (String(store.list[ci].clientCode || '') === raw) return store.list[ci];
+  }
   var q = normName(raw);
   if (!q) return null;
   var list = store.list, i;
@@ -3230,29 +3297,80 @@ function findEntryForName(name){
   var pm = matchPlanEntry(raw);
   return pm || null;
 }
+function clientAcItemHtml(e, idx){
+  var p = String(e.lastDate || '').split('-');
+  var md = (p.length >= 3) ? (Number(p[1]) + '/' + Number(p[2])) : '';
+  return '<button type="button" class="acitem" role="option" data-ac-key="' + esc(e.key) + '" data-ac-idx="' + idx + '">' +
+    '<span class="acclient">' + esc(e.client || e.site) + '</span>' +
+    (e.clientCode ? '<span class="ccode" title="7자리 거래처 코드">' + esc(e.clientCode) + '</span>' : '') +
+    (e.client && e.site ? '<span class="acsite">' + esc(e.site) + '</span>' : '') +
+    '<span class="acdate">' + md + '</span></button>';
+}
 function renderAddDropdown(){
   var inp = $('addName'), listEl = $('addNameList');
   if (!inp || !listEl) return;
   var qRaw = inp.value.trim();
   var q = normName(qRaw);
+  var digits = qRaw.replace(/[^0-9]/g, '');
+  var hasQ = !!(q || digits);
   var all = clientEntryStore().list;
   if (!all.length) { listEl.hidden = true; listEl.innerHTML = ''; inp.setAttribute('aria-expanded', 'false'); return; }
-  var matches = q ? entrySearch(qRaw, 8) : all.slice(0, 8);   /* 입력 전에는 최근 출하 8곳 */
+  var matches = hasQ ? entrySearch(qRaw, 8) : all.slice(0, 8);   /* 입력 전에는 최근 출하 8곳 */
   ADD_AC_MATCHES = matches;
   if (!matches.length) {
     listEl.innerHTML = '<div class="acempty">일치하는 거래처가 없습니다. 새 이름으로 입력해 주세요.</div>';
   } else {
-    listEl.innerHTML = matches.map(function(e, idx){
-      var p = e.lastDate.split('-');
-      var md = Number(p[1]) + '/' + Number(p[2]);
-      return '<button type="button" class="acitem" role="option" data-ac-key="' + esc(e.key) + '" data-ac-idx="' + idx + '">' +
-        '<span class="acclient">' + esc(e.client || e.site) + '</span>' +
-        (e.client && e.site ? '<span class="acsite">' + esc(e.site) + '</span>' : '') +
-        '<span class="acdate">' + md + '</span></button>';
-    }).join('');
+    listEl.innerHTML = matches.map(function(e, idx){ return clientAcItemHtml(e, idx); }).join('');
   }
   listEl.hidden = false; inp.setAttribute('aria-expanded', 'true');
 }
+/* ---------- V1.9.2: 수정 모달 거래처 입력칸 자동완성 — 7자리 코드 또는 거래처명 검색 ---------- */
+function renderEditNameDropdown(){
+  var inp = $('editName'), listEl = $('editNameList');
+  if (!inp || !listEl) return;
+  if (inp.readOnly) { listEl.hidden = true; listEl.innerHTML = ''; inp.setAttribute('aria-expanded', 'false'); return; }
+  var qRaw = inp.value.trim();
+  var q = normName(qRaw);
+  var digits = qRaw.replace(/[^0-9]/g, '');
+  var hasQ = !!(q || digits);
+  var all = clientEntryStore().list;
+  if (!all.length) { listEl.hidden = true; listEl.innerHTML = ''; inp.setAttribute('aria-expanded', 'false'); return; }
+  var matches = hasQ ? entrySearch(qRaw, 8) : all.slice(0, 8);
+  EDIT_AC_MATCHES = matches;
+  if (!matches.length) {
+    listEl.innerHTML = '<div class="acempty">일치하는 거래처가 없습니다. 새 이름으로 입력해 주세요.</div>';
+  } else {
+    listEl.innerHTML = matches.map(function(e, idx){ return clientAcItemHtml(e, idx); }).join('');
+  }
+  listEl.hidden = false; inp.setAttribute('aria-expanded', 'true');
+}
+function initEditNameAssist(){
+  var inp = $('editName'), listEl = $('editNameList');
+  if (!inp || !listEl) return;
+  EDIT_SELECTED_KEY = ''; EDIT_AC_MATCHES = [];
+  if (inp.readOnly) { listEl.hidden = true; inp.setAttribute('aria-expanded', 'false'); return; }
+  inp.addEventListener('focus', function(){ renderEditNameDropdown(); });
+  inp.addEventListener('input', function(){ EDIT_SELECTED_KEY = ''; renderEditNameDropdown(); applyEditAutoMix(); });
+  inp.addEventListener('keydown', function(ev){
+    if (ev.key === 'Escape') { listEl.hidden = true; inp.setAttribute('aria-expanded', 'false'); }
+  });
+  listEl.addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('.acitem') : null;
+    if (!b) return;
+    var e = clientEntryStore().byKey[b.getAttribute('data-ac-key') || ''];
+    if (!e) return;
+    EDIT_SELECTED_KEY = e.key;
+    inp.value = e.fill;
+    listEl.hidden = true; inp.setAttribute('aria-expanded', 'false');
+    applyEditAutoMix();
+  });
+}
+document.addEventListener('click', function(ev){
+  var listEl = $('editNameList');
+  if (!listEl || listEl.hidden) return;
+  var w = ev.target.closest ? ev.target.closest('.acwrap') : null;
+  if (!w) { listEl.hidden = true; var ni = $('editName'); if (ni) ni.setAttribute('aria-expanded', 'false'); }
+});
 function recentSpecCombos(entry, limit){
   var out = [], seen = {};
   var rows = (entry && entry.rows) || [];
@@ -3424,6 +3542,9 @@ function initAddAssist(){
     if (!e) return;
     ADD_SELECTED_KEY = e.key;
     nameEl.value = e.fill;
+    /* V1.9.2: 다른 거래처로 바꾸면 이전 거래처에서 자동으로 채운 혼화제를 비우고 새 거래처 기준으로 다시 추천 */
+    var mixEl0 = $('addMix');
+    if (mixEl0 && ADD_MIX_AUTO && mixEl0.value.trim() === ADD_MIX_AUTO) mixEl0.value = '';
     ADD_MIX_MANUAL = false; ADD_MIX_AUTO = ''; setAddMixHint(false);
     listEl.hidden = true; nameEl.setAttribute('aria-expanded', 'false');
     refreshAddAssist(e);
@@ -3481,7 +3602,7 @@ function detailListHtml(rows){
     /* V1.8: 규격 → 수량 → 혼화제 순서 (비고는 실적상세에 없음) */
     html += '<div class="drow' + (ret ? ' ret' : '') + '">' +
       '<div class="dleft">' +
-        '<button type="button" class="dsname cbtn" data-c-date="' + esc(SHEET_DATE) + '" data-c-client="' + esc(client) + '" data-c-site="' + esc(r.site == null ? '' : r.site) + '" aria-label="' + esc((client ? client + ' ' : '') + (site || '') + (ret ? ' 반품' : '') + ' 이번 달 출하 모아보기') + '">' +
+        '<button type="button" class="dsname cbtn" data-c-date="' + esc(SHEET_DATE) + '" data-c-client="' + esc(client) + '" data-c-site="' + esc(r.site == null ? '' : r.site) + '" data-c-code="' + esc(r.clientCode == null ? '' : r.clientCode) + '" aria-label="' + esc((client ? client + ' ' : '') + (site || '') + (ret ? ' 반품' : '') + ' 이번 달 출하 모아보기') + '">' +
           nameHtml + (ret ? '<span class="chip ret">반품</span>' : '') + '<span class="dchev" aria-hidden="true">›</span></button>' +
         '<div class="dsub">' +
           (r.spec ? '<span class="chip spec">' + esc(r.spec) + '</span>' : '') +
@@ -3613,12 +3734,12 @@ function buildSheetBody(d){
         var planMatch = matchPlanEntry(it.name);       /* V1.8.3: 확신도 높으면 풀네임, 아니면 원본 단축명 */
         if (planMatch) {
           var pdisp = detailDisplay(planMatch.client, planMatch.site);
-          name = '<button type="button" class="itname cbtn" data-c-date="' + esc(SHEET_DATE) + '" data-c-client="' + esc(planMatch.client) + '" data-c-site="' + esc(planMatch.site) + '" data-c-name="' + esc(it.name) + '" title="원본: ' + esc(it.name) + '" aria-label="' + esc(pdisp + ' 이번 달 출하 모아보기') + '">' +
+          name = '<button type="button" class="itname cbtn" data-c-date="' + esc(SHEET_DATE) + '" data-c-client="' + esc(planMatch.client) + '" data-c-site="' + esc(planMatch.site) + '" data-c-code="' + esc(planMatch.clientCode == null ? '' : planMatch.clientCode) + '" data-c-name="' + esc(it.name) + '" title="원본: ' + esc(it.name) + '" aria-label="' + esc(pdisp + ' 이번 달 출하 모아보기') + '">' +
             '<span class="dcl">' + esc(planMatch.client) + '</span>' +
             (planMatch.site ? '<span class="dsep">/</span><span class="dsl">' + esc(planMatch.site) + '</span>' : '') +
             '<span class="cchev" aria-hidden="true">›</span></button>';
         } else {
-          name = '<button type="button" class="itname cbtn" data-c-date="' + esc(SHEET_DATE) + '" data-c-client="" data-c-site="" data-c-name="' + esc(it.name) + '" aria-label="' + esc(it.name + ' 이번 달 출하 모아보기') + '">' + esc(it.name) + '<span class="cchev" aria-hidden="true">›</span></button>';
+          name = '<button type="button" class="itname cbtn" data-c-date="' + esc(SHEET_DATE) + '" data-c-client="" data-c-site="" data-c-code="" data-c-name="' + esc(it.name) + '" aria-label="' + esc(it.name + ' 이번 달 출하 모아보기') + '">' + esc(it.name) + '<span class="cchev" aria-hidden="true">›</span></button>';
         }
       } else {
         name = '<span class="itname" style="color:#94a3b8">(현장명 없음)</span>';
@@ -3641,8 +3762,8 @@ function buildSheetBody(d){
       }
       var refNoteVal = planRefNote(SHEET_DATE, sec.key, it);    /* V1.9: 비고(참고) — 앱 전용 메모 */
       var noteChips = '';
-      if (it.note) noteChips += '<span class="chip note">비고(입력) ' + esc(it.note) + '</span>';
-      if (refNoteVal) noteChips += '<span class="chip refnote">비고(참고) ' + esc(refNoteVal) + '</span>';
+      if (it.note) noteChips += '<span class="chip note">' + esc(it.note) + '</span>';            /* V1.9.2: 헤더와 중복되는 비고(입력) 라벨 제거 — 입력된 메모 값만 */
+      if (refNoteVal) noteChips += '<span class="chip refnote">' + esc(refNoteVal) + '</span>';   /* V1.9.2: 비고(참고) 중복 라벨 제거 */
       var noteHtml = '<span class="notewrap">' + noteChips + '</span>';
       var editBtn = (editable && it.row && fields.length > 0) ? '<button type="button" class="editbtn" data-edit-row="' + it.row + '" data-edit-sec="' + esc(sec.key) +
         '" aria-label="' + esc((it.name || '현장') + (editLabel === '수정' ? ' 거래처·규격·물량·혼화제·비고 수정' : ' 혼화제 수정')) + '">' + editLabel + '</button>' : '';
@@ -3666,7 +3787,7 @@ var CLIENT_HISTORY_CACHE = {};
 var CLIENT_LOAD_SEQ = 0;
 function clientEntryKey(entry){
   if (!entry) return '';
-  if (entry.kind === 'detail') return 'd:' + (entry.client || '') + '|' + (entry.site || '');
+  if (entry.kind === 'detail') return 'd:' + (entry.clientCode || '') + ':' + (entry.client || '') + '|' + (entry.site || '');
   return 'p:' + (entry.name || entry.full || '');
 }
 function ymShift(ym, delta){
@@ -3685,9 +3806,12 @@ function clientFilterMonths(ym, filter){
 function collectClientActualItems(entry, rows){
   var out = [];
   var arr = rows || [];
+  var code = String(entry && entry.clientCode || '').trim();       /* V1.9.2: 코드 기준 우선 매칭 — 같은 시공사 다른 공구도 완벽 분리 */
   for (var i = 0; i < arr.length; i++) {
     var r = arr[i];
-    if (!namesRelated(entry, entryFromDetail(r))) continue;
+    var rc = String(r.clientCode == null ? '' : r.clientCode).trim();
+    var rel = (code && rc) ? (rc === code) : namesRelated(entry, entryFromDetail(r));
+    if (!rel) continue;
     var sh = Number(r.shipped) || 0, tr = Number(r.trucks) || 0;
     if (!detailRowShown({ shipped: sh, trucks: tr })) continue;   /* V1.9.1: 반품(음수 shipped) 포함 · 순수 0만 제외 */
     out.push({ date: r.date, kind: 'actual', ord: Number(r.seq) || i, spec: String(r.spec == null ? '' : r.spec),
@@ -3709,7 +3833,10 @@ function collectClientPlanItems(entry){
         var relPlan = false;
         if (it.name && q > 0) {
           var pmRow = matchPlanEntry(it.name);
-          if (entry.kind === 'detail' && pmRow) relPlan = namesRelated(entry, { kind: 'detail', client: pmRow.normClient, site: pmRow.normSite, full: pmRow.full });
+          if (entry.kind === 'detail' && pmRow) {
+            var ecode = String(entry.clientCode || '').trim(), pcode = String(pmRow.clientCode || '').trim();
+            relPlan = (ecode && pcode) ? (ecode === pcode) : namesRelated(entry, { kind: 'detail', client: pmRow.normClient, site: pmRow.normSite, full: pmRow.full });
+          }
           else relPlan = namesRelated(entry, entryFromPlanName(it.name));
         }
         if (relPlan) {
@@ -3753,7 +3880,7 @@ function clientRowHtml(x){
   /* V1.8: 날짜 | 규격 | 수량 | 혼화제 | 비고   · V1.9: 비고(참고)가 있으면 비고 칸 아래에 함께 표시(가운데 정렬) */
   var noteParts = '';
   if (x.note) noteParts += '<span class="cnote-v">' + esc(x.note) + '</span>';
-  if (x.refNote) noteParts += '<span class="cnote-ref">비고(참고) ' + esc(x.refNote) + '</span>';
+  if (x.refNote) noteParts += '<span class="cnote-ref">' + esc(x.refNote) + '</span>';   /* V1.9.2: 비고(참고) 중복 라벨 제거 — 메모 값만 */
   return '<tr' + (isRet ? ' class="ret"' : '') + '>' +
     '<td class="cdate"><span class="cd">' + md + '</span><span class="cbadge ' + (isAct ? 'actual' : 'plan') + '">' + (isAct ? '실적' : '예정') + '</span></td>' +
     '<td class="cspec">' + (x.spec ? '<span class="chip spec">' + esc(x.spec) + '</span>' : '<span class="dim">–</span>') + '</td>' +
@@ -3815,6 +3942,7 @@ function searchItems(){
     var key = 'd:' + e.key;
     if (byKey[key]) return;
     var it = { kind: 'detail', key: key, client: e.client, site: e.site, name: '',
+               clientCode: String(e.clientCode == null ? '' : e.clientCode).trim(),
                normClient: e.normClient || '', normSite: e.normSite || '', norm: (e.normClient || '') + (e.normSite || ''),
                date: e.lastDate || '', count: e.count || 0, vol: vols[e.key] || 0,
                planDate: '', planQty: 0, planNames: [], hay: '', display: '' };
@@ -3828,6 +3956,7 @@ function searchItems(){
       var hit = byKey[mk];
       if (!hit) {
         hit = { kind: 'detail', key: mk, client: pm.client || pi.name, site: pm.site || '', name: '',
+                clientCode: String(pm.clientCode == null ? '' : pm.clientCode).trim(),
                 normClient: pm.normClient || '', normSite: pm.normSite || '', norm: pm.full || '',
                 date: pm.lastDate || '', count: pm.count || 0, vol: vols[pm.key || ''] || 0,
                 planDate: '', planQty: 0, planNames: [], hay: '', display: '' };
@@ -3841,7 +3970,7 @@ function searchItems(){
     var pk = 'p:' + normName(pi.name);
     var p = byKey[pk];
     if (!p) {
-      p = { kind: 'plan', key: pk, client: '', site: '', name: pi.name,
+      p = { kind: 'plan', key: pk, client: '', site: '', name: pi.name, clientCode: '',
             normClient: '', normSite: '', norm: normName(pi.name), date: '', count: 0, vol: 0,
             planDate: '', planQty: 0, planNames: [], hay: '', display: pi.name };
       byKey[pk] = p; out.push(p);
@@ -3851,7 +3980,7 @@ function searchItems(){
   });
   out.forEach(function(it){
     it.display = (it.kind === 'detail') ? detailDisplay(it.client, it.site) : it.name;
-    it.hay = [it.client, it.site, it.name, it.display, it.normClient, it.normSite, it.norm, it.planNames.join(' ')].join(' ').toLowerCase();
+    it.hay = [it.client, it.site, it.name, it.display, it.normClient, it.normSite, it.norm, it.planNames.join(' '), it.clientCode].join(' ').toLowerCase();
   });
   SEARCH_CACHE = { src: src, ym: ym, list: out };
   return out;
@@ -3874,6 +4003,7 @@ function searchFilter(list, query){
   if (!raw) return { q: '', rows: list };
   var ql = raw.toLowerCase(), qn = normName(raw);
   var rows = (list || []).filter(function(it){
+    if (it.clientCode && String(it.clientCode).indexOf(ql) >= 0) return true;   /* V1.9.2: 7자리 코드 부분 일치 (앞자리 0 포함) */
     if (it.hay.indexOf(ql) >= 0) return true;
     if (qn && it.norm.indexOf(qn) >= 0) return true;
     return false;
@@ -3889,6 +4019,7 @@ function searchResultHtml(it, q){
     nameHtml = '<span class="scl">' + searchHighlight(it.client, q) + '</span>' +
       (it.site ? '<span class="ssep">/</span><span class="ssl">' + searchHighlight(it.site, q) + '</span>' : '');
   }
+  var codeBadge = (!isPlanOnly && it.clientCode) ? '<span class="ccode" title="7자리 거래처 코드">' + esc(it.clientCode) + '</span>' : '';
   var sub = [];
   if (it.planDate) sub.push('<span class="stag plan">예정</span>' + mdLabel(it.planDate) + ' ' + fmt(it.planQty) + '㎥');
   if (!isPlanOnly) {
@@ -3897,7 +4028,7 @@ function searchResultHtml(it, q){
     if (it.count > 0) sub.push('연 ' + fmt(it.count) + '회');
   }
   return '<button type="button" class="sres" data-skey="' + esc(it.key) + '">' +
-    '<span class="sres-main"><span class="sres-name">' + nameHtml + '</span>' +
+    '<span class="sres-main"><span class="sres-name">' + nameHtml + codeBadge + '</span>' +
     '<span class="sres-sub">' + sub.join('<span class="stsep">·</span>') + '</span></span>' +
     '<span class="sres-arrow" aria-hidden="true">›</span></button>';
 }
@@ -3952,21 +4083,29 @@ function openClientFromSearch(key){
   var ymd = viewYM ? (viewYM.y + '-' + pad2(viewYM.m) + '-01') : getTodayStr();
   closeSearchModal(true);
   try { document.body.style.overflow = ''; } catch (e) {}
-  if (it.kind === 'detail') openClientModal({ date: ymd, client: it.client, site: it.site });
+  if (it.kind === 'detail') openClientModal({ date: ymd, client: it.client, site: it.site, clientCode: it.clientCode || '' });
   else openClientModal({ date: ymd, name: it.name });
+}
+function clientCodeForName(client, site){
+  var key = normName(client) + '|' + normName(cleanSiteDisplay(site));
+  var list = clientEntries();
+  for (var i = 0; i < list.length; i++) if (list[i].key === key && list[i].clientCode) return String(list[i].clientCode);
+  return '';
 }
 function openClientModal(ctx){
   if (!ctx) return;
-  var entry, title;
+  var entry, title, code = '';
   if (ctx.client) {
     var c = String(ctx.client).trim(), s = cleanSiteDisplay(ctx.site);
-    entry = { kind: 'detail', client: normName(c), site: normName(s), full: normName(c) + normName(s) };
+    code = String(ctx.clientCode || '').trim() || clientCodeForName(c, s);   /* V1.9.2: 코드 배지·코드 우선 매칭 */
+    entry = { kind: 'detail', client: normName(c), site: normName(s), full: normName(c) + normName(s), clientCode: code };
     title = detailDisplay(c, ctx.site);
   } else {
     var nm = String(ctx.name == null ? '' : ctx.name).trim();
     var pmCtx = nm ? matchPlanEntry(nm) : null;
     if (pmCtx) {
-      entry = { kind: 'detail', client: pmCtx.normClient, site: pmCtx.normSite, full: pmCtx.full };
+      code = String(pmCtx.clientCode || '');
+      entry = { kind: 'detail', client: pmCtx.normClient, site: pmCtx.normSite, full: pmCtx.full, clientCode: code };
       title = detailDisplay(pmCtx.client, pmCtx.site);
     } else {
       entry = entryFromPlanName(nm);
@@ -3974,8 +4113,10 @@ function openClientModal(ctx){
     }
   }
   var ym = String(ctx.date || SHEET_DATE || getTodayStr()).slice(0, 7);
-  CLIENT_CTX = { entry: entry, ym: ym, rows: [], actualRows: [], filter: '3m', loading: true, error: '' };
+  CLIENT_CTX = { entry: entry, ym: ym, clientCode: code, rows: [], actualRows: [], filter: '3m', loading: true, error: '' };
   $('clientTitle').textContent = title;
+  var codeBadge = $('clientCodeBadge');
+  if (codeBadge) { if (code) { codeBadge.textContent = code; codeBadge.hidden = false; } else { codeBadge.textContent = ''; codeBadge.hidden = true; } }
   $('clientTotal').textContent = '0'; $('client3mTotal').textContent = '0'; $('clientYearTotal').textContent = '0';
   $('clientMonthSub').textContent = ''; $('client3mSub').textContent = ''; $('clientYearSub').textContent = '';
   $('clientSub').innerHTML = '';
@@ -3989,7 +4130,7 @@ function openClientModal(ctx){
     return;
   }
   var seq = ++CLIENT_LOAD_SEQ;
-  dataApi('getClientHistory', [TOK, deviceName(), { client: ctx.client || '', site: ctx.site || '', name: ctx.name || '' }]).then(function(res){
+  dataApi('getClientHistory', [TOK, deviceName(), { client: ctx.client || '', site: ctx.site || '', name: ctx.name || '', clientCode: code }]).then(function(res){
     if (seq !== CLIENT_LOAD_SEQ || !CLIENT_CTX) return;
     var rows = (res && Array.isArray(res.rows)) ? res.rows : [];
     CLIENT_HISTORY_CACHE[key] = rows;
@@ -4165,6 +4306,8 @@ function renderSheet(resetScroll){
     if (ef) ef.addEventListener('submit', onEditSubmit);
     var ec = $('editCancelBtn');
     if (ec) ec.addEventListener('click', cancelEdit);
+    /* V1.9.2: 수정 모달 현장명(거래처) 입력칸 — 7자리 코드·거래처명 자동완성 */
+    initEditNameAssist();
     /* V1.8.4: 수정 모달 규격 스크롤 드롭다운 + 규격을 바꾸면 최신 혼화제 자동 승계 */
     var es = $('editSpec'), ed = $('editSpecList'), em = $('editMix');
     if (es && ed) bindSpecDropdown(es, ed, function(){ return findEntryForName(($('editName') || {}).value || ''); });
@@ -4302,6 +4445,69 @@ function onReportSubmit(ev){
     toast(msg, 3200);
   });
 }
+/* ---------- V1.9.2: 수정 모드에서 현장명을 비워 저장하면 삭제 확인 경고 → 승인했을 때만 삭제 ----------
+   - 저장을 누를 때 현장명이 비어 있으면 서버를 부르지 않고 이 확인 모달을 먼저 띄운다.
+   - [취소] → 입력 중이던 수정 화면 그대로(값·원래 현장명 유지). [삭제] → deleteDispatchItem 실행. */
+var DEL_TARGET = null;
+function openDeleteConfirm(found, secKey, row){
+  DEL_TARGET = { secKey: secKey, row: row, name: String(found && found.name || ''), spec: String(found && found.spec || ''), qty: Number(found && found.qty) || 0 };
+  var sub = $('delSub');
+  if (sub) sub.textContent = [DEL_TARGET.name, DEL_TARGET.spec, fmt(DEL_TARGET.qty) + ' ㎥'].filter(function(x){ return !!x; }).join(' · ');
+  var msg = $('delMsg');
+  if (msg) msg.textContent = '현장명을 비워 두셨어요. 이 현장 예정 물량을 삭제할까요?';
+  var err = $('delErr'); if (err) { err.hidden = true; err.textContent = ''; }
+  var cb = $('delCancelBtn'), db = $('delConfirmBtn');
+  if (cb) cb.disabled = false;
+  if (db) { db.disabled = false; db.textContent = '삭제'; }
+  var el = $('delConfirm'); if (el) el.hidden = false;
+  try { if (cb) cb.focus({ preventScroll: true }); } catch (e) {}
+}
+function closeDeleteConfirm(refocus){
+  var el = $('delConfirm'); if (el) el.hidden = true;
+  /* 취소로 닫을 때는 삭제하지 않고 수정 화면을 그대로 유지 — 비워 둔 현장명 칸에는 원래 현장명을 되돌리고 다른 입력값은 건드리지 않는다 */
+  if (refocus && DEL_TARGET) { try { var n = $('editName'); if (n) n.value = DEL_TARGET.name; } catch (e) {} }
+  DEL_TARGET = null;
+  if (refocus) { try { var ni = $('editName'); if (ni) ni.focus({ preventScroll: true }); } catch (e) {} }
+}
+function onDeleteConfirm(){
+  if (!DEL_TARGET || EDIT_BUSY || !SHEET_DATE) return;
+  var d = DAYS[SHEET_DATE];
+  if (!d || !d.tab) return;
+  var row = DEL_TARGET.row, secKey = DEL_TARGET.secKey;
+  var errEl = $('delErr');
+  if (errEl) { errEl.hidden = true; errEl.textContent = ''; }
+  EDIT_BUSY = true;
+  var db = $('delConfirmBtn'), cb = $('delCancelBtn');
+  if (db) { db.disabled = true; db.textContent = '삭제 중…'; }
+  if (cb) cb.disabled = true;
+  dataApi('deleteDispatchItem', [TOK, deviceName(), { date: SHEET_DATE, sheetName: d.tab, sectionKey: secKey, rowNumber: row }]).then(function(res){
+    EDIT_BUSY = false;
+    if (db) { db.disabled = false; db.textContent = '삭제'; }
+    if (cb) cb.disabled = false;
+    if (!res || res.ok === false || !res.calendar) {
+      if (errEl) { errEl.hidden = false; errEl.textContent = '삭제하지 못했어요. 잠시 뒤 다시 시도해 주세요.'; }
+      return;
+    }
+    adoptCalendar(res.calendar);
+    closeDeleteConfirm(false);
+    EDIT_ROW = 0; EDIT_SEC = ''; ADD_OPEN = false; EDIT_BUSY = false;
+    renderMonth();
+    renderSheet(false);
+    toast('현장 예정 물량을 삭제했어요');
+  }).catch(function(e){
+    EDIT_BUSY = false;
+    if (db) { db.disabled = false; db.textContent = '삭제'; }
+    if (cb) cb.disabled = false;
+    var m = (e && e.message) ? e.message : String(e || '');
+    if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return; }
+    var msg = editErrMsg(e);
+    if (errEl) { errEl.hidden = false; errEl.textContent = msg; }
+    toast(msg, 3200);
+  });
+}
+$('delCancelBtn').addEventListener('click', function(){ if (!EDIT_BUSY) closeDeleteConfirm(true); });
+$('delConfirmBtn').addEventListener('click', onDeleteConfirm);
+$('delBackdrop').addEventListener('click', function(){ if (!EDIT_BUSY) closeDeleteConfirm(true); });
 function onEditSubmit(ev){
   ev.preventDefault();
   if (EDIT_BUSY || !SHEET_DATE) return;
@@ -4318,7 +4524,7 @@ function onEditSubmit(ev){
   var badFormula = function(v){ return /^=/.test(v); };
   if (fields.indexOf('name') >= 0) {
     var name = $('editName').value.trim();
-    if (!name) { showFormErr('editErr', '현장명을 입력해 주세요.'); try { $('editName').focus(); } catch (e) {} return; }
+    if (!name) { openDeleteConfirm(found.it, secKey, row); return; }   /* V1.9.2: 현장명을 비워 저장 → 삭제 확인 경고, 승인했을 때만 삭제 */
     if (badFormula(name)) { showFormErr('editErr', '수식(=)으로 시작하는 내용은 저장할 수 없어요.'); return; }
     payload.name = name;
   }
@@ -4442,6 +4648,7 @@ $('sheetBody').addEventListener('click', function(ev){
       date: cb.getAttribute('data-c-date') || SHEET_DATE,
       client: cb.getAttribute('data-c-client') || '',
       site: cb.getAttribute('data-c-site') || '',
+      clientCode: cb.getAttribute('data-c-code') || '',
       name: cb.getAttribute('data-c-name') || ''
     });
   }
@@ -4476,6 +4683,7 @@ $('searchBody').addEventListener('click', function(ev){
 });
 document.addEventListener('keydown', function(ev){
   if (ev.key !== 'Escape') return;
+  if (!$('delConfirm').hidden) { if (!EDIT_BUSY) closeDeleteConfirm(true); return; }
   if (!$('searchSheet').hidden) { closeSearchModal(); return; }
   if (!$('clientSheet').hidden) { closeClientModal(); return; }
   if (!$('sheet').hidden) closeSheet();
