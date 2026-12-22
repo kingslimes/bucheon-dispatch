@@ -693,6 +693,9 @@ html.kb-open .sheet-head{flex-shrink:0}
 .prow .prowname .itname{flex:0 0 auto;align-self:flex-start;max-width:100%}
 .prow .prowcode{display:inline-block;max-width:100%;padding:0;border:none;background:none;color:#64748b;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:11px;font-weight:700;line-height:1.2;letter-spacing:.04em;font-variant-numeric:tabular-nums;-webkit-user-select:all;user-select:all;cursor:text;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .prow .prowcode[hidden]{display:none}
+/* V2.1: 코드가 없는 예정 행 — 현장명 바로 아래 작은 점선 `코드 등록` 배지(영업팀·관리자만) */
+.prow .prowcode-add{display:inline-flex;align-items:center;justify-content:center;margin-top:1px;padding:1px 7px;border:1px dashed #9db6d4;background:#f5f9ff;color:var(--navy);border-radius:7px;font-family:inherit;font-size:10.5px;font-weight:800;line-height:1.35;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.prow .prowcode-add:active{background:var(--navy-soft)}
 .drow .dqty,.prow .dqty{grid-area:qty;justify-self:stretch;justify-content:flex-end;text-align:right;display:inline-flex;flex-direction:row;align-items:baseline;gap:3px;padding-top:0;min-width:0}
 .drow .dqty .dtr{flex:none;width:26px;text-align:right;font-variant-numeric:tabular-nums}
 .drow .chip.spec,.prow .chip.spec{grid-area:spec;justify-self:start}
@@ -906,6 +909,19 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .btn-danger{border:none;background:#dc2626;color:#fff;font-weight:700;box-shadow:0 4px 10px rgba(220,38,38,.22)}
 .btn-danger:active{background:#b91c1c}
 .dbtns button:disabled{opacity:.6}
+/* V2.1: `코드 등록` 모달(#codeRegModal) — #delConfirm 과 같은 둥근 버튼·여백 톤, 저장은 남색(#1e3a5f) */
+#codeRegModal{z-index:120}
+.dbtns .btn-navy{border:none;background:#1e3a5f;color:#fff;font-weight:700;box-shadow:0 4px 10px rgba(30,58,95,.22)}
+.dbtns .btn-navy:active{background:#16304f}
+.crmodal .dmsg{margin:0;font-size:12px;font-weight:600;color:var(--slate-500);line-height:1.45;word-break:keep-all}
+.crmodal form{display:flex;flex-direction:column;gap:8px;margin-top:2px}
+.crmodal .fld input{height:40px;font-size:15px}
+.crmodal #codeRegCode{font-variant-numeric:tabular-nums;letter-spacing:.06em;font-weight:800;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+/* V2.1: 거래처 찾기 모달 — 작은 `+ 신규 코드` 버튼(영업팀·관리자만) */
+.search-meta #searchMetaText{min-width:0}
+.codenewbtn{flex:none;height:28px;padding:0 10px;border:1px dashed #9db6d4;border-radius:9px;background:var(--navy-soft);color:var(--navy);font-family:inherit;font-size:11px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.codenewbtn:active{background:#dce7f5}
+.codenewbtn[hidden]{display:none}
 /* ---------- V1.9.3: 거래처 월간 모음 — 기간 직접 선택(시작일 ~ 종료일 + 선택 기간 합계) ---------- */
 .client-list{display:flex;flex-direction:column;gap:10px;min-width:0;flex-shrink:0}
 .crange{display:flex;flex-direction:column;gap:6px;padding:8px 10px;margin:-1px 0 1px;border:1px solid #d6e0ee;border-radius:12px;background:linear-gradient(180deg,#f8fbff,#f2f6fc);flex-shrink:0;animation:crangeIn .18s ease-out}
@@ -1079,7 +1095,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V2.0 · 제작자 : 이준규</span>
+    <span id="appVer">V2.1 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -1137,6 +1153,21 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   </div>
 </div>
 
+<!-- ============ V2.1: 신규 거래처 코드 등록 모달 (딱 2칸) ============ -->
+<div id="codeRegModal" class="overlay overlay-top" hidden>
+  <div class="backdrop" id="codeRegBackdrop"></div>
+  <div class="modal dmodal crmodal" role="dialog" aria-modal="true" aria-labelledby="codeRegTitle">
+    <h2 id="codeRegTitle">거래처 코드 등록</h2>
+    <p class="dmsg" id="codeRegDesc">7자리 거래처 코드를 등록하면 예정 목록 · 자동완성 · 거래처 찾기 · ERP 복사에 바로 반영됩니다.</p>
+    <form id="codeRegForm" novalidate>
+      <div class="fld"><label for="codeRegCode">거래처 코드 (7자리 숫자)</label><input id="codeRegCode" name="clientCode" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="7" autocomplete="off" placeholder="예) 1049999"></div>
+      <div class="fld"><label for="codeRegName">거래처명 / 현장명</label><input id="codeRegName" name="clientName" type="text" maxlength="80" autocomplete="off" placeholder="예) 포스코문래"></div>
+      <p class="formerr" id="codeRegErr" hidden></p>
+      <div class="dbtns"><button type="button" class="btn-ghost" id="codeRegCancelBtn">취소</button><button type="submit" class="btn-navy" id="codeRegSaveBtn">저장</button></div>
+    </form>
+  </div>
+</div>
+
 <!-- ============ V1.8.7 거래처 찾기 모달 ============ -->
 <div id="searchSheet" class="overlay" hidden>
   <div class="backdrop" id="searchBackdrop"></div>
@@ -1153,7 +1184,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
         autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" aria-label="거래처 검색">
       <button class="sclear" id="searchClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
     </div>
-    <div class="search-meta" id="searchMeta"><span id="searchMetaText"></span></div>
+    <div class="search-meta" id="searchMeta"><span id="searchMetaText"></span><button type="button" class="codenewbtn" id="searchNewCodeBtn" aria-label="신규 거래처 코드 등록" hidden>+ 신규 코드</button></div>
     <div class="sheet-body" id="searchBody"></div>
   </div>
 </div>
@@ -1167,7 +1198,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V2.0';                         /* V2.0: 예정 날짜 팝업 `ERP 복사`(유니 ERP 일괄 입력용 TSV) 버튼 */
+var APP_VER = 'V2.1';                         /* V2.1: 신규 거래처 코드 등록 + 낙관적 업데이트(저장·수정·삭제 즉시 반영, 실패 시 원복) */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -1326,7 +1357,8 @@ function monthKeyOf(ds){ return String(ds == null ? '' : ds).slice(0, 7); }
 function actualDetailsMap(){ return (DATA && DATA.actualDetails && typeof DATA.actualDetails === 'object') ? DATA.actualDetails : {}; }
 function dayDetails(ds){ var m = actualDetailsMap(); return (m && m[ds] && m[ds].length) ? m[ds] : []; }
 function detailMetaObj(){ var m = DATA && DATA.detailMeta; return (m && typeof m === 'object' && Array.isArray(m.entries)) ? m : null; }
-function detailSourceKey(){ return (DATA && (DATA.detailMeta || DATA.actualDetails)) || null; }
+var DATA_REV = 0;                       /* V2.1: DATA 가 바뀔 때마다(서버 스냅샷·낙관적 반영·원복) +1 — 매칭 캐시 키 */
+function detailSourceKey(){ var base = (DATA && (DATA.detailMeta || DATA.actualDetails)) || null; return base ? DATA_REV : null; }
 function markLoadedDetailMonths(details){
   if (!details || typeof details !== 'object') return;
   Object.keys(details).forEach(function(k){ if (details[k] && details[k].length) DETAIL_MONTHS[monthKeyOf(k)] = true; });
@@ -1431,6 +1463,51 @@ function namesRelated(a, b){
   if (b.kind === 'detail' && a.kind === 'plan' && detailMatchesPlanName(b, fa)) return true;
   return false;
 }
+/* ---------- V2.1: 신규 거래처 코드(`DATA.customClientCodes`) ----------
+   영업팀·관리자가 앱에서 등록한 7자리 거래처 코드 배열 [{ clientCode, clientName, updatedBy, updatedAt }].
+   - 같은 이름이 이미 실적상세(공식) 항목에 있으면 그 항목의 코드를 바꿔 끼우고,
+   - 없으면 가상 고객 항목을 하나 붙여 자동완성·거래처 찾기·행 코드·ERP 복사까지 한 번에 연결한다. */
+function customClientCodeList(){
+  var arr = (DATA && Array.isArray(DATA.customClientCodes)) ? DATA.customClientCodes : [];
+  var out = [];
+  for (var i = 0; i < arr.length; i++) {
+    var c = arr[i] || {};
+    var code = String(c.clientCode == null ? '' : c.clientCode).trim();
+    var name = String(c.clientName == null ? '' : c.clientName).trim();
+    if (!name || !/^[0-9]{7}$/.test(code)) continue;
+    out.push({ clientCode: code, clientName: name, updatedBy: String(c.updatedBy || ''), updatedAt: String(c.updatedAt || '') });
+  }
+  return out;
+}
+function customCodeExact(name){
+  var q = normName(name);
+  if (!q) return null;
+  var list = customClientCodeList();
+  for (var i = 0; i < list.length; i++) if (normName(list[i].clientName) === q) return list[i];
+  return null;
+}
+function applyCustomCodesToEntries(list){
+  var customs = customClientCodeList();
+  if (!list || !customs.length) return list;
+  var i, ci, used = {};
+  for (ci = 0; ci < customs.length; ci++) {
+    var cu = customs[ci], q = normName(cu.clientName);
+    var hit = null;
+    for (i = 0; i < list.length; i++) {
+      var e = list[i];
+      if (!e || e.custom) continue;
+      if (e.full === q || e.normClient === q || e.normSite === q || normName(e.fill) === q || normName(e.display) === q) { hit = e; break; }
+    }
+    if (hit) { hit.clientCode = cu.clientCode; hit.customCode = true; used[ci] = 1; }
+  }
+  for (ci = 0; ci < customs.length; ci++) {
+    if (used[ci]) continue;
+    var cu2 = customs[ci], n = normName(cu2.clientName);
+    list.push({ key: 'x:' + n, custom: true, client: cu2.clientName, site: '', normClient: n, normSite: '', full: n,
+                clientCode: cu2.clientCode, display: cu2.clientName, fill: cu2.clientName, count: 0, lastDate: '', lastSeq: 0, rows: [] });
+  }
+  return list;
+}
 /* 실적상세에서 (거래처, 현장) 고유 목록 — 최신 출하순. 각 항목 rows 는 최신순.
    V1.8.4: DATA.detailMeta 가 있으면 1년치 6,436행 대신 서버가 만들 경량 사전(entries 325개)으로 만든다.
    (meta 가 없으면 예전처럼 DATA.actualDetails 맵에서 생성 — 구 버전 모의 응답 호환) */
@@ -1452,7 +1529,7 @@ function detailMetaEntries(){
     });
     list.push(e);
   });
-  return list;
+  return applyCustomCodesToEntries(list);
 }
 var CLIENT_ENTRIES_CACHE = { src: null, list: null };
 function clientEntries(){
@@ -1493,6 +1570,7 @@ function clientEntries(){
     e.rows.sort(function(a, b){ return a.date !== b.date ? (a.date < b.date ? 1 : -1) : (b.seq - a.seq); });
   });
   list2.sort(function(a, b){ return a.lastDate !== b.lastDate ? (a.lastDate < b.lastDate ? 1 : -1) : (b.lastSeq - a.lastSeq); });
+  applyCustomCodesToEntries(list2);
   CLIENT_ENTRIES_CACHE = { src: src, list: list2 };
   return list2;
 }
@@ -1975,6 +2053,7 @@ function loadData(force){
     NET_AUTO_TRIED = false;
     hideNetWarn();
     DATA = res || { days: [], today: '' };
+    DATA_REV++;   /* V2.1: 새 달력 데이터로 매칭 캐시 갱신 */
     PERMS = DATA.perms || null;
     REPORTS = DATA.reports || {};
     DAYS = {};
@@ -3131,6 +3210,7 @@ function adoptCalendar(cal){
   if (!cal) return;
   mergeCalendarDetails(cal);
   DATA = cal;
+  DATA_REV++;     /* V2.1: 매칭 캐시(고객 목록·예정 매칭·검색)를 새 데이터 기준으로 다시 계산 */
   PERMS = DATA.perms || PERMS;
   REPORTS = DATA.reports || {};
   DAYS = {};
@@ -3147,6 +3227,7 @@ function editErrMsg(e){
   if (m === 'QTY_REQUIRED') return '물량을 입력해 주세요.';
   if (m === 'QTY_INVALID') return '물량은 숫자로 입력해 주세요.';
   if (m === 'NAME_REQUIRED') return '현장명을 입력해 주세요.';
+  if (m === 'CODE_INVALID') return '거래처 코드는 7자리 숫자로 입력해 주세요.';
   if (m === 'INPUT_INVALID') return '수식(=)으로 시작하는 내용은 저장할 수 없어요.';
   if (m === 'BUSY') return '다른 사람이 저장 중이에요. 잠시 뒤 다시 시도해 주세요.';
   if (m === 'INSERT_UNSUPPORTED' || m === 'INSERT_FAILED') return '이 구역에는 빈 행이 없어 자동으로 추가하지 못했어요. 시트 원본을 확인해 주세요.';
@@ -3985,9 +4066,11 @@ function buildSheetBody(d){
       var delBtn = (editable && it.row && canDeleteDispatch()) ? '<button type="button" class="delbtn" data-del-row="' + it.row + '" data-del-sec="' + esc(sec.key) +
         '" aria-label="' + esc((it.name || '현장') + ' 예정 물량 삭제') + '">삭제</button>' : '';
       var actHtml = (editBtn || delBtn) ? '<span class="prowact">' + editBtn + delBtn + '</span>' : '';
-      /* V1.9.9: 현장명 바로 아래 7자리 거래처 코드 — 매칭 코드가 없으면 빈 줄 없이 생략 */
+      /* V1.9.9: 현장명 바로 아래 7자리 거래처 코드 — 매칭 코드가 없으면 빈 줄 없이 생략
+         V2.1: 코드가 없는 예정 행(영업팀·관리자)에는 같은 자리에 작은 점선 `코드 등록` 배지 */
       var rowCode = it.name ? planRowCode(it.name, planMatch) : '';
-      var rowCodeHtml = rowCode ? '<span class="prowcode" data-client-code="' + esc(rowCode) + '" title="7자리 거래처 코드" aria-label="거래처 코드 ' + esc(rowCode) + '">' + esc(rowCode) + '</span>' : '';
+      var rowCodeHtml = rowCode ? '<span class="prowcode" data-client-code="' + esc(rowCode) + '" title="7자리 거래처 코드" aria-label="거래처 코드 ' + esc(rowCode) + '">' + esc(rowCode) + '</span>'
+        : ((editable && it.name && canDeleteDispatch()) ? '<button type="button" class="prowcode-add" data-code-name="' + esc(it.name) + '" aria-label="' + esc(it.name + ' 거래처 코드 등록') + '">코드 등록</button>' : '');
       var nameCell = '<span class="prowname">' + name + rowCodeHtml + '</span>';
       itemsHtml += '<li class="item prow" data-row="' + (it.row || '') + '" data-sec="' + esc(sec.key) + '">' +
         '<div class="prowtop">' + nameCell + actHtml + '</div>' +
@@ -4279,11 +4362,15 @@ function renderSearchResults(){
   body.scrollTop = 0;
   var clr = $('searchClear');
   if (clr) clr.hidden = !$('searchInput').value;
+  var ncb = $('searchNewCodeBtn');
+  if (ncb) ncb.hidden = !canDeleteDispatch();   /* V2.1: 신규 거래처 코드 등록 버튼 — 영업팀·관리자만 */
 }
 function openSearchModal(){
   SEARCH_LAST_FOCUS = document.activeElement;
   $('searchInput').value = '';
   SEARCH_CACHE = { src: null, ym: null, list: null };
+  var ncb = $('searchNewCodeBtn');
+  if (ncb) ncb.hidden = !canDeleteDispatch();   /* V2.1: 권한 없으면 `+ 신규 코드` 버튼 숨김 */
   $('searchSheet').hidden = false;
   try { document.body.style.overflow = 'hidden'; } catch (e) {}
   renderSearchResults();
@@ -4813,43 +4900,29 @@ function startRowDelete(row, secKey){
   openDeleteConfirm(found.it, secKey, row, 'row');
 }
 function onDeleteConfirm(){
-  if (!DEL_TARGET || EDIT_BUSY || !SHEET_DATE) return;
+  if (!DEL_TARGET || !SHEET_DATE) return;
   var d = DAYS[SHEET_DATE];
   if (!d || !d.tab) return;
   var mode = DEL_MODE;
   var row = DEL_TARGET.row, secKey = DEL_TARGET.secKey;
-  var errEl = $('delErr');
-  if (errEl) { errEl.hidden = true; errEl.textContent = ''; }
-  EDIT_BUSY = true;
-  var db = $('delConfirmBtn'), cb = $('delCancelBtn');
-  var doneLabel = (mode === 'row') ? '승인' : '삭제';
-  if (db) { db.disabled = true; db.textContent = (mode === 'row') ? '처리 중…' : '삭제 중…'; }
-  if (cb) cb.disabled = true;
-  dataApi('deleteDispatchItem', [TOK, deviceName(), { date: SHEET_DATE, sheetName: d.tab, sectionKey: secKey, rowNumber: row }]).then(function(res){
-    EDIT_BUSY = false;
-    if (db) { db.disabled = false; db.textContent = doneLabel; }
-    if (cb) cb.disabled = false;
+  var delPayload = { date: SHEET_DATE, sheetName: d.tab, sectionKey: secKey, rowNumber: row };
+  /* V2.1: 확인 팝업은 즉시 닫고 낙관적 반영 — 백그라운드 실패 시 자동 원복 + 에러 토스트 */
+  closeDeleteConfirm(false);
+  EDIT_ROW = 0; EDIT_SEC = ''; ADD_OPEN = false; EDIT_BUSY = false;
+  var id = optArm('delete');
+  if (!optApplyDelete(delPayload)) { optMark(id, true); optSettle(id, false, null); toast('삭제에 실패해 되돌렸습니다: 시트에서 이 항목을 찾을 수 없어요.', 4200); return; }
+  dataApi('deleteDispatchItem', [TOK, deviceName(), delPayload]).then(function(res){
     if (!res || res.ok === false || !res.calendar) {
-      var failMsg = '삭제하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
-      if (errEl) { errEl.hidden = false; errEl.textContent = failMsg; }
-      if (mode === 'row') toast(failMsg, 3200);
+      var msg0 = (res && res.error) ? editErrMsg(new Error(res.error)) : '삭제하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+      optFail(id, 'delete', msg0);
       return;
     }
-    adoptCalendar(res.calendar);
-    closeDeleteConfirm(false);
-    EDIT_ROW = 0; EDIT_SEC = ''; ADD_OPEN = false; EDIT_BUSY = false;
-    renderMonth();
-    renderSheet(false);
-    toast(mode === 'row' ? '삭제되었습니다' : '현장 예정 물량을 삭제했어요');
+    var r = optSettle(id, true, res);
+    if (r.adopted && !r.failedAny) toast('삭제되었습니다');
   }).catch(function(e){
-    EDIT_BUSY = false;
-    if (db) { db.disabled = false; db.textContent = doneLabel; }
-    if (cb) cb.disabled = false;
     var m = (e && e.message) ? e.message : String(e || '');
-    if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return; }
-    var msg = editErrMsg(e);
-    if (errEl) { errEl.hidden = false; errEl.textContent = msg; }
-    toast(msg, 3200);
+    if (m.indexOf('AUTH_REQUIRED') >= 0) { optMark(id, true); optSettle(id, false, null); handleAuthRequiredInApp(); return; }
+    optFail(id, 'delete', editErrMsg(e));
   });
 }
 $('delCancelBtn').addEventListener('click', function(){ if (!EDIT_BUSY) closeDeleteConfirm(true); });
@@ -4903,20 +4976,22 @@ function onEditSubmit(ev){
   }
   if (SHEET_DATE < getTodayStr()) { showFormErr('editErr', '지난 날짜는 수정할 수 없어요.'); return; }
   showFormErr('editErr', '');
-  EDIT_BUSY = true;
-  setFormBusy('edit', true);
+  /* V2.1: 낙관적 업데이트 — 폼을 바로 닫고 화면을 먼저 바꾼 뒤 백그라운드로 저장 */
+  EDIT_ROW = 0; EDIT_SEC = ''; ADD_OPEN = false; EDIT_BUSY = false; EDIT_MIX_AUTO = '';
+  var id = optArm('save');
+  if (!optApplyEdit(payload)) { optMark(id, true); optSettle(id, false, null); toast('저장에 실패해 되돌렸습니다: 시트에서 이 항목을 찾을 수 없어요.', 4200); return; }
   dataApi('updateDispatchItem', [TOK, deviceName(), payload]).then(function(res){
-    EDIT_BUSY = false;
-    setFormBusy('edit', false);
-    applySaveResult(res, 'edit');
+    if (!res || res.ok === false || !res.calendar) {
+      var msg0 = (res && res.error) ? editErrMsg(new Error(res.error)) : '저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+      optFail(id, 'save', msg0);
+      return;
+    }
+    var r = optSettle(id, true, res);
+    if (r.adopted && !r.failedAny) toast('저장됨');
   }).catch(function(e){
-    EDIT_BUSY = false;
-    setFormBusy('edit', false);
     var m = (e && e.message) ? e.message : String(e || '');
-    if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return; }
-    var msg = editErrMsg(e);
-    showFormErr('editErr', msg);
-    toast(msg, 3200);
+    if (m.indexOf('AUTH_REQUIRED') >= 0) { optMark(id, true); optSettle(id, false, null); handleAuthRequiredInApp(); return; }
+    optFail(id, 'save', editErrMsg(e));
   });
 }
 function onAddSubmit(ev){
@@ -4947,42 +5022,333 @@ function onAddSubmit(ev){
   if (!q.ok) { showFormErr('addErr', q.msg); try { $('addQty').focus(); } catch (e) {} return; }
   if (SHEET_DATE < getTodayStr()) { showFormErr('addErr', '지난 날짜에는 추가할 수 없어요.'); return; }
   showFormErr('addErr', '');
-  EDIT_BUSY = true;
-  setFormBusy('add', true);
-  dataApi('addDispatchItem', [TOK, deviceName(), {
-    date: SHEET_DATE, sheetName: d.tab, sectionKey: ADD_SEC, name: name,
-    spec: spec, qty: q.num, mix: mix, note: note, refNote: refNote
-  }]).then(function(res){
-    EDIT_BUSY = false;
-    setFormBusy('add', false);
-    applySaveResult(res, 'add');
+  var addPayload = { date: SHEET_DATE, sheetName: d.tab, sectionKey: ADD_SEC, name: name,
+    spec: spec, qty: q.num, mix: mix, note: note, refNote: refNote };
+  var addSec = ADD_SEC;
+  /* V2.1: 낙관적 업데이트 — 폼을 바로 닫고 화면을 먼저 바꾼 뒤 백그라운드로 저장 */
+  ADD_OPEN = false; EDIT_ROW = 0; EDIT_SEC = ''; EDIT_BUSY = false;
+  var id = optArm('save');
+  if (!optApplyAdd(addPayload)) { optMark(id, true); optSettle(id, false, null); toast('저장에 실패해 되돌렸습니다: 이 날짜를 찾을 수 없어요.', 4200); return; }
+  dataApi('addDispatchItem', [TOK, deviceName(), addPayload]).then(function(res){
+    if (!res || res.ok === false || !res.calendar) {
+      var msg0 = (res && res.error) ? editErrMsg(new Error(res.error)) : '저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+      optFail(id, 'save', msg0);
+      return;
+    }
+    var r = optSettle(id, true, res);
+    if (r.adopted && !r.failedAny) {
+      toast('저장됨');
+      try {
+        var el = $('sheetBody').querySelector('.item[data-sec="' + addSec + '"][data-row="' + res.row + '"]');
+        if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest' });
+      } catch (e) {}
+    }
   }).catch(function(e){
-    EDIT_BUSY = false;
-    setFormBusy('add', false);
     var m = (e && e.message) ? e.message : String(e || '');
-    if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return; }
-    var msg = editErrMsg(e);
-    showFormErr('addErr', msg);
-    toast(msg, 3200);
+    if (m.indexOf('AUTH_REQUIRED') >= 0) { optMark(id, true); optSettle(id, false, null); handleAuthRequiredInApp(); return; }
+    optFail(id, 'save', editErrMsg(e));
   });
 }
-function applySaveResult(res, kind){
-  if (!res || res.ok === false || !res.calendar) {
-    showFormErr(kind === 'add' ? 'addErr' : 'editErr', '저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+/* ---------- V2.1: 낙관적 업데이트 — 저장·수정·삭제·코드 등록 체감 0.1초 ----------
+   - 버튼을 누르면 서버 응답을 기다리지 않고 로컬 DATA 사본을 먼저 고쳐
+     날짜 팝업·합계·구분 소계·달력 배지·ERP 복사 소스를 즉시 갱신한다.
+   - 백그라운드 API 가 성공하면 서버가 돌려준 정식 스냅샷(calendar / customClientCodes)으로 조용히 확정한다.
+   - 실패하면 직전 스냅샷으로 자동 원복하고 `저장에 실패해 되돌렸습니다: …` 토스트를 띄운다.
+   - 요청이 겹쳐도 가장 최근 성공 스냅샷 하나만 쓰고, 한 요청도 성공하지 못했을 때만
+     묶음 시작 전 상태로 원복한다(요청 카운터/락).
+   - 진행 중( pendingWrites > 0 )에는 window.beforeunload 경고로 실수로 닫는 것을 한 번 막고,
+     `저장 중… → 저장됨/삭제되었습니다` 로 상태를 알린다. 끝나면 경고를 즉시 해제한다. */
+var OPT = { seq: 0, pending: 0, entries: [], holdCal: null, holdCalSeq: 0, holdCustom: null, holdCustomSeq: 0, arrive: 0, guardArmed: false };
+function cloneData(obj){
+  try { return JSON.parse(JSON.stringify(obj)); } catch (e) { return obj; }
+}
+function recalcDaySums(d){
+  if (!d) return;
+  var total = 0, left = 0, right = 0;
+  (d.sections || []).forEach(function(s){
+    var sum = 0, cnt = 0;
+    (s.items || []).forEach(function(it){ sum += Number(it.qty) || 0; cnt++; });
+    s.sum = sum; s.count = cnt;
+    total += sum;
+    if (s.side === 'left') left += sum; else right += sum;
+  });
+  d.total = total; d.left = left; d.right = right;
+  d.sheetTotal = total; d.sheetLeft = left; d.sheetRight = right; d.mismatch = false;
+}
+function findDayIn(cal, dateStr){
+  if (!cal || !Array.isArray(cal.days)) return null;
+  for (var i = 0; i < cal.days.length; i++) if (cal.days[i].date === dateStr) return cal.days[i];
+  return null;
+}
+function findSecIn(day, secKey){
+  if (!day) return null;
+  for (var i = 0; i < (day.sections || []).length; i++) if (day.sections[i].key === secKey) return day.sections[i];
+  return null;
+}
+function findItemIdxIn(sec, row){
+  var items = (sec && sec.items) || [];
+  for (var i = 0; i < items.length; i++) if (Number(items[i].row) === Number(row)) return i;
+  return -1;
+}
+function nextTempRowIn(day){
+  var mx = 0;
+  ((day && day.sections) || []).forEach(function(s){ (s.items || []).forEach(function(it){ var r = Number(it.row) || 0; if (r > mx) mx = r; }); });
+  return mx + 1;
+}
+function refNoteStamp(){
+  var now = new Date();
+  return kstToday() + ' ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+}
+function optRefNoteDrop(cal, date, section, name, spec){
+  if (!cal || !Array.isArray(cal.refNotes)) return;
+  var key = refNoteKey(date, section, name, spec);
+  cal.refNotes = cal.refNotes.filter(function(r){
+    if (!r) return false;
+    return refNoteKey(r.date, r.section, r.name, r.spec) !== key;
+  });
+}
+function optRefNotePut(cal, date, section, name, spec, refNote){
+  if (!cal) return;
+  if (!Array.isArray(cal.refNotes)) cal.refNotes = [];
+  optRefNoteDrop(cal, date, section, name, spec);
+  var v = String(refNote == null ? '' : refNote).trim();
+  if (!v) return;
+  cal.refNotes.push({ date: date, section: section, name: name, spec: spec, refNote: v,
+    updatedBy: (USER && USER.name) || '', updatedAt: refNoteStamp() });
+}
+function rerenderAfterWrite(){
+  try { renderMonth(); } catch (e) {}
+  try { if (!$('sheet').hidden && SHEET_DATE) renderSheet(false); } catch (e) {}
+  try {
+    if (!$('searchSheet').hidden) { SEARCH_CACHE = { src: null, ym: null, list: null }; renderSearchResults(); }
+  } catch (e) {}
+}
+function commitOptimisticData(next){
+  DATA_REV++;
+  DATA = next;
+  PERMS = (DATA && DATA.perms) || PERMS;
+  REPORTS = (DATA && DATA.reports) || {};
+  DAYS = {};
+  ((DATA && DATA.days) || []).forEach(function(d){ DAYS[d.date] = d; });
+  try { saveCalCache(DATA); } catch (e) {}
+  rerenderAfterWrite();
+}
+function pendingBeforeUnload(ev){
+  if (OPT.pending > 0) {
+    ev.preventDefault();
+    ev.returnValue = '저장 중입니다. 지금 닫으면 저장이 취소될 수 있어요.';
+    return ev.returnValue;
+  }
+  return undefined;
+}
+function syncPendingUi(){
+  var root = document.documentElement;
+  root.setAttribute('data-pending-writes', String(OPT.pending));
+  if (OPT.pending > 0) {
+    if (!OPT.guardArmed) { window.addEventListener('beforeunload', pendingBeforeUnload); OPT.guardArmed = true; }
+  } else if (OPT.guardArmed) {
+    window.removeEventListener('beforeunload', pendingBeforeUnload);
+    OPT.guardArmed = false;
+  }
+}
+function optArm(kind){
+  var id = ++OPT.seq;
+  OPT.pending++;
+  OPT.entries.push({ id: id, prev: DATA, failed: false });
+  syncPendingUi();
+  toast(kind === 'delete' ? '삭제 중…' : '저장 중…', 60000);
+  return id;
+}
+function optMark(id, failed){
+  for (var i = 0; i < OPT.entries.length; i++) if (OPT.entries[i].id === id) { OPT.entries[i].failed = !!failed; return; }
+}
+function optSettle(id, ok, res){
+  optMark(id, !ok);
+  if (ok && res) {
+    /* 서버 쓰기는 LockService 로 직렬화되므로 '마지막에 도착한 응답'이 가장 최신 서버 상태다. */
+    OPT.arrive++;
+    if (res.calendar) { OPT.holdCal = res.calendar; OPT.holdCalSeq = OPT.arrive; }
+    if (Array.isArray(res.customClientCodes)) { OPT.holdCustom = res.customClientCodes; OPT.holdCustomSeq = OPT.arrive; }
+  }
+  OPT.pending = Math.max(0, OPT.pending - 1);
+  if (OPT.pending > 0) { syncPendingUi(); return { adopted: false, pending: true, failedAny: !ok }; }
+  /* 묶음 종료 — 서버가 돌려준 가장 최근 성공 스냅샷으로 확정하거나, 전부 실패면 묶음 시작 전으로 원복 */
+  var failedAny = false, basePrev = OPT.entries.length ? OPT.entries[0].prev : null;
+  for (var i = 0; i < OPT.entries.length; i++) if (OPT.entries[i].failed) failedAny = true;
+  var holdCal = OPT.holdCal, holdCalSeq = OPT.holdCalSeq || 0;
+  var holdCustom = OPT.holdCustom, holdCustomSeq = OPT.holdCustomSeq || 0;
+  OPT.entries = []; OPT.holdCal = null; OPT.holdCalSeq = 0; OPT.holdCustom = null; OPT.holdCustomSeq = 0; OPT.arrive = 0;
+  syncPendingUi();
+  if (holdCal) {
+    adoptCalendar(holdCal);
+    if (holdCustom && holdCustomSeq > holdCalSeq) { DATA.customClientCodes = holdCustom; DATA_REV++; }
+    rerenderAfterWrite();
+    return { adopted: true, rolledBack: false, failedAny: failedAny };
+  }
+  if (holdCustom) {
+    DATA.customClientCodes = holdCustom;
+    DATA_REV++;
+    try { saveCalCache(DATA); } catch (e) {}
+    rerenderAfterWrite();
+    return { adopted: true, rolledBack: false, failedAny: failedAny };
+  }
+  if (failedAny && basePrev) {
+    commitOptimisticData(cloneData(basePrev));
+    return { adopted: false, rolledBack: true, failedAny: true };
+  }
+  return { adopted: false, rolledBack: false, failedAny: failedAny };
+}
+function optFail(id, kind, msg){
+  var r = optSettle(id, false, null);
+  var prefix = (kind === 'delete') ? '삭제에 실패해 되돌렸습니다: ' : '저장에 실패해 되돌렸습니다: ';
+  toast(prefix + msg, 4200);
+  return r;
+}
+function optApplyAdd(payload){
+  var next = cloneData(DATA);
+  var day = findDayIn(next, payload.date);
+  if (!day) return false;
+  var sec = findSecIn(day, payload.sectionKey);
+  if (!sec) return false;
+  if (!Array.isArray(sec.items)) sec.items = [];
+  var qty = Number(payload.qty) || 0;
+  sec.items.push({ row: nextTempRowIn(day), name: payload.name, spec: payload.spec, qty: qty,
+                   qtyText: String(payload.qty), mix: payload.mix || '', note: payload.note || '' });
+  recalcDaySums(day);
+  if (payload.refNote) optRefNotePut(next, payload.date, payload.sectionKey, payload.name, payload.spec, payload.refNote);
+  commitOptimisticData(next);
+  return true;
+}
+function optApplyEdit(payload){
+  var next = cloneData(DATA);
+  var day = findDayIn(next, payload.date);
+  var sec = findSecIn(day, payload.sectionKey);
+  var idx = findItemIdxIn(sec, payload.rowNumber);
+  if (idx < 0) return false;
+  var it = sec.items[idx];
+  var cur = { name: it.name, spec: it.spec };
+  if (payload.name !== undefined) it.name = payload.name;
+  if (payload.spec !== undefined) it.spec = payload.spec;
+  if (payload.qty !== undefined) { it.qty = Number(payload.qty) || 0; it.qtyText = String(payload.qty); }
+  if (payload.mix !== undefined) it.mix = payload.mix;
+  if (payload.note !== undefined) it.note = payload.note;
+  if (payload.refNote !== undefined) {
+    optRefNoteDrop(next, payload.date, payload.sectionKey, cur.name, cur.spec);
+    if (payload.refNote) optRefNotePut(next, payload.date, payload.sectionKey, it.name, it.spec, payload.refNote);
+  }
+  recalcDaySums(day);
+  commitOptimisticData(next);
+  return true;
+}
+function optApplyDelete(payload){
+  var next = cloneData(DATA);
+  var day = findDayIn(next, payload.date);
+  var sec = findSecIn(day, payload.sectionKey);
+  var idx = findItemIdxIn(sec, payload.rowNumber);
+  if (idx < 0) return false;
+  var name = sec.items[idx].name;
+  /* 서버 deleteDispatchItem 과 같은 묶음 — 현장명을 이어받는 연속 행(위·아래)까지 함께 지운다 */
+  var a = idx;
+  while (a > 0 && sec.items[a - 1].name === name && Number(sec.items[a - 1].row) === Number(sec.items[a].row) - 1) a--;
+  var b = a;
+  while (b < sec.items.length && sec.items[b].name === name) b++;
+  sec.items.slice(a, b).forEach(function(g){ optRefNoteDrop(next, payload.date, payload.sectionKey, g.name, g.spec); });
+  sec.items.splice(a, b - a);
+  recalcDaySums(day);
+  commitOptimisticData(next);
+  return true;
+}
+function optApplyCustomCode(payload){
+  var next = cloneData(DATA);
+  var list = Array.isArray(next.customClientCodes) ? next.customClientCodes.slice() : [];
+  var name = String(payload.clientName || '').trim(), code = String(payload.clientCode || '').trim();
+  var replaced = false;
+  for (var i = 0; i < list.length; i++) {
+    var rn = String(list[i].clientName == null ? '' : list[i].clientName).trim();
+    var rc = String(list[i].clientCode == null ? '' : list[i].clientCode).trim();
+    if (rn === name || rc === code) {
+      if (!replaced) { list[i] = { clientCode: code, clientName: name, updatedBy: (USER && USER.name) || '', updatedAt: refNoteStamp() }; replaced = true; }
+      else { list.splice(i, 1); i--; }
+    }
+  }
+  if (!replaced) list.push({ clientCode: code, clientName: name, updatedBy: (USER && USER.name) || '', updatedAt: refNoteStamp() });
+  next.customClientCodes = list;
+  commitOptimisticData(next);
+  return true;
+}
+
+/* ---------- V2.1: 신규 거래처 `코드 등록` 모달 (#codeRegModal, 딱 2칸) ---------- */
+var CODE_REG_LAST_FOCUS = null;
+function openCodeRegModal(prefillName){
+  if (!canDeleteDispatch()) return;
+  CODE_REG_LAST_FOCUS = document.activeElement;
+  var cEl = $('codeRegCode'), nEl = $('codeRegName'), err = $('codeRegErr');
+  if (cEl) cEl.value = '';
+  if (nEl) nEl.value = String(prefillName == null ? '' : prefillName).trim();
+  if (err) { err.hidden = true; err.textContent = ''; }
+  var sb = $('codeRegSaveBtn'); if (sb) { sb.disabled = false; sb.textContent = '저장'; }
+  var m = $('codeRegModal'); if (m) m.hidden = false;
+  try { syncEnterKeyHints($('codeRegForm')); } catch (e) {}
+  try { if (cEl) cEl.focus({ preventScroll: true }); } catch (e) {}
+}
+function closeCodeRegModal(refocus){
+  var m = $('codeRegModal');
+  if (!m || m.hidden) return;
+  m.hidden = true;
+  var lf = CODE_REG_LAST_FOCUS;
+  CODE_REG_LAST_FOCUS = null;
+  if (refocus && lf && lf.focus) { try { lf.focus({ preventScroll: true }); } catch (e) {} }
+}
+function onCodeRegSubmit(ev){
+  ev.preventDefault();
+  if (!canDeleteDispatch()) return;
+  var codeEl = $('codeRegCode'), nameEl = $('codeRegName');
+  var code = String(codeEl ? codeEl.value : '').replace(/[^0-9]/g, '');
+  var name = String(nameEl ? nameEl.value : '').trim();
+  if (!/^[0-9]{7}$/.test(code)) { showFormErr('codeRegErr', '거래처 코드는 7자리 숫자로 입력해 주세요.'); try { if (codeEl) codeEl.focus(); } catch (e) {} return; }
+  if (!name) { showFormErr('codeRegErr', '거래처명을 입력해 주세요.'); try { if (nameEl) nameEl.focus(); } catch (e) {} return; }
+  if (/^=/.test(name)) { showFormErr('codeRegErr', '수식(=)으로 시작하는 내용은 저장할 수 없어요.'); return; }
+  showFormErr('codeRegErr', '');
+  var payload = { clientCode: code, clientName: name };
+  closeCodeRegModal(false);
+  var id = optArm('save');
+  optApplyCustomCode(payload);
+  dataApi('saveCustomClientCode', [TOK, deviceName(), payload]).then(function(res){
+    if (!res || res.ok === false || !Array.isArray(res.customClientCodes)) {
+      var msg0 = (res && res.error) ? editErrMsg(new Error(res.error)) : '저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+      optFail(id, 'save', msg0);
+      return;
+    }
+    var r = optSettle(id, true, res);
+    if (r.adopted && !r.failedAny) toast('저장됨');
+  }).catch(function(e){
+    var m = (e && e.message) ? e.message : String(e || '');
+    if (m.indexOf('AUTH_REQUIRED') >= 0) { optMark(id, true); optSettle(id, false, null); handleAuthRequiredInApp(); return; }
+    optFail(id, 'save', editErrMsg(e));
+  });
+}
+$('codeRegForm').addEventListener('submit', onCodeRegSubmit);
+$('codeRegCancelBtn').addEventListener('click', function(){ closeCodeRegModal(true); });
+$('codeRegBackdrop').addEventListener('click', function(){ closeCodeRegModal(true); });
+$('codeRegCode').addEventListener('input', function(){
+  var v = String(this.value || '').replace(/[^0-9]/g, '').slice(0, 7);
+  if (v !== this.value) this.value = v;
+  var err = $('codeRegErr');
+  if (err && !err.hidden) { err.hidden = true; err.textContent = ''; }
+});
+$('searchNewCodeBtn').addEventListener('click', function(){
+  if (!canDeleteDispatch()) return;
+  openCodeRegModal('');
+});
+$('sheetBody').addEventListener('click', function(ev){
+  /* V2.1: 코드 없는 행의 `코드 등록` 배지 — 거래처 모달(.cbtn)이 열리지 않게 먼저 가로채고 전파를 막는다 */
+  var cadd = ev.target.closest ? ev.target.closest('.prowcode-add') : null;
+  if (cadd) {
+    ev.preventDefault();
+    if (ev.stopPropagation) ev.stopPropagation();
+    openCodeRegModal(cadd.getAttribute('data-code-name') || '');
     return;
   }
-  var targetSec = (kind === 'edit') ? EDIT_SEC : ADD_SEC;
-  adoptCalendar(res.calendar);
-  EDIT_ROW = 0; EDIT_SEC = ''; ADD_OPEN = false; EDIT_BUSY = false;
-  renderMonth();
-  renderSheet(false);
-  try {
-    var el = $('sheetBody').querySelector('.item[data-sec="' + targetSec + '"][data-row="' + res.row + '"]');
-    if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest' });
-  } catch (e) {}
-  toast('시트에 저장했어요');
-}
-$('sheetBody').addEventListener('click', function(ev){
   var erpBtn = ev.target.closest ? ev.target.closest('#erpCopyBtn') : null;
   if (erpBtn) { copyErpTsv(); return; }
   var openBtn = ev.target.closest ? ev.target.closest('#addOpenBtn') : null;
@@ -5040,6 +5406,7 @@ $('searchBody').addEventListener('click', function(ev){
 });
 document.addEventListener('keydown', function(ev){
   if (ev.key !== 'Escape') return;
+  if (!$('codeRegModal').hidden) { closeCodeRegModal(true); return; }
   if (!$('delConfirm').hidden) { if (!EDIT_BUSY) closeDeleteConfirm(true); return; }
   if (!$('searchSheet').hidden) { closeSearchModal(); return; }
   if (!$('clientSheet').hidden) { closeClientModal(); return; }
@@ -5055,7 +5422,7 @@ document.addEventListener('keydown', function(ev){
    - 키보드가 내려가면(kb <= 80px) 변수·클래스를 원래대로 되돌린다. */
 var KB = { open: false, lastFocus: null, timer: 0, kb: 0, vvh: 0, vtop: 0 };
 var KB_MIN = 80;
-var KB_MODAL_IDS = ['delConfirm', 'clientSheet', 'searchSheet', 'sheet'];
+var KB_MODAL_IDS = ['codeRegModal', 'delConfirm', 'clientSheet', 'searchSheet', 'sheet'];
 function kbMetrics(){
   var vv = window.visualViewport;
   var ih = Math.round(window.innerHeight || 0);
@@ -5306,6 +5673,8 @@ function codeHintUnique(arr){
 function clientCodeHint(raw){
   var v = String(raw == null ? '' : raw).trim();
   if (!v) return '';
+  var cc = customCodeExact(v);              /* V2.1: 앱에서 등록한 신규 거래처 코드 — 같은 이름이면 우선 */
+  if (cc) return cc.clientCode;
   var store = clientEntryStore();
   var list = store.list || [];
   var i, e;
@@ -5348,6 +5717,8 @@ function clientCodeHint(raw){
    V1.9.7 clientCodeHint() 와 같은 매칭 규칙을 재사용하되, 예정 현장명 매칭(matchPlanEntry)의 코드를 먼저 쓴다.
    매칭되는 7자리 코드가 없으면 '' — 호출 쪽에서 빈 줄을 만들지 않고 숨긴다. */
 function planRowCode(rawName, planMatch){
+  var cc = customCodeExact(rawName);        /* V2.1: 등록한 신규 거래처 코드가 정확히 같은 이름이면 우선 */
+  if (cc) return cc.clientCode;
   var code = (planMatch && planMatch.clientCode != null) ? String(planMatch.clientCode).trim() : '';
   if (!/^[0-9]{7}$/.test(code)) code = String(clientCodeHint(rawName) || '').trim();
   return /^[0-9]{7}$/.test(code) ? code : '';
@@ -5481,6 +5852,8 @@ document.addEventListener('click', function(ev){
   if (!b) return;
   copyCodeHint(b.id === 'addCodeCopy' ? 'add' : 'edit');
 });
+bindFormEnterNav($('codeRegForm'));   /* V2.1: 코드 등록 2칸 — Enter 다음 칸 이동 + enterkeyhint */
+syncPendingUi();                      /* V2.1: data-pending-writes="0" 초기 상태 */
 initKbAvoid();
 
 /* ---------- 시작 ---------- */
