@@ -1222,10 +1222,10 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
       <span id="sumTargetSeg">목표 <b id="sumTarget">0</b> ㎥ 대비 <b id="sumRate">0%</b></span>
       <span id="sumPaceSeg" class="pacepill">페이스 예상 <b id="sumPace">0</b> ㎥<button type="button" class="paceinfo" id="paceInfoBtn" aria-label="페이스 예상 설명" aria-expanded="false" aria-controls="paceTip" hidden>?</button></span>
       <div class="pacetip" id="paceTip" role="tooltip" hidden>
-        <p class="pt-head" id="paceTipHead">지금까지 나가는 속도대로 가면 예상되는 이번 달 마감 물량이에요.</p>
-        <p class="pt-calc" id="paceTipCalc">계산: (실적 0 ÷ 0일) × 0일 = 0 ㎥</p>
+        <p class="pt-head" id="paceTipHead">2026년 날씨별 출하 통계와 날씨 예보를 고려해 AI가 보수적으로 추정한 예상치입니다.</p>
+        <p class="pt-calc" id="paceTipCalc">계산: 실적 0 + 남은 평일 0일 보수 추정 0 = 0 ㎥</p>
         <p class="pt-foot" id="paceTipFoot"></p>
-        <p class="pt-note" id="paceTipNote">※ 한파·동절기 기상 변수는 미반영</p>
+        <p class="pt-note" id="paceTipNote">예정 입력일은 예정값 그대로(기상 악화 시 하향) · 미예정 평일은 당월 평균 90%(연말·명절 전후 65%) · 폭염 35°C↑ 35% · 강한 비 10mm↑ 50% · 한파 -10°C↓ 65%</p>
       </div>
     </div>
     <!-- V1.8: 공장장 지시사항 1줄 스트립 (수정은 서버 권한을 받은 공장장 계정만) -->
@@ -1255,7 +1255,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V2.3.2 · 제작자 : 이준규</span>
+    <span id="appVer">V2.3.3 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -1430,7 +1430,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V2.3.2';                       /* V2.3.2: 관리자 버튼·모달(접속 기록·허용 명단·비밀번호 초기화) + 거래처 정렬(현장 묶음 합계↓ · 묶음 안 물량↓) */
+var APP_VER = 'V2.3.3';                       /* V2.3.3: 실적상세 정렬·표기 통일(풀네임·규격) + 페이스 예상 항상 보수적(AI 기상 보정) */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -2898,11 +2898,12 @@ function dRight(d){ return (d.sheetRight == null) ? d.right : d.sheetRight; }
 /* ---------- V1.6.1 → V1.7 날씨 아이콘·기온 — 부천공장(37.5294, 126.7706) 기준 Open-Meteo 일별 날씨 ----------
    - past_days=31 + forecast_days=16: 과거 ~31일·미래 ~16일 자동 커버, 범위 밖 날짜는 아이콘·기온 생략.
    - V1.7: temperature_2m_min·max 추가, 시스템 이모지 대신 선형 SVG 아이콘(13px) — 구름은 흰/연회색 라인.
-   - localStorage 캐시(bcd_weather_v2) 3시간 TTL. 실패 시 조용히 아이콘·기온을 생략(달력 화면은 절대 막지 않는다). */
-var WEATHER_KEY = 'bcd_weather_v2';
+   - V2.3.3: precipitation_sum(일 강수량 mm) 추가 — 페이스 예상 기상 보정 `강한 비 10mm↑ ×0.50` 에 쓴다. 캐시 키를 v3 로 올려 재수집.
+   - localStorage 캐시(bcd_weather_v3) 3시간 TTL. 실패 시 조용히 아이콘·기온을 생략(달력 화면은 절대 막지 않는다). */
+var WEATHER_KEY = 'bcd_weather_v3';
 var WEATHER_TTL = 3 * 3600 * 1000;
-var WEATHER_URL = 'https://api.open-meteo.com/v1/forecast?latitude=37.5294&longitude=126.7706&daily=weather_code,temperature_2m_min,temperature_2m_max&timezone=Asia%2FSeoul&past_days=31&forecast_days=16';
-var WEATHER = {};            /* { 'YYYY-MM-DD': { code: WMO, min: °, max: ° } } */
+var WEATHER_URL = 'https://api.open-meteo.com/v1/forecast?latitude=37.5294&longitude=126.7706&daily=weather_code,temperature_2m_min,temperature_2m_max,precipitation_sum&timezone=Asia%2FSeoul&past_days=31&forecast_days=16';
+var WEATHER = {};            /* { 'YYYY-MM-DD': { code: WMO, min: °, max: °, precip: mm } } */
 var WEATHER_STARTED = false;
 var CAL_TEMP_ON = true;       /* 달력 칸에도 최저/최고 한 줄(-6/4) 표시 (좁으면 false 로 아이콘만) */
 function weatherFromCode(c){
@@ -2986,12 +2987,14 @@ function weatherParse(data){
     var dl = data && data.daily;
     var t = (dl && dl.time) || [], w = (dl && dl.weather_code) || [];
     var mn = (dl && dl.temperature_2m_min) || [], mx = (dl && dl.temperature_2m_max) || [];
+    var pr = (dl && dl.precipitation_sum) || [];
     for (var i = 0; i < t.length; i++) {
       if (typeof t[i] !== 'string') continue;
       var rec = {}, any = false;
       if (w[i] != null && w[i] !== '' && isFinite(Number(w[i]))) { rec.code = Number(w[i]); any = true; }
       if (mn[i] != null && mn[i] !== '' && isFinite(Number(mn[i]))) { rec.min = Number(mn[i]); any = true; }
       if (mx[i] != null && mx[i] !== '' && isFinite(Number(mx[i]))) { rec.max = Number(mx[i]); any = true; }
+      if (pr[i] != null && pr[i] !== '' && isFinite(Number(pr[i]))) { rec.precip = Number(pr[i]); any = true; }
       if (any) out[t[i]] = rec;
     }
   } catch (e) {}
@@ -3021,6 +3024,128 @@ function initWeather(){
       } catch (e) {}
     }).catch(function(){ /* 실패는 조용히 무시 — 달력 화면을 막지 않는다 */ });
   } catch (e) {}
+}
+
+/* ---------- V2.3.3: 페이스 예상 — 항상 보수적(AI 기상 보정) 추정 ----------
+   · 기준선: 연평균(2,073) 사용 금지 → 그 달 실제 평일 출하 평균(당월 누적 실적 ÷ 당월 경과 평일 수).
+             경과 평일이 3일 미만이면 직전 월 평일 평균 → 최근 출하일(최대 10일) 평균 순으로 보수 폴백.
+   · 기상 보정 3줄(중복 시 최솟값 1개): 폭염 최고 35°C↑ ×0.35 · 강한 비 강수 10mm↑ ×0.50 · 한파 최저 -10°C↓ ×0.65
+   · 보수 할인: 연말(12/28~31)·설·추석 명절 전후 평일 ×0.65, 그 외 일반 미예정 평일 ×0.90
+   · 남은 영업일: 예정이 있는 날은 그 예정값(기상 악화 시 예정 × 기상계수) — max 로 부풀리지 않는다.
+                 예정이 없는 날만 기준선 × min(기상계수, 보수계수). */
+var PACE_HOLIDAY_ADJ_CACHE = null;
+function weatherPaceFactor(ds){
+  var w = weatherDay(ds);
+  if (!w) return 1;
+  var f = 1, v;
+  v = Number(w.max); if (w.max != null && w.max !== '' && isFinite(v) && v >= 35) f = Math.min(f, 0.35);
+  v = Number(w.precip); if (w.precip != null && w.precip !== '' && isFinite(v) && v >= 10) f = Math.min(f, 0.50);
+  v = Number(w.min); if (w.min != null && w.min !== '' && isFinite(v) && v <= -10) f = Math.min(f, 0.65);
+  return f;
+}
+function isYearEndPaceDay(ds){
+  var p = String(ds || '').split('-');
+  if (p.length !== 3) return false;
+  return p[1] === '12' && Number(p[2]) >= 28 && Number(p[2]) <= 31;
+}
+function holidayAdjacentPaceDays(){
+  if (PACE_HOLIDAY_ADJ_CACHE) return PACE_HOLIDAY_ADJ_CACHE;
+  var out = {};
+  Object.keys(KR_HOLIDAYS).forEach(function(ds){
+    var nm = String(KR_HOLIDAYS[ds] || '');
+    if (nm.indexOf('설') < 0 && nm.indexOf('추석') < 0) return;
+    var p = addDaysStr(ds, -1), k = 0;
+    while (p && !isDispatchDay(p) && k < 15) { p = addDaysStr(p, -1); k++; }
+    if (p && isDispatchDay(p)) out[p] = 1;
+    var n = addDaysStr(ds, 1); k = 0;
+    while (n && !isDispatchDay(n) && k < 15) { n = addDaysStr(n, 1); k++; }
+    if (n && isDispatchDay(n)) out[n] = 1;
+  });
+  PACE_HOLIDAY_ADJ_CACHE = out;
+  return out;
+}
+function conservativePaceFactor(ds){
+  if (isYearEndPaceDay(ds)) return 0.65;
+  if (holidayAdjacentPaceDays()[ds]) return 0.65;
+  return 0.90;
+}
+function paceActualDaysSoFar(y, m, todayStr, amap){
+  /* 경과 평일 수 — 오늘 이전 평일 + 오늘(오늘 실적이 이미 들어온 경우만) */
+  var dim = new Date(y, m, 0).getDate(), c = 0;
+  for (var d = 1; d <= dim; d++) {
+    var ds = y + '-' + pad2(m) + '-' + pad2(d);
+    if (!isDispatchDay(ds)) continue;
+    if (!todayStr || ds < todayStr) { c++; continue; }
+    if (ds === todayStr) {
+      var a = amap[ds];
+      if (a && Number(a.shipped) !== 0) c++;
+    }
+  }
+  return c;
+}
+function paceBaselineForMonth(y, m, todayStr, amap, actualTotal){
+  var elapsed = paceActualDaysSoFar(y, m, todayStr, amap);
+  if (elapsed >= 3 && actualTotal > 0) return { avg: Math.round(actualTotal / elapsed), elapsed: elapsed, source: 'month' };
+  /* 월초(경과 평일 3일 미만) 폴백 1: 직전 월의 실제 평일 평균 (최근 6개월 안) */
+  for (var k = 1; k <= 6; k++) {
+    var py = y, pm = m - k;
+    while (pm < 1) { pm += 12; py--; }
+    var days = dispatchDayCount(py, pm);
+    if (days <= 0) continue;
+    var sum = 0, any = false, pfx = py + '-' + pad2(pm) + '-';
+    Object.keys(amap || {}).forEach(function(ds){
+      if (ds.indexOf(pfx) !== 0) return;
+      any = true;
+      sum += Number(amap[ds] && amap[ds].shipped) || 0;
+    });
+    if (any && sum > 0) return { avg: Math.round(sum / days), elapsed: days, source: 'prev', ym: py + '-' + pad2(pm) };
+  }
+  /* 폴백 2: 오늘 이전 최근 출하일 최대 10일의 평균 */
+  var dates = Object.keys(amap || {}).filter(function(ds){ return !todayStr || ds < todayStr; }).sort().slice(-10);
+  var s2 = 0, n2 = 0;
+  dates.forEach(function(ds){ var v = Number(amap[ds] && amap[ds].shipped) || 0; if (v !== 0) { s2 += v; n2++; } });
+  if (n2 > 0) return { avg: Math.round(s2 / n2), elapsed: n2, source: 'recent' };
+  return null;
+}
+function pacePlanTotalFor(ds){
+  /* 예정 물량 — 예정_ERP(오늘 날짜 포함) → 원본 시트 예정 순. 없으면 0 */
+  var em = erpPlansMap();
+  var ep = em ? em[ds] : null;
+  if (ep && Array.isArray(ep.items) && ep.items.length > 0) {
+    var t = erpPlanTotal(ep);
+    if (t > 0) return t;
+  }
+  var d = DAYS[ds];
+  if (d) { var tt = dTotal(d); if (tt > 0) return tt; }
+  return 0;
+}
+function computeConservativePace(y, m, todayStr, actualTotal){
+  var totalDays = dispatchDayCount(y, m);
+  if (!(actualTotal > 0) || totalDays <= 0) return null;
+  var amap = actualsMap();
+  var base = paceBaselineForMonth(y, m, todayStr, amap, actualTotal);
+  if (!base || !(base.avg > 0)) return null;
+  var dim = new Date(y, m, 0).getDate(), days = [];
+  for (var d = 1; d <= dim; d++) {
+    var ds = y + '-' + pad2(m) + '-' + pad2(d);
+    if (!isDispatchDay(ds)) continue;
+    if (todayStr && ds < todayStr) continue;
+    if (todayStr && ds === todayStr) {
+      var a = amap[ds];
+      if (a && Number(a.shipped) !== 0) continue;   /* 오늘 실적이 이미 들어왔으면 남은 날에서 제외 */
+    }
+    var planned = pacePlanTotalFor(ds);
+    var wf = weatherPaceFactor(ds);
+    var cf = conservativePaceFactor(ds);
+    var amt, kind;
+    if (planned > 0) { amt = planned * wf; kind = 'plan'; }
+    else { amt = base.avg * Math.min(wf, cf); kind = 'est'; }
+    days.push({ date: ds, planned: planned, weather: wf, conserv: cf, amount: amt, kind: kind });
+  }
+  var remainSum = 0, plannedDays = 0, estDays = 0;
+  days.forEach(function(x){ remainSum += x.amount; if (x.kind === 'plan') plannedDays++; else estDays++; });
+  return { pace: Math.round(actualTotal + remainSum), baseAvg: base.avg, baseElapsed: base.elapsed, baseSource: base.source,
+           days: days, remainSum: Math.round(remainSum), plannedDays: plannedDays, estDays: estDays };
 }
 
 function renderMonth(){
@@ -3089,7 +3214,8 @@ function renderMonth(){
   var ym = y + '-' + pad2(m);
   var target = monthTarget(ym);
   var totalDays = dispatchDayCount(y, m), elapsedDays = elapsedDispatchDays(y, m, todayStr);
-  var pace = (!isPastMonth && actualTotal > 0 && elapsedDays > 0 && totalDays > 0) ? Math.round(actualTotal / elapsedDays * totalDays) : null;
+  var paceCalc = (!isPastMonth && actualTotal > 0 && elapsedDays > 0 && totalDays > 0) ? computeConservativePace(y, m, todayStr, actualTotal) : null;
+  var pace = paceCalc ? paceCalc.pace : null;
   var tgtRow = $('sumTargetRow');
   if (tgtRow) {
     var hasT = target > 0, hasP = pace != null;
@@ -3110,9 +3236,10 @@ function renderMonth(){
         ptip.hidden = true;
         if (pbtn) { pbtn.setAttribute('aria-expanded', 'false'); pbtn.classList.remove('open'); }
       } else {
-        $('paceTipHead').textContent = '지금까지 나가는 속도대로 가면 예상되는 이번 달 마감 물량이에요.';
-        $('paceTipCalc').textContent = '계산: (실적 ' + fmt(actualTotal) + ' ÷ ' + elapsedDays + '일) × ' + totalDays + '일 = ' + fmt(pace) + ' ㎥';
-        $('paceTipFoot').textContent = '‘' + m + '월 출하 예상’은 이미 잡힌 실적 + 예정 합계예요.';
+        $('paceTipHead').textContent = '2026년 날씨별 출하 통계와 날씨 예보를 고려해 AI가 보수적으로 추정한 예상치입니다.';
+        $('paceTipCalc').textContent = '계산: 실적 ' + fmt(actualTotal) + ' + 남은 평일 ' + paceCalc.days.length + '일 보수 추정 ' + fmt(paceCalc.remainSum) + ' = ' + fmt(pace) + ' ㎥';
+        $('paceTipFoot').textContent = '평일 기준선 ' + fmt(paceCalc.baseAvg) + ' ㎥' + (paceCalc.baseSource === 'month' ? ' (경과 ' + paceCalc.baseElapsed + '일 평균)' : (paceCalc.baseSource === 'prev' ? ' (직전 월 평균)' : ' (최근 출하일 평균)')) + ' · 예정 ' + paceCalc.plannedDays + '일 · 미예정 ' + paceCalc.estDays + '일';
+        $('paceTipNote').textContent = '예정 입력일은 예정값 그대로(기상 악화 시 하향) · 미예정 평일은 당월 평균 90%(연말·명절 전후 65%) · 폭염 35°C↑ 35% · 강한 비 10mm↑ 50% · 한파 -10°C↓ 65%';
       }
     }
   }
@@ -4623,15 +4750,145 @@ document.addEventListener('click', function(ev){
   var opener = ev.target.closest ? ev.target.closest('#addOpenBtn') : null;
   if (!w && !opener) { listEl.hidden = true; var ni = $('addName'); if (ni) ni.setAttribute('aria-expanded', 'false'); }
 });
-/* V1.7: 과거 날짜 실적상세 — 본사분·관수분·공장분·딜러분 구분 없이 출하 seq 순서 그대로 평면 목록 */
+/* ---------- V2.3.3: 실적상세 표기 통일 (화면 렌더링 전용 — 시트 원본은 그대로) ----------
+   ② 규격: ERP 코드형(R2527015·M0100300·W0100000 …) → 하이픈/한글 표기(25-270-15·몰탈 1:3·물차)
+      · R + 7자리 숫자: 기본 25-xxx-xx. 33·36·38·43 군은 두 자리 + 세 자리(25-33-150)로 풀고,
+        예외 코드(2530013·2540060·2505012·2505015)는 원래 표기 사전으로 바로잡는다.
+      · 몰탈 M코드·물차 W코드 → 몰탈 1:3 / 몰탈 1:2 / 몰탈 1:5 / 물차. 모르는 코드는 원문 그대로 안전 반환.
+   ① 거래처/현장 이름: 7자리 clientCode 로 공식 엑셀 유래 풀네임(현장 칸 빈 행)을 우선 매핑해,
+      이름이 잘려 들어온 행(예: 12/22 이후 수집분)도 같은 풀네임으로 표시한다. */
+var SPEC_DISPLAY_OVERRIDE = {
+  R2530013: '25-30-130', R2540060: '25-40-600', R2505012: '25-05-120', R2505015: '25-050-15'
+};
+var DETAIL_KNOWN_SPEC_CACHE = { src: null, set: null };
+function knownDisplaySpecSet(){
+  /* 이미 자료에 있는 규격(서버가 1년치 상세로 만든 detailMeta.specs)만 변환 대상 — 모르는 코드는 원문 그대로 둔다.
+     detailMeta 가 없는 구 응답이면 읽어 둔 상세에서 모은다. */
+  var src = detailSourceKey();
+  if (DETAIL_KNOWN_SPEC_CACHE.src === src && DETAIL_KNOWN_SPEC_CACHE.set) return DETAIL_KNOWN_SPEC_CACHE.set;
+  var set = {}, hasMetaSpecs = false;
+  var meta = detailMetaObj();
+  if (meta && Array.isArray(meta.specs)) {
+    hasMetaSpecs = true;
+    meta.specs.forEach(function(sp){ var v0 = sp && sp.spec ? String(sp.spec).trim().toUpperCase() : ''; if (v0) set[v0] = 1; });
+  }
+  if (!hasMetaSpecs) {
+    var det = actualDetailsMap();
+    Object.keys(det).forEach(function(ds){
+      (det[ds] || []).forEach(function(r){ var sp = String(r && r.spec == null ? '' : r.spec).trim().toUpperCase(); if (sp) set[sp] = 1; });
+    });
+  }
+  DETAIL_KNOWN_SPEC_CACHE = { src: src, set: set };
+  return set;
+}
+function specDisplayText(raw){
+  var s = String(raw == null ? '' : raw).trim();
+  if (!s) return '';
+  var up = s.toUpperCase();
+  if (up === 'M0100300') return '몰탈 1:3';
+  if (up === 'M0100200') return '몰탈 1:2';
+  if (up === 'M0100500') return '몰탈 1:5';
+  if (up === 'W0100000') return '물차';
+  var m = up.match(/^R(\d{7})(\+?)$/);
+  if (!m) return s;
+  var known = knownDisplaySpecSet();
+  if (!known || !known[up]) return s;
+  var d = m[1], plus = m[2];
+  var ov = SPEC_DISPLAY_OVERRIDE['R' + d];
+  if (ov) return ov + plus;
+  var mid2 = d.slice(2, 4);
+  if (mid2 === '33' || mid2 === '36' || mid2 === '38' || mid2 === '43') {
+    var last3 = d.slice(4, 7), num = parseInt(last3, 10);
+    if (last3.charAt(0) === '0') num *= 10;
+    return '25-' + mid2 + '-' + num + plus;
+  }
+  return '25-' + d.slice(2, 5) + '-' + d.slice(5, 7) + plus;
+}
+var DETAIL_NAME_MAP_CACHE = { src: null, map: null };
+function detailCodeNameMap(){
+  var src = detailSourceKey();
+  if (DETAIL_NAME_MAP_CACHE.src === src && DETAIL_NAME_MAP_CACHE.map) return DETAIL_NAME_MAP_CACHE.map;
+  var map = {};
+  function add(code, client, site, count, official){
+    code = String(code == null ? '' : code).trim();
+    client = String(client == null ? '' : client).trim();
+    site = cleanSiteDisplay(site);
+    if (!/^\d{7}$/.test(code) || !client) return;
+    var name = detailDisplay(client, site);
+    var cand = { code: code, client: client, site: site, name: name, official: !!official, len: name.length, count: Number(count) || 0 };
+    var cur = map[code];
+    if (!cur) { map[code] = cand; return; }
+    if (cand.official !== cur.official) { if (cand.official) map[code] = cand; return; }
+    if (cand.len !== cur.len) { if (cand.len > cur.len) map[code] = cand; return; }
+    if (cand.count > cur.count) map[code] = cand;
+  }
+  var meta = detailMetaEntries();
+  if (meta) meta.forEach(function(e){ add(e.clientCode, e.client, e.site, e.count, !cleanSiteDisplay(e.site)); });
+  var det = actualDetailsMap();
+  Object.keys(det).forEach(function(ds){
+    (det[ds] || []).forEach(function(r){ add(r.clientCode, r.client, r.site, 1, !cleanSiteDisplay(r.site)); });
+  });
+  DETAIL_NAME_MAP_CACHE = { src: src, map: map };
+  return map;
+}
+function detailRowDisplay(r){
+  var client = String(r && r.client != null ? r.client : '').trim();
+  var site = cleanSiteDisplay(r && r.site);
+  var code = String(r && r.clientCode != null ? r.clientCode : '').trim();
+  var hit = /^\d{7}$/.test(code) ? detailCodeNameMap()[code] : null;
+  if (hit) return { client: hit.client, site: hit.official ? '' : hit.site, code: code };
+  return { client: client, site: site, code: code };
+}
+/* V2.3.3: 실적상세 정렬 — 현장 묶음(clientCode 7자리, 없으면 정규화 거래처+현장명) 합계 내림차순 → 동률 이름 가나다순,
+   묶음 안에서는 개별 출하량 내림차순(반품 음수는 자연히 맨 아래) → 동률 규격·seq 순. (data-c-* 는 원본 행 값 그대로) */
+function sortActualDetailRows(rows){
+  var list = (rows || []).map(function(r, idx){
+    var code = String(r && r.clientCode != null ? r.clientCode : '').trim();
+    var client = String(r && r.client != null ? r.client : '').trim();
+    var site = cleanSiteDisplay(r && r.site);
+    var disp = detailRowDisplay(r);
+    var key = /^\d{7}$/.test(code) ? ('c:' + code) : ('n:' + normName(client) + '|' + normName(site));
+    return { r: r, idx: idx, key: key, name: detailDisplay(disp.client, disp.site) || '(현장명 없음)',
+             shipped: Number(r && r.shipped) || 0, spec: String(r && r.spec == null ? '' : r.spec).trim(),
+             seq: Number(r && r.seq) || 0 };
+  });
+  var groups = [], byKey = {};
+  list.forEach(function(x){
+    var g = byKey[x.key];
+    if (!g) { g = byKey[x.key] = { key: x.key, name: x.name, items: [], sum: 0, ord: x.idx }; groups.push(g); }
+    g.items.push(x);
+    g.sum += x.shipped;
+  });
+  groups.sort(function(a, b){
+    if (a.sum !== b.sum) return b.sum - a.sum;
+    var cn = a.name.localeCompare(b.name, 'ko');
+    if (cn !== 0) return cn;
+    return a.ord - b.ord;
+  });
+  var out = [];
+  groups.forEach(function(g){
+    g.items.sort(function(a, b){
+      if (a.shipped !== b.shipped) return b.shipped - a.shipped;
+      var cs = a.spec.localeCompare(b.spec, 'ko');
+      if (cs !== 0) return cs;
+      if (a.seq !== b.seq) return a.seq - b.seq;
+      return a.idx - b.idx;
+    });
+    g.items.forEach(function(x){ out.push(x.r); });
+  });
+  return out;
+}
+/* V1.7: 과거 날짜 실적상세 — V2.3.3부터 현장 묶음 합계↓ · 묶음 안 출하량↓ 순으로 평면 목록 */
 function detailListHtml(rows){
   /* V1.8.1: 넓은 화면(520px+) 고정 열 컬럼 헤더 한 줄 — 거래처/현장명 | 규격 | 수량 | 혼화제 */
   var html = '<div class="dlist"><div class="dhead" aria-hidden="true"><span>거래처 / 현장명</span><span>규격</span><span>수량</span><span>혼화제</span></div>';
   /* V1.9.1: 반품(음수 shipped < 0) 행도 표시하고 순수 0(shipped === 0 && trucks <= 0)만 제외 */
-  var shown = (rows || []).filter(detailRowShown);
+  var shown = sortActualDetailRows((rows || []).filter(detailRowShown));
   shown.forEach(function(r){
-    var client = String(r.client == null ? '' : r.client).trim();
-    var site = cleanSiteDisplay(r.site);
+    var rawClient = String(r.client == null ? '' : r.client).trim();
+    var disp = detailRowDisplay(r);
+    var client = disp.client;
+    var site = disp.site;
     var nameHtml = '';
     if (client) nameHtml += '<span class="dcl">' + esc(client) + '</span>';
     if (site) nameHtml += (client ? '<span class="dsep">/</span>' : '') + '<span class="dsl">' + esc(site) + '</span>';
@@ -4640,13 +4897,14 @@ function detailListHtml(rows){
     var trucks = Number(r.trucks) || 0;
     var ret = shipped < 0;       /* V1.9.1: 반품(음수) 행 — 수량 빨간색 + `−N ㎥` + 작은 `반품` 칩 */
     var adm = String(r.adm == null ? '' : r.adm).trim();
+    var specTxt = specDisplayText(r.spec);
     /* V1.8: 규격 → 수량 → 혼화제 순서 (비고는 실적상세에 없음) */
     html += '<div class="drow' + (ret ? ' ret' : '') + '">' +
       '<div class="dleft">' +
-        '<button type="button" class="dsname cbtn" data-c-date="' + esc(SHEET_DATE) + '" data-c-client="' + esc(client) + '" data-c-site="' + esc(r.site == null ? '' : r.site) + '" data-c-code="' + esc(r.clientCode == null ? '' : r.clientCode) + '" aria-label="' + esc((client ? client + ' ' : '') + (site || '') + (ret ? ' 반품' : '') + ' 이번 달 출하 모아보기') + '">' +
+        '<button type="button" class="dsname cbtn" data-c-date="' + esc(SHEET_DATE) + '" data-c-client="' + esc(rawClient) + '" data-c-site="' + esc(r.site == null ? '' : r.site) + '" data-c-code="' + esc(r.clientCode == null ? '' : r.clientCode) + '" aria-label="' + esc((client ? client + ' ' : '') + (site || '') + (ret ? ' 반품' : '') + ' 이번 달 출하 모아보기') + '">' +
           nameHtml + (ret ? '<span class="chip ret">반품</span>' : '') + '<span class="dchev" aria-hidden="true">›</span></button>' +
         '<div class="dsub">' +
-          (r.spec ? '<span class="chip spec">' + esc(r.spec) + '</span>' : '') +
+          (specTxt ? '<span class="chip spec">' + esc(specTxt) + '</span>' : '') +
           '<span class="dqty' + (ret ? ' ret' : '') + '"><b>' + fmtVol(shipped) + '<span class="u">㎥</span></b>' + (trucks > 0 ? '<span class="dtr">' + fmt(trucks) + '대</span>' : '') + '</span>' +
           (adm ? '<span class="adm">혼화제 ' + esc(adm) + '</span>' : '') +
         '</div>' +
