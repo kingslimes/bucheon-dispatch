@@ -709,6 +709,18 @@ html.kb-open .sheet-head{flex-shrink:0}
 /* V1.9.8: `수정`·`삭제` 버튼 묶음 — 한 칸(edit 영역) 안에 나란히, 줄바꿈 없음 */
 .prow .prowact{grid-area:edit;justify-self:end;align-self:center;margin:0;display:inline-flex;flex-wrap:nowrap;align-items:center;gap:3px}
 .prow .prowact .editbtn{margin-left:0}
+/* V2.2: `예정_ERP` 자동 예상 — 구분 묶음 없는 단일 읽기 전용 리스트(seq 순서). 실적상세와 같은 4열 정렬 */
+.dlist.erplist{margin-top:8px}
+.erplist .prow.erpitem{grid-template-columns:96px 72px 80px minmax(0,1fr);grid-template-areas:"name name name name" "spec qty adm note"}
+.erplist .prow.erpitem .dtr{font-size:10.5px;font-weight:500;color:#94a3b8}
+.autobadge{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border:1px solid #cbd5e1;background:#f8fafc;color:#475569;border-radius:999px;font-size:10.5px;font-weight:800;line-height:1.5;letter-spacing:-.01em;white-space:nowrap;vertical-align:middle}
+.autobadge .autotime{font-weight:600;color:#64748b}
+@media (min-width:520px){
+  .erplist .prow.erpitem{grid-template-columns:minmax(0,1fr) 108px 96px 94px;grid-template-areas:"name spec qty adm";column-gap:10px}
+}
+@media (min-width:520px) and (max-width:639px){
+  .erplist .prow.erpitem{grid-template-columns:minmax(0,1fr) 96px 84px 84px}
+}
 @media (min-width:520px){
   /* V1.8.3: 태블릿 우선 — 모달 최대 폭 760px, 1열(거래처/현장명)에 풀네임이 시원하게 들어오도록 */
   .overlay{padding:12px}
@@ -1095,7 +1107,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V2.1 · 제작자 : 이준규</span>
+    <span id="appVer">V2.2 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -1198,7 +1210,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V2.1';                         /* V2.1: 신규 거래처 코드 등록 + 낙관적 업데이트(저장·수정·삭제 즉시 반영, 실패 시 원복) */
+var APP_VER = 'V2.2';                         /* V2.2: 다음 출하일 예정_ERP 자동 예상 우선 표시(달력·팝업·ERP 복사) */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -1248,6 +1260,43 @@ function fmt(n){
 function fmtVol(n){ var v = Number(n) || 0; return v < 0 ? '−' + fmt(Math.abs(v)) : fmt(v); }
 function detailRowShown(x){ return (Number(x && x.shipped) || 0) !== 0 || (Number(x && x.trucks) || 0) > 0; }
 function detailRowsShown(ds){ return dayDetails(ds).filter(detailRowShown); }
+/* ---------- V2.2: 예정_ERP(다음 출하일 자동 예상) — 오늘 이후 날짜에 항목이 있으면 원본 시트 대신 이 데이터를 표시 ----------
+   서버 응답 DATA.erpPlans: { 'YYYY-MM-DD': { total, updatedAt, items: [{ seq, client, site, spec, adm, planned, trucks, clientCode }] } }
+   · 오늘 이후(미래 출하일)이고 items.length > 0 인 날짜에만 적용 — 없거나 항목 0이면 기존 시트/실적 표시 그대로 */
+function erpPlansMap(){ return (DATA && DATA.erpPlans && typeof DATA.erpPlans === 'object') ? DATA.erpPlans : {}; }
+function erpPlanFor(ds){
+  if (!ds) return null;
+  var t = getTodayStr();
+  if (t && ds <= t) return null;               /* 오늘 이후(미래 출하일)만 — 오늘은 실적/시트 그대로 */
+  var m = erpPlansMap();
+  var p = m ? m[ds] : null;
+  return (p && Array.isArray(p.items) && p.items.length > 0) ? p : null;
+}
+function erpPlanActive(ds){ return !!erpPlanFor(ds); }
+function erpPlanTotal(planOrDs){
+  var p = (typeof planOrDs === 'string') ? erpPlanFor(planOrDs) : planOrDs;
+  if (!p) return 0;
+  var t = (p.total != null && p.total !== '') ? Number(p.total) : NaN;
+  if (isFinite(t)) return t;
+  var s = 0;
+  (p.items || []).forEach(function(r){ s += Number(r && r.planned) || 0; });
+  return Math.round(s * 10) / 10;
+}
+function erpUpdatedHHMM(updatedAt){
+  var m = String(updatedAt == null ? '' : updatedAt).match(/(\d{1,2}):(\d{2})/);
+  if (!m) return '';
+  return (m[1].length < 2 ? '0' + m[1] : m[1]) + ':' + m[2];
+}
+function erpAdmix3(v){
+  var dg = String(v == null ? '' : v).replace(/[^0-9]/g, '');
+  return dg ? dg.slice(-3) : '';
+}
+function erpPlanRowName(r){
+  var client = String(r && r.client != null ? r.client : '').trim();
+  var site = cleanSiteDisplay(r && r.site);
+  if (client && site) return client + ' ' + site;
+  return client || site || '';
+}
 function toast(msg, ms){
   var t = $('toast');
   t.textContent = msg;
@@ -2313,9 +2362,23 @@ function renderMonth(){
     if (todayStr && k < todayStr) return; /* V1.2: 오늘 이전 과거 일정은 합계에서 제외 */
     if (dayShowsActual(k)) return; /* V1.8.1: 실적이 있는 날짜(오늘 포함)는 예정 합계에서 제외 — 중복 합산 금지 */
     var d = DAYS[k];
-    var tt = dTotal(d);
-    total += tt; left += dLeft(d); right += dRight(d); dayCnt++;
+    var epp = erpPlanFor(k);       /* V2.2: 자동 예상(예정_ERP)이 있는 미래 날짜는 그 합계로 대체 */
+    var tt, lf, rt;
+    if (epp) { tt = erpPlanTotal(epp); lf = 0; rt = 0; }
+    else { tt = dTotal(d); lf = dLeft(d); rt = dRight(d); }
+    total += tt; left += lf; right += rt; dayCnt++;
     if (tt > maxTotal) maxTotal = tt;
+  });
+  /* V2.2: 원본 시트에 날짜 탭이 없는 날이어도 예정_ERP 항목이 있는 이번 달 미래 날짜는 합계에 포함 */
+  Object.keys(erpPlansMap()).forEach(function(k){
+    if (k.indexOf(prefix) !== 0 || DAYS[k]) return;
+    if (todayStr && k < todayStr) return;
+    if (dayShowsActual(k)) return;
+    var eppU = erpPlanFor(k);
+    if (!eppU) return;
+    var ttU = erpPlanTotal(eppU);
+    total += ttU; dayCnt++;
+    if (ttU > maxTotal) maxTotal = ttU;
   });
   $('sumTotal').textContent = fmt(total);
   $('sumDays').textContent = dayCnt + '일';
@@ -2428,6 +2491,19 @@ function renderMonth(){
         dhead + wtmp + holHtml + todayRb +
         '<span class="vol actual">' + fmt(todayAct.shipped) + '</span></div>';
       continue;
+    }
+    /* V2.2: 예정_ERP 자동 예상 날짜 — 달력 칸에 시트 합계 대신 예정_ERP 합계 */
+    var epCell = erpPlanFor(ds);
+    if (epCell) {
+      var epTotal = erpPlanTotal(epCell);
+      if (epTotal > 0) {
+        cls += ' has';
+        html += '<div class="' + cls + '" data-date="' + ds + '" data-erp="1" role="button" tabindex="0" aria-label="' +
+          (m) + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일' + holAria + ', 자동 예상 ' + fmt(epTotal) + ' 세제곱미터, 상세 보기">' +
+          dhead + wtmp + holHtml + reportBadgesHtml(ds) +
+          '<span class="vol erp">' + fmt(epTotal) + '</span></div>';
+        continue;
+      }
     }
     if (d2) {
       var tt2 = dTotal(d2);
@@ -3967,6 +4043,45 @@ function pheadBtnHtml(key, label, ariaLabel){
   var arr = on ? (SHEET_SORT.dir === 'asc' ? '▲' : '▼') : '↕';
   return '<button type="button" class="psorth' + (on ? ' on' : '') + '" data-psort="' + key + '" aria-label="' + esc(ariaLabel) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(label) + '<span class="parr" aria-hidden="true">' + arr + '</span></button>';
 }
+/* V2.2: 예정_ERP 자동 예상 날짜의 날짜 팝업 목록 — 본사분·관수분·공장분·딜러분 구분 없이 seq 순서 그대로의 단일 리스트.
+   각 행: 거래처 / 현장명(클릭 시 거래처 월간 모음) + 그 아래 7자리 거래처 코드(data-client-code) · 규격(R 포맷) · 수량(㎥) · 혼화제 3자리.
+   예정_ERP 행은 원본 시트 행번호가 없으므로 읽기 전용 — 수정/삭제 버튼을 두지 않는다. */
+function erpPlanListHtml(plan, dateStr){
+  var items = (plan && plan.items) || [];
+  var html = '<div class="dlist erplist" id="erpList"><div class="dhead" aria-hidden="true"><span>거래처 / 현장명</span><span>규격</span><span>수량</span><span>혼화제</span></div><ul class="items">';
+  items.forEach(function(r){
+    var client = String(r && r.client != null ? r.client : '').trim();
+    var site = cleanSiteDisplay(r && r.site);
+    var code = String(r && r.clientCode != null ? r.clientCode : '').trim();
+    if (!/^[0-9]{7}$/.test(code)) {
+      var cc1 = client ? customCodeExact(client) : null;
+      var cc2 = !cc1 && client ? customCodeExact(erpPlanRowName(r)) : null;
+      var cc = cc1 || cc2;
+      code = (cc && /^[0-9]{7}$/.test(String(cc.clientCode || ''))) ? String(cc.clientCode) : '';
+    }
+    var spec = formatSpecR(r && r.spec);
+    var planned = Number(r && r.planned) || 0;
+    var trucks = Number(r && r.trucks) || 0;
+    var adm = erpAdmix3(r && r.adm);
+    var fullName = erpPlanRowName(r);
+    var dispName = client || '(현장명 없음)';
+    var nameBtn = '<button type="button" class="itname cbtn" data-c-date="' + esc(dateStr) + '" data-c-client="' + esc(client) +
+      '" data-c-site="' + esc(r && r.site != null ? r.site : '') + '" data-c-code="' + esc(code) +
+      '" data-c-name="' + esc(fullName) + '" aria-label="' + esc(dispName + (site ? ' ' + site : '') + ' 이번 달 출하 모아보기') + '">' +
+      '<span class="dcl">' + esc(dispName) + '</span>' +
+      (site ? '<span class="dsep">/</span><span class="dsl">' + esc(site) + '</span>' : '') +
+      '<span class="cchev" aria-hidden="true">›</span></button>';
+    var codeHtml = code ? '<span class="prowcode" data-client-code="' + esc(code) + '" title="7자리 거래처 코드" aria-label="거래처 코드 ' + esc(code) + '">' + esc(code) + '</span>' : '';
+    var specChip = spec ? '<span class="chip spec">' + esc(spec) + '</span>' : '';
+    var qtyHtml = '<span class="dqty"><b>' + fmtVol(planned) + '<span class="u">㎥</span></b>' + (trucks > 0 ? '<span class="dtr">' + fmt(trucks) + '대</span>' : '') + '</span>';
+    var admHtml = adm ? '<span class="adm">혼화제 ' + esc(adm) + '</span>' : '<span class="adm adm-empty">혼화제 –</span>';
+    html += '<li class="item prow erpitem" data-seq="' + esc(r && r.seq != null ? r.seq : '') + '">' +
+      '<div class="prowtop"><span class="prowname">' + nameBtn + codeHtml + '</span></div>' +
+      '<div class="dsub">' + specChip + qtyHtml + admHtml + '</div></li>';
+  });
+  html += '</ul></div>';
+  return html;
+}
 function buildSheetBody(d){
   var t = getTodayStr();
   var isPast = !!(t && SHEET_DATE && SHEET_DATE < t);
@@ -3981,6 +4096,16 @@ function buildSheetBody(d){
     if (detPos.length) html += detailListHtml(detPos);
     else html += '<div class="sheet-empty">이 날짜에는 출하 실적이 없습니다.</div>';
     if (canViewReports()) html += reportCardHtml();
+    return html;
+  }
+  /* V2.2: 예정_ERP 자동 예상 날짜 — 원본 시트의 구분·소계·수정/삭제를 무시하고 seq 순서 그대로 단일 읽기 전용 리스트 */
+  var erpP = erpPlanFor(SHEET_DATE);
+  if (erpP) {
+    if (canViewReports()) html += reportCardHtml();
+    if (canDeleteDispatch()) {
+      html += '<div class="sheet-tools"><button class="erpcopy" id="erpCopyBtn" type="button" title="이 날짜 예정 오더를 유니 ERP 일괄 입력용 TSV로 복사" aria-label="이 날짜 예정 오더 ERP 복사">ERP 복사</button></div>';
+    }
+    html += erpPlanListHtml(erpP, SHEET_DATE);
     return html;
   }
   /* V1.7 지시: 팀장 보고 카드가 + 현장 추가 버튼/폼보다 위 */
@@ -4127,9 +4252,31 @@ function collectClientActualItems(entry, rows){
 function collectClientPlanItems(entry){
   var out = [];
   var todayStr = getTodayStr();
-  Object.keys(DAYS).sort().forEach(function(ds){
+  /* V2.2: 예정_ERP 자동 예상이 있는 미래 날짜도 예정 목록에 포함한다(시트 탭이 없는 날짜도 포함) */
+  var dsList = Object.keys(DAYS);
+  Object.keys(erpPlansMap()).forEach(function(k){ if (dsList.indexOf(k) < 0 && erpPlanFor(k)) dsList.push(k); });
+  dsList.sort().forEach(function(ds){
     if (todayStr && ds < todayStr) return;      /* 예정은 오늘부터 (과거는 실적상세로) */
     if (dayShowsActual(ds)) return;             /* V1.8.1: 오늘 실적이 있으면 예정행은 중복이므로 제외 */
+    var epc = erpPlanFor(ds);                   /* V2.2: 예정_ERP 날짜는 시트 예정 대신 예정_ERP 행으로 */
+    if (epc) {
+      (epc.items || []).forEach(function(r, idx){
+        var q = Number(r && r.planned) || 0;
+        if (!(q > 0)) return;
+        var c = String(r && r.client != null ? r.client : '').trim();
+        var s = cleanSiteDisplay(r && r.site);
+        var full = erpPlanRowName(r);
+        var relErp = false;
+        if (entry.kind === 'detail') {
+          var ecode2 = String(entry.clientCode || '').trim(), pcode2 = String(r && r.clientCode || '').trim();
+          relErp = (ecode2 && pcode2) ? (ecode2 === pcode2) : namesRelated(entry, entryFromDetail({ client: c, site: s, clientCode: r && r.clientCode }));
+        } else {
+          relErp = namesRelated(entry, entryFromPlanName(full));
+        }
+        if (relErp) out.push({ date: ds, kind: 'plan', ord: idx, spec: String(r && r.spec == null ? '' : r.spec), adm: erpAdmix3(r && r.adm), qty: q, note: '', refNote: '' });
+      });
+      return;
+    }
     var d = DAYS[ds]; if (!d) return;
     var ord = 0;
     (d.sections || []).forEach(function(sec){
@@ -4618,7 +4765,7 @@ function renderSheet(resetScroll){
   var t = getTodayStr();
   var isPast = !!(t && dateStr < t);
   var actView = isPast || dayShowsActual(dateStr); /* V1.8.1: 오늘 실적 있으면 실적 팝업 */
-  if (!actView && !d) return;
+  if (!actView && !d && !erpPlanFor(dateStr)) return;
   var p = dateStr.split('-');
   var y = Number(p[0]), m = Number(p[1]), dd = Number(p[2]);
   var wd = WEEK_KO[new Date(y, m - 1, dd).getDay()];
@@ -4648,8 +4795,16 @@ function renderSheet(resetScroll){
     if (totalWrap) totalWrap.hidden = false;
     if (actualBox) actualBox.hidden = true;
     $('sheetSplit').hidden = false;
-    $('sheetTotal').textContent = fmt(dTotal(d));
-    $('sheetSplit').innerHTML = '본사·관수 <b>' + fmt(dLeft(d)) + '</b> ㎥ · 공장·딜러 <b>' + fmt(dRight(d)) + '</b> ㎥';
+    var erpHead = erpPlanFor(dateStr);      /* V2.2: 자동 예상(예정_ERP) 날짜 — 시트 합계 대신 예정_ERP 합계 + 중립 배지 */
+    if (erpHead) {
+      $('sheetTotal').textContent = fmt(erpPlanTotal(erpHead));
+      var erpHH = erpUpdatedHHMM(erpHead.updatedAt);
+      $('sheetSplit').innerHTML = '<span class="autobadge" id="sheetAutoBadge">자동 예상' +
+        (erpHH ? '<span class="autotime"> · ' + esc(erpHH) + ' 기준</span>' : '') + '</span>';
+    } else {
+      $('sheetTotal').textContent = fmt(dTotal(d));
+      $('sheetSplit').innerHTML = '본사·관수 <b>' + fmt(dLeft(d)) + '</b> ㎥ · 공장·딜러 <b>' + fmt(dRight(d)) + '</b> ㎥';
+    }
   }
   var editable = !!(d && d.tab && dateStr >= t && !actView);
   var bodyEl = $('sheetBody');
@@ -4667,7 +4822,7 @@ function renderSheet(resetScroll){
     });
   });
   var foot = $('sheetFoot');
-  if (!actView && d && d.mismatch) {
+  if (!actView && d && d.mismatch && !erpPlanFor(dateStr)) {
     foot.className = 'sheet-foot warn';
     foot.textContent = '참고: 시트 총 합계(' + fmt(dTotal(d)) + ' ㎥)와 항목 합계(' + fmt(d.total) + ' ㎥)가 다릅니다. 시트 원본을 확인해 주세요.';
   } else {
@@ -4758,7 +4913,7 @@ function openDay(dateStr){
     return;
   }
   var d = DAYS[dateStr];
-  if (!actView && !d) return;
+  if (!actView && !d && !erpPlanFor(dateStr)) return;
   lastFocus = document.activeElement;
   SHEET_DATE = dateStr; EDIT_ROW = 0; EDIT_SEC = ''; ADD_OPEN = false; EDIT_BUSY = false; ADD_SEC = '본사분';
   resetSheetSort();                              /* V1.9: 팝업을 새로 열 때는 기본 정렬(묶음 물량 많은 순) */
@@ -5740,6 +5895,8 @@ function erpAdmixCode(it){
 }
 function buildErpTsv(dateStr){
   var out = { text: '', n: 0, nocode: 0, rows: [] };
+  var ep = erpPlanFor(dateStr);          /* V2.2: 예정_ERP 자동 예상 날짜는 예정_ERP 행으로 TSV 를 만든다 */
+  if (ep) return buildErpPlanTsv_(ep, dateStr);
   var d = DAYS[dateStr];
   if (!d) return out;
   var rows = [];
@@ -5778,6 +5935,47 @@ function buildErpTsv(dateStr){
   rows.forEach(function(r){
     if (!r.code) nocode++;
     lines.push([r.code, r.itemCode, r.qty, erpCleanCell(r.secKey), r.note, r.admix, r.rawName].join('\t'));
+  });
+  out.text = lines.join('\n');
+  out.n = rows.length; out.nocode = nocode; out.rows = rows;
+  return out;
+}
+function buildErpPlanTsv_(plan, dateStr){
+  /* V2.2: `예정_ERP` 행 → 유니 ERP 일괄 입력 TSV. 구분(secKey)·비고(입력)는 예정_ERP 에 없으므로 빈 칸.
+     정렬은 시트 예정과 같은 규칙(거래처코드 오름차순·코드 없음 맨 뒤 → 규격 → seq 오름차순). */
+  var out = { text: '', n: 0, nocode: 0, rows: [] };
+  var rows = [];
+  ((plan && plan.items) || []).forEach(function(r, idx){
+    var q = Number(r && r.planned) || 0;
+    if (!(q > 0)) return;
+    var code = String(r && r.clientCode != null ? r.clientCode : '').trim();
+    if (!/^[0-9]{7}$/.test(code)) code = '';
+    rows.push({
+      code: code, secKey: '', secRank: 0,
+      itemCode: erpCleanCell(formatSpecR(r && r.spec)),
+      qty: String(q),
+      note: '',
+      admix: erpAdmix3(r && r.adm),
+      rawName: erpCleanCell(erpPlanRowName(r)),
+      _row: 0, _idx: (Number(r && r.seq) || idx + 1)
+    });
+  });
+  rows.sort(function(a, b){
+    if (a.code !== b.code) {
+      if (!a.code) return 1;
+      if (!b.code) return -1;
+      return a.code < b.code ? -1 : 1;
+    }
+    if (a.secRank !== b.secRank) return a.secRank - b.secRank;
+    if (a.itemCode !== b.itemCode) return a.itemCode < b.itemCode ? -1 : 1;
+    if (a._row !== b._row) return a._row - b._row;
+    return a._idx - b._idx;
+  });
+  var lines = [ERP_HEADER_TAG + '\t' + dateStr];
+  var nocode = 0;
+  rows.forEach(function(r){
+    if (!r.code) nocode++;
+    lines.push([r.code, r.itemCode, r.qty, '', '', r.admix, r.rawName].join('\t'));
   });
   out.text = lines.join('\n');
   out.n = rows.length; out.nocode = nocode; out.rows = rows;
