@@ -158,7 +158,13 @@ button:disabled{cursor:not-allowed;opacity:.55}
 
 /* 달력 */
 .calwrap{background:var(--white);border:1px solid var(--slate-100);border-radius:var(--radius);
-  padding:10px 8px 10px;box-shadow:var(--shadow)}
+  padding:10px 8px 10px;box-shadow:var(--shadow);touch-action:pan-y}
+/* V1.9.5: 달력 좌우 스와이프 월 이동 — 그리드 슬라이드 피드백(200ms) */
+#grid.calsw-next{animation:calSwNext .2s ease-out both}
+#grid.calsw-prev{animation:calSwPrev .2s ease-out both}
+@keyframes calSwNext{from{transform:translateX(26px);opacity:.25}to{transform:translateX(0);opacity:1}}
+@keyframes calSwPrev{from{transform:translateX(-26px);opacity:.25}to{transform:translateX(0);opacity:1}}
+@media (prefers-reduced-motion: reduce){#grid.calsw-next,#grid.calsw-prev{animation:none}}
 .weekhead{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:5px}
 .weekhead span{text-align:center;font-size:11.5px;font-weight:700;color:var(--slate-500);padding:2px 0}
 .weekhead span.su{color:var(--sun)}
@@ -1030,7 +1036,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V1.9.4 · 제작자 : 이준규</span>
+    <span id="appVer">V1.9.5 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -1118,7 +1124,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V1.9.4';                         /* V1.9.4: 자동 업데이트 안내 문구 17:00·21:00 */
+var APP_VER = 'V1.9.5';                         /* V1.9.5: 달력 좌우 스와이프 월 이동 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -2915,7 +2921,90 @@ $('viewTabs').addEventListener('click', function(ev){
   applyView(b.getAttribute('data-view') || 'calendar');
 });
 
+/* ---------- V1.9.5: 달력 좌우 스와이프 월 이동 ----------
+   - 달력 탭(VIEW==='calendar')에서만 · 멀티터치·모달·입력요소·화면 가장자리(24px) 시작은 무시
+   - 터치 시작 후 10px 되는 첫 순간 축 잠금: 세로 기운이 조금이라도 있으면(abs(dy) >= abs(dx)*0.8) 'v' 로 고정 → 절대 월 전환 금지
+   - 'h' 일 때만 · |dx|>=80 · |dx|>=|dy|*2.2 · |dy|<=45 · 최근 250ms 내 스크롤 없음 → 월 전환
+   - 왼쪽 스와이프(dx<0)=다음 달, 오른쪽 스와이프(dx>0)=이전 달 — 기존 버튼 핸들러(shiftMonth)를 그대로 클릭 */
+var CAL_SWIPE = null;
+var CAL_SWIPE_EDGE = 24, CAL_SWIPE_AXIS_PX = 10, CAL_SWIPE_MIN_DX = 80, CAL_SWIPE_RATIO = 2.2, CAL_SWIPE_MAX_DY = 45;
+var CAL_SWIPE_SCROLL_GUARD_MS = 250;
+var CAL_LAST_SCROLL_AT = -1e9;
+var SWIPE_SUPPRESS_CLICK_UNTIL = 0;
+(function(){
+  function nowMs(){ try { return performance.now(); } catch (e) { return 0; } }
+  window.addEventListener('scroll', function(){ CAL_LAST_SCROLL_AT = nowMs(); }, true);
+  function modalOpen(){
+    var ovs = document.querySelectorAll('.overlay');
+    for (var i = 0; i < ovs.length; i++) { if (!ovs[i].hidden) return true; }
+    return !!document.querySelector('dialog[open]');
+  }
+  function inInput(t){
+    if (!t) return false;
+    var el = (t.nodeType === 1) ? t : t.parentElement;
+    if (!el || !el.closest) return false;
+    return !!el.closest('input, textarea, select, option, [contenteditable="true"], [contenteditable=""]');
+  }
+  function recentScroll(){ return (nowMs() - CAL_LAST_SCROLL_AT) < CAL_SWIPE_SCROLL_GUARD_MS; }
+  function slideFeedback(delta){
+    var grid = $('grid'); if (!grid) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var cls = delta > 0 ? 'calsw-next' : 'calsw-prev';
+    grid.classList.remove('calsw-next', 'calsw-prev');
+    void grid.offsetWidth;
+    grid.classList.add(cls);
+    var clear = function(){ grid.classList.remove(cls); grid.removeEventListener('animationend', clear); };
+    grid.addEventListener('animationend', clear);
+    setTimeout(clear, 420);
+  }
+  function swipeMonth(delta){
+    var btn = $(delta > 0 ? 'nextBtn' : 'prevBtn');
+    if (btn) btn.click();
+    slideFeedback(delta);
+  }
+  var wrap = document.querySelector('.calwrap');
+  if (!wrap) return;
+  wrap.addEventListener('touchstart', function(ev){
+    CAL_SWIPE = null;
+    if (VIEW !== 'calendar') return;
+    if (!ev.touches || ev.touches.length !== 1) return;          /* 멀티터치 무시 */
+    if (modalOpen()) return;                                        /* 모달·팝업 열림 중 무시 */
+    if (inInput(ev.target)) return;                                 /* 입력 요소 위 시작 무시 */
+    if (recentScroll()) return;                                     /* 스크롤 직후 250ms 무시 */
+    var t = ev.touches[0];
+    var sx = t.clientX;
+    if (sx <= CAL_SWIPE_EDGE || sx >= window.innerWidth - CAL_SWIPE_EDGE) return;   /* 화면 가장자리 제스처 충돌 방지 */
+    CAL_SWIPE = { x: sx, y: t.clientY, axis: '' };
+  }, { passive: true });
+  wrap.addEventListener('touchmove', function(ev){
+    var g = CAL_SWIPE; if (!g) return;
+    if (!ev.touches || !ev.touches.length) return;
+    if (ev.touches.length > 1) { CAL_SWIPE = null; return; }        /* 멀티터치 무시 */
+    if (g.axis) return;                                             /* 축은 한 번 정해지면 끝까지 유지 */
+    var t = ev.touches[0];
+    var dx = t.clientX - g.x, dy = t.clientY - g.y;
+    if (Math.hypot(dx, dy) < CAL_SWIPE_AXIS_PX) return;
+    if (Math.abs(dy) >= Math.abs(dx) * 0.8) g.axis = 'v';           /* 세로 기운 → 세로 스크롤로 고정 */
+    else if (Math.abs(dx) > Math.abs(dy) * 1.5) g.axis = 'h';      /* 뚜렷한 수평만 후보 */
+    else g.axis = 'v';
+  }, { passive: true });
+  wrap.addEventListener('touchend', function(ev){
+    var g = CAL_SWIPE; CAL_SWIPE = null;
+    if (!g || g.axis !== 'h') return;
+    if (VIEW !== 'calendar' || modalOpen() || recentScroll()) return;
+    var t = ev.changedTouches && ev.changedTouches[0];
+    if (!t) return;
+    var dx = t.clientX - g.x, dy = t.clientY - g.y;
+    if (Math.abs(dx) < CAL_SWIPE_MIN_DX) return;
+    if (Math.abs(dx) < Math.abs(dy) * CAL_SWIPE_RATIO) return;
+    if (Math.abs(dy) > CAL_SWIPE_MAX_DY) return;
+    SWIPE_SUPPRESS_CLICK_UNTIL = nowMs() + 300;                    /* 스와이프 직후 실수 클릭(날짜 팝업) 억제 */
+    swipeMonth(dx < 0 ? 1 : -1);
+  }, { passive: true });
+  wrap.addEventListener('touchcancel', function(){ CAL_SWIPE = null; }, { passive: true });
+})();
 $('grid').addEventListener('click', function(ev){
+  if (performance.now() < SWIPE_SUPPRESS_CLICK_UNTIL) { ev.preventDefault(); ev.stopPropagation(); return; }
   var cell = ev.target.closest ? ev.target.closest('[data-date]') : null;
   if (cell) openDay(cell.getAttribute('data-date'));
 });
