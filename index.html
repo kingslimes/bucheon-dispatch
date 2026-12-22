@@ -1048,6 +1048,65 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .ibtn.edit:active{background:var(--navy-soft)}
 .ibtn.danger{border:1px solid #fca5a5;background:#fff;color:#dc2626}
 .ibtn.danger:active{background:#fee2e2}
+
+/* ---------- V2.3.2: 관리자 버튼(관리자만 노출) · 관리자 모달(접속 기록 · 허용 명단) ---------- */
+.adminpill{flex:none;height:32px;padding:0 10px;border-radius:999px;border:1px solid #c7d7ea;background:var(--navy-soft);color:var(--navy);font-family:inherit;font-size:12px;font-weight:800;letter-spacing:-.01em;line-height:1;white-space:nowrap;transition:background .12s}
+.adminpill:hover{background:#e2ebf6}
+.adminpill:active{background:#d3dfee}
+#adminModal{z-index:130}
+#admResetModal{z-index:140}
+.admp-box{height:84vh;max-height:84vh}
+.admp-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 14px 10px 18px;border-bottom:1px solid var(--slate-100);background:linear-gradient(180deg,#f2f6fc,#fff)}
+.admp-head h2{margin:0;font-size:16px;font-weight:800;color:var(--slate-900);letter-spacing:-.02em;line-height:1.25}
+.admp-sub{margin-top:1px;font-size:11px;font-weight:700;color:var(--slate-500);letter-spacing:-.01em}
+.admp-tabs{flex:none;display:flex;gap:6px;padding:10px 14px 0;background:var(--white)}
+.admp-tab{flex:1 1 0;height:38px;border:1px solid var(--slate-200);background:var(--slate-50);color:var(--slate-600);border-radius:11px;font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.01em}
+.admp-tab.on{background:var(--navy-strong);border-color:var(--navy-strong);color:#fff;box-shadow:0 4px 10px rgba(23,48,79,.18)}
+.admp-panel{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:8px;padding:10px 14px 12px}
+.admp-bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.admp-today{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--navy-soft);border:1px solid #c7d7ea;color:var(--navy);font-size:12px;font-weight:800;line-height:1.35;letter-spacing:-.01em;white-space:nowrap}
+.admp-today b{font-size:13px;font-variant-numeric:tabular-nums}
+.admp-filter{flex:none;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.admp-search{flex:1 1 120px;min-width:0;height:34px;padding:0 10px;border:1.5px solid var(--slate-200);border-radius:10px;background:var(--white);color:var(--slate-900);font-family:inherit;font-size:13px;font-weight:600;outline:none}
+.admp-search:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(30,58,95,.12)}
+.admp-search::placeholder{color:var(--slate-400);font-weight:500}
+.admp-chips{flex:none;display:flex;gap:4px}
+.admp-chip{height:32px;padding:0 11px;border-radius:999px;border:1px solid var(--slate-200);background:var(--white);color:var(--slate-600);font-family:inherit;font-size:12px;font-weight:800;letter-spacing:-.01em}
+.admp-chip.on{background:var(--navy-soft);border-color:var(--navy);color:var(--navy)}
+.admp-list{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--slate-200);border-radius:14px;background:var(--white)}
+.admp-empty{padding:26px 12px;text-align:center;color:var(--slate-500);font-size:12.5px;font-weight:600;line-height:1.5;word-break:keep-all}
+.admp-row{padding:9px 11px 8px;border-top:1px solid var(--slate-100);display:flex;flex-direction:column;gap:2px;min-width:0}
+.admp-row:first-child{border-top:none}
+.admp-top{display:flex;align-items:center;gap:5px;min-width:0;flex-wrap:wrap}
+.admp-name{font-size:13px;font-weight:800;color:var(--slate-900);letter-spacing:-.01em;line-height:1.3}
+.admp-time{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--slate-500);font-variant-numeric:tabular-nums;white-space:nowrap}
+.admp-res{flex:none;display:inline-flex;align-items:center;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:800;line-height:1.5;letter-spacing:-.01em;white-space:nowrap;border:1px solid transparent}
+.admp-res.ok{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
+.admp-res.otp{background:#dbeafe;color:#1d4ed8;border-color:#93c5fd}
+.admp-res.fail{background:#fef2f2;color:#b91c1c;border-color:#fecaca}
+.admp-mail{font-size:11.5px;font-weight:600;color:var(--slate-500);line-height:1.35;overflow-wrap:anywhere}
+.admp-sub2{font-size:11.5px;font-weight:600;color:var(--slate-600);line-height:1.45;overflow-wrap:anywhere;word-break:break-word}
+.admp-dev{color:var(--slate-400);font-weight:700;white-space:nowrap}
+.admp-devsep{color:var(--slate-300);font-weight:600}
+.admp-foot{flex:none;font-size:11px;font-weight:600;color:var(--slate-400);line-height:1.4;text-align:center;word-break:keep-all}
+.admp-note{flex:none;margin:0;padding:7px 10px;border-radius:9px;font-size:11.5px;font-weight:700;line-height:1.45;word-break:keep-all}
+.admp-note.ok{background:#ecfdf5;border:1px solid #a7f3d0;color:#047857}
+.admp-note.err{background:#fef2f2;border:1px solid #fecaca;color:#b91c1c}
+.admp-udept{flex:none;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:5px;font-size:10.5px;font-weight:800;line-height:1;letter-spacing:-.02em;border:1px solid transparent}
+.admp-udept.sales{background:#dbeafe;color:#1d4ed8;border-color:#93c5fd}
+.admp-udept.quality{background:#fef3c7;color:#b45309;border-color:#fcd34d}
+.admp-udept.admin{background:#d1fae5;color:#047857;border-color:#6ee7b7}
+.admp-udept.etc{background:#f3e8ff;color:#7e22ce;border-color:#d8b4fe}
+.admp-perm{flex:none;display:inline-flex;align-items:center;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:800;line-height:1.5;letter-spacing:-.01em;white-space:nowrap;border:1px solid transparent}
+.admp-perm.sm{background:#fff7ed;color:#c8470f;border-color:#fed7aa}
+.admp-perm.board{background:var(--slate-100);color:var(--slate-600);border-color:var(--slate-200)}
+.admp-stat{flex:none;display:inline-flex;align-items:center;padding:1px 6px;border-radius:999px;font-size:10px;font-weight:800;line-height:1.5;white-space:nowrap;background:#fffbeb;color:#b45309;border:1px solid #fde68a}
+.admp-urow{flex-direction:row;align-items:center;gap:10px}
+.admp-uinfo{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.admp-ubtn{flex:none;height:30px;padding:0 10px;border-radius:9px;border:1px solid var(--slate-200);background:var(--white);color:var(--slate-700);font-family:inherit;font-size:11.5px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.admp-ubtn:hover{background:var(--slate-100)}
+.admp-ubtn:active{background:var(--slate-200)}
+@media (min-width:520px){.admp-box{height:min(720px,84vh);max-height:82vh;border-radius:22px}}
 </style>
 </head>
 <body>
@@ -1122,6 +1181,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
     </div>
     <div class="user">
       <span class="uname" id="userName"></span>
+      <button class="adminpill" id="adminBtn" type="button" hidden aria-label="관리자">관리자</button>
       <button class="ghost small" id="logoutBtn" type="button">로그아웃</button>
     </div>
   </header>
@@ -1195,7 +1255,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V2.3.1 · 제작자 : 이준규</span>
+    <span id="appVer">V2.3.2 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -1305,6 +1365,62 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   </div>
 </div>
 
+<!-- ============ V2.3.2: 관리자 모달 (관리자 hn2008@hanil.com 전용) — 접속 기록 · 허용 명단 ============ -->
+<div id="adminModal" class="overlay overlay-top" hidden>
+  <div class="backdrop" id="adminBackdrop"></div>
+  <div class="modal admp-box" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="admp-head">
+      <div>
+        <h2 id="adminTitle">관리자</h2>
+        <div class="admp-sub" id="adminSub">접속 기록 · 허용 명단</div>
+      </div>
+      <button class="closebtn" id="adminClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="admp-tabs" role="tablist" aria-label="관리자 메뉴">
+      <button type="button" class="admp-tab on" id="admTabLogs" role="tab" aria-selected="true" aria-controls="admPanelLogs" data-adm-tab="logs">접속 기록</button>
+      <button type="button" class="admp-tab" id="admTabUsers" role="tab" aria-selected="false" aria-controls="admPanelUsers" data-adm-tab="users">허용 명단</button>
+    </div>
+    <div class="admp-panel" id="admPanelLogs" role="tabpanel" aria-labelledby="admTabLogs">
+      <div class="admp-bar">
+        <span class="admp-today" id="admTodayBadge" title="오늘(한국시간) 사내메일 인증 성공 기준">오늘 접속 <b>0</b>명</span>
+        <button type="button" class="ghost small" id="admLogsRefresh">새로고침</button>
+      </div>
+      <div class="admp-filter">
+        <input class="admp-search" id="admLogSearch" type="search" placeholder="이름 · 이메일 검색" aria-label="이름 또는 이메일 검색" autocomplete="off" spellcheck="false">
+        <div class="admp-chips" id="admLogFilter" role="group" aria-label="결과 필터">
+          <button type="button" class="admp-chip on" data-adm-filter="all">전체</button>
+          <button type="button" class="admp-chip" data-adm-filter="ok">성공</button>
+          <button type="button" class="admp-chip" data-adm-filter="fail">실패</button>
+        </div>
+      </div>
+      <div class="admp-list" id="admLogList"><div class="admp-empty">접속 기록을 불러오는 중…</div></div>
+      <div class="admp-foot" id="admLogFoot"></div>
+    </div>
+    <div class="admp-panel" id="admPanelUsers" role="tabpanel" aria-labelledby="admTabUsers" hidden>
+      <div class="admp-bar">
+        <span class="admp-today" id="admUsersCount">허용 명단</span>
+        <button type="button" class="ghost small" id="admUsersRefresh">새로고침</button>
+      </div>
+      <p class="admp-note" id="admUserMsg" hidden></p>
+      <div class="admp-list" id="admUserList"><div class="admp-empty">허용 명단을 불러오는 중…</div></div>
+      <div class="admp-foot">이 사내메일만 로그인할 수 있습니다 · 초기화 = 1212</div>
+    </div>
+  </div>
+</div>
+
+<!-- V2.3.2: 관리자 — 비밀번호 초기화 확인 모달 -->
+<div id="admResetModal" class="overlay overlay-top" hidden>
+  <div class="backdrop" id="admResetBackdrop"></div>
+  <div class="modal dmodal" role="alertdialog" aria-modal="true" aria-labelledby="admResetTitle" aria-describedby="admResetMsg">
+    <h2 id="admResetTitle">비밀번호 초기화</h2>
+    <p class="dmsg" id="admResetMsg"></p>
+    <p class="dsub2">초기 비밀번호 1212로 되돌립니다. 다음 로그인 때 본인이 새 비밀번호를 정합니다.</p>
+    <div class="fld"><label for="admResetPw">관리자 비밀번호</label><input id="admResetPw" type="password" autocomplete="off" placeholder="관리자 비밀번호를 입력해 주세요"></div>
+    <p class="formerr" id="admResetErr" hidden></p>
+    <div class="dbtns"><button type="button" class="btn-ghost" id="admResetCancel">취소</button><button type="button" class="btn-danger" id="admResetOk">초기화</button></div>
+  </div>
+</div>
+
 <script>
 (function(){
 'use strict';
@@ -1314,7 +1430,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V2.3.1';                       /* V2.3.1: 거래처 별명 5자 이하 1줄 표기 (V2.3 한눈에 현황판 · 별명 2줄 동일 12px/800 · 행 탭 상세 시트) */
+var APP_VER = 'V2.3.2';                       /* V2.3.2: 관리자 버튼·모달(접속 기록·허용 명단·비밀번호 초기화) + 거래처 정렬(현장 묶음 합계↓ · 묶음 안 물량↓) */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -2135,7 +2251,7 @@ $('step2').addEventListener('submit', function(ev){
     $('verifyBtn').disabled = false;
     if (res && res.ok) {
       adoptToken(res.token);
-      USER = { name: res.name, email: res.email };
+      USER = { name: res.name, email: res.email, isAdmin: String(res.email || '').toLowerCase() === ADMIN_EMAIL };
       if (res.mustChange) {
         stopTimer();
         $('setPwMsg').textContent = RESET_MODE
@@ -2308,6 +2424,7 @@ function lockScreen(msg){
   clearNetRetryTimer();
   NET_RETRY_ACTION = null;
   $('sheet').hidden = true;
+  if ($('adminModal')) closeAdminModal(true);
   document.body.style.overflow = '';
   lockMsg(msg || '', msg ? '' : '');
   showLock(1);
@@ -2358,6 +2475,7 @@ function enterApp(){
   $('lock').hidden = true;
   $('app').hidden = false;
   $('userName').textContent = USER ? (USER.name + ' 님') : '';
+  syncAdminBtn();
   NET_AUTO_TRIED = false;
   initWeather();
   loadData(false);
@@ -2485,9 +2603,292 @@ $('logoutBtn').addEventListener('click', function(){
   AUTH_FAILED = {}; NET_AUTO_TRIED = false; clearNetRetryTimer(); NET_RETRY_ACTION = null; hideNetWarn();
   $('sheet').hidden = true; document.body.style.overflow = '';
   $('pwInput').value = ''; $('codeInput').value = '';
+  closeAdminModal(true);
   lockMsg('로그아웃했습니다. 다시 로그인해 주세요.', 'info');
   showLock(1);
 });
+
+/* ---------- V2.3.2: 관리자 모달 — 접속 기록 · 허용 명단 · 비밀번호 초기화 ----------
+   `관리자` 버튼은 hn2008@hanil.com(서버 ADMIN_EMAIL_)으로 로그인했을 때만 보이고,
+   서버(Code.gs getLoginLogs · getAllowedUsers · resetAllowedUserPass)도 관리자인지 다시 확인한다(비관리자 FORBIDDEN). */
+var ADMIN_EMAIL = 'hn2008@hanil.com';
+var ADM = { tab: 'logs', logs: null, logsToday: '', logsTotal: 0, logsLoading: false, logsErr: '', loadedAt: '',
+            users: null, usersLoading: false, usersErr: '', filter: 'all', q: '', resetUser: null, busy: false, lastFocus: null };
+var ADM_DEPT_ORDER = ['sales', 'quality', 'admin', 'etc'];
+var ADM_DEPT_CHAR = { sales: '영', quality: '품', admin: '관', etc: '기' };
+var ADM_DEPT_NAME = { sales: '영업팀', quality: '품질관리팀', admin: '관리팀', etc: '공장장' };
+function isAdminUser(){
+  return !!(USER && (USER.isAdmin === true || String(USER.email || '').toLowerCase() === ADMIN_EMAIL));
+}
+function syncAdminBtn(){ var b = $('adminBtn'); if (b) b.hidden = !isAdminUser(); }
+function admErrText(e){
+  var m = (e && e.message) ? e.message : String(e || '');
+  if (m === 'FORBIDDEN') return '관리자만 볼 수 있습니다.';
+  if (m === 'ADMIN_AUTH_FAILED') return '관리자 비밀번호가 맞지 않습니다.';
+  if (m === 'AUTH_UNAVAILABLE' || m.indexOf('Failed to fetch') >= 0 || m.indexOf('HTTP_') === 0) return '서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.';
+  if (m === 'LOG_READ_FAILED') return '접속 기록을 읽지 못했습니다.';
+  if (m === 'USERS_FAILED') return '허용 명단을 불러오지 못했습니다.';
+  return m || '요청을 처리하지 못했습니다.';
+}
+function admNowHm(){
+  try {
+    var parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+    var o = {}; parts.forEach(function(p){ o[p.type] = p.value; });
+    return (o.hour === '24' ? '00' : o.hour) + ':' + o.minute;
+  } catch (e) { return ''; }
+}
+function openAdminModal(){
+  if (!isAdminUser()) return;
+  ADM.lastFocus = document.activeElement;
+  $('adminModal').hidden = false;
+  document.body.style.overflow = 'hidden';
+  setAdminTab('logs');
+  try { $('adminClose').focus({ preventScroll: true }); } catch (e) {}
+}
+function closeAdminModal(silent){
+  var el = $('adminModal');
+  if (!el || el.hidden) return;
+  closeAdmReset();
+  el.hidden = true;
+  if ($('sheet').hidden) document.body.style.overflow = '';
+  var lf = ADM.lastFocus; ADM.lastFocus = null;
+  if (!silent && lf && lf.focus) { try { lf.focus({ preventScroll: true }); } catch (e) {} }
+}
+function setAdminTab(tab){
+  tab = (tab === 'users') ? 'users' : 'logs';
+  ADM.tab = tab;
+  $('admTabLogs').classList.toggle('on', tab === 'logs');
+  $('admTabUsers').classList.toggle('on', tab === 'users');
+  $('admTabLogs').setAttribute('aria-selected', tab === 'logs' ? 'true' : 'false');
+  $('admTabUsers').setAttribute('aria-selected', tab === 'users' ? 'true' : 'false');
+  $('admPanelLogs').hidden = (tab !== 'logs');
+  $('admPanelUsers').hidden = (tab !== 'users');
+  if (tab === 'logs') { if (!ADM.logs && !ADM.logsLoading) loadAdminLogs(); else renderAdminLogs(); }
+  else { if (!ADM.users && !ADM.usersLoading) loadAdminUsers(); else renderAdminUsers(); }
+}
+function loadAdminLogs(){
+  if (!isAdminUser() || ADM.logsLoading) return;
+  ADM.logsLoading = true; ADM.logsErr = '';
+  renderAdminLogs();
+  dataApi('getLoginLogs', [TOK, deviceName(), 200]).then(function(res){
+    ADM.logsLoading = false;
+    ADM.logs = (res && Array.isArray(res.rows)) ? res.rows : [];
+    ADM.logsToday = (res && res.today) || getTodayStr();
+    ADM.logsTotal = (res && res.total) || ADM.logs.length;
+    ADM.loadedAt = admNowHm();
+    renderAdminLogs();
+  }).catch(function(e){
+    ADM.logsLoading = false;
+    var m = (e && e.message) ? e.message : String(e || '');
+    if (m.indexOf('AUTH_REQUIRED') >= 0) { closeAdminModal(true); handleAuthRequiredInApp(); return; }
+    ADM.logsErr = admErrText(e);
+    renderAdminLogs();
+  });
+}
+function loadAdminUsers(){
+  if (!isAdminUser() || ADM.usersLoading) return;
+  ADM.usersLoading = true; ADM.usersErr = '';
+  renderAdminUsers();
+  dataApi('getAllowedUsers', [TOK, deviceName()]).then(function(res){
+    ADM.usersLoading = false;
+    ADM.users = (res && Array.isArray(res.users)) ? res.users : [];
+    renderAdminUsers();
+  }).catch(function(e){
+    ADM.usersLoading = false;
+    var m = (e && e.message) ? e.message : String(e || '');
+    if (m.indexOf('AUTH_REQUIRED') >= 0) { closeAdminModal(true); handleAuthRequiredInApp(); return; }
+    ADM.usersErr = admErrText(e);
+    renderAdminUsers();
+  });
+}
+function admResultCls(r){ return r === '성공' ? 'ok' : (r === '실패' ? 'fail' : 'otp'); }
+function admIsLoginOk(row){ return !!row && row.result === '성공' && String(row.note || '').indexOf('인증 성공') >= 0; }
+function admTodayPeople(rows, today){
+  var seen = {}, n = 0;
+  (rows || []).forEach(function(r){
+    if (!admIsLoginOk(r)) return;
+    if (String(r.at || '').slice(0, 10) !== today) return;
+    var k = String(r.email || r.name || '').toLowerCase();
+    if (!k || seen[k]) return; seen[k] = 1; n++;
+  });
+  return n;
+}
+function admDeviceLabel(ua){
+  var s = String(ua || '');
+  if (!s) return '';
+  if (/iPhone|iPod/i.test(s)) return '아이폰';
+  if (/iPad/i.test(s)) return '아이패드';
+  if (/Android/i.test(s)) return '안드로이드';
+  if (/Windows|Macintosh|Mac OS X|CrOS|X11|Linux/i.test(s)) return 'PC';
+  return '기타 기기';
+}
+function admFilteredLogs(){
+  var rows = ADM.logs || [];
+  var q = String(ADM.q || '').trim().toLowerCase();
+  return rows.filter(function(r){
+    if (ADM.filter === 'ok' && r.result !== '성공') return false;
+    if (ADM.filter === 'fail' && r.result !== '실패') return false;
+    if (q && String(r.name || '').toLowerCase().indexOf(q) < 0 && String(r.email || '').toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  });
+}
+function renderAdminLogs(){
+  var box = $('admLogList');
+  if (!box) return;
+  var today = ADM.logsToday || getTodayStr();
+  var all = ADM.logs || [];
+  $('admTodayBadge').innerHTML = '오늘 접속 <b>' + admTodayPeople(all, today) + '</b>명';
+  $('admLogFoot').textContent = ADM.loadedAt ? ('최근 ' + all.length + '건 · ' + ADM.loadedAt + ' 기준 · 한국시간(KST)') : '';
+  if (ADM.logsLoading && !all.length) { box.innerHTML = '<div class="admp-empty">접속 기록을 불러오는 중…</div>'; return; }
+  if (ADM.logsErr) { box.innerHTML = '<div class="admp-empty">' + esc(ADM.logsErr) + '</div>'; return; }
+  if (!ADM.logs) { box.innerHTML = '<div class="admp-empty">접속 기록을 불러오는 중…</div>'; return; }
+  var list = admFilteredLogs();
+  if (!list.length) { box.innerHTML = '<div class="admp-empty">조건에 맞는 접속 기록이 없습니다.</div>'; return; }
+  box.innerHTML = list.map(function(r){
+    var dev = admDeviceLabel(r.device);
+    var res = String(r.result || '');
+    var sub = '';
+    if (r.note) sub += esc(r.note);
+    if (dev) sub += (sub ? '<span class="admp-devsep"> · </span>' : '') + '<span class="admp-dev" title="' + esc(r.device || '') + '">' + esc(dev) + '</span>';
+    return '<div class="admp-row" data-res="' + esc(res) + '">' +
+      '<div class="admp-top">' +
+        '<span class="admp-name">' + esc(r.name || '(이름 없음)') + '</span>' +
+        '<span class="admp-res ' + admResultCls(res) + '">' + esc(res || '-') + '</span>' +
+        '<span class="admp-time">' + esc(r.at || '') + '</span>' +
+      '</div>' +
+      (r.email ? '<div class="admp-mail">' + esc(r.email) + '</div>' : '') +
+      (sub ? '<div class="admp-sub2">' + sub + '</div>' : '') +
+    '</div>';
+  }).join('');
+}
+function admUsersSorted(){
+  var list = (ADM.users || []).map(function(u, i){ return { u: u, i: i }; });
+  list.sort(function(a, b){
+    var da = ADM_DEPT_ORDER.indexOf(a.u.dept), db = ADM_DEPT_ORDER.indexOf(b.u.dept);
+    if (da < 0) da = 99;
+    if (db < 0) db = 99;
+    if (da !== db) return da - db;
+    return a.i - b.i;
+  });
+  return list.map(function(x){ return x.u; });
+}
+function admDeptCountHtml(users){
+  var c = { sales: 0, quality: 0, admin: 0, etc: 0 };
+  (users || []).forEach(function(u){ if (c.hasOwnProperty(u.dept)) c[u.dept]++; else c.etc++; });
+  return '허용 <b>' + (users || []).length + '</b>명 · 영 ' + c.sales + ' · 품 ' + c.quality + ' · 관 ' + c.admin + ' · 기 ' + c.etc;
+}
+function renderAdminUsers(){
+  var box = $('admUserList');
+  if (!box) return;
+  if (ADM.usersLoading && !ADM.users) { box.innerHTML = '<div class="admp-empty">허용 명단을 불러오는 중…</div>'; return; }
+  if (ADM.usersErr) { box.innerHTML = '<div class="admp-empty">' + esc(ADM.usersErr) + '</div>'; return; }
+  if (!ADM.users) { box.innerHTML = '<div class="admp-empty">허용 명단을 불러오는 중…</div>'; return; }
+  $('admUsersCount').innerHTML = admDeptCountHtml(ADM.users);
+  var list = admUsersSorted();
+  if (!list.length) { box.innerHTML = '<div class="admp-empty">허용 명단이 비어 있습니다.</div>'; return; }
+  box.innerHTML = list.map(function(u){
+    var dept = (u.dept && ADM_DEPT_CHAR[u.dept]) ? u.dept : 'etc';
+    var sm = !!u.salesmap;
+    var stat = '';
+    if (!u.set) stat = '<span class="admp-stat">첫 로그인 전</span>';
+    else if (u.must) stat = '<span class="admp-stat">초기 비밀번호</span>';
+    var last = u.lastLogin ? ('최근 접속 ' + esc(u.lastLogin)) : '접속 기록 없음';
+    return '<div class="admp-row admp-urow" data-email="' + esc(u.email) + '" data-dept="' + esc(dept) + '">' +
+      '<div class="admp-uinfo">' +
+        '<div class="admp-top">' +
+          '<span class="admp-udept ' + dept + '" title="' + esc(ADM_DEPT_NAME[dept] || '기타') + '">' + ADM_DEPT_CHAR[dept] + '</span>' +
+          '<span class="admp-name">' + esc(u.name || '(이름 없음)') + '</span>' +
+          '<span class="admp-perm ' + (sm ? 'sm' : 'board') + '">' + (sm ? '영업지도 가능' : '업무보드 전용') + '</span>' +
+          stat +
+        '</div>' +
+        '<div class="admp-mail">' + esc(u.email) + '</div>' +
+        '<div class="admp-sub2">' + last + '</div>' +
+      '</div>' +
+      '<button type="button" class="admp-ubtn" data-adm-reset="' + esc(u.email) + '" aria-label="' + esc((u.name || u.email) + ' 비밀번호 초기화') + '">초기화</button>' +
+    '</div>';
+  }).join('');
+}
+function openAdmReset(email){
+  var key = String(email || '').toLowerCase();
+  var u = null;
+  (ADM.users || []).forEach(function(x){ if (String(x.email || '').toLowerCase() === key) u = x; });
+  if (!u) return;
+  ADM.resetUser = u;
+  $('admResetMsg').textContent = (u.name || u.email) + ' 님(' + u.email + ')의 비밀번호를 초기화할까요?';
+  $('admResetErr').hidden = true; $('admResetErr').textContent = '';
+  $('admResetPw').value = '';
+  $('admResetOk').disabled = false;
+  $('admResetModal').hidden = false;
+  try { $('admResetPw').focus({ preventScroll: true }); } catch (e) {}
+}
+function closeAdmReset(){
+  var el = $('admResetModal');
+  if (!el || el.hidden) return;
+  el.hidden = true;
+  ADM.resetUser = null;
+}
+function showAdmUserMsg(text, kind){
+  var el = $('admUserMsg');
+  if (!el) return;
+  if (!text) { el.hidden = true; el.textContent = ''; return; }
+  el.hidden = false;
+  el.className = 'admp-note ' + (kind || 'ok');
+  el.textContent = text;
+}
+function doAdmReset(){
+  var u = ADM.resetUser;
+  if (!u || ADM.busy) return;
+  var pw = $('admResetPw').value;
+  var err = $('admResetErr');
+  if (!pw) { err.textContent = '관리자 비밀번호를 입력해 주세요.'; err.hidden = false; try { $('admResetPw').focus(); } catch (e) {} return; }
+  ADM.busy = true;
+  $('admResetOk').disabled = true;
+  err.hidden = true; err.textContent = '';
+  dataApi('resetAllowedUserPass', [TOK, deviceName(), pw, u.email]).then(function(res){
+    ADM.busy = false; $('admResetOk').disabled = false;
+    closeAdmReset();
+    showAdmUserMsg((u.name || u.email) + ' 님의 비밀번호를 1212로 초기화했습니다. 다음 로그인 때 본인이 새로 정합니다.', 'ok');
+    toast((u.name || u.email) + ' 님 비밀번호를 초기화했습니다');
+    ADM.users = (ADM.users || []).map(function(x){ return x.email === u.email ? Object.assign({}, x, { must: true, set: true }) : x; });
+    renderAdminUsers();
+    loadAdminUsers();
+  }).catch(function(e){
+    ADM.busy = false; $('admResetOk').disabled = false;
+    var m = (e && e.message) ? e.message : String(e || '');
+    if (m.indexOf('AUTH_REQUIRED') >= 0) { closeAdmReset(); closeAdminModal(true); handleAuthRequiredInApp(); return; }
+    err.textContent = admErrText(e);
+    err.hidden = false;
+  });
+}
+(function initAdminModal(){
+  var btn = $('adminBtn');
+  if (btn) btn.addEventListener('click', openAdminModal);
+  $('adminClose').addEventListener('click', function(){ closeAdminModal(false); });
+  $('adminBackdrop').addEventListener('click', function(){ closeAdminModal(false); });
+  $('admTabLogs').addEventListener('click', function(){ setAdminTab('logs'); });
+  $('admTabUsers').addEventListener('click', function(){ setAdminTab('users'); });
+  $('admLogsRefresh').addEventListener('click', function(){ if (!ADM.logsLoading) { ADM.logs = null; loadAdminLogs(); } });
+  $('admUsersRefresh').addEventListener('click', function(){ if (!ADM.usersLoading) { ADM.users = null; showAdmUserMsg('', ''); loadAdminUsers(); } });
+  $('admLogSearch').addEventListener('input', function(){ ADM.q = this.value || ''; renderAdminLogs(); });
+  $('admLogFilter').addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('[data-adm-filter]') : null;
+    if (!b) return;
+    ADM.filter = b.getAttribute('data-adm-filter') || 'all';
+    Array.prototype.forEach.call($('admLogFilter').querySelectorAll('[data-adm-filter]'), function(x){
+      x.classList.toggle('on', x === b);
+    });
+    renderAdminLogs();
+  });
+  $('admUserList').addEventListener('click', function(ev){
+    var b = ev.target.closest ? ev.target.closest('[data-adm-reset]') : null;
+    if (!b) return;
+    openAdmReset(b.getAttribute('data-adm-reset') || '');
+  });
+  $('admResetCancel').addEventListener('click', closeAdmReset);
+  $('admResetBackdrop').addEventListener('click', closeAdmReset);
+  $('admResetOk').addEventListener('click', doAdmReset);
+  $('admResetPw').addEventListener('keydown', function(ev){ if (ev.key === 'Enter') { ev.preventDefault(); doAdmReset(); } });
+})();
 
 /* ---------- 달력 그리기 ---------- */
 function dTotal(d){ return (d.sheetTotal == null) ? d.total : d.sheetTotal; }
@@ -4286,16 +4687,21 @@ function planDisplayName(it){
   if (pm) return detailDisplay(pm.client, pm.site);
   return String(it.name).trim();
 }
-/* 같은 현장명(거래처/현장명) 행끼리 묶고, 묶음 합계 물량 기준(또는 이름순)으로 정렬한다.
-   - 기본/수량: 묶음 합계 물량 많은 순(desc) ↔ 적은 순(asc), 동률이면 가나다순
-   - 이름: 오름차순(asc) ↔ 내림차순(desc) — 묶음은 그대로 유지 */
+/* V2.3.2: 현장 묶음 키 — 시트 예정 행에는 clientCode 필드가 없으므로 정규화한 현장명(normName)을 묶음 키로 쓴다.
+   (V2.3.1 의 표시명 매칭은 비슷한 이름을 한 현장으로 잘못 합칠 수 있어 쓰지 않는다 — 예: sk서울광명 ↔ sk서울광명고속)
+   같은 묶음 안에서는 개별 행의 물량이 큰 순(동률이면 기존 순서 유지)으로 놓는다. */
+function planGroupKey(it){
+  if (!it) return '';
+  return 'n:' + normName(it.name || '');
+}
 function sortPlanItems(items){
   var groups = [], byKey = {};
   (items || []).forEach(function(it, idx){
+    var key = planGroupKey(it);
     var dn = planDisplayName(it);
-    var g = byKey[dn];
-    if (!g) { g = byKey[dn] = { name: dn, items: [], sum: 0, ord: idx }; groups.push(g); }
-    g.items.push(it);
+    var g = byKey[key];
+    if (!g) { g = byKey[key] = { key: key, name: dn, items: [], sum: 0, ord: idx }; groups.push(g); }
+    g.items.push({ it: it, idx: idx });
     g.sum += Number(it.qty) || 0;
   });
   var dir = SHEET_SORT.dir === 'asc' ? 1 : -1;
@@ -4311,7 +4717,14 @@ function sortPlanItems(items){
     return a.ord - b.ord;
   });
   var out = [];
-  groups.forEach(function(g){ g.items.forEach(function(it){ out.push(it); }); });
+  groups.forEach(function(g){
+    g.items.sort(function(a, b){
+      var qa = Number(a.it && a.it.qty) || 0, qb = Number(b.it && b.it.qty) || 0;
+      if (qa !== qb) return qb - qa;      /* V2.3.2: 같은 현장 안에서도 물량 큰 행이 위 */
+      return a.idx - b.idx;
+    });
+    g.items.forEach(function(x){ out.push(x.it); });
+  });
   return out;
 }
 function pheadBtnHtml(key, label, ariaLabel){
@@ -4334,10 +4747,47 @@ function erpRowCode(r){
   }
   return code;
 }
+/* V2.3.2: 예정_ERP 단일 리스트 정렬 — 같은 현장 묶음(clientCode 7자리, 없으면 정규화한 거래처/현장명)의
+   물량 합계(planned) 내림차순 → 동률이면 이름 가나다순, 묶음 안에서는 개별 planned 내림차순(동률이면 규격→원래 순서).
+   (표시 순서만 바꾸고 data-b-idx 는 원래 plan.items 인덱스를 그대로 둔다 — 상세 시트·ERP 복사 무영향) */
+function sortErpItems(items){
+  var rows = (items || []).map(function(r, idx){
+    var code = erpRowCode(r);
+    var full = erpPlanRowName(r) || String(r && r.client || '').trim();
+    var key = /^[0-9]{7}$/.test(code) ? ('c:' + code) : ('n:' + normName(full || String(r && r.site || '')));
+    return { r: r, idx: idx, key: key, name: full || String(r && r.site || ''), planned: Number(r && r.planned) || 0,
+             spec: formatSpecR(r && r.spec) || String(r && r.spec != null ? r.spec : '') };
+  });
+  var groups = [], byKey = {};
+  rows.forEach(function(x){
+    var g = byKey[x.key];
+    if (!g) { g = byKey[x.key] = { key: x.key, name: x.name, items: [], sum: 0, ord: x.idx }; groups.push(g); }
+    g.items.push(x);
+    g.sum += x.planned;
+  });
+  groups.sort(function(a, b){
+    if (a.sum !== b.sum) return b.sum - a.sum;
+    var c = a.name.localeCompare(b.name, 'ko');
+    if (c !== 0) return c;
+    return a.ord - b.ord;
+  });
+  var out = [];
+  groups.forEach(function(g){
+    g.items.sort(function(a, b){
+      if (a.planned !== b.planned) return b.planned - a.planned;
+      var cs = String(a.spec || '').localeCompare(String(b.spec || ''), 'ko');
+      if (cs !== 0) return cs;
+      return a.idx - b.idx;
+    });
+    g.items.forEach(function(x){ out.push(x); });
+  });
+  return out;
+}
 function erpPlanListHtml(plan, dateStr){
-  var items = (plan && plan.items) || [];
+  var items = sortErpItems((plan && plan.items) || []);
   var html = '<div class="erplist" id="erpList"><ul class="items">';
-  items.forEach(function(r, idx){
+  items.forEach(function(x){
+    var r = x.r, idx = x.idx;
     var client = String(r && r.client != null ? r.client : '').trim();
     var site = cleanSiteDisplay(r && r.site);
     var code = erpRowCode(r);
@@ -6019,6 +6469,8 @@ $('searchBody').addEventListener('click', function(ev){
 });
 document.addEventListener('keydown', function(ev){
   if (ev.key !== 'Escape') return;
+  if (!$('admResetModal').hidden) { closeAdmReset(); return; }
+  if (!$('adminModal').hidden) { closeAdminModal(false); return; }
   if (!$('codeRegModal').hidden) { closeCodeRegModal(true); return; }
   if (!$('delConfirm').hidden) { if (!EDIT_BUSY) closeDeleteConfirm(true); return; }
   if (!$('searchSheet').hidden) { closeSearchModal(); return; }
@@ -6036,7 +6488,7 @@ document.addEventListener('keydown', function(ev){
    - 키보드가 내려가면(kb <= 80px) 변수·클래스를 원래대로 되돌린다. */
 var KB = { open: false, lastFocus: null, timer: 0, kb: 0, vvh: 0, vtop: 0 };
 var KB_MIN = 80;
-var KB_MODAL_IDS = ['codeRegModal', 'delConfirm', 'clientSheet', 'searchSheet', 'itemSheet', 'sheet'];
+var KB_MODAL_IDS = ['codeRegModal', 'delConfirm', 'clientSheet', 'searchSheet', 'itemSheet', 'sheet', 'adminModal', 'admResetModal'];
 function kbMetrics(){
   var vv = window.visualViewport;
   var ih = Math.round(window.innerHeight || 0);
@@ -6600,7 +7052,7 @@ function boot(){
           NET_AUTO_TRIED = false;
           hideNetWarn();
           if (c.src === 'own') setToken(c.tok); else adoptToken(c.tok);
-          USER = { name: res.name, email: res.email };
+          USER = { name: res.name, email: res.email, isAdmin: String(res.email || '').toLowerCase() === ADMIN_EMAIL };
           lockMsg('');
           if (res.mustChange) {
             RESET_MODE = false;
