@@ -826,6 +826,14 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 @media (max-width:480px){
   input:not([type="checkbox"]):not([type="radio"]),textarea,select{font-size:16px !important}
 }
+/* ---------- V1.9.1: 반품(음수 shipped) 행 시각 구분 ---------- */
+.chip.ret,.cbadge.ret{flex:none;display:inline-flex;align-items:center;font-size:9.5px;font-weight:800;line-height:1.3;padding:1px 5px;border-radius:5px;letter-spacing:-.01em;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;white-space:nowrap}
+.dsname .chip.ret{align-self:center;margin-left:1px}
+.dqty.ret b,.drow .dqty.ret b,.dsub .dqty.ret b{color:#dc2626}
+.dqty.ret .u,.drow .dqty.ret .u,.dsub .dqty.ret .u{color:#dc2626}
+.ctable td.cqty.ret{color:#dc2626}
+.ctable td.cqty.ret .u{color:#dc2626}
+.ctable td.cqty .cbadge.ret{display:flex;width:max-content;margin:2px 0 0 auto}
 </style>
 </head>
 <body>
@@ -973,7 +981,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V1.9 · 제작자 : 이준규</span>
+    <span id="appVer">V1.9.1 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -1049,7 +1057,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V1.9';                           /* V1.9: 빈 현장명 취소 · 규격 R포맷 자동변환 · 예정 팝업 현장묶음 정렬 · 비고(입력)/비고(참고) 분리 */
+var APP_VER = 'V1.9.1';                         /* V1.9.1: 반품(음수 shipped) 행 표시 · 순수 0(shipped 0 & trucks 0)만 제외 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -1095,6 +1103,10 @@ function fmt(n){
   var v = Math.round(Number(n) * 10) / 10;
   return v.toLocaleString('ko-KR');
 }
+/* V1.9.1: 반품(음수 shipped < 0) 행 표시 — 수량은 마이너스 기호(−, U+2212)로 `−N ㎥`, 순수 0(shipped === 0 && trucks <= 0)만 제외 */
+function fmtVol(n){ var v = Number(n) || 0; return v < 0 ? '−' + fmt(Math.abs(v)) : fmt(v); }
+function detailRowShown(x){ return (Number(x && x.shipped) || 0) !== 0 || (Number(x && x.trucks) || 0) > 0; }
+function detailRowsShown(ds){ return dayDetails(ds).filter(detailRowShown); }
 function toast(msg, ms){
   var t = $('toast');
   t.textContent = msg;
@@ -1178,9 +1190,13 @@ function weeklyMeetingsMap(){ return (DATA && DATA.weeklyMeetings && typeof DATA
 function actualsMap(){ return (DATA && DATA.actuals && typeof DATA.actuals === 'object') ? DATA.actuals : {}; }
 function dayActual(ds){
   var a = actualsMap()[ds];
-  if (!a) return null;
+  if (!a) {
+    /* V1.9.1: 실적 탭에 없어도 실적상세에 보여 줄 행(예: 반품 상계)이 있으면 실적 팝업을 연다 */
+    return detailRowsShown(ds).length ? { planned: 0, shipped: 0, remaining: 0 } : null;
+  }
   var planned = Number(a.planned) || 0, shipped = Number(a.shipped) || 0, remaining = Number(a.remaining) || 0;
-  if (shipped <= 0 && planned <= 0) return null;
+  /* V1.9.1: 반품 상계로 순합 0(2026-08-01 등)이어도 실적상세에 행이 있으면 열리도록 — 배지(dayActualBadge)는 shipped>0 그대로 */
+  if (shipped <= 0 && planned <= 0 && !detailRowsShown(ds).length) return null;
   return { planned: planned, shipped: shipped, remaining: remaining };
 }
 function dayActualBadge(ds){ var a = dayActual(ds); return (a && a.shipped > 0) ? a : null; }
@@ -2114,7 +2130,7 @@ function renderMonth(){
   Object.keys(amap).forEach(function(k){
     if (k.indexOf(prefix) !== 0) return;
     var sh = Number(amap[k] && amap[k].shipped) || 0;
-    if (!(sh > 0)) return;
+    if (sh === 0) return;   /* V1.9.1: 반품으로 줄거나 음수가 된 날짜도 합계에 반영 — 순수 0만 제외 */
     actualTotal += sh;
     if (!actualFirst || k < actualFirst) actualFirst = k;
     if (!actualLast || k > actualLast) actualLast = k;
@@ -3449,8 +3465,8 @@ document.addEventListener('click', function(ev){
 function detailListHtml(rows){
   /* V1.8.1: 넓은 화면(520px+) 고정 열 컬럼 헤더 한 줄 — 거래처/현장명 | 규격 | 수량 | 혼화제 */
   var html = '<div class="dlist"><div class="dhead" aria-hidden="true"><span>거래처 / 현장명</span><span>규격</span><span>수량</span><span>혼화제</span></div>';
-  /* V1.8: 수량 0이어도 대수(trucks) 1대 이상이면 표시 — shipped<=0 && trucks<=0 만 제외 */
-  var shown = (rows || []).filter(function(x){ return (Number(x.shipped) || 0) > 0 || (Number(x.trucks) || 0) > 0; });
+  /* V1.9.1: 반품(음수 shipped < 0) 행도 표시하고 순수 0(shipped === 0 && trucks <= 0)만 제외 */
+  var shown = (rows || []).filter(detailRowShown);
   shown.forEach(function(r){
     var client = String(r.client == null ? '' : r.client).trim();
     var site = cleanSiteDisplay(r.site);
@@ -3460,15 +3476,16 @@ function detailListHtml(rows){
     if (!nameHtml) nameHtml = '<span class="dcl">(현장명 없음)</span>';
     var shipped = Number(r.shipped) || 0;
     var trucks = Number(r.trucks) || 0;
+    var ret = shipped < 0;       /* V1.9.1: 반품(음수) 행 — 수량 빨간색 + `−N ㎥` + 작은 `반품` 칩 */
     var adm = String(r.adm == null ? '' : r.adm).trim();
     /* V1.8: 규격 → 수량 → 혼화제 순서 (비고는 실적상세에 없음) */
-    html += '<div class="drow">' +
+    html += '<div class="drow' + (ret ? ' ret' : '') + '">' +
       '<div class="dleft">' +
-        '<button type="button" class="dsname cbtn" data-c-date="' + esc(SHEET_DATE) + '" data-c-client="' + esc(client) + '" data-c-site="' + esc(r.site == null ? '' : r.site) + '" aria-label="' + esc((client ? client + ' ' : '') + (site || '') + ' 이번 달 출하 모아보기') + '">' +
-          nameHtml + '<span class="dchev" aria-hidden="true">›</span></button>' +
+        '<button type="button" class="dsname cbtn" data-c-date="' + esc(SHEET_DATE) + '" data-c-client="' + esc(client) + '" data-c-site="' + esc(r.site == null ? '' : r.site) + '" aria-label="' + esc((client ? client + ' ' : '') + (site || '') + (ret ? ' 반품' : '') + ' 이번 달 출하 모아보기') + '">' +
+          nameHtml + (ret ? '<span class="chip ret">반품</span>' : '') + '<span class="dchev" aria-hidden="true">›</span></button>' +
         '<div class="dsub">' +
           (r.spec ? '<span class="chip spec">' + esc(r.spec) + '</span>' : '') +
-          '<span class="dqty"><b>' + fmt(shipped) + '<span class="u">㎥</span></b>' + (trucks > 0 ? '<span class="dtr">' + fmt(trucks) + '대</span>' : '') + '</span>' +
+          '<span class="dqty' + (ret ? ' ret' : '') + '"><b>' + fmtVol(shipped) + '<span class="u">㎥</span></b>' + (trucks > 0 ? '<span class="dtr">' + fmt(trucks) + '대</span>' : '') + '</span>' +
           (adm ? '<span class="adm">혼화제 ' + esc(adm) + '</span>' : '') +
         '</div>' +
       '</div>' +
@@ -3549,9 +3566,9 @@ function buildSheetBody(d){
   var html = '';
   if (actView) {
     /* V1.7: 과거 날짜 — 실적 한 줄 요약 아래 출하 순서 그대로 거래처별 출하 목록, 그 아래 인가 5명 팀장 보고
-       V1.8: 수량(shipped) 0 이하 행은 제외, 각 행은 규격 → 수량 → 혼화제 순서 */
+       V1.9.1: 반품(음수 shipped)은 표시하고 순수 0(shipped === 0 && trucks <= 0)만 제외, 각 행은 규격 → 수량 → 혼화제 순서 */
     var det = dayDetails(SHEET_DATE);
-    var detPos = det.filter(function(r){ return (Number(r.shipped) || 0) > 0 || (Number(r.trucks) || 0) > 0; });
+    var detPos = det.filter(detailRowShown);
     if (detPos.length) html += detailListHtml(detPos);
     else html += '<div class="sheet-empty">이 날짜에는 출하 실적이 없습니다.</div>';
     if (canViewReports()) html += reportCardHtml();
@@ -3672,7 +3689,7 @@ function collectClientActualItems(entry, rows){
     var r = arr[i];
     if (!namesRelated(entry, entryFromDetail(r))) continue;
     var sh = Number(r.shipped) || 0, tr = Number(r.trucks) || 0;
-    if (!(sh > 0 || tr > 0)) continue;          /* V1.8: shipped<=0 이어도 trucks>=1 이면 포함 */
+    if (!detailRowShown({ shipped: sh, trucks: tr })) continue;   /* V1.9.1: 반품(음수 shipped) 포함 · 순수 0만 제외 */
     out.push({ date: r.date, kind: 'actual', ord: Number(r.seq) || i, spec: String(r.spec == null ? '' : r.spec),
                adm: String(r.adm == null ? '' : r.adm), qty: sh, note: '' });
   }
@@ -3731,14 +3748,16 @@ function clientRowHtml(x){
   var p = x.date.split('-');
   var md = Number(p[1]) + '/' + Number(p[2]);
   var isAct = x.kind === 'actual';
+  var qty = Number(x.qty) || 0;
+  var isRet = isAct && qty < 0;      /* V1.9.1: 반품(음수) 실적 행 — 수량 빨간색 + `−N ㎥` + 작은 `반품` 칩 */
   /* V1.8: 날짜 | 규격 | 수량 | 혼화제 | 비고   · V1.9: 비고(참고)가 있으면 비고 칸 아래에 함께 표시(가운데 정렬) */
   var noteParts = '';
   if (x.note) noteParts += '<span class="cnote-v">' + esc(x.note) + '</span>';
   if (x.refNote) noteParts += '<span class="cnote-ref">비고(참고) ' + esc(x.refNote) + '</span>';
-  return '<tr>' +
+  return '<tr' + (isRet ? ' class="ret"' : '') + '>' +
     '<td class="cdate"><span class="cd">' + md + '</span><span class="cbadge ' + (isAct ? 'actual' : 'plan') + '">' + (isAct ? '실적' : '예정') + '</span></td>' +
     '<td class="cspec">' + (x.spec ? '<span class="chip spec">' + esc(x.spec) + '</span>' : '<span class="dim">–</span>') + '</td>' +
-    '<td class="cqty num">' + fmt(x.qty) + '<span class="u">㎥</span></td>' +
+    '<td class="cqty num' + (isRet ? ' ret' : '') + '">' + fmtVol(qty) + '<span class="u">㎥</span>' + (isRet ? '<span class="cbadge ret">반품</span>' : '') + '</td>' +
     '<td class="cadm">' + (x.adm ? '<span class="adm-mini"><span class="adm-pre">혼화제</span>' + esc(x.adm) + '</span>' : '<span class="dim">–</span>') + '</td>' +
     '<td class="cnote">' + (noteParts || '<span class="dim">–</span>') + '</td>' +
   '</tr>';
@@ -3999,15 +4018,15 @@ function renderClientModal(actualRows){
   CLIENT_CTX.error = '';
   var k = clientKpiSums(CLIENT_CTX.rows, ym);
   var mp = String(ym).split('-');
-  $('clientTotal').textContent = fmt(k.month);
-  $('client3mTotal').textContent = fmt(k.month3);
-  $('clientYearTotal').textContent = fmt(k.year);
+  $('clientTotal').textContent = fmtVol(k.month);
+  $('client3mTotal').textContent = fmtVol(k.month3);
+  $('clientYearTotal').textContent = fmtVol(k.year);
   $('clientMonthSub').textContent = Number(mp[1]) + '월';
   var m3 = clientFilterMonths(ym, '3m');
   var a3 = m3[0].split('-'), b3 = m3[2].split('-');
   $('client3mSub').textContent = (a3[0] === b3[0]) ? (Number(a3[1]) + '~' + Number(b3[1]) + '월') : (a3[0] + '.' + Number(a3[1]) + '~' + b3[0] + '.' + Number(b3[1]));
   $('clientYearSub').textContent = mp[0] + '년';
-  $('clientSub').innerHTML = '<span class="cbadge actual">실적</span> ' + fmt(k.monthActual) + ' ㎥<span class="sep">·</span><span class="cbadge plan">예정</span> ' + fmt(k.monthPlan) + ' ㎥';
+  $('clientSub').innerHTML = '<span class="cbadge actual">실적</span> ' + fmtVol(k.monthActual) + ' ㎥<span class="sep">·</span><span class="cbadge plan">예정</span> ' + fmt(k.monthPlan) + ' ㎥';
   renderClientBody();
 }
 function renderClientBody(){
@@ -4068,7 +4087,7 @@ function renderSheet(resetScroll){
     if (pastAct) {
       /* V1.6.1: 과거 날짜 실제 출하 실적 요약 — `실적 ○,○○○ ㎥` 한 줄만 (예정량·출하량·잔량 세부 박스 제거) */
       if (actualBox) actualBox.hidden = false;
-      $('actualShipped').textContent = fmt(pastAct.shipped);
+      $('actualShipped').textContent = fmtVol(pastAct.shipped);
       $('sheetSplit').hidden = true;
       $('sheetSplit').textContent = '';
     } else {
