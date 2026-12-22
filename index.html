@@ -960,6 +960,91 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   .crange-row{gap:4px}
   .crange-input{padding:0 6px;font-size:16px}
 }
+/* ---------- V2.3: 한눈에 현황판 (예정 날짜 팝업 2열 · 별명 2줄 동일 크기 12px/800/#0f172a) ---------- */
+.boardwrap{display:flex;flex-direction:column;min-width:0;flex:0 0 auto}
+.board{display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);column-gap:5px;align-items:stretch;min-width:0}
+.board.onecol{grid-template-columns:minmax(0,1fr)}
+.board .bdiv{width:1px;background:#d7e0eb;border-radius:1px}
+.board .bcol{display:flex;flex-direction:column;gap:6px;min-width:0;min-height:0}
+.board .bcard{background:#fff;border:1px solid #dbe4ef;border-radius:11px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 4px 12px rgba(15,23,42,.045);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.board .bcol.left .bcard{flex:1 1 auto}
+.board .bcol.right .bcard.c1{flex:2 1 auto}
+.board .bcol.right .bcard.c2{flex:4 1 auto}
+.board.onecol .bcol .bcard{flex:0 0 auto}
+.bsech{flex:none;display:flex;align-items:center;gap:4px;height:23px;padding:0 6px 0 8px;background:linear-gradient(180deg,#f6f9fc,#edf2f9);border-bottom:1px solid #e2e9f2;position:relative;white-space:nowrap;min-width:0}
+.bsech::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--navy)}
+.bsech .bnm{font-size:10.5px;font-weight:900;color:#1c3350;letter-spacing:-.01em}
+.bsech .bct{font-size:8.5px;font-weight:700;color:#73849a}
+.bsech .bsum{margin-left:auto;font-size:10.5px;font-weight:900;color:var(--navy);letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bsech .bsum i{font-style:normal;font-size:7.5px;font-weight:700;color:#6b7d94;margin-left:1px}
+.brows{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;min-width:0}
+.brow{display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;column-gap:4px;flex:1 1 auto;width:100%;min-width:0;min-height:38px;padding:4px 5px 4px 6px;border:none;border-top:1px solid var(--line);background:#fff;text-align:left;font-family:inherit;color:var(--slate-900);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.brows .brow:first-child{border-top:none}
+.brow:active{background:#f2f7fd}
+.brow:focus-visible{outline:2px solid var(--navy);outline-offset:-2px}
+.balias{display:flex;flex-direction:column;justify-content:center;min-width:0;white-space:nowrap;letter-spacing:-.03em}
+.balias .ba1,.balias .ba2{display:block;font-size:12px;font-weight:800;line-height:1.14;color:#0f172a;white-space:nowrap;letter-spacing:-.03em}
+.bmeta{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1px;min-width:0}
+.bmeta span{display:block;max-width:100%;font-size:8px;font-weight:700;line-height:1.12;letter-spacing:-.01em;border-radius:3px;padding:0 2px;overflow-wrap:anywhere;word-break:break-all}
+.bmeta .bspec{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Noto Sans Mono CJK KR',monospace;font-size:7.6px;font-weight:700;color:#566578;background:#f3f6fa;white-space:nowrap}
+.bmeta .bmix{color:#1d4ed8;background:#eef5ff;white-space:nowrap}
+.bmeta .bnote{color:#6d28d9;background:#f5f2ff}
+.bmeta .bref{color:#5b21b6;background:#f1edff}
+.bmeta .btrc{color:#64748b;background:#f1f5f9;white-space:nowrap}
+.bqty{display:flex;align-items:baseline;justify-content:flex-end;font-variant-numeric:tabular-nums;line-height:1;white-space:nowrap;padding-left:1px}
+.bqty b{font-weight:900;letter-spacing:-.035em}
+.bqty i{font-style:normal;font-size:7px;font-weight:700;color:#9aa8b8;margin-left:.5px}
+.brow.hi .bqty b{font-size:16px;color:#17304f}
+.brow.mid .bqty b{font-size:15.2px;color:#17304f}
+.brow.low .bqty b{font-size:14.5px;color:#17304f}
+.brow.small .bqty b{font-size:13.2px;color:#74859a;font-weight:800}
+.bhint{flex:none;min-height:24px;display:flex;align-items:center;justify-content:center;gap:5px;padding:4px 2px 0;font-size:10px;font-weight:700;color:#8695a8;letter-spacing:-.01em;white-space:nowrap;min-width:0}
+.bhint svg{flex:none}
+.editcard{flex:none;border:1.5px solid #b9cde4;border-radius:14px;background:#fbfdff;overflow:hidden;padding:10px 12px 12px}
+.editcard .items{padding:0}
+.editcard .item.editing{padding:0;border-top:none;background:transparent}
+/* V2.3: 예정_ERP 자동 예상 — 단일 읽기 전용 리스트도 같은 별명 2줄 행 감성 */
+.erplist{border:1px solid #dbe4ef;border-radius:11px;overflow:hidden;background:#fff;flex-shrink:0}
+.erplist .items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.erplist .item{padding:0;border-top:1px solid var(--line)}
+.erplist .item:first-child{border-top:none}
+.erplist .brow{min-height:46px;padding:6px 8px 6px 9px}
+.erplist .bhint{border-top:1px solid #f1f4f8;padding-bottom:3px}
+/* V2.3: 현장 상세 시트(#itemSheet) — 별명·풀네임·7자리 코드·규격/수량/혼화제/비고·하단 액션 */
+.imodal{max-width:480px}
+.icatrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;min-width:0}
+.icat{display:inline-flex;align-items:center;height:18px;padding:0 7px;border-radius:999px;background:var(--navy-soft);border:1px solid #d3dfee;color:var(--navy);font-size:10px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.icat.auto{background:#f8fafc;border-color:#cbd5e1;color:#475569}
+.ialias{font-size:11.5px;font-weight:800;color:#334155;letter-spacing:-.02em;white-space:nowrap}
+.imodal #itemTitle{margin:0;font-size:16px;font-weight:800;line-height:1.32;color:var(--slate-900);letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere}
+.icodebox{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;padding:9px 10px;border:1px solid #d6e0ee;border-radius:11px;background:linear-gradient(180deg,#f8fbff,#f2f6fc)}
+.icodebox .ilab{font-size:11px;font-weight:800;color:var(--slate-500);letter-spacing:-.01em;white-space:nowrap}
+.icodebox .icod{display:inline-flex;align-items:center;min-height:26px;padding:2px 9px;border-radius:7px;background:#fff;border:1px solid var(--slate-200);color:var(--slate-900);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:14px;font-weight:800;letter-spacing:.06em;font-variant-numeric:tabular-nums;-webkit-user-select:all;user-select:all;cursor:text}
+.icodebox .icod.none{color:#94a3b8;font-family:inherit;font-size:12px;font-weight:700;letter-spacing:0;background:#f8fafc;border-style:dashed;-webkit-user-select:none;user-select:none;cursor:default}
+.icodebox .icopy{flex:none;height:28px;padding:0 11px;border:1px solid #c7d7ea;border-radius:8px;background:var(--navy-soft);color:var(--navy);font-family:inherit;font-size:11.5px;font-weight:800;line-height:1;white-space:nowrap}
+.icodebox .icopy:active{background:#dce7f5}
+.icodebox .icodereg{flex:none;height:28px;padding:0 11px;border:1px dashed #9db6d4;border-radius:8px;background:#f5f9ff;color:var(--navy);font-family:inherit;font-size:11.5px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap;cursor:pointer}
+.icodebox .icodereg:active{background:var(--navy-soft)}
+.igrid{display:flex;flex-direction:column;border:1px solid var(--slate-200);border-radius:12px;overflow:hidden;background:#fff}
+.igrid .irow{display:grid;grid-template-columns:74px minmax(0,1fr);align-items:start;column-gap:8px;padding:8px 11px;border-top:1px solid var(--slate-100);min-width:0}
+.igrid .irow:first-child{border-top:none}
+.igrid .ik{font-size:11px;font-weight:700;color:var(--slate-500);line-height:1.45;letter-spacing:-.01em;white-space:nowrap}
+.igrid .iv{font-size:13px;font-weight:700;color:var(--slate-900);line-height:1.4;word-break:keep-all;overflow-wrap:anywhere;min-width:0}
+.igrid .iv.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;font-size:13px;letter-spacing:.01em}
+.igrid .iv.num{font-variant-numeric:tabular-nums;font-weight:800;color:var(--navy-strong)}
+.igrid .iv.mix{color:#1d4ed8}
+.igrid .iv.mix em{font-style:normal;margin-left:4px;font-size:10.5px;font-weight:700;color:#64748b}
+.igrid .iv.refv{color:#5b21b6}
+.igrid .iv.dim{color:#94a3b8;font-weight:600}
+.itemfoot{display:flex;align-items:center;gap:6px;padding-top:10px;border-top:1px solid var(--slate-100)}
+.itemfoot:empty{display:none}
+.ibtn{flex:none;height:40px;padding:0 13px;border-radius:11px;font-family:inherit;font-size:13px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.ibtn.ghost{flex:1 1 auto;border:1px solid #c7d7ea;background:var(--navy-soft);color:var(--navy);min-width:0;padding:0 8px}
+.ibtn.ghost:active{background:#dce7f5}
+.ibtn.edit{border:1px solid var(--navy);background:#fff;color:var(--navy)}
+.ibtn.edit:active{background:var(--navy-soft)}
+.ibtn.danger{border:1px solid #fca5a5;background:#fff;color:#dc2626}
+.ibtn.danger:active{background:#fee2e2}
 </style>
 </head>
 <body>
@@ -1107,7 +1192,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V2.2 · 제작자 : 이준규</span>
+    <span id="appVer">V2.3 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -1150,6 +1235,22 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
       <button class="closebtn" id="closeClient" type="button" aria-label="닫기">✕</button>
     </div>
     <div class="sheet-body" id="clientBody"></div>
+  </div>
+</div>
+
+<!-- ============ V2.3: 현장 상세 시트 (한눈에 현황판 행 탭 → 풀네임 · 7자리 코드 · 수정/삭제) ============ -->
+<div id="itemSheet" class="overlay overlay-top" hidden>
+  <div class="backdrop" id="itemBackdrop"></div>
+  <div class="modal imodal" role="dialog" aria-modal="true" aria-labelledby="itemTitle">
+    <div class="sheet-head">
+      <div>
+        <div class="icatrow"><span class="icat" id="itemCat"></span><span class="ialias" id="itemAlias"></span></div>
+        <h2 id="itemTitle"></h2>
+      </div>
+      <button class="closebtn" id="closeItem" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body" id="itemBody"></div>
+    <div class="sheet-foot itemfoot" id="itemFoot"></div>
   </div>
 </div>
 
@@ -1210,7 +1311,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V2.2';                         /* V2.2: 다음 출하일 예정_ERP 자동 예상 우선 표시(달력·팝업·ERP 복사) */
+var APP_VER = 'V2.3';                         /* V2.3: 한눈에 현황판 — 예정 날짜 팝업 2열 보드 · 별명 2줄(동일 12px/800) · 행 탭 상세 시트 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -1296,6 +1397,162 @@ function erpPlanRowName(r){
   var site = cleanSiteDisplay(r && r.site);
   if (client && site) return client + ' ' + site;
   return client || site || '';
+}
+/* ---------- V2.3: 한눈에 현황판 — 별명 2줄(두 줄 모두 같은 12px·800·#0f172a 로 렌더) ----------
+   formatAliasLines(rawName, clientCode) → [첫째 줄, 둘째 줄]
+   · 알려진 건설사·업체 + 현장(지역·공구)은 짧게 매핑하고(공식 풀네임·단축 시트명 모두),
+     모르는 신규 현장은 법인표기를 떼고 공백/길이에 따라 자동으로 나눈다.
+   · 각 줄은 폭 4.4 단위(한글 1자 = 1, 영문·숫자 = 0.62) 안으로 잘라 54px 별명 칸을 넘지 않게 한다. */
+function aliasUnits(s){
+  var u = 0, i, c;
+  for (i = 0; i < s.length; i++) { c = s.charCodeAt(i); u += (c < 128) ? 0.62 : 1; }
+  return u;
+}
+function aliasClip(s, maxU){
+  s = String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+  var mu = maxU || 4.4, out = '', u = 0, i, c, w;
+  for (i = 0; i < s.length; i++) {
+    c = s.charCodeAt(i); w = (c < 128) ? 0.62 : 1;
+    if (u + w > mu + 0.001) break;
+    out += s.charAt(i); u += w;
+  }
+  out = out.trim();
+  if (/^[a-z]$/.test(out)) out = out.toUpperCase();
+  return out;
+}
+function aliasCleanName(raw){
+  return String(raw == null ? '' : raw)
+    .replace(/㈜|\(주\)|주식회사|\(유\)|유한회사/g, ' ')
+    .replace(/^\s*관\)\s*/, ' ')
+    .replace(/[_]+/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+}
+function aliasTrimDesc(s){
+  return String(s == null ? '' : s)
+    .replace(/^(재개발정비사업|가로주택정비사업|재개발|재건축|정비사업|가로주택|신축공사|신축|조성공사|공공주택지구|공공주택|개발사업|민간투자사업|아파트|사업|공사)/g, ' ')
+    .replace(/(재개발정비사업|가로주택정비사업|재개발|재건축|정비사업|가로주택|신축공사|신축|조성공사|공공주택지구|공공주택|개발사업|민간투자사업|공공주택지구조성공사|아파트|사업|공사)/g, ' ')
+    .replace(/^[-_·\s:]+/, '')
+    .replace(/\s+/g, ' ').trim();
+}
+function aliasStripCorpSuffix(tok){
+  var t = String(tok == null ? '' : tok).replace(/\s+/g, '');
+  var stripped = t.replace(/(종합건설|건설산업|엔지니어링|파트너스|씨앤디|건설|건업|토건|글로벌|이앤씨|산업|개발|중기|건영|주택)$/, '');
+  return stripped || t;
+}
+var ALIAS_CORPS = [
+  ['디엘이앤씨', 'DL'], ['디엘', 'DL'], ['dl건설', 'DL'],
+  ['sk에코플랜트', 'SK'], ['sk에코', 'SK'], ['에스케이', 'SK'],
+  ['에스와이시', 'SY'], ['에스와이', 'SY'],
+  ['포스코이앤씨', '포스코'], ['포스코건설', '포스코'], ['포스코', '포스코'],
+  ['현대건설', '현대'], ['대우건설', '대우'], ['동부건설', '동부'], ['동부건업', '동부'],
+  ['코오롱글로벌', '코오롱'], ['코오롱', '코오롱'], ['코롱', '코오롱'],
+  ['남광토건', '남광'], ['남광건설', '남광'], ['남광', '남광'],
+  ['쌍용건설', '쌍용'], ['쌍용', '쌍용'],
+  ['한화', '한화'], ['한라', '한라'],
+  ['부성종합건설', '부성'], ['부성', '부성'],
+  ['정우파트너스건설', '정우'], ['정우', '정우'],
+  ['고려건설산업', '고려'], ['고려', '고려'],
+  ['동하알씨씨산업', '동하'], ['동하', '동하'],
+  ['서도건설', '서도'], ['서도', '서도'],
+  ['채움산업', '채움'], ['채움건설', '채움'],
+  ['동원건설산업', '동원'], ['동원', '동원'],
+  ['내외씨앤디건설', '내외'], ['내외', '내외'],
+  ['테크노', '테크노'], ['중앙중기', '중앙'], ['중앙', '중앙'],
+  ['금천세무서', '금천'], ['김포', '김포'], ['부천', '부천'], ['대장', '대장']
+];
+function aliasCorpOf(tok){
+  var t = String(tok == null ? '' : tok).replace(/\s+/g, '');
+  var tl = t.toLowerCase(), i, k;
+  for (i = 0; i < ALIAS_CORPS.length; i++) {
+    k = ALIAS_CORPS[i][0];
+    if (tl.indexOf(k) === 0) return { abbr: ALIAS_CORPS[i][1], rest: t.slice(k.length) };
+  }
+  return null;
+}
+function formatAliasLines(rawName, clientCode){
+  var raw = String(rawName == null ? '' : rawName).trim();
+  if (!raw) return ['현장명', '없음'];
+  var s = aliasCleanName(raw);
+  var k = s.replace(/\s+/g, '').toLowerCase();
+  if (!k) return ['현장명', '없음'];
+  /* ① 알려진 건설사·업체 + 현장 매핑 (공식 풀네임과 단축 시트명 모두) */
+  var isDL = k.indexOf('디엘') >= 0 || k.indexOf('디에이') >= 0 || k.indexOf('dl') === 0;
+  if (isDL) {
+    if (k.indexOf('소사2') >= 0) return ['DL', '소사2B'];
+    if (k.indexOf('열병합') >= 0) return ['DL', '열병합'];
+    if (k.indexOf('노량진') >= 0) return ['DL', '노량진'];
+  }
+  var isSK = k.indexOf('sk에코') >= 0 || k.indexOf('에스케이') >= 0 || k.indexOf('sk') === 0;
+  if (isSK) {
+    if (k.indexOf('광명') >= 0) {
+      if (k.indexOf('고속') >= 0 || k.indexOf('3공구') >= 0 || k.indexOf('3공') >= 0) return ['SK', '광명3공'];
+      return ['SK', '광명'];
+    }
+    if (k.indexOf('부천역곡') >= 0) return ['SK', '부천역곡'];
+    if (k.indexOf('노량진') >= 0) return ['SK', '노량진'];
+  }
+  if (k.indexOf('동부') >= 0 && k.indexOf('대장') >= 0 && (k.indexOf('3공구') >= 0 || k.indexOf('3공') >= 0)) return ['동부', '대장3공'];
+  if (k.indexOf('포스코') >= 0 || k.indexOf('posco') >= 0) {
+    if (k.indexOf('신안산') >= 0) {
+      if (k.indexOf('4-1') >= 0 || k.indexOf('41공구') >= 0) return ['포스코', '신안4-1'];
+      return ['포스코', '신안산'];
+    }
+    if (k.indexOf('문래') >= 0) return ['포스코', '문래'];
+  }
+  if (k.indexOf('한화') >= 0 && k.indexOf('서울역') >= 0) return ['한화', '서울역'];
+  if (k.indexOf('한라') >= 0 && k.indexOf('원미') >= 0) return ['한라', '원미'];
+  if (k.indexOf('테크노') >= 0) {
+    if (k.indexOf('2공구') >= 0) return ['테크노', '2공구'];
+    if (k.indexOf('1공구') >= 0) return ['테크노', '1공구'];
+  }
+  if (k.indexOf('채움산업') >= 0) return ['채움', '산업'];
+  if (k.indexOf('동하') >= 0 && k.indexOf('원종') >= 0) return ['동하', '원종'];
+  if (k.indexOf('서도') >= 0 && k.indexOf('궁동') >= 0) return ['서도', '궁동'];
+  if (k.indexOf('에스와이시') >= 0 || k.indexOf('에스와이') >= 0 || k.indexOf('sy') === 0) {
+    if (k.indexOf('부천') >= 0) return ['SY', '부천'];
+  }
+  /* ② 일반 규칙 — 공백 토큰 / 한 토큰 길이에 따라 자동 분해 */
+  var toks = s.replace(/[:]+/g, ' ').split(' ').filter(function(x){ return !!x; });
+  if (toks.length >= 2) {
+    var t0 = toks[0];
+    var corp = aliasCorpOf(t0);
+    var l1 = corp ? corp.abbr : aliasClip(aliasStripCorpSuffix(t0), 4.4);
+    var restRaw = ((corp && corp.rest) ? corp.rest : '') + (toks.length > 1 ? ' ' + toks.slice(1).join(' ') : '');
+    var l2 = aliasClip(aliasTrimDesc(restRaw), 4.4);
+    if (!l2) l2 = aliasClip(aliasTrimDesc(t0), 4.4);
+    return [l1 || '현장', l2];
+  }
+  var tok = toks[0] || '';
+  var c1 = aliasCorpOf(tok);
+  if (c1) {
+    if (c1.rest) {
+      var rr = aliasClip(aliasTrimDesc(c1.rest), 4.4) || aliasClip(c1.rest, 4.4);
+      if (rr) return [c1.abbr, rr];
+    }
+    return [aliasClip(aliasTrimDesc(tok), 4.4) || c1.abbr, ''];
+  }
+  var tk = aliasTrimDesc(tok);
+  if (tk.length <= 2 && tok.length >= 4) tk = tok;      /* 접미사만 때다 너무 짧아지면 원형을 쓴다(신규아파트 → 신규/아파트) */
+  if (tk.length <= 3) return [aliasClip(tk, 4.4), ''];
+  return [aliasClip(tk.slice(0, 2), 4.4), aliasClip(tk.slice(2), 4.4)];
+}
+function aliasHtml(rawName, code){
+  var al = formatAliasLines(rawName, code);
+  var l1 = al[0] || '', l2 = al[1] || '';
+  return '<span class="balias"><span class="ba1">' + esc(l1) + '</span>' + (l2 ? '<span class="ba2">' + esc(l2) + '</span>' : '') + '</span>';
+}
+function boardQtyClass(q){ q = Number(q) || 0; return q >= 500 ? 'hi' : (q >= 300 ? 'mid' : (q >= 100 ? 'low' : 'small')); }
+function boardQtyHtml(q, trucks){
+  return '<span class="bqty"><b>' + fmtVol(q) + '</b><i>㎥</i></span>';
+}
+function boardMetaHtml(o){
+  var h = '';
+  if (o && o.spec) h += '<span class="bspec">' + esc(formatSpecR(o.spec)) + '</span>';
+  if (o && o.adm) h += '<span class="bmix">혼화 ' + esc(o.adm) + '</span>';
+  if (o && o.note) h += '<span class="bnote">' + esc(o.note) + '</span>';
+  if (o && o.refNote) h += '<span class="bref">' + esc(o.refNote) + '</span>';
+  if (o && o.trucks) h += '<span class="btrc">' + fmt(o.trucks) + '대</span>';
+  return '<span class="bmeta">' + h + '</span>';
 }
 function toast(msg, ms){
   var t = $('toast');
@@ -3371,7 +3628,6 @@ function editFormHtml(sec, it){
           '<div class="fld"><label for="editNote">비고(입력)</label><input id="editNote" type="text" maxlength="200" value="' + esc(it.note || '') + '" placeholder="기존 시트 비고에 반영" autocomplete="off"' + ro('note') + '></div>' +
           '<div class="fld"><label for="editRefNote">비고(참고)</label><input id="editRefNote" type="text" maxlength="200" value="' + esc(refVal) + '" placeholder="참고 메모 (앱 전용 저장)" autocomplete="off"' + ro('note') + '></div>' +
         '</div>' +
-      '</div>' +
       '<p class="formerr" id="editErr" hidden></p>' +
       '<div class="formbtns"><button type="submit" class="btn-primary" id="editSaveBtn">저장</button><button type="button" class="btn-ghost" id="editCancelBtn">취소</button></div>' +
     '</form></li>';
@@ -4044,44 +4300,268 @@ function pheadBtnHtml(key, label, ariaLabel){
   return '<button type="button" class="psorth' + (on ? ' on' : '') + '" data-psort="' + key + '" aria-label="' + esc(ariaLabel) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(label) + '<span class="parr" aria-hidden="true">' + arr + '</span></button>';
 }
 /* V2.2: 예정_ERP 자동 예상 날짜의 날짜 팝업 목록 — 본사분·관수분·공장분·딜러분 구분 없이 seq 순서 그대로의 단일 리스트.
-   각 행: 거래처 / 현장명(클릭 시 거래처 월간 모음) + 그 아래 7자리 거래처 코드(data-client-code) · 규격(R 포맷) · 수량(㎥) · 혼화제 3자리.
-   예정_ERP 행은 원본 시트 행번호가 없으므로 읽기 전용 — 수정/삭제 버튼을 두지 않는다. */
+   V2.3: 행 디자인을 `한눈에 현황판`과 같은 별명 2줄(동일 12px) + 세로 1열 스택 + 큰 수량 감성으로 통일.
+   규칙은 V2.2 그대로 읽기 전용 — 시트 행번호가 없으므로 수정/삭제/현장 추가/코드 등록 버튼을 두지 않는다.
+   행을 누르면 풀네임 상세 시트(읽기 전용 · 거래처 이력 보기)가 열린다. */
+function erpRowCode(r){
+  var client = String(r && r.client != null ? r.client : '').trim();
+  var code = String(r && r.clientCode != null ? r.clientCode : '').trim();
+  if (!/^[0-9]{7}$/.test(code)) {
+    var cc1 = client ? customCodeExact(client) : null;
+    var cc2 = !cc1 && client ? customCodeExact(erpPlanRowName(r)) : null;
+    var cc = cc1 || cc2;
+    code = (cc && /^[0-9]{7}$/.test(String(cc.clientCode || ''))) ? String(cc.clientCode) : '';
+  }
+  return code;
+}
 function erpPlanListHtml(plan, dateStr){
   var items = (plan && plan.items) || [];
-  var html = '<div class="dlist erplist" id="erpList"><div class="dhead" aria-hidden="true"><span>거래처 / 현장명</span><span>규격</span><span>수량</span><span>혼화제</span></div><ul class="items">';
-  items.forEach(function(r){
+  var html = '<div class="erplist" id="erpList"><ul class="items">';
+  items.forEach(function(r, idx){
     var client = String(r && r.client != null ? r.client : '').trim();
     var site = cleanSiteDisplay(r && r.site);
-    var code = String(r && r.clientCode != null ? r.clientCode : '').trim();
-    if (!/^[0-9]{7}$/.test(code)) {
-      var cc1 = client ? customCodeExact(client) : null;
-      var cc2 = !cc1 && client ? customCodeExact(erpPlanRowName(r)) : null;
-      var cc = cc1 || cc2;
-      code = (cc && /^[0-9]{7}$/.test(String(cc.clientCode || ''))) ? String(cc.clientCode) : '';
-    }
+    var code = erpRowCode(r);
     var spec = formatSpecR(r && r.spec);
     var planned = Number(r && r.planned) || 0;
     var trucks = Number(r && r.trucks) || 0;
     var adm = erpAdmix3(r && r.adm);
     var fullName = erpPlanRowName(r);
-    var dispName = client || '(현장명 없음)';
-    var nameBtn = '<button type="button" class="itname cbtn" data-c-date="' + esc(dateStr) + '" data-c-client="' + esc(client) +
-      '" data-c-site="' + esc(r && r.site != null ? r.site : '') + '" data-c-code="' + esc(code) +
-      '" data-c-name="' + esc(fullName) + '" aria-label="' + esc(dispName + (site ? ' ' + site : '') + ' 이번 달 출하 모아보기') + '">' +
-      '<span class="dcl">' + esc(dispName) + '</span>' +
-      (site ? '<span class="dsep">/</span><span class="dsl">' + esc(site) + '</span>' : '') +
-      '<span class="cchev" aria-hidden="true">›</span></button>';
-    var codeHtml = code ? '<span class="prowcode" data-client-code="' + esc(code) + '" title="7자리 거래처 코드" aria-label="거래처 코드 ' + esc(code) + '">' + esc(code) + '</span>' : '';
-    var specChip = spec ? '<span class="chip spec">' + esc(spec) + '</span>' : '';
-    var qtyHtml = '<span class="dqty"><b>' + fmtVol(planned) + '<span class="u">㎥</span></b>' + (trucks > 0 ? '<span class="dtr">' + fmt(trucks) + '대</span>' : '') + '</span>';
-    var admHtml = adm ? '<span class="adm">혼화제 ' + esc(adm) + '</span>' : '<span class="adm adm-empty">혼화제 –</span>';
-    html += '<li class="item prow erpitem" data-seq="' + esc(r && r.seq != null ? r.seq : '') + '">' +
-      '<div class="prowtop"><span class="prowname">' + nameBtn + codeHtml + '</span></div>' +
-      '<div class="dsub">' + specChip + qtyHtml + admHtml + '</div></li>';
+    var al = formatAliasLines(fullName || client || site, code);
+    var aria = al.join(' ') + ' ' + (spec ? spec + ' ' : '') + fmtVol(planned) + ' 세제곱미터 상세 보기';
+    html += '<li class="item erpitem" data-seq="' + esc(r && r.seq != null ? r.seq : '') + '">' +
+      '<button type="button" class="brow erp ' + boardQtyClass(planned) + '" data-b-kind="erp" data-b-seq="' + esc(r && r.seq != null ? r.seq : '') + '" data-b-idx="' + idx + '" aria-label="' + esc(aria) + '">' +
+        aliasHtml(fullName || client || site, code) +
+        boardMetaHtml({ spec: spec, adm: adm, trucks: trucks }) +
+        boardQtyHtml(planned, trucks) +
+      '</button></li>';
   });
-  html += '</ul></div>';
+  html += '</ul>' + boardHintHtml(true) + '</div>';
   return html;
 }
+/* ---------- V2.3: 한눈에 현황판 — 예정 날짜 팝업 기본 뷰 (본사분 | 관수분 + 공장·딜러 2열) ---------- */
+function boardHintHtml(erp){
+  return '<div class="bhint"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="#9fb0c4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>' +
+    '<span>' + (erp ? '현장 누르면 풀네임 · 7자리 코드 · 거래처 이력 열림' : '현장 누르면 풀네임 · 7자리 코드 · 수정/삭제 열림') + '</span></div>';
+}
+function boardRowSheetHtml(secKey, it, dateStr){
+  var q = Number(it && it.qty) || 0;
+  var pm = it && it.name ? matchPlanEntry(it.name) : null;
+  var code = it && it.name ? planRowCode(it.name, pm) : '';
+  var admInfo = plannedAdm(it);
+  var refNote = planRefNote(dateStr, secKey, it);
+  var note = String(it && it.note != null ? it.note : '').replace(/[\s:：]+$/, '').trim();
+  var rawAlias = (it && it.name) ? it.name : (pm ? detailDisplay(pm.client, pm.site) : '');
+  var al = formatAliasLines(rawAlias, code);
+  var specR = it && it.spec ? formatSpecR(it.spec) : '';
+  var aria = al.join(' ') + ' ' + (specR ? specR + ' ' : '') + fmtVol(q) + ' 세제곱미터 상세 보기';
+  return '<button type="button" class="brow ' + boardQtyClass(q) + '" data-b-kind="sheet" data-b-row="' + esc(it && it.row != null ? it.row : '') + '" data-b-sec="' + esc(secKey) + '" aria-label="' + esc(aria) + '">' +
+    aliasHtml(rawAlias, code) +
+    boardMetaHtml({ spec: it && it.spec, adm: admInfo ? admInfo.adm : '', note: note, refNote: refNote }) +
+    boardQtyHtml(q, 0) +
+  '</button>';
+}
+function sortBoardEntries(entries){
+  var items = entries.map(function(e){ return e.it; });
+  var sorted = sortPlanItems(items);
+  var out = [], used = [];
+  sorted.forEach(function(it){
+    var idx = items.indexOf(it);
+    if (idx >= 0 && !used[idx]) { used[idx] = true; out.push(entries[idx]); }
+  });
+  return out;
+}
+function boardCardHtml(card, dateStr){
+  var rows = sortBoardEntries(card.entries || []).map(function(e){ return boardRowSheetHtml(e.secKey, e.it, dateStr); }).join('');
+  return '<section class="bcard ' + (card.cls || '') + '" data-bcard="' + esc(card.key) + '">' +
+    '<header class="bsech"><span class="bnm">' + esc(card.title) + '</span><span class="bct">' + fmt(card.count) + '건</span>' +
+    '<span class="bsum">' + fmt(card.sum) + '<i>㎥</i></span></header>' +
+    '<div class="brows">' + rows + '</div></section>';
+}
+function buildBoardHtml(secs, dateStr){
+  var by = {};
+  (secs || []).forEach(function(s){ by[s.key] = s; });
+  function entriesOf(key){
+    var out = [];
+    if (by[key]) (by[key].items || []).forEach(function(it){ out.push({ secKey: key, it: it }); });
+    return out;
+  }
+  function cardData(key, title, entries, cls){
+    var sum = 0;
+    entries.forEach(function(e){ sum += Number(e.it && e.it.qty) || 0; });
+    return { key: key, title: title, entries: entries, sum: sum, count: entries.length, cls: cls };
+  }
+  var leftEntries = entriesOf('본사분');
+  var topEntries = entriesOf('관수분');
+  var botEntries = entriesOf('공장분').concat(entriesOf('딜러분'));
+  var hasLeft = leftEntries.length > 0, hasRight = topEntries.length > 0 || botEntries.length > 0;
+  if (!hasLeft && !hasRight) return '';
+  var html = '<div class="board' + ((hasLeft && hasRight) ? '' : ' onecol') + '" id="board">';
+  if (hasLeft) html += '<div class="bcol left">' + boardCardHtml(cardData('본사분', '본사분', leftEntries, 'c-left'), dateStr) + '</div>';
+  if (hasLeft && hasRight) html += '<div class="bdiv" aria-hidden="true"></div>';
+  if (hasRight) {
+    html += '<div class="bcol right">' +
+      (topEntries.length ? boardCardHtml(cardData('관수분', '관수분', topEntries, 'c1'), dateStr) : '') +
+      (botEntries.length ? boardCardHtml(cardData('공장·딜러', '공장·딜러', botEntries, 'c2'), dateStr) : '') +
+    '</div>';
+  }
+  html += '</div>';
+  return html;
+}
+/* ---------- V2.3: 현장 상세 시트 (#itemSheet) — 한눈에 현황판 행 탭 ----------
+   풀네임 · 7자리 거래처 코드(복사 / 미등록이면 영업팀·관리자에게 `코드 등록`) · 규격·수량·혼화제·비고(입력)·비고(참고)
+   하단: 거래처 이력 보기(기존 월간 모음 팝업) · 수정(권한자) · 삭제(권한자, #delConfirm). 예정_ERP 행은 읽기 전용. */
+var ITEM_CTX = null;
+var ITEM_LAST_FOCUS = null;
+function openItemSheetFromBtn(btn){
+  if (!btn || !SHEET_DATE) return;
+  openItemSheet({
+    kind: btn.getAttribute('data-b-kind') || 'sheet',
+    date: SHEET_DATE,
+    sec: btn.getAttribute('data-b-sec') || '',
+    row: Number(btn.getAttribute('data-b-row')) || 0,
+    idx: Number(btn.getAttribute('data-b-idx')) || 0
+  }, btn);
+}
+function openItemSheet(ctx, trigger){
+  if (!ctx || !ctx.date) return;
+  var data = null;
+  if (ctx.kind === 'erp') {
+    var ep = erpPlanFor(ctx.date);
+    var r = (ep && ep.items && ep.items[ctx.idx]) ? ep.items[ctx.idx] : null;
+    if (!r) return;
+    var client = String(r.client != null ? r.client : '').trim();
+    var site = cleanSiteDisplay(r.site);
+    var code = erpRowCode(r);
+    var fullName = erpPlanRowName(r) || '(현장명 없음)';
+    data = { kind: 'erp', date: ctx.date, idx: ctx.idx, cat: '자동 예상', auto: true,
+      fullName: fullName, code: code, spec: formatSpecR(r.spec), qty: Number(r.planned) || 0, trucks: Number(r.trucks) || 0,
+      adm: erpAdmix3(r.adm), admAuto: false, note: '', refNote: '',
+      editable: false, fields: [], canDelete: false, aliasRaw: fullName,
+      client: client, site: r.site == null ? '' : r.site, name: fullName };
+  } else {
+    var d = DAYS[ctx.date];
+    var found = d ? findItemByRow(d, Number(ctx.row), ctx.sec) : null;
+    if (!found) return;
+    var it = found.it, secKey = found.sec.key;
+    var pm = it.name ? matchPlanEntry(it.name) : null;
+    var pcode = it.name ? planRowCode(it.name, pm) : '';
+    var admInfo = plannedAdm(it);
+    var t = getTodayStr();
+    var editable = !!(d.tab && ctx.date >= t);
+    data = { kind: 'sheet', date: ctx.date, row: Number(it.row) || 0, secKey: secKey, cat: secKey, auto: false,
+      fullName: pm ? detailDisplay(pm.client, pm.site) : (it.name || '(현장명 없음)'),
+      code: pcode, spec: it.spec || '', qty: Number(it.qty) || 0, trucks: 0,
+      adm: admInfo ? admInfo.adm : '', admAuto: !!(admInfo && admInfo.auto),
+      note: String(it.note == null ? '' : it.note).trim(), refNote: planRefNote(ctx.date, secKey, it),
+      editable: editable, fields: editable ? editableFields().slice() : [], canDelete: !!(editable && canDeleteDispatch()),
+      aliasRaw: it.name || (pm ? detailDisplay(pm.client, pm.site) : ''),
+      client: pm ? pm.client : '', site: pm ? pm.site : '', name: it.name || '' };
+  }
+  ITEM_CTX = data;
+  ITEM_LAST_FOCUS = trigger || null;
+  renderItemSheet();
+  $('itemSheet').hidden = false;
+  try { $('closeItem').focus({ preventScroll: true }); } catch (e) {}
+}
+function renderItemSheet(){
+  var d = ITEM_CTX;
+  if (!d) return;
+  var al = formatAliasLines(d.aliasRaw, d.code);
+  $('itemCat').textContent = d.cat || '';
+  $('itemCat').className = 'icat' + (d.auto ? ' auto' : '');
+  $('itemAlias').textContent = al.filter(function(x){ return !!x; }).join(' ');
+  $('itemTitle').textContent = d.fullName || '(현장명 없음)';
+  var h = '';
+  h += '<div class="icodebox" id="itemCodeBox"><span class="ilab">거래처 코드</span>';
+  if (d.code) {
+    h += '<span class="icod" id="itemCode" data-client-code="' + esc(d.code) + '" title="탭하면 전체 선택">' + esc(d.code) + '</span>' +
+      '<button type="button" class="icopy" id="itemCopyBtn" aria-label="거래처 코드 ' + esc(d.code) + ' 복사">복사</button>';
+  } else {
+    h += '<span class="icod none" id="itemCode">미등록</span>' +
+      ((d.editable && d.canDelete) ? '<button type="button" class="icodereg" id="itemCodeRegBtn" data-code-name="' + esc(d.name || d.aliasRaw) + '" aria-label="' + esc((d.name || d.fullName) + ' 거래처 코드 등록') + '">＋ 코드 등록</button>' : '');
+  }
+  h += '</div>';
+  h += '<div class="igrid" id="itemGrid">';
+  h += '<div class="irow" data-ifield="spec"><span class="ik">규격</span><span class="iv mono" id="itemSpec">' + (d.spec ? esc(d.spec) : '–') + '</span></div>';
+  h += '<div class="irow" data-ifield="qty"><span class="ik">수량</span><span class="iv num" id="itemQty">' + esc(fmtVol(d.qty)) + ' ㎥' + (d.trucks > 0 ? ' <span class="btrc" style="font-size:11px;color:#64748b;font-weight:700">' + fmt(d.trucks) + '대</span>' : '') + '</span></div>';
+  h += '<div class="irow" data-ifield="adm"><span class="ik">혼화제</span>' + (d.adm ? '<span class="iv mix" id="itemAdm">' + esc(d.adm) + (d.admAuto ? '<em>과거 실적 기준 자동</em>' : '') + '</span>' : '<span class="iv dim" id="itemAdm">–</span>') + '</div>';
+  if (d.kind === 'sheet') {
+    h += '<div class="irow" data-ifield="note"><span class="ik">비고(입력)</span>' + (d.note ? '<span class="iv" id="itemNote">' + esc(d.note) + '</span>' : '<span class="iv dim" id="itemNote">–</span>') + '</div>';
+    h += '<div class="irow" data-ifield="refnote"><span class="ik">비고(참고)</span>' + (d.refNote ? '<span class="iv refv" id="itemRef">' + esc(d.refNote) + '</span>' : '<span class="iv dim" id="itemRef">–</span>') + '</div>';
+  }
+  h += '</div>';
+  $('itemBody').innerHTML = h;
+  var f = '';
+  f += '<button type="button" class="ibtn ghost" id="itemHistoryBtn">거래처 이력 보기</button>';
+  if (d.kind === 'sheet' && d.editable && d.fields.length > 0) {
+    var editLabel = (d.fields.length === 1 && d.fields[0] === 'mix') ? '혼화제 수정' : '수정';
+    f += '<button type="button" class="ibtn edit" id="itemEditBtn">' + editLabel + '</button>';
+    if (d.canDelete) f += '<button type="button" class="ibtn danger" id="itemDelBtn">삭제</button>';
+  }
+  $('itemFoot').innerHTML = f;
+}
+function closeItemSheet(refocus){
+  var el = $('itemSheet');
+  if (!el || el.hidden) return;
+  el.hidden = true;
+  ITEM_CTX = null;
+  var lf = ITEM_LAST_FOCUS;
+  ITEM_LAST_FOCUS = null;
+  if (refocus && lf && lf.focus) { try { lf.focus({ preventScroll: true }); } catch (e) {} }
+}
+function copyItemCode(){
+  if (!ITEM_CTX || !ITEM_CTX.code) return;
+  var code = String(ITEM_CTX.code);
+  var done = function(){ toast('거래처 코드 ' + code + ' 복사됨'); };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(done).catch(function(){ if (legacyCopyText(code)) done(); else toast('복사하지 못했어요', 2000); });
+      return;
+    }
+  } catch (e) {}
+  if (legacyCopyText(code)) done(); else toast('복사하지 못했어요', 2000);
+}
+function openItemHistory(){
+  var d = ITEM_CTX;
+  if (!d) return;
+  var ctx;
+  if (d.kind === 'erp') ctx = { date: d.date, client: d.client, site: d.site, clientCode: d.code, name: d.name };
+  else if (d.client) ctx = { date: d.date, client: d.client, site: d.site, clientCode: d.code, name: d.name };
+  else ctx = { date: d.date, name: d.name || d.aliasRaw };
+  closeItemSheet(false);
+  openClientModal(ctx);
+}
+$('itemSheet').addEventListener('click', function(ev){
+  var t = ev.target;
+  if (!t || !t.closest) return;
+  if (t.closest('#closeItem') || t.closest('#itemBackdrop')) { closeItemSheet(true); return; }
+  if (t.closest('#itemCopyBtn')) { copyItemCode(); return; }
+  if (t.closest('#itemCodeRegBtn')) {
+    var d = ITEM_CTX;
+    if (!d) return;
+    var nm = d.name || d.aliasRaw || '';
+    closeItemSheet(false);
+    openCodeRegModal(nm);
+    return;
+  }
+  if (t.closest('#itemHistoryBtn')) { openItemHistory(); return; }
+  if (t.closest('#itemEditBtn')) {
+    var e = ITEM_CTX;
+    if (!e || e.kind !== 'sheet') return;
+    var row = e.row, secKey = e.secKey;
+    closeItemSheet(false);
+    startEdit(row, secKey);
+    return;
+  }
+  if (t.closest('#itemDelBtn')) {
+    var x = ITEM_CTX;
+    if (!x || x.kind !== 'sheet') return;
+    var drow = x.row, dsec = x.secKey;
+    closeItemSheet(false);
+    startRowDelete(drow, dsec);
+    return;
+  }
+});
 function buildSheetBody(d){
   var t = getTodayStr();
   var isPast = !!(t && SHEET_DATE && SHEET_DATE < t);
@@ -4140,74 +4620,19 @@ function buildSheetBody(d){
     if (az !== bz) return az - bz;
     return SEC_ORDER.indexOf(a.key) - SEC_ORDER.indexOf(b.key);
   });
-  if (!secs.length) {
+  var boardHtml = buildBoardHtml(secs, SHEET_DATE);
+  if (!boardHtml) {
     if (!(ADD_OPEN && addAllowed)) html += '<div class="sheet-empty">이 날짜에는 등록된 출하 접수 내역이 없습니다.</div>';
     return html;
   }
-  secs.forEach(function(sec){
-    var itemsHtml = '';
-    var ordered = sortPlanItems(sec.items);      /* V1.9: 같은 현장명끼리 묶어 기본은 묶음 물량 많은 순 */
-    ordered.forEach(function(it){
-      if (EDIT_ROW && EDIT_SEC === sec.key && it.row === EDIT_ROW && fields.length > 0) { itemsHtml += editFormHtml(sec, it); return; }
-      var name;
-      if (it.name) {
-        var planMatch = matchPlanEntry(it.name);       /* V1.8.3: 확신도 높으면 풀네임, 아니면 원본 단축명 */
-        if (planMatch) {
-          var pdisp = detailDisplay(planMatch.client, planMatch.site);
-          name = '<button type="button" class="itname cbtn" data-c-date="' + esc(SHEET_DATE) + '" data-c-client="' + esc(planMatch.client) + '" data-c-site="' + esc(planMatch.site) + '" data-c-code="' + esc(planMatch.clientCode == null ? '' : planMatch.clientCode) + '" data-c-name="' + esc(it.name) + '" title="원본: ' + esc(it.name) + '" aria-label="' + esc(pdisp + ' 이번 달 출하 모아보기') + '">' +
-            '<span class="dcl">' + esc(planMatch.client) + '</span>' +
-            (planMatch.site ? '<span class="dsep">/</span><span class="dsl">' + esc(planMatch.site) + '</span>' : '') +
-            '<span class="cchev" aria-hidden="true">›</span></button>';
-        } else {
-          name = '<button type="button" class="itname cbtn" data-c-date="' + esc(SHEET_DATE) + '" data-c-client="" data-c-site="" data-c-code="" data-c-name="' + esc(it.name) + '" aria-label="' + esc(it.name + ' 이번 달 출하 모아보기') + '">' + esc(it.name) + '<span class="cchev" aria-hidden="true">›</span></button>';
-        }
-      } else {
-        name = '<span class="itname" style="color:#94a3b8">(현장명 없음)</span>';
-      }
-      /* V1.8: 과거 팝업과 같은 양식 — 현장명 › 아래 `규격 → 수량 → 혼화제 → 비고` 순서 */
-      var specChip = it.spec ? '<span class="chip spec">' + esc(it.spec) + '</span>' : '';
-      var qtyHtml = '<span class="dqty"><b>' + esc(qtyLabel(it)) + '<span class="u">㎥</span></b></span>';
-      var admInfo = plannedAdm(it);
-      var canMix = !!(editable && it.row && fields.indexOf('mix') >= 0);
-      var admHtml = '';
-      if (admInfo) {
-        var admLbl = '혼화제 ' + admInfo.adm;
-        var admTitle = admInfo.auto ? '최근 실적 기준 자동' : '';
-        if (canMix) admHtml = '<button type="button" class="adm admbtn' + (admInfo.auto ? ' auto' : '') + '" data-edit-row="' + it.row + '" data-edit-sec="' + esc(sec.key) + '" data-edit-focus="mix" title="' + esc(admTitle || '탭해서 변경') + '" aria-label="' + esc((it.name || '현장') + ' ' + admLbl + ' 수정') + '">' + esc(admLbl) + '</button>';
-        else admHtml = '<span class="adm' + (admInfo.auto ? ' auto' : '') + '" title="' + esc(admTitle) + '">' + esc(admLbl) + '</span>';
-      } else if (canMix) {
-        admHtml = '<button type="button" class="adm adm-empty admbtn" data-edit-row="' + it.row + '" data-edit-sec="' + esc(sec.key) + '" data-edit-focus="mix" aria-label="' + esc((it.name || '현장') + ' 혼화제 입력') + '">혼화제 입력</button>';
-      } else {
-        admHtml = '<span class="adm adm-empty">혼화제 –</span>';
-      }
-      var refNoteVal = planRefNote(SHEET_DATE, sec.key, it);    /* V1.9: 비고(참고) — 앱 전용 메모 */
-      var noteChips = '';
-      if (it.note) noteChips += '<span class="chip note">' + esc(it.note) + '</span>';            /* V1.9.2: 헤더와 중복되는 비고(입력) 라벨 제거 — 입력된 메모 값만 */
-      if (refNoteVal) noteChips += '<span class="chip refnote">' + esc(refNoteVal) + '</span>';   /* V1.9.2: 비고(참고) 중복 라벨 제거 */
-      var noteHtml = '<span class="notewrap">' + noteChips + '</span>';
-      var editBtn = (editable && it.row && fields.length > 0) ? '<button type="button" class="editbtn" data-edit-row="' + it.row + '" data-edit-sec="' + esc(sec.key) +
-        '" aria-label="' + esc((it.name || '현장') + (editLabel === '수정' ? ' 거래처·규격·물량·혼화제·비고 수정' : ' 혼화제 수정')) + '">' + editLabel + '</button>' : '';
-      /* V1.9.8: 삭제 버튼 — 서버 deleteDispatchItem 과 같은 권한(현장명 수정 가능: 영업팀·관리자)만, 예정(오늘 이후) 행에만 노출 */
-      var delBtn = (editable && it.row && canDeleteDispatch()) ? '<button type="button" class="delbtn" data-del-row="' + it.row + '" data-del-sec="' + esc(sec.key) +
-        '" aria-label="' + esc((it.name || '현장') + ' 예정 물량 삭제') + '">삭제</button>' : '';
-      var actHtml = (editBtn || delBtn) ? '<span class="prowact">' + editBtn + delBtn + '</span>' : '';
-      /* V1.9.9: 현장명 바로 아래 7자리 거래처 코드 — 매칭 코드가 없으면 빈 줄 없이 생략
-         V2.1: 코드가 없는 예정 행(영업팀·관리자)에는 같은 자리에 작은 점선 `코드 등록` 배지 */
-      var rowCode = it.name ? planRowCode(it.name, planMatch) : '';
-      var rowCodeHtml = rowCode ? '<span class="prowcode" data-client-code="' + esc(rowCode) + '" title="7자리 거래처 코드" aria-label="거래처 코드 ' + esc(rowCode) + '">' + esc(rowCode) + '</span>'
-        : ((editable && it.name && canDeleteDispatch()) ? '<button type="button" class="prowcode-add" data-code-name="' + esc(it.name) + '" aria-label="' + esc(it.name + ' 거래처 코드 등록') + '">코드 등록</button>' : '');
-      var nameCell = '<span class="prowname">' + name + rowCodeHtml + '</span>';
-      itemsHtml += '<li class="item prow" data-row="' + (it.row || '') + '" data-sec="' + esc(sec.key) + '">' +
-        '<div class="prowtop">' + nameCell + actHtml + '</div>' +
-        '<div class="dsub">' + specChip + qtyHtml + admHtml + noteHtml + '</div></li>';
-    });
-    var anyEdit = !!(editable && fields.length > 0 && sec.items.some(function(x){ return !!x.row; }));
-    html += '<section class="sec"><header class="sech"><span class="secname">' + esc(sec.key) + '</span>' +
-      '<span class="seccount">' + sec.items.length + '건</span>' +
-      '<span class="secsum">' + fmt(sec.sum) + ' ㎥</span></header>' +
-      '<div class="phead">' + pheadBtnHtml('name', '거래처 / 현장명', '거래처/현장명순 정렬') + '<span>규격</span>' + pheadBtnHtml('qty', '수량', '수량순 정렬') + '<span>혼화제</span><span>비고(입력)</span><span>비고(참고)</span>' + (anyEdit ? '<span class="pedit">' + esc(canDeleteDispatch() ? '수정 삭제' : editLabel) + '</span>' : '<span></span>') + '</div>' +
-      '<ul class="items">' + itemsHtml + '</ul></section>';
-  });
+  /* V2.3: `수정`은 상세 시트의 [수정] → 보드 위에 수정 카드로 열린다(기존 editFormHtml 그대로) */
+  if (EDIT_ROW && editable && fields.length > 0) {
+    var foundEdit = findItemByRow(d, Number(EDIT_ROW), EDIT_SEC);
+    if (foundEdit) {
+      html += '<div class="editcard"><ul class="items">' + editFormHtml(foundEdit.sec, foundEdit.it) + '</ul></div>';
+    }
+  }
+  html += '<div class="boardwrap">' + boardHtml + boardHintHtml(false) + '</div>';
   return html;
 }
 /* ---------- V1.7: 거래처 탭 → 출하 모음 팝업 ----------
@@ -4919,6 +5344,7 @@ function openDay(dateStr){
   resetSheetSort();                              /* V1.9: 팝업을 새로 열 때는 기본 정렬(묶음 물량 많은 순) */
   REPORT_OPEN = false; REPORT_TEAM = ''; REPORT_BUSY = false;
   $('clientSheet').hidden = true; CLIENT_CTX = null;
+  closeItemSheet(false);
   $('sheet').hidden = false;
   document.body.style.overflow = 'hidden';
   renderSheet(true);
@@ -4936,6 +5362,9 @@ function startEdit(row, secKey, focusField){
     if (focusField && fields.indexOf(focusField) >= 0) el = (focusField === 'mix' ? $('editMix') : (focusField === 'name' ? $('editName') : $('editSpec')));
     if (!el) el = (fields.indexOf('name') >= 0 ? $('editName') : (fields.indexOf('mix') >= 0 ? $('editMix') : $('editSpec')));
     if (el) el.focus({ preventScroll: true });
+    /* V2.3: 보드 위에 뜨는 수정 카드가 바로 보이도록 스크롤을 맞춘다 */
+    var ec = $('sheetBody').querySelector('.editcard');
+    if (ec) { var sb = $('sheetBody'); sb.scrollTop = Math.max(0, sb.scrollTop + ec.getBoundingClientRect().top - sb.getBoundingClientRect().top - 6); }
   } catch (e) {}
 }
 function cancelEdit(){
@@ -5194,7 +5623,8 @@ function onAddSubmit(ev){
     if (r.adopted && !r.failedAny) {
       toast('저장됨');
       try {
-        var el = $('sheetBody').querySelector('.item[data-sec="' + addSec + '"][data-row="' + res.row + '"]');
+        var el = $('sheetBody').querySelector('.item[data-sec="' + addSec + '"][data-row="' + res.row + '"]') ||
+          $('sheetBody').querySelector('.brow[data-b-sec="' + addSec + '"][data-b-row="' + res.row + '"]');
         if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest' });
       } catch (e) {}
     }
@@ -5496,6 +5926,13 @@ $('searchNewCodeBtn').addEventListener('click', function(){
   openCodeRegModal('');
 });
 $('sheetBody').addEventListener('click', function(ev){
+  /* V2.3: 한눈에 현황판 행 — 탭하면 풀네임·7자리 코드·수정/삭제가 있는 상세 시트를 연다 */
+  var br = ev.target.closest ? ev.target.closest('.brow') : null;
+  if (br) {
+    ev.preventDefault();
+    openItemSheetFromBtn(br);
+    return;
+  }
   /* V2.1: 코드 없는 행의 `코드 등록` 배지 — 거래처 모달(.cbtn)이 열리지 않게 먼저 가로채고 전파를 막는다 */
   var cadd = ev.target.closest ? ev.target.closest('.prowcode-add') : null;
   if (cadd) {
@@ -5533,6 +5970,7 @@ $('sheetBody').addEventListener('click', function(ev){
 });
 function closeSheet(){
   if ($('sheet').hidden) return;
+  closeItemSheet(false);
   $('clientSheet').hidden = true; CLIENT_CTX = null;
   $('sheet').hidden = true;
   document.body.style.overflow = '';
@@ -5564,6 +6002,7 @@ document.addEventListener('keydown', function(ev){
   if (!$('codeRegModal').hidden) { closeCodeRegModal(true); return; }
   if (!$('delConfirm').hidden) { if (!EDIT_BUSY) closeDeleteConfirm(true); return; }
   if (!$('searchSheet').hidden) { closeSearchModal(); return; }
+  if (!$('itemSheet').hidden) { closeItemSheet(true); return; }
   if (!$('clientSheet').hidden) { closeClientModal(); return; }
   if (!$('sheet').hidden) closeSheet();
 });
@@ -5577,7 +6016,7 @@ document.addEventListener('keydown', function(ev){
    - 키보드가 내려가면(kb <= 80px) 변수·클래스를 원래대로 되돌린다. */
 var KB = { open: false, lastFocus: null, timer: 0, kb: 0, vvh: 0, vtop: 0 };
 var KB_MIN = 80;
-var KB_MODAL_IDS = ['codeRegModal', 'delConfirm', 'clientSheet', 'searchSheet', 'sheet'];
+var KB_MODAL_IDS = ['codeRegModal', 'delConfirm', 'clientSheet', 'searchSheet', 'itemSheet', 'sheet'];
 function kbMetrics(){
   var vv = window.visualViewport;
   var ih = Math.round(window.innerHeight || 0);
