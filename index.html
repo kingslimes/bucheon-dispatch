@@ -684,6 +684,11 @@ html.kb-open .sheet-head{flex-shrink:0}
 .items .item.prow{padding:7px 11px}
 .drow .dleft,.drow .dsub,.prow .prowtop,.prow .dsub{display:contents}
 .drow .dsname,.prow .itname{grid-area:name;min-width:0;align-self:center}
+/* V1.9.9: 예정 오더 행 — 현장명 바로 아래 7자리 거래처 코드 한 줄 (이름+코드를 한 칸에 세로로 쌓는다) */
+.prow .prowname{grid-area:name;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-width:0}
+.prow .prowname .itname{flex:0 0 auto;align-self:flex-start;max-width:100%}
+.prow .prowcode{display:inline-block;max-width:100%;padding:0;border:none;background:none;color:#64748b;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:11px;font-weight:700;line-height:1.2;letter-spacing:.04em;font-variant-numeric:tabular-nums;-webkit-user-select:all;user-select:all;cursor:text;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow .prowcode[hidden]{display:none}
 .drow .dqty,.prow .dqty{grid-area:qty;justify-self:stretch;justify-content:flex-end;text-align:right;display:inline-flex;flex-direction:row;align-items:baseline;gap:3px;padding-top:0;min-width:0}
 .drow .dqty .dtr{flex:none;width:26px;text-align:right;font-variant-numeric:tabular-nums}
 .drow .chip.spec,.prow .chip.spec{grid-area:spec;justify-self:start}
@@ -883,13 +888,20 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 }
 /* V1.9.2: 예정 항목 삭제 확인 모달 */
 #delConfirm{z-index:115}
-.dmodal{max-width:420px;padding:18px 18px 14px;gap:8px;display:flex;flex-direction:column}
+.dmodal{max-width:420px;padding:18px 18px 14px;padding-bottom:calc(18px + env(safe-area-inset-bottom));gap:8px;display:flex;flex-direction:column}
 .dmodal h2{margin:0;font-size:15px;font-weight:800;color:var(--slate-900);letter-spacing:-.01em}
 .dmsg{margin:0;font-size:13px;font-weight:600;color:var(--slate-700);line-height:1.55;word-break:keep-all}
 .dsub2{margin:0;font-size:11.5px;font-weight:700;color:var(--slate-500);line-height:1.5;word-break:keep-all}
 .dbtns{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
-.btn-danger{border:none;background:#dc2626;color:#fff;box-shadow:0 4px 10px rgba(220,38,38,.22)}
+/* V1.9.9: 확인 팝업 버튼 — 앱의 다른 모달 버튼과 같은 둥근 모양·넉넉한 패딩(브라우저 기본 버튼 테두리 제거) */
+.dbtns button{appearance:none;-webkit-appearance:none;border-radius:10px;padding:9px 18px;font-family:inherit;font-size:13.5px;font-weight:700;line-height:1.2;letter-spacing:-.01em;white-space:nowrap;cursor:pointer}
+.dbtns button:focus{outline:none}
+.dbtns button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.dbtns .btn-ghost{border:1px solid #cbd5e1;background:#fff;color:#334155}
+.dbtns .btn-ghost:active{background:var(--slate-100)}
+.btn-danger{border:none;background:#dc2626;color:#fff;font-weight:700;box-shadow:0 4px 10px rgba(220,38,38,.22)}
 .btn-danger:active{background:#b91c1c}
+.dbtns button:disabled{opacity:.6}
 /* ---------- V1.9.3: 거래처 월간 모음 — 기간 직접 선택(시작일 ~ 종료일 + 선택 기간 합계) ---------- */
 .client-list{display:flex;flex-direction:column;gap:10px;min-width:0;flex-shrink:0}
 .crange{display:flex;flex-direction:column;gap:6px;padding:8px 10px;margin:-1px 0 1px;border:1px solid #d6e0ee;border-radius:12px;background:linear-gradient(180deg,#f8fbff,#f2f6fc);flex-shrink:0;animation:crangeIn .18s ease-out}
@@ -1063,7 +1075,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V1.9.8 · 제작자 : 이준규</span>
+    <span id="appVer">V1.9.9 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -1151,7 +1163,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V1.9.8';                         /* V1.9.8: 예정 오더 행별 삭제 버튼 + 삭제 확인 팝업(승인/취소) */
+var APP_VER = 'V1.9.9';                         /* V1.9.9: 예정 오더 행 현장명 아래 거래처 코드 + 삭제 확인 팝업 버튼 스타일 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -3962,8 +3974,12 @@ function buildSheetBody(d){
       var delBtn = (editable && it.row && canDeleteDispatch()) ? '<button type="button" class="delbtn" data-del-row="' + it.row + '" data-del-sec="' + esc(sec.key) +
         '" aria-label="' + esc((it.name || '현장') + ' 예정 물량 삭제') + '">삭제</button>' : '';
       var actHtml = (editBtn || delBtn) ? '<span class="prowact">' + editBtn + delBtn + '</span>' : '';
+      /* V1.9.9: 현장명 바로 아래 7자리 거래처 코드 — 매칭 코드가 없으면 빈 줄 없이 생략 */
+      var rowCode = it.name ? planRowCode(it.name, planMatch) : '';
+      var rowCodeHtml = rowCode ? '<span class="prowcode" data-client-code="' + esc(rowCode) + '" title="7자리 거래처 코드" aria-label="거래처 코드 ' + esc(rowCode) + '">' + esc(rowCode) + '</span>' : '';
+      var nameCell = '<span class="prowname">' + name + rowCodeHtml + '</span>';
       itemsHtml += '<li class="item prow" data-row="' + (it.row || '') + '" data-sec="' + esc(sec.key) + '">' +
-        '<div class="prowtop">' + name + actHtml + '</div>' +
+        '<div class="prowtop">' + nameCell + actHtml + '</div>' +
         '<div class="dsub">' + specChip + qtyHtml + admHtml + noteHtml + '</div></li>';
     });
     var anyEdit = !!(editable && fields.length > 0 && sec.items.some(function(x){ return !!x.row; }));
@@ -5314,6 +5330,14 @@ function clientCodeHint(raw){
   var pm = matchPlanEntry(v);
   if (pm && pm.clientCode) return String(pm.clientCode).trim();
   return '';
+}
+/* V1.9.9: 예정 오더 행 현장명 아래 표시용 7자리 거래처 코드.
+   V1.9.7 clientCodeHint() 와 같은 매칭 규칙을 재사용하되, 예정 현장명 매칭(matchPlanEntry)의 코드를 먼저 쓴다.
+   매칭되는 7자리 코드가 없으면 '' — 호출 쪽에서 빈 줄을 만들지 않고 숨긴다. */
+function planRowCode(rawName, planMatch){
+  var code = (planMatch && planMatch.clientCode != null) ? String(planMatch.clientCode).trim() : '';
+  if (!/^[0-9]{7}$/.test(code)) code = String(clientCodeHint(rawName) || '').trim();
+  return /^[0-9]{7}$/.test(code) ? code : '';
 }
 function codeHintSet(prefix, code){
   var wrap = $(prefix + 'CodeHint'), val = $(prefix + 'CodeVal');
