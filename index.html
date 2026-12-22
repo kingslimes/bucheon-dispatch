@@ -857,6 +857,32 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .dbtns{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
 .btn-danger{border:none;background:#dc2626;color:#fff;box-shadow:0 4px 10px rgba(220,38,38,.22)}
 .btn-danger:active{background:#b91c1c}
+/* ---------- V1.9.3: 거래처 월간 모음 — 기간 직접 선택(시작일 ~ 종료일 + 선택 기간 합계) ---------- */
+.client-list{display:flex;flex-direction:column;gap:10px;min-width:0;flex-shrink:0}
+.crange{display:flex;flex-direction:column;gap:6px;padding:8px 10px;margin:-1px 0 1px;border:1px solid #d6e0ee;border-radius:12px;background:linear-gradient(180deg,#f8fbff,#f2f6fc);flex-shrink:0;animation:crangeIn .18s ease-out}
+@keyframes crangeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.crange-row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:6px;min-width:0}
+.crange-field{display:flex;flex-direction:column;gap:2px;min-width:0}
+.crange-lab{font-size:10px;font-weight:800;color:var(--slate-500);letter-spacing:-.01em;padding-left:2px;line-height:1.2;white-space:nowrap}
+.crange-tilde{display:flex;align-items:center;justify-content:center;height:38px;padding-top:12px;font-size:13px;font-weight:800;color:var(--slate-400);line-height:1}
+.crange-input{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;height:38px;padding:0 8px;border:1.5px solid var(--slate-200);border-radius:10px;background:var(--white);color:var(--slate-800);font-family:inherit;font-size:16px;font-weight:800;line-height:1.2;letter-spacing:-.02em;font-variant-numeric:tabular-nums;outline:none;-webkit-appearance:none;appearance:none}
+.crange-input:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(30,58,95,.13)}
+.crange-input.is-invalid{border-color:#fca5a5;background:#fff7f7}
+.crange-input::-webkit-date-and-time-value{text-align:left}
+.crange-foot{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-height:20px;min-width:0}
+.crange-sum{display:inline;font-size:11.5px;font-weight:700;color:var(--slate-600);font-variant-numeric:tabular-nums;line-height:1.3;letter-spacing:-.01em}
+.crange-sum b{font-weight:800;color:var(--slate-900)}
+.crange-sum .csum-val{font-size:13px;color:var(--navy-strong)}
+.crange-sum .u{font-size:10px;font-weight:700;color:var(--slate-500)}
+.crange-sum.neg .csum-val,.crange-sum.neg .u{color:#dc2626}
+.crange-warn{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;color:#b91c1c;line-height:1.35;letter-spacing:-.01em;word-break:keep-all}
+.crange-warn:before{content:"!";display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;background:#fee2e2;color:#b91c1c;font-size:10px;font-weight:900;flex:none}
+.crange.is-invalid{background:#fffafa;border-color:#fecaca}
+@media (max-width:400px){
+  .crange{padding:7px 8px}
+  .crange-row{gap:4px}
+  .crange-input{padding:0 6px;font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -1004,7 +1030,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V1.9.2 · 제작자 : 이준규</span>
+    <span id="appVer">V1.9.3 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -1092,7 +1118,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V1.9.2';                         /* V1.9.2: 7자리 거래처 코드(clientCode) 연동 — 검색·자동완성·코드 우선 매칭·혼화제 추천 · 비고 중복 라벨 제거·가운데 정렬 */
+var APP_VER = 'V1.9.3';                         /* V1.9.3: 거래처 월간 모음 — 기간 직접 선택(시작일 ~ 종료일 + 선택 기간 합계) */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -4113,7 +4139,7 @@ function openClientModal(ctx){
     }
   }
   var ym = String(ctx.date || SHEET_DATE || getTodayStr()).slice(0, 7);
-  CLIENT_CTX = { entry: entry, ym: ym, clientCode: code, rows: [], actualRows: [], filter: '3m', loading: true, error: '' };
+  CLIENT_CTX = { entry: entry, ym: ym, clientCode: code, rows: [], actualRows: [], filter: '3m', customStart: '', customEnd: '', loading: true, error: '' };
   $('clientTitle').textContent = title;
   var codeBadge = $('clientCodeBadge');
   if (codeBadge) { if (code) { codeBadge.textContent = code; codeBadge.hidden = false; } else { codeBadge.textContent = ''; codeBadge.hidden = true; } }
@@ -4170,30 +4196,129 @@ function renderClientModal(actualRows){
   $('clientSub').innerHTML = '<span class="cbadge actual">실적</span> ' + fmtVol(k.monthActual) + ' ㎥<span class="sep">·</span><span class="cbadge plan">예정</span> ' + fmt(k.monthPlan) + ' ㎥';
   renderClientBody();
 }
+/* ---------- V1.9.3: 거래처 월간 모음 — 기간 직접 선택 (시작일 ~ 종료일, 선택 기간 합계) ---------- */
+function clientDefaultRange(ym){
+  var todayStr = getTodayStr() || '';
+  var p = String(ym || '').split('-');
+  var y = Number(p[0]) || 0, m = Number(p[1]) || 0;
+  var lastDay = (y && m) ? new Date(y, m, 0).getDate() : 31;
+  var ms = (y && m) ? (y + '-' + pad2(m) + '-01') : '';
+  var me = (y && m) ? (y + '-' + pad2(m) + '-' + pad2(lastDay)) : '';
+  var end = me;
+  if (todayStr && ms) {
+    if (todayStr.slice(0, 7) === String(ym)) end = todayStr;   /* 현재 열린 달이면 1일 ~ 오늘 */
+    else if (todayStr > me || todayStr < ms) end = me;         /* 과거·미래 달이면 1일 ~ 말일 */
+  }
+  return { start: ms, end: end };
+}
+function clientRangeInfo(ctx){
+  var start = String((ctx && ctx.customStart) || '').slice(0, 10);
+  var end = String((ctx && ctx.customEnd) || '').slice(0, 10);
+  var re = /^\d{4}-\d{2}-\d{2}$/;
+  if (!re.test(start) || !re.test(end)) return { start: start, end: end, valid: false, msg: '시작일과 종료일을 모두 선택해 주세요' };
+  if (start > end) return { start: start, end: end, valid: false, msg: '시작일이 종료일보다 늦어요' };
+  return { start: start, end: end, valid: true, msg: '' };
+}
+function clientRangeBarHtml(){
+  var s = String(CLIENT_CTX.customStart || ''), e = String(CLIENT_CTX.customEnd || '');
+  return '<div class="crange" id="crangeBar" role="group" aria-label="기간 직접 선택">' +
+    '<div class="crange-row">' +
+      '<label class="crange-field" for="crangeStart"><span class="crange-lab">시작일</span>' +
+        '<input type="date" class="crange-input" id="crangeStart" value="' + esc(s) + '" aria-label="시작일"></label>' +
+      '<span class="crange-tilde" aria-hidden="true">~</span>' +
+      '<label class="crange-field" for="crangeEnd"><span class="crange-lab">종료일</span>' +
+        '<input type="date" class="crange-input" id="crangeEnd" value="' + esc(e) + '" aria-label="종료일"></label>' +
+    '</div>' +
+    '<div class="crange-foot" id="crangeFoot"></div>' +
+  '</div>';
+}
+function clientTableHtml(rows){
+  return '<div class="ctablewrap"><table class="ctable"><colgroup><col class="cc-date"><col class="cc-spec"><col class="cc-qty"><col class="cc-adm"><col class="cc-note"></colgroup><thead><tr><th>날짜</th><th>규격</th><th class="num">수량</th><th>혼화제</th><th>비고</th></tr></thead><tbody>' +
+    rows.map(clientRowHtml).join('') + '</tbody></table></div>';
+}
+function renderClientList(){
+  if (!CLIENT_CTX) return;
+  var ym = CLIENT_CTX.ym, filter = CLIENT_CTX.filter || '3m';
+  var rows = [], emptyTxt = '', info = null, sum = 0;
+  if (filter === 'custom') {
+    info = clientRangeInfo(CLIENT_CTX);
+    if (info.valid) {
+      rows = (CLIENT_CTX.rows || []).filter(function(x){
+        var d = String(x.date || '');
+        return d >= info.start && d <= info.end;
+      });
+      rows.forEach(function(x){ sum += Number(x.qty) || 0; });
+      emptyTxt = '선택한 기간 출하 내역이 없습니다.';
+    } else {
+      emptyTxt = '기간을 다시 선택해 주세요.';
+    }
+    var footEl = $('crangeFoot');
+    if (footEl) {
+      if (!info.valid) footEl.innerHTML = '<span class="crange-warn" id="crangeWarn" role="alert">' + esc(info.msg) + '</span>';
+      else footEl.innerHTML = '<span class="crange-sum' + (sum < 0 ? ' neg' : '') + '" id="crangeSum">선택 기간 합계 <b class="csum-val">' + esc(fmtVol(sum)) + '</b> <span class="u">㎥</span> · <b class="csum-cnt">' + fmt(rows.length) + '</b>건</span>';
+    }
+    var bar = $('crangeBar');
+    if (bar) bar.classList.toggle('is-invalid', !info.valid);
+    var sEl = $('crangeStart'), eEl = $('crangeEnd');
+    if (sEl) sEl.classList.toggle('is-invalid', !info.valid);
+    if (eEl) eEl.classList.toggle('is-invalid', !info.valid);
+  } else {
+    var months = clientFilterMonths(ym, filter);
+    rows = (CLIENT_CTX.rows || []).filter(function(x){ return months.indexOf(String(x.date).slice(0, 7)) >= 0; });
+    var label = (filter === 'month') ? '이번 달' : ((filter === '3m') ? '최근 3개월' : '이 기간');
+    emptyTxt = label + ' 출하 내역이 없습니다.';
+  }
+  var listEl = $('clientList');
+  if (!listEl) return;
+  if (CLIENT_CTX.error) listEl.innerHTML = '<div class="sheet-empty">' + esc(CLIENT_CTX.error) + '</div>';
+  else if (!rows.length) listEl.innerHTML = '<div class="sheet-empty">' + esc(emptyTxt) + '</div>';
+  else listEl.innerHTML = clientTableHtml(rows);
+}
+function bindClientRangeInputs(){
+  ['crangeStart', 'crangeEnd'].forEach(function(id){
+    var el = $(id);
+    if (!el) return;
+    var onCh = function(){
+      if (!CLIENT_CTX) return;
+      if (id === 'crangeStart') CLIENT_CTX.customStart = String(el.value || '').slice(0, 10);
+      else CLIENT_CTX.customEnd = String(el.value || '').slice(0, 10);
+      renderClientList();
+    };
+    el.addEventListener('change', onCh);
+    el.addEventListener('input', onCh);
+  });
+}
 function renderClientBody(){
   if (!CLIENT_CTX) return;
   var ym = CLIENT_CTX.ym, filter = CLIENT_CTX.filter || '3m';
-  var months = clientFilterMonths(ym, filter);
-  var rows = (CLIENT_CTX.rows || []).filter(function(x){ return months.indexOf(String(x.date).slice(0, 7)) >= 0; });
+  if (filter === 'custom' && !CLIENT_CTX.customStart && !CLIENT_CTX.customEnd) {
+    var dr = clientDefaultRange(ym);
+    CLIENT_CTX.customStart = dr.start; CLIENT_CTX.customEnd = dr.end;
+  }
   var html = '<div class="cfilters" role="group" aria-label="기간 선택">' +
     '<button type="button" class="cfchip' + (filter === 'month' ? ' active' : '') + '" data-cfilter="month" aria-pressed="' + (filter === 'month' ? 'true' : 'false') + '">이번 달</button>' +
     '<button type="button" class="cfchip' + (filter === '3m' ? ' active' : '') + '" data-cfilter="3m" aria-pressed="' + (filter === '3m' ? 'true' : 'false') + '">최근 3개월</button>' +
     '<button type="button" class="cfchip' + (filter === 'year' ? ' active' : '') + '" data-cfilter="year" aria-pressed="' + (filter === 'year' ? 'true' : 'false') + '">전체(1년)</button>' +
+    '<button type="button" class="cfchip' + (filter === 'custom' ? ' active' : '') + '" data-cfilter="custom" aria-pressed="' + (filter === 'custom' ? 'true' : 'false') + '">직접 선택</button>' +
     '</div>';
-  var emptyTxt = (filter === 'month') ? '이번 달' : ((filter === '3m') ? '최근 3개월' : '이 기간');
-  if (CLIENT_CTX.error) html += '<div class="sheet-empty">' + esc(CLIENT_CTX.error) + '</div>';
-  else if (!rows.length) html += '<div class="sheet-empty">' + emptyTxt + ' 출하 내역이 없습니다.</div>';
-  else html += '<div class="ctablewrap"><table class="ctable"><colgroup><col class="cc-date"><col class="cc-spec"><col class="cc-qty"><col class="cc-adm"><col class="cc-note"></colgroup><thead><tr><th>날짜</th><th>규격</th><th class="num">수량</th><th>혼화제</th><th>비고</th></tr></thead><tbody>' +
-      rows.map(clientRowHtml).join('') + '</tbody></table></div>';
+  if (filter === 'custom') html += clientRangeBarHtml();
+  html += '<div id="clientList" class="client-list"></div>';
   var bodyEl = $('clientBody');
   bodyEl.innerHTML = html;
   Array.prototype.forEach.call(bodyEl.querySelectorAll('.cfchip'), function(b){
     b.addEventListener('click', function(){
       if (!CLIENT_CTX) return;
-      CLIENT_CTX.filter = b.getAttribute('data-cfilter') || '3m';
+      var next = b.getAttribute('data-cfilter') || '3m';
+      if (next === 'custom' && (!CLIENT_CTX.customStart || !CLIENT_CTX.customEnd)) {
+        var dr = clientDefaultRange(CLIENT_CTX.ym);
+        CLIENT_CTX.customStart = dr.start; CLIENT_CTX.customEnd = dr.end;
+      }
+      CLIENT_CTX.filter = next;
       renderClientBody();
     });
   });
+  if (filter === 'custom') bindClientRangeInputs();
+  renderClientList();
   bodyEl.scrollTop = 0;
 }
 function closeClientModal(){
