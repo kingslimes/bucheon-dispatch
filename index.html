@@ -52,6 +52,7 @@ body{
   line-height:1.45;
   -webkit-font-smoothing:antialiased;
   min-height:100vh;
+  min-height:100dvh;   /* V2.5.2: Android Chrome 주소창이 보일 때 100vh(큰 뷰포트)가 보이는 화면보다 커지는 문제 방지 */
 }
 button,input{font-family:inherit;font-size:inherit}
 button{cursor:pointer}
@@ -1269,13 +1270,15 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .ec-foot{font-size:11px;padding-top:0}
 /* V2.5.1: 깔끔 표 — 핵심 6열(상태 | 거래처명 | 규격 | 혼화제 | 수량(㎥) | 구분) + 총 합계 행, 가로 스크롤 없음 */
 .ectwrap{flex:none;border:1px solid var(--slate-200);border-radius:12px;overflow:clip;background:var(--white)}
-.ect{width:100%;border-collapse:collapse;table-layout:fixed}
+/* V2.5.2: border-collapse:separate — collapse 상태에서는 Chrome 이 sticky thead 의 배경을 칠하지 못해 스크롤 시 아래 행 글자가 머리글과 겹쳐 보였다 */
+.ect{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
 .ect col.ect-c-st{width:44px}
 .ect col.ect-c-spec{width:62px}
 .ect col.ect-c-adm{width:30px}
 .ect col.ect-c-qty{width:46px}
 .ect col.ect-c-sec{width:40px}
-.ect th{position:sticky;top:0;z-index:1;font-size:9px;font-weight:800;color:var(--slate-500);background:#f8fafc;padding:6px 2px;border-bottom:1px solid var(--slate-200);text-align:center;white-space:nowrap;letter-spacing:-.04em;line-height:1.2}
+/* V2.5.2: 머리글 불투명 단색(#f8fafc) + 얇은 하단선 · z-index:3 · top:-8px 는 .ec-body 의 padding-top:8px 만큼 위로 올려 머리글 위 틈으로 아래 행이 비치지 않게 한다 */
+.ect th{position:sticky;top:-8px;z-index:3;font-size:9px;font-weight:800;color:var(--slate-500);background:#f8fafc;padding:6px 2px;border-bottom:1px solid var(--slate-200);text-align:center;white-space:nowrap;letter-spacing:-.04em;line-height:1.2}
 .ect th.ect-h-name{text-align:left;padding-left:4px}
 .ect td{padding:6px 2px;border-top:1px solid var(--slate-100);font-size:10px;font-weight:700;color:var(--slate-700);vertical-align:top;line-height:1.28;word-break:keep-all;overflow-wrap:anywhere}
 .ect tbody tr:first-child td{border-top:none}
@@ -1864,7 +1867,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V2.5.1 · 제작자 : 이준규</span>
+    <span id="appVer">V2.5.2 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -2166,7 +2169,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V2.5.1';                         /* V2.5.1: ERP 데이터 — 드래그&드랍 · 깔끔 표 · 엑셀 받기 */
+var APP_VER = 'V2.5.2';                         /* V2.5.2: 새로고침·폴드 세로 찌그러짐 수정 + 깔끔 표 머리글 고정 배경 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -7706,18 +7709,72 @@ if ($('erpDownloadBtn')) $('erpDownloadBtn').addEventListener('click', downloadE
 /* ---------- V2.4: 홈 화면 한 화면 수납(fitHomeToViewport) ----------
    헤더 → 월 이동 → 탭 바 → 요약 카드 → 달력(1~31일) → 하단 범례가 세로 스크롤 없이 한 화면에 들어오도록,
    넘칠 때만 #app 에 home-c1 → c2 → c3 → c4 를 차례로 붙여 여백·칸 높이·글자를 단계별로 줄인다.
-   (들어가는 화면은 아무 단계도 붙이지 않는다 · 달력 탭이 아닐 때는 모두 떼어 둔다) */
+   (들어가는 화면은 아무 단계도 붙이지 않는다 · 달력 탭이 아닐 때는 모두 떼어 둔다)
+
+   V2.5.2: Android Chrome 아래로 당겨서 새로고침(pull-to-refresh) 뒤 세로 찌그러짐·하단 빈 여백 수정
+   · 원인: Android Chrome 의 100vh 는 주소창이 숨은 "큰 뷰포트"라서 주소창·새로고침 바가 보여
+     innerHeight 가 작은 순간에는 body{min-height:100vh} 때문에 documentElement.scrollHeight 가
+     항상 innerHeight 보다 컸다 → 수납 루프가 끝까지 돌아 home-c1~c4(최대 압축)가 붙고 home-center 도
+     붙지 못한 채 고정됐다. 높이가 돌아와도 resize·재계산이 오지 않으면 그대로 남았다.
+   · 수정: ① 내용 높이는 scrollHeight 가 아니라 #app 자체 높이로 잰다(100vh·툴바 영향 없음)
+           ② 보이는 높이는 innerHeight·clientHeight·visualViewport 중 가장 작은 실제 값
+           ③ body·home-center 최소 높이는 100dvh(지금 보이는 뷰포트)
+           ④ resize·visualViewport·orientationchange·scroll + pageshow·load·visibilitychange 에서
+              rAF 즉시 + 150ms 디바운스로 다시 맞추고, 로드 직후 0/150/400/900/1600ms 에도 한 번 더 맞춘다 */
 var HOME_FIT_CLASSES = ['home-c1', 'home-c2', 'home-c3', 'home-c4'];
 var HOME_FIT_QUEUED = false;
+var HOME_FIT_TIMER = 0;
+var HOME_FIT_RAF = 0;
+var HOME_FIT_SCROLL_TIMER = 0;
 function homeFitVh(){
-  try { var vv = window.visualViewport; if (vv && vv.height && Math.abs(vv.height - window.innerHeight) < 2) return Math.round(vv.height); } catch (e) {}
-  return Math.round(window.innerHeight || document.documentElement.clientHeight || 0);
+  var cand = [];
+  var ih = Math.round(window.innerHeight || 0);
+  var ch = Math.round(document.documentElement.clientHeight || 0);
+  if (ih > 0) cand.push(ih);
+  if (ch > 0) cand.push(ch);
+  try {
+    var vv = window.visualViewport;
+    if (vv && vv.height > 0) {
+      var vvh = Math.round(vv.height);
+      /* 키보드(80px↑)·핀치 확대처럼 visualViewport 만 줄어든 경우는 뷰포트 축소로 보지 않는다 */
+      if (Math.abs((ih || ch) - vvh) < 80) cand.push(vvh);
+    }
+  } catch (e) {}
+  if (!cand.length) return 0;
+  return Math.min.apply(null, cand);
 }
-function scheduleHomeFit(){
-  if (HOME_FIT_QUEUED) return;
-  HOME_FIT_QUEUED = true;
-  var run = function(){ HOME_FIT_QUEUED = false; try { fitHomeToViewport(); } catch (e) {} };
-  try { requestAnimationFrame(run); } catch (e) { setTimeout(run, 16); }
+function homeFitContentH(app){
+  /* V2.5.2: documentElement.scrollHeight 는 body{min-height:100vh}·브라우저 툴바에 부풀 수 있어
+     #app 자체의 높이(= 실제 내용 높이, 패딩 포함)로 잰다 */
+  var r = app.getBoundingClientRect();
+  var h = (r && r.height) ? r.height : (app.offsetHeight || 0);
+  return Math.ceil(h);
+}
+function homeFitExec(){
+  HOME_FIT_QUEUED = false;
+  try { fitHomeToViewport(); } catch (e) {}
+}
+function scheduleHomeFit(delay){
+  /* V2.5.2: rAF 즉시 1회(체감 지연 0) + 150ms 디바운스(높이가 여러 번 바뀌는 동안의 마지막 값으로 다시 맞춤) */
+  if (!HOME_FIT_QUEUED) {
+    HOME_FIT_QUEUED = true;
+    try { requestAnimationFrame(homeFitExec); } catch (e) { setTimeout(homeFitExec, 16); }
+  }
+  if (HOME_FIT_TIMER) clearTimeout(HOME_FIT_TIMER);
+  HOME_FIT_TIMER = setTimeout(function(){
+    HOME_FIT_TIMER = 0;
+    try {
+      if (HOME_FIT_RAF) cancelAnimationFrame(HOME_FIT_RAF);
+      HOME_FIT_RAF = requestAnimationFrame(function(){ HOME_FIT_RAF = 0; try { fitHomeToViewport(); } catch (e) {} });
+    } catch (e) { try { fitHomeToViewport(); } catch (e2) {} }
+  }, (delay == null ? 150 : delay));
+}
+function homeFitSettle(){
+  /* V2.5.2: 로드·새로고침·탭 복귀 직후 주소창·툴바 높이가 늦게 자리 잡는 Android Chrome 대비 — 몇 번 더 맞춘다 */
+  var delays = [0, 150, 400, 900, 1600];
+  for (var i = 0; i < delays.length; i++) {
+    setTimeout(function(){ try { fitHomeToViewport(); } catch (e) {} }, delays[i]);
+  }
 }
 function homeOverlayOpen(){
   var ovs = document.querySelectorAll('.overlay');
@@ -7742,23 +7799,33 @@ function fitHomeToViewport(){
   var i;
   for (i = 0; i < HOME_FIT_CLASSES.length; i++) app.classList.remove(HOME_FIT_CLASSES[i]);
   app.classList.remove('home-center');
-  var docH = function(){ return document.documentElement.scrollHeight || document.body.scrollHeight || 0; };
-  if (docH() > vh + 1) {
+  if (homeFitContentH(app) > vh + 1) {
     for (i = 0; i < HOME_FIT_CLASSES.length; i++) {
       app.classList.add(HOME_FIT_CLASSES[i]);
-      if (docH() <= vh + 1) break;
+      if (homeFitContentH(app) <= vh + 1) break;
     }
   }
   /* V2.4.1: 한 화면에 들어가면(넘치지 않으면) 세로 가운데 정렬 — 넘치면 위가 잘리므로 붙이지 않는다 */
-  if (docH() <= vh + 1) {
-    app.classList.add('home-center');
-    if (docH() > vh + 1) app.classList.remove('home-center');
-  }
+  if (homeFitContentH(app) <= vh + 1) app.classList.add('home-center');
 }
 function initHomeFit(){
-  window.addEventListener('resize', scheduleHomeFit);
-  window.addEventListener('orientationchange', function(){ setTimeout(scheduleHomeFit, 220); });
-  try { var vv = window.visualViewport; if (vv) vv.addEventListener('resize', scheduleHomeFit); } catch (e) {}
+  window.addEventListener('resize', function(){ scheduleHomeFit(); });
+  window.addEventListener('orientationchange', function(){ scheduleHomeFit(80); setTimeout(function(){ scheduleHomeFit(0); }, 300); });
+  try {
+    var vv = window.visualViewport;
+    if (vv) {
+      vv.addEventListener('resize', function(){ scheduleHomeFit(); });
+      vv.addEventListener('scroll', function(){ scheduleHomeFit(); });
+    }
+  } catch (e) {}
+  /* V2.5.2: 새로고침(pull-to-refresh·뒤로가기 캐시)·탭 복귀·지연 로드 뒤에도 항상 실제 높이로 다시 맞춘다 */
+  window.addEventListener('pageshow', function(){ homeFitSettle(); });
+  window.addEventListener('load', function(){ homeFitSettle(); });
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) homeFitSettle(); });
+  window.addEventListener('scroll', function(){
+    if (HOME_FIT_SCROLL_TIMER) return;
+    HOME_FIT_SCROLL_TIMER = setTimeout(function(){ HOME_FIT_SCROLL_TIMER = 0; try { fitHomeToViewport(); } catch (e) {} }, 180);
+  }, { passive: true });
   try { if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(function(){ scheduleHomeFit(); }); } catch (e2) {}
   /* V2.4.1: 모달(.overlay) 열림·닫힘에 따라 세로 가운데 정렬을 다시 계산 */
   try {
