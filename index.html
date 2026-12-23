@@ -1284,6 +1284,12 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 #app.home-c4 .calnote{margin:3px 2px 0;font-size:9px;gap:1px 5px}
 #app.home-c4 .calnote .calupd{display:none}
 #app.home-c4 .foot{margin-top:2px;font-size:9.5px}
+
+/* ---------- V2.4.1: 홈 달력 뷰가 화면보다 짧을 때 세로 가운데 정렬(위·아래 여백 동일) ----------
+   fitHomeToViewport()가 달력 탭 · 모달 닫힘 · 한 화면 수납 상태일 때만 #app 에 home-center 를 붙인다.
+   #app 의 위·아래 패딩과 .topbar 의 위 패딩을 0으로 맞춰 첫 콘텐츠(로고) 위 여백 == footer 아래 여백이 되게 한다. */
+#app.home-center{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding-top:0;padding-bottom:0}
+#app.home-center .topbar{padding-top:0}
 /* ---------- V2.4: 팀장급 5명 전용 자료실(📁 자료실 탭 · #docsModal · 사진 확대 · 삭제 확인) ---------- */
 #tabDocs{color:var(--navy-strong)}
 #tabDocs .vt-emoji{margin-right:3px;font-size:12.5px;line-height:1}
@@ -1698,7 +1704,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V2.4 · 제작자 : 이준규</span>
+    <span id="appVer">V2.4.1 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -2003,7 +2009,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V2.4';                           /* V2.4: 팀장급 5명 전용 자료실(📁 자료실 탭 · #docsModal) */
+var APP_VER = 'V2.4.1';                         /* V2.4.1: 홈 달력 뷰 세로 가운데 정렬(위·아래 여백 동일) */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -7031,23 +7037,40 @@ function scheduleHomeFit(){
   var run = function(){ HOME_FIT_QUEUED = false; try { fitHomeToViewport(); } catch (e) {} };
   try { requestAnimationFrame(run); } catch (e) { setTimeout(run, 16); }
 }
+function homeOverlayOpen(){
+  var ovs = document.querySelectorAll('.overlay');
+  for (var i = 0; i < ovs.length; i++) { if (!ovs[i].hidden) return true; }
+  return false;
+}
 function fitHomeToViewport(){
   var app = $('app');
   if (!app || app.hidden) return;
   var mv = $('meetingView');
-  if (mv && !mv.hidden) {   /* 주간회의 탭: 요약·달력이 숨겨져 있으니 달력 탭 전용 단계는 떼어 둔다 */
+  if (mv && !mv.hidden) {   /* 주간회의 탭: 요약·달력이 숨겨져 있으니 달력 탭 전용 단계·가운데 정렬은 떼어 둔다 */
     HOME_FIT_CLASSES.forEach(function(c){ app.classList.remove(c); });
+    app.classList.remove('home-center');
+    return;
+  }
+  if (homeOverlayOpen()) {  /* V2.4.1: 모달이 열린 동안에는 가운데 정렬을 풀어 둔다(닫히면 MutationObserver 가 다시 계산) */
+    app.classList.remove('home-center');
     return;
   }
   var vh = homeFitVh();
   if (!(vh > 0)) return;
   var i;
   for (i = 0; i < HOME_FIT_CLASSES.length; i++) app.classList.remove(HOME_FIT_CLASSES[i]);
+  app.classList.remove('home-center');
   var docH = function(){ return document.documentElement.scrollHeight || document.body.scrollHeight || 0; };
-  if (docH() <= vh + 1) return;
-  for (i = 0; i < HOME_FIT_CLASSES.length; i++) {
-    app.classList.add(HOME_FIT_CLASSES[i]);
-    if (docH() <= vh + 1) break;
+  if (docH() > vh + 1) {
+    for (i = 0; i < HOME_FIT_CLASSES.length; i++) {
+      app.classList.add(HOME_FIT_CLASSES[i]);
+      if (docH() <= vh + 1) break;
+    }
+  }
+  /* V2.4.1: 한 화면에 들어가면(넘치지 않으면) 세로 가운데 정렬 — 넘치면 위가 잘리므로 붙이지 않는다 */
+  if (docH() <= vh + 1) {
+    app.classList.add('home-center');
+    if (docH() > vh + 1) app.classList.remove('home-center');
   }
 }
 function initHomeFit(){
@@ -7055,6 +7078,14 @@ function initHomeFit(){
   window.addEventListener('orientationchange', function(){ setTimeout(scheduleHomeFit, 220); });
   try { var vv = window.visualViewport; if (vv) vv.addEventListener('resize', scheduleHomeFit); } catch (e) {}
   try { if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(function(){ scheduleHomeFit(); }); } catch (e2) {}
+  /* V2.4.1: 모달(.overlay) 열림·닫힘에 따라 세로 가운데 정렬을 다시 계산 */
+  try {
+    if (window.MutationObserver) {
+      var mo = new MutationObserver(function(){ scheduleHomeFit(); });
+      var ovs = document.querySelectorAll('.overlay');
+      for (var i = 0; i < ovs.length; i++) mo.observe(ovs[i], { attributes: true, attributeFilter: ['hidden'] });
+    }
+  } catch (e3) {}
 }
 /* ---------- V2.4: 팀장급 5명 전용 자료실 — 탭 · 모달 · 업로드(단일/청크) · 열기/받기 · 사진 확대 · 삭제 ----------
    · 서버: getDocs · getDocBlob · uploadDoc(3MB 이하 단일) · beginDocUpload/uploadDocChunk/finishDocUpload(3MB 조각 청크)
