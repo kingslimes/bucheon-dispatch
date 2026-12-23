@@ -435,6 +435,23 @@ html.kb-open .sheet-head{flex-shrink:0}
 /* V2.4.3 (사용자 지시): 날짜 상세 팝업(#sheet)은 ✕ 버튼으로만 닫는다 — 배경 영역은 탭해도 닫히지 않고 배경 스크롤도 막는다 */
 #sheet .backdrop{touch-action:none;-webkit-user-select:none;user-select:none}
 #sheet .sheet-body{overscroll-behavior:contain}
+/* ---------- V2.5.4: 한눈에 현황판 줌(− | 100% | +) · 두 손가락 핀치 · Ctrl+휠 · 확대 시 가로·세로 스크롤 ----------
+   헤더 오른쪽 버튼 줄(ERP 데이터 · ✕) 아래에 컴팩트하게 붙어 헤더 1줄 높이를 바꾸지 않는다.
+   100% = 자동 맞춤(fitBoardToViewport) 기본 크기. 배율 z 는 0.60 ~ 2.20 (0.20 단위). */
+.sheet-head-side{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:none}
+.zoombar{display:inline-flex;align-items:center;height:25px;border:1px solid #c7d7ea;border-radius:999px;background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.06)}
+.zoombar[hidden]{display:none !important}
+.zoombar .zbtn{height:100%;min-width:25px;padding:0 6px;border:0;background:transparent;color:var(--navy);font-family:inherit;font-size:13px;font-weight:800;line-height:1;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+.zoombar .zbtn:active{background:var(--navy-soft)}
+.zoombar .zbtn:disabled{opacity:.32;cursor:default}
+.zoombar .zbtn-pct{min-width:46px;padding:0 5px;border-left:1px solid #d7e0eb;border-right:1px solid #d7e0eb;font-size:11px;font-variant-numeric:tabular-nums;color:#1c3350}
+.zoombar .zbtn-pct.on{color:#fff;background:var(--navy)}
+.zoombar.zoomed{border-color:var(--navy);box-shadow:0 0 0 2px rgba(30,58,95,.14)}
+#sheet.fit-d2 .zoombar{height:24px}
+/* 확대(z>1): #sheetBody 가 가로·세로 자연 스크롤, #fitBox 는 내용을 잘라내지 않는다 (#sheet.fit-on #fitBox{overflow:hidden} 보다 우선) */
+#sheet.fit-on.bz-zoomed #fitBox,#sheet.bz-zoomed #fitBox{overflow:visible}
+#sheet.bz-zoomed #fitWrap{will-change:transform}
+#sheet .sheet-body.bz-scroll{overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
 
 /* ---------- V1.7: + 현장 추가 — 실적상세 자동완성·최근 규격 칩·혼화제 자동 입력 ---------- */
 .acwrap{position:relative}
@@ -1925,7 +1942,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V2.5.3 · 제작자 : 이준규</span>
+    <span id="appVer">V2.5.4 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -1944,10 +1961,18 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
           <div class="actual-main"><span class="actual-tag">실적</span><strong id="actualShipped">0</strong><span class="actual-unit">㎥</span></div>
         </div>
       </div>
-      <div class="sheet-head-btns">
-        <!-- V2.5.1: ERP 데이터 — 미확정·차이 있으면 빨간 숫자 배지 / 전부 일치면 초록 ✓ -->
-        <button class="sumbtn erpbtn" id="erpCompareBtn" type="button" title="이 날짜 ERP 데이터 보기" aria-label="ERP 데이터 보기"><span>ERP 데이터</span><span class="ecb" id="erpCompareBadge" hidden></span></button>
-        <button class="closebtn" id="closeSheet" type="button" aria-label="닫기">✕</button>
+      <div class="sheet-head-side">
+        <div class="sheet-head-btns">
+          <!-- V2.5.1: ERP 데이터 — 미확정·차이 있으면 빨간 숫자 배지 / 전부 일치면 초록 ✓ -->
+          <button class="sumbtn erpbtn" id="erpCompareBtn" type="button" title="이 날짜 ERP 데이터 보기" aria-label="ERP 데이터 보기"><span>ERP 데이터</span><span class="ecb" id="erpCompareBadge" hidden></span></button>
+          <button class="closebtn" id="closeSheet" type="button" aria-label="닫기">✕</button>
+        </div>
+        <!-- V2.5.4: 한눈에 현황판 줌 — − | 100% | + (100% = 자동 맞춤 기본 크기, 0.60x ~ 2.20x) -->
+        <div class="zoombar" id="boardZoomBar" role="group" aria-label="한눈에 현황판 확대·축소" hidden>
+          <button type="button" class="zbtn" id="boardZoomOut" aria-label="축소" title="축소">−</button>
+          <button type="button" class="zbtn zbtn-pct" id="boardZoomReset" aria-label="100% 자동 맞춤 크기로 되돌리기" title="100% 자동 맞춤 크기로 되돌리기">100%</button>
+          <button type="button" class="zbtn" id="boardZoomIn" aria-label="확대" title="확대">+</button>
+        </div>
       </div>
     </div>
     <div class="sheet-body" id="sheetBody"></div>
@@ -2241,7 +2266,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V2.5.3';                         /* V2.5.3: 자료실 폴더 계층·빵부스러기·확대 뷰어·교체/삭제 + 조직도 업로드 */
+var APP_VER = 'V2.5.4';                         /* V2.5.4: 한눈에 현황판 줌(− | 100% | +) · 두 손가락 핀치 · Ctrl+휠 · 확대 시 가로·세로 스크롤 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -4201,9 +4226,10 @@ function elapsedDispatchDays(y, m, todayStr){
     if (!up[0]) upto = dim;
     else {
       var uy = Number(up[0]), um = Number(up[1]);
-      if (uy < y || (uy === y && um < m)) upto = dim;
+      /* V2.5.4 수정: 미래 달(2027-01 등)은 지나간 날 0일 · 과거 달(2026-11 등)은 전부 지나감(dim) — 두 분기가 뒤바뀌어 있던 버그 */
+      if (uy < y || (uy === y && um < m)) upto = 0;
       else if (uy === y && um === m) upto = Number(up[2]);
-      else upto = 0;
+      else upto = dim;
     }
   }
   var c = 0;
@@ -6270,14 +6296,19 @@ function buildSheetBody(d){
      (transform 은 레이아웃 높이를 줄이지 않으므로 #fitBox 높이를 줄인 높이로 보정하고, 폭은 1/s 로 넓혀 보정)
    · 좌우 행 수 균형이 크게 무너진 보드(한쪽이 다른 쪽의 2배 이상 + 8건 이상)는 1.0 이어도 d1 컴팩트 스텝을 적용.
    상세 시트(#itemSheet) · 과거 실적상세 · 입력 폼은 렌더 자체가 이 래퍼를 쓰지 않는다. */
-var FIT = { raf: 0, on: false, scale: 1, tier: 0, floor: 0.68, slight: 0.93, h: 0, avail: 0, mode: 'off' };
+var FIT = { raf: 0, on: false, scale: 1, tier: 0, floor: 0.68, slight: 0.93, h: 0, avail: 0, mode: 'off', base: 1, contentW: 0, eff: 1 };
+/* V2.5.4: 한눈에 현황판 사용자 줌 — 100%(z=1) = 자동 맞춤(fitBoardToViewport) 기본 크기, 0.60x ~ 2.20x, 0.20 단위 */
+var BOARD_ZOOM = { z: 1, min: 0.60, max: 2.20, step: 0.20, pinch: { on: false, d0: 1, z0: 1, wx: 0, wy: 0 } };
 function fitResetBoard(){
   var sh = $('sheet');
-  if (sh) sh.classList.remove('fit-on', 'fit-d1', 'fit-d2', 'fit-d3', 'fit-rep');
-  var box = $('fitBox'), wrap = $('fitWrap');
+  if (sh) sh.classList.remove('fit-on', 'fit-d1', 'fit-d2', 'fit-d3', 'fit-rep', 'bz-zoomed');
+  var box = $('fitBox'), wrap = $('fitWrap'), sb = $('sheetBody');
   if (box) box.style.height = '';
   if (wrap) { wrap.style.width = ''; wrap.style.transform = ''; }
-  FIT.on = false; FIT.scale = 1; FIT.tier = 0; FIT.h = 0; FIT.avail = 0; FIT.mode = 'off';
+  if (sb) { sb.classList.remove('bz-scroll'); sb.scrollLeft = 0; }
+  BOARD_ZOOM.z = 1; BOARD_ZOOM.pinch.on = false;
+  var bar = $('boardZoomBar'); if (bar) bar.hidden = true;
+  FIT.on = false; FIT.scale = 1; FIT.tier = 0; FIT.h = 0; FIT.avail = 0; FIT.mode = 'off'; FIT.base = 1; FIT.eff = 1;
 }
 function fitApplyTier(tier){
   var sh = $('sheet');
@@ -6324,7 +6355,8 @@ function fitBoardToViewport(){
   if (mode === 'off' || formOpen) { fitResetBoard(); return; }
 
   /* 1) 스케일 없는 상태로 되돌려 자연 높이를 잰다 */
-  sh.classList.remove('fit-on');
+  sh.classList.remove('fit-on', 'bz-zoomed');
+  bodyEl.classList.remove('bz-scroll');
   box.style.height = '';
   wrap.style.width = '';
   wrap.style.transform = 'none';
@@ -6366,24 +6398,164 @@ function fitBoardToViewport(){
     pick = { tier: steps[steps.length - 1], h: h, scale: Math.max(FIT.floor, Math.min(1, need)), avail: av };
   }
   fitApplyTier(pick.tier);
-  /* 2) 적용 — 1.0 이면 래퍼를 풀고, 축소면 transform + 높이·폭 보정 */
-  if (pick.scale >= 0.9999) {
-    wrap.style.width = '';
-    wrap.style.transform = '';
-    box.style.height = '';
-    sh.classList.remove('fit-on');
-    FIT.on = false; FIT.scale = 1; FIT.tier = pick.tier; FIT.h = pick.h; FIT.avail = pick.avail; FIT.mode = mode;
+  FIT.tier = pick.tier; FIT.h = pick.h; FIT.avail = pick.avail; FIT.mode = mode; FIT.base = pick.scale;
+  var cs0 = getComputedStyle(bodyEl);
+  FIT.contentW = Math.max(60, bodyEl.clientWidth - (parseFloat(cs0.paddingLeft) || 0) - (parseFloat(cs0.paddingRight) || 0));
+  /* V2.5.4: 자동 맞춤을 기본(100%)으로 삼고, 그 위에 사용자 줌(BOARD_ZOOM.z)을 적용한다 */
+  boardZoomApply(null);
+}
+/* ---------- V2.5.4: 한눈에 현황판 줌 적용·컨트롤(− | 100% | +) · 핀치 · Ctrl+휠 ----------
+   · 기준 크기 base = 자동 맞춤 배율(FIT.base, 1.0 또는 0.68~0.93), 사용자 배율 z = 100%가 1.
+   · 실제 배율 eff = base × z. 100%면 V2.3.6 자동 맞춤 모습 그대로.
+   · z > 1(확대)이면 #sheetBody 가 가로·세로 스크롤되고(#sheet.bz-zoomed, #fitBox overflow:visible) 내용이 잘리지 않는다.
+   · 래퍼 폭은 기준 크기(base)에서 재던 그대로 두고 transform:scale() 로만 확대·축소한다(줄바꿈· 2열 배치 고정). */
+function boardZoomActive(){
+  var sh = $('sheet');
+  return !!(sh && !sh.hidden && (FIT.mode === 'board' || FIT.mode === 'erp'));
+}
+function boardZoomSyncBar(){
+  var z = BOARD_ZOOM.z || 1;
+  var bar = $('boardZoomBar'), pct = $('boardZoomReset'), out = $('boardZoomOut'), inn = $('boardZoomIn');
+  var p = Math.round(z * 100);
+  if (pct) { pct.textContent = p + '%'; pct.setAttribute('aria-label', p + '%, 자동 맞춤 크기로 되돌리기'); }
+  var off = Math.abs(z - 1) > 0.005;
+  if (pct) pct.classList.toggle('on', off);
+  if (bar) bar.classList.toggle('zoomed', off);
+  if (out) out.disabled = z <= BOARD_ZOOM.min + 1e-6;
+  if (inn) inn.disabled = z >= BOARD_ZOOM.max - 1e-6;
+}
+function boardZoomApply(anchor){
+  var sh = $('sheet'), bodyEl = $('sheetBody'), box = $('fitBox'), wrap = $('fitWrap');
+  if (!sh || sh.hidden) return;
+  var bar = $('boardZoomBar');
+  if (!bodyEl || !box || !wrap || (FIT.mode !== 'board' && FIT.mode !== 'erp')) {
+    if (bar) bar.hidden = true;
     return;
   }
-  var cs = getComputedStyle(bodyEl);
-  var contentW = bodyEl.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
-  var s = pick.scale;
+  if (bar) bar.hidden = false;
+  var base = FIT.base || 1, z = BOARD_ZOOM.z || 1, eff = base * z;
+  var cw = FIT.contentW || 100;
+  /* 앵커: 확대 전에 보이던 내용 좌표(래퍼 기준)를 확대 뒤에도 같은 화면 위치에 둔다 */
+  var haveAnchor = false, wx = 0, wy = 0;
+  if (anchor) {
+    haveAnchor = true;
+    if (anchor.wx != null) { wx = anchor.wx; wy = anchor.wy; }
+    else {
+      var r0 = wrap.getBoundingClientRect(); var eff0 = FIT.eff || 1;
+      wx = (anchor.x - r0.left) / eff0; wy = (anchor.y - r0.top) / eff0;
+    }
+  }
+  if (base >= 0.9999 && Math.abs(z - 1) < 0.0001) {          /* 100% · 자동 맞춤 1.0 — V2.3.6 원래 모습 */
+    sh.classList.remove('fit-on', 'bz-zoomed');
+    bodyEl.classList.remove('bz-scroll');
+    wrap.style.width = ''; wrap.style.transform = ''; box.style.height = '';
+    FIT.on = false; FIT.scale = 1; FIT.eff = 1;
+    boardZoomSyncBar();
+    return;
+  }
+  var wrapW = base < 0.9999 ? Math.max(120, Math.floor(cw / base)) : Math.max(60, Math.floor(cw));
   sh.classList.add('fit-on');
-  wrap.style.width = Math.max(120, Math.floor(contentW / s)) + 'px';
-  wrap.style.transform = 'scale(' + s.toFixed(4) + ')';
-  box.style.height = Math.floor(pick.h * s) + 'px';
-  bodyEl.scrollTop = 0;
-  FIT.on = true; FIT.scale = s; FIT.tier = pick.tier; FIT.h = pick.h; FIT.avail = pick.avail; FIT.mode = mode;
+  wrap.style.width = wrapW + 'px';
+  wrap.style.transform = 'scale(' + eff.toFixed(4) + ')';
+  var hl = wrap.offsetHeight || FIT.h || 1;
+  box.style.height = Math.floor(hl * eff) + 'px';
+  var zoomedIn = z > 1.0001;
+  sh.classList.toggle('bz-zoomed', zoomedIn);
+  bodyEl.classList.toggle('bz-scroll', zoomedIn);
+  FIT.on = base < 0.9999; FIT.scale = eff; FIT.eff = eff;
+  if (haveAnchor) {
+    var r1 = wrap.getBoundingClientRect();
+    bodyEl.scrollLeft += (r1.left - (anchor.x - wx * eff));
+    bodyEl.scrollTop += (r1.top - (anchor.y - wy * eff));
+  }
+  boardZoomSyncBar();
+}
+function boardZoomSet(next, anchor){
+  if (!boardZoomActive()) return;
+  var z = Math.round(Math.max(BOARD_ZOOM.min, Math.min(BOARD_ZOOM.max, Number(next) || 1)) * 100) / 100;
+  if (Math.abs(z - BOARD_ZOOM.z) < 1e-4) { boardZoomSyncBar(); return; }
+  var bodyEl = $('sheetBody');
+  var pt = anchor;
+  if (!pt && bodyEl) {
+    var r = bodyEl.getBoundingClientRect();
+    var atTL = bodyEl.scrollTop <= 2 && bodyEl.scrollLeft <= 2;
+    /* 맨 위(스크롤 0)면 보드 첫 줄을 화면에 붙든 채 확대, 스크롤한 뒤라면 화면 가운데를 붙든다 */
+    pt = atTL ? { x: r.left + 12, y: r.top + 2 } : { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  }
+  BOARD_ZOOM.z = z;
+  boardZoomApply(pt);
+  boardZoomSyncBar();
+}
+function boardZoomStep(dir, anchor){ boardZoomSet((BOARD_ZOOM.z || 1) + dir * BOARD_ZOOM.step, anchor); }
+function boardZoomReset(){
+  if (!boardZoomActive()) return;
+  BOARD_ZOOM.z = 1; BOARD_ZOOM.pinch.on = false;
+  boardZoomApply(null);
+  var bodyEl = $('sheetBody');
+  if (bodyEl) { bodyEl.scrollTop = 0; bodyEl.scrollLeft = 0; }
+  boardZoomSyncBar();
+}
+/* 두 손가락 핀치(터치 이벤트) — 한 손가락 스크롤·행 탭은 기본 동작 그대로 둔다 */
+function bzTouchDist_(a, b){ var dx = (a.clientX - b.clientX), dy = (a.clientY - b.clientY); return Math.sqrt(dx * dx + dy * dy) || 1; }
+function bzTouchMid_(a, b){ return { x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2 }; }
+function bzPinchStart_(t1, t2){
+  var wrap = $('fitWrap'); if (!wrap) return;
+  var r = wrap.getBoundingClientRect();
+  var eff = FIT.eff || 1;
+  var mid = bzTouchMid_(t1, t2);
+  var p = BOARD_ZOOM.pinch;
+  p.on = true; p.d0 = bzTouchDist_(t1, t2); p.z0 = BOARD_ZOOM.z || 1;
+  p.wx = (mid.x - r.left) / eff; p.wy = (mid.y - r.top) / eff;
+}
+function bzPinchMove_(t1, t2){
+  var p = BOARD_ZOOM.pinch;
+  if (!p.on) return;
+  var d = bzTouchDist_(t1, t2);
+  var z = Math.round(Math.max(BOARD_ZOOM.min, Math.min(BOARD_ZOOM.max, p.z0 * (d / p.d0))) * 100) / 100;
+  var mid = bzTouchMid_(t1, t2);
+  BOARD_ZOOM.z = z;
+  boardZoomApply({ x: mid.x, y: mid.y, wx: p.wx, wy: p.wy });   /* 손가락 중앙의 내용을 붙잡고 확대·이동 */
+  boardZoomSyncBar();
+}
+function bzPinchEnd_(){ BOARD_ZOOM.pinch.on = false; }
+function initBoardZoom(){
+  var bar = $('boardZoomBar');
+  if (bar) bar.addEventListener('click', function(ev){
+    var t = ev.target && ev.target.closest ? ev.target.closest('button') : null;
+    if (!t) return;
+    ev.preventDefault(); ev.stopPropagation();
+    if (t.id === 'boardZoomIn') boardZoomStep(1);
+    else if (t.id === 'boardZoomOut') boardZoomStep(-1);
+    else if (t.id === 'boardZoomReset') boardZoomReset();
+    try { t.blur(); } catch (e) {}
+  });
+  var bodyEl = $('sheetBody');
+  if (!bodyEl) return;
+  bodyEl.addEventListener('touchstart', function(ev){
+    if (!boardZoomActive()) return;
+    if (ev.touches && ev.touches.length === 2) {
+      bzPinchStart_(ev.touches[0], ev.touches[1]);
+      try { ev.preventDefault(); } catch (e) {}
+    } else if (ev.touches && ev.touches.length > 2) bzPinchEnd_();
+  }, { passive: false });
+  bodyEl.addEventListener('touchmove', function(ev){
+    if (!BOARD_ZOOM.pinch.on || !boardZoomActive()) return;
+    if (!ev.touches || ev.touches.length < 2) return;
+    try { ev.preventDefault(); } catch (e) {}
+    bzPinchMove_(ev.touches[0], ev.touches[1]);
+  }, { passive: false });
+  bodyEl.addEventListener('touchend', function(ev){ if (!ev.touches || ev.touches.length < 2) bzPinchEnd_(); });
+  bodyEl.addEventListener('touchcancel', bzPinchEnd_);
+  /* iOS Safari 페이지 핀치 방지 */
+  bodyEl.addEventListener('gesturestart', function(ev){ if (boardZoomActive()) ev.preventDefault(); });
+  bodyEl.addEventListener('gesturechange', function(ev){ if (boardZoomActive()) ev.preventDefault(); });
+  /* PC·태블릿: Ctrl + 마우스 휠 (트랙패드 핀치 포함) */
+  bodyEl.addEventListener('wheel', function(ev){
+    if (!ev.ctrlKey || !boardZoomActive()) return;
+    ev.preventDefault();
+    if (!ev.deltaY) return;
+    boardZoomStep(ev.deltaY < 0 ? 1 : -1, { x: ev.clientX, y: ev.clientY });
+  }, { passive: false });
 }
 function scheduleFitBoard(){
   if (FIT.raf) cancelAnimationFrame(FIT.raf);
@@ -9129,6 +9301,7 @@ function openDay(dateStr){
   if (!actView && !d && !erpPlanFor(dateStr)) return;
   lastFocus = document.activeElement;
   SHEET_DATE = dateStr; EDIT_ROW = 0; EDIT_SEC = ''; EDIT_TARGET_SEC = ''; ADD_OPEN = false; EDIT_BUSY = false; ADD_SEC = '본사분';
+  BOARD_ZOOM.z = 1; BOARD_ZOOM.pinch.on = false;   /* V2.5.4: 새 날짜는 항상 100%(자동 맞춤)에서 시작 */
   resetSheetSort();                              /* V1.9: 팝업을 새로 열 때는 기본 정렬(묶음 물량 많은 순) */
   REPORT_OPEN = false; REPORT_TEAM = ''; REPORT_BUSY = false;
   $('clientSheet').hidden = true; CLIENT_CTX = null;
@@ -10642,6 +10815,7 @@ bindFormEnterNav($('codeRegForm'));   /* V2.1: 코드 등록 2칸 — Enter 다�
 syncPendingUi();                      /* V2.1: data-pending-writes="0" 초기 상태 */
 initKbAvoid();
 initFitBoard();                       /* V2.3.6: 창 크기·회전·visualViewport 변화 시 한눈에 현황판 다시 맞춤 */
+initBoardZoom();                      /* V2.5.4: 한눈에 현황판 줌(− | 100% | +) · 핀치 · Ctrl+휠 */
 initHomeFit();                        /* V2.4: 홈 화면 한 화면 수납(필요할 때만 home-c1→c2→c3) */
 
 /* ---------- 시작 ---------- */
