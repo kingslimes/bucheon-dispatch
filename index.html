@@ -1050,6 +1050,13 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .erplist .item:first-child{border-top:none}
 .erplist .brow{min-height:46px;padding:6px 8px 6px 9px}
 .erplist .bhint{border-top:1px solid #f1f4f8;padding-bottom:3px}
+/* V2.5.5(2): 좌·우 반씩 균형 2열 — 예정_ERP 2열 · 이어지는 카드(계속) */
+.erplist2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:5px;align-items:stretch;min-width:0}
+.erplist2 .erplist{display:flex;flex-direction:column;min-width:0}
+.erplist2 .erplist .items{flex:1 1 auto}
+.erplist2 .bhint{grid-column:1/-1;border-top:1px solid #f1f4f8;padding-bottom:3px}
+.board.bal .bcol .bcard.cont{flex:0 0 auto}
+.board.bal .bcol .bcard.cont .bsech{background:linear-gradient(180deg,#f9fbfe,#f0f5fb)}
 /* V2.3: 현장 상세 시트(#itemSheet) — 별명·풀네임·7자리 코드·규격/수량/혼화제/비고·하단 액션 */
 .imodal{max-width:480px}
 .icatrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;min-width:0}
@@ -1085,6 +1092,14 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .ibtn.edit:active{background:var(--navy-soft)}
 .ibtn.danger{border:1px solid #fca5a5;background:#fff;color:#dc2626}
 .ibtn.danger:active{background:#fee2e2}
+.ibtn.dup{border:none;background:var(--navy-strong);color:#fff;box-shadow:0 4px 10px rgba(23,48,79,.22)}
+.ibtn.dup:active{background:var(--navy)}
+/* V2.5.5: 오더 복제 — 수정 폼 `복제` 버튼 · 추가 폼 상단 안내 한 줄 */
+.btn-dup{border:1px solid var(--navy);background:var(--white);color:var(--navy);font-weight:800}
+.btn-dup:active{background:var(--navy-soft)}
+.duphint{margin:0;padding:8px 10px;border-radius:9px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;font-size:12px;font-weight:800;line-height:1.4;letter-spacing:-.01em;word-break:keep-all}
+.addcard.dupcard{border-color:var(--navy);box-shadow:0 0 0 2px rgba(30,58,95,.08)}
+.sech.dup{background:#eef4fb}
 
 /* ---------- V2.3.2: 관리자 버튼(관리자만 노출) · 관리자 모달(접속 기록 · 허용 명단) ---------- */
 .adminpill{flex:none;height:32px;padding:0 10px;border-radius:999px;border:1px solid #c7d7ea;background:var(--navy-soft);color:var(--navy);font-family:inherit;font-size:12px;font-weight:800;letter-spacing:-.01em;line-height:1;white-space:nowrap;transition:background .12s}
@@ -1942,7 +1957,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V2.5.4 · 제작자 : 이준규</span>
+    <span id="appVer">V2.5.5 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -2266,7 +2281,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V2.5.4';                         /* V2.5.4: 한눈에 현황판 줌(− | 100% | +) · 두 손가락 핀치 · Ctrl+휠 · 확대 시 가로·세로 스크롤 */
+var APP_VER = 'V2.5.5';                         /* V2.5.5: 동일 현장 오더 복제 버튼 — 기존 오더 값 그대로 새 오더 추가 폼으로 전환 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -4920,6 +4935,8 @@ var SHEET_DATE = '', EDIT_ROW = 0, EDIT_SEC = '', EDIT_TARGET_SEC = '', ADD_OPEN
 var REPORT_OPEN = false, REPORT_TEAM = '', REPORT_BUSY = false;
 /* V2.4.3: 표시·저장 순서 = SEC_ORDER (`본사 | 관수 | 공장 | 딜러`) */
 var ADD_SECS = ['본사분', '관수분', '공장분', '딜러분'];
+/* V2.5.5: 오더 복제 — 추가 폼이 기존 오더 복제로 열렸는지 · 복제 원본 요약 */
+var DUP_MODE = false, DUP_SRC = null;
 /* V1.7: 거래처 월간 모음 팝업 · + 현장 추가 자동완성 상태 */
 var CLIENT_CTX = null;
 var ADD_SELECTED_KEY = '', ADD_MIX_AUTO = '', ADD_MIX_MANUAL = false;
@@ -4998,11 +5015,12 @@ function parseQtyInput(raw, mustPositive){
 function setFormBusy(kind, busy){
   var saveId = (kind === 'add') ? 'addSaveBtn' : 'editSaveBtn';
   var cancelId = (kind === 'add') ? 'addCancelBtn' : 'editCancelBtn';
-  var label = (kind === 'add') ? '추가' : '저장';
+  var addLbl = DUP_MODE ? '저장' : '추가';     /* V2.5.5: 복제로 연 추가 폼은 버튼 라벨도 `저장` */
+  var label = (kind === 'add') ? addLbl : '저장';
   var sb = $(saveId), cb = $(cancelId);
   if (sb) {
     sb.disabled = !!busy;
-    sb.innerHTML = busy ? ('<span class="sp" aria-hidden="true"></span>' + (kind === 'add' ? '추가 중…' : '저장 중…')) : label;
+    sb.innerHTML = busy ? ('<span class="sp" aria-hidden="true"></span>' + (kind === 'add' ? (addLbl + ' 중…') : '저장 중…')) : label;
   }
   if (cb) cb.disabled = !!busy;
 }
@@ -5081,7 +5099,9 @@ function editFormHtml(sec, it){
           '<div class="fld"><label for="editRefNote">비고(참고)</label><input id="editRefNote" type="text" maxlength="200" value="' + esc(refVal) + '" placeholder="참고 메모 (앱 전용 저장)" autocomplete="off"' + ro('note') + '></div>' +
         '</div>' +
       '<p class="formerr" id="editErr" hidden></p>' +
-      '<div class="formbtns"><button type="submit" class="btn-primary" id="editSaveBtn">저장</button><button type="button" class="btn-ghost" id="editCancelBtn">취소</button></div>' +
+      '<div class="formbtns">' +
+        (canAddDispatch() ? '<button type="button" class="btn-dup" id="editDupBtn" aria-label="이 오더를 복제해 새 오더 추가">복제</button>' : '') +
+        '<button type="submit" class="btn-primary" id="editSaveBtn">저장</button><button type="button" class="btn-ghost" id="editCancelBtn">취소</button></div>' +
     '</form></li>';
 }
 function reportCardHtml(){
@@ -5130,9 +5150,14 @@ function reportFormHtml(){
 function addFormHtml(){
   /* V2.4.3: 구분 선택 슬라이드(본사 | 관수 | 공장 | 딜러) — 기본값 ADD_SEC(본사분) */
   /* V1.7: 실적상세 기반 자동완성 + 최근 규격·혼화제 칩 + 혼화제 자동 입력 */
-  return '<section class="addcard" id="addCard">' +
-    '<header class="sech"><span class="secname">새 현장 추가</span><span class="seccount">시트에 바로 저장됩니다</span></header>' +
+  /* V2.5.5: 오더 복제(DUP_MODE)로 열리면 복제 안내 한 줄 + 저장 버튼 라벨 */
+  var dup = DUP_MODE;
+  return '<section class="addcard' + (dup ? ' dupcard' : '') + '" id="addCard">' +
+    (dup
+      ? '<header class="sech dup"><span class="secname">오더 복제</span><span class="seccount">복제된 내용으로 새 오더를 추가합니다</span></header>'
+      : '<header class="sech"><span class="secname">새 현장 추가</span><span class="seccount">시트에 바로 저장됩니다</span></header>') +
     '<form class="addform" id="addForm" novalidate>' +
+      (dup ? '<p class="duphint" id="addDupHint" role="status">복제됨 — 규격·혼화제·수량만 고쳐서 저장하세요.</p>' : '') +
       secSegHtml('add', ADD_SEC, false) +
       '<div class="fld"><label for="addName">현장명</label><div class="acwrap"><input id="addName" type="text" maxlength="80" placeholder="거래처·현장명·7자리 코드 검색 (단축명·풀네임)" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="addNameList"><div class="aclist" id="addNameList" role="listbox" hidden></div></div>' +
         '<div class="codehint" id="addCodeHint" aria-live="polite" hidden><span class="ck">거래처 코드</span><span class="cv" id="addCodeVal"></span><button type="button" class="ccopy" id="addCodeCopy" aria-label="거래처 코드 복사">복사</button></div></div>' +
@@ -5147,7 +5172,7 @@ function addFormHtml(){
         '<div class="fld"><label for="addRefNote">비고(참고)</label><input id="addRefNote" type="text" maxlength="200" placeholder="참고 메모 (앱 전용 저장)" autocomplete="off"></div>' +
       '</div>' +
       '<p class="formerr" id="addErr" hidden></p>' +
-      '<div class="formbtns"><button type="submit" class="btn-primary" id="addSaveBtn">추가</button><button type="button" class="btn-ghost" id="addCancelBtn">취소</button></div>' +
+      '<div class="formbtns"><button type="submit" class="btn-primary" id="addSaveBtn">' + (dup ? '저장' : '추가') + '</button><button type="button" class="btn-ghost" id="addCancelBtn">취소</button></div>' +
     '</form></section>';
 }
 /* ---------- V1.7: + 현장 추가 — 실적상세 기반 자동완성·최근 규격 칩·혼화제 자동 입력 ---------- */
@@ -5953,7 +5978,7 @@ function sortErpItems(items){
 }
 function erpPlanListHtml(plan, dateStr, dstate){
   var items = sortErpItems((plan && plan.items) || []);
-  var html = '<div class="erplist" id="erpList"><ul class="items">';
+  var rowHtml = [], rowGk = [];
   items.forEach(function(x){
     var r = x.r, idx = x.idx;
     var client = String(r && r.client != null ? r.client : '').trim();
@@ -5970,16 +5995,24 @@ function erpPlanListHtml(plan, dateStr, dstate){
     var hl = erpFieldHl_(em);
     var bmarked = (bstat === 'changed' || bstat === 'new' || !!em);
     var aria = al.join(' ') + ' ' + (spec ? spec + ' ' : '') + fmtVol(planned) + ' 세제곱미터' + boardDiffAria(bstat) + (em ? ' ERP 데이터 ' + erpMarkTitle(em) : '') + ' 상세 보기';
-    html += '<li class="item erpitem" data-seq="' + esc(r && r.seq != null ? r.seq : '') + '">' +
+    rowHtml.push('<li class="item erpitem" data-seq="' + esc(r && r.seq != null ? r.seq : '') + '">' +
       '<button type="button" class="brow erp' + (bmarked ? ' hasmark' : '') + (em ? ' ecmark' : '') + ' ' + (aliasIsWideOne(al) ? 'olwide ' : '') + boardQtyClass(planned) + '" data-b-kind="erp" data-b-seq="' + esc(r && r.seq != null ? r.seq : '') + '" data-b-idx="' + idx + '" aria-label="' + esc(aria) + '">' +
         (em ? erpMarkHtml(em) : boardMarkHtml(bstat)) +
         aliasHtml(fullName || client || site, code) +
         boardMetaHtml({ spec: spec, adm: adm, trucks: trucks, hlSpec: hl.spec, hlAdm: hl.adm }) +
         boardQtyColHtml(planned, trucks, bstat, hl.qty) +
-      '</button></li>';
+      '</button></li>');
+    rowGk.push({ gk: /^[0-9]{7}$/.test(code) ? ('c:' + code) : ('n:' + normName(fullName || client || site)) });
   });
-  html += '</ul>' + boardHintHtml(true) + '</div>';
-  return html;
+  /* V2.5.5(2): 예정_ERP 단일 리스트도 반으로 잘라 좌·우 2열 — 왼쪽 위→아래, 이어서 오른쪽 위→아래 순서 그대로.
+     현장 묶음 경계에서만 자르고(같은 현장 행이 두 열로 찢기지 않음), 한 묶음뿐이면 지정한 대로 반으로 자른다. */
+  var cut = splitAtGroupBoundary(rowGk, Math.ceil(items.length / 2));
+  if (!cut && items.length >= 2) cut = Math.ceil(items.length / 2);
+  if (!cut) return '<div class="erplist" id="erpList"><ul class="items">' + rowHtml.join('') + '</ul>' + boardHintHtml(true) + '</div>';
+  return '<div class="erplist2" id="erpList">' +
+    '<div class="erplist erpcol left"><ul class="items">' + rowHtml.slice(0, cut).join('') + '</ul></div>' +
+    '<div class="erplist erpcol right"><ul class="items">' + rowHtml.slice(cut).join('') + '</ul></div>' +
+    boardHintHtml(true) + '</div>';
 }
 /* ---------- V2.3: 한눈에 현황판 — 예정 날짜 팝업 기본 뷰 (본사분 | 관수분 + 공장·딜러 2열) ---------- */
 function boardHintHtml(erp){
@@ -6025,35 +6058,73 @@ function boardCardHtml(card, dateStr, dstate){
     '<span class="bsum">' + fmt(card.sum) + '<i>㎥</i></span></header>' +
     '<div class="brows">' + rows + '</div></section>';
 }
+/* V2.5.5(2): 한눈에 현황판 좌·우 균형 2열 분할 — 표시 순서(본사분 → 관수분 → 공장·딜러, 각 묶음 정렬 유지)를
+   그대로 이어 붙인 목록을 반으로 잘라 왼쪽 열 위→아래, 이어서 오른쪽 열 위→아래 순서로 담는다.
+   · 자르는 지점은 현장 묶음 경계(planGroupKey — V2.4.5 clientCode 기준)에서만 고른다 → 같은 현장 행이 두 열로 찢기지 않는다.
+   · 한 구역이 반을 넘어가면 오른쪽 열 위에 `본사분 (계속)` 같은 이어지는 카드로 나눠 담는다.
+   · 나눌 묶음 경계가 없으면(한 현장뿐이거나 1건) 예전처럼 onecol 한 열. */
+function splitAtGroupBoundary(flat, want){
+  var n = flat.length;
+  if (n < 2) return 0;
+  var mid = Math.max(1, Math.min(n - 1, want));
+  function boundary(i){ return i > 0 && i < n && flat[i - 1].gk !== flat[i].gk; }
+  if (boundary(mid)) return mid;
+  var lo = mid, hi = mid;
+  while (lo > 0 && !boundary(lo)) lo--;
+  while (hi < n && !boundary(hi)) hi++;
+  var loOk = lo > 0 && boundary(lo), hiOk = hi < n && boundary(hi);
+  if (loOk && hiOk) return (mid - lo <= hi - mid) ? lo : hi;
+  if (loOk) return lo;
+  if (hiOk) return hi;
+  return 0;                       /* 묶음 경계가 없다 → 나누지 않음(onecol) */
+}
 function buildBoardHtml(secs, dateStr, dstate){
   var by = {};
   (secs || []).forEach(function(s){ by[s.key] = s; });
   function entriesOf(key){
     var out = [];
     if (by[key]) (by[key].items || []).forEach(function(it){ out.push({ secKey: key, it: it }); });
-    return out;
+    return sortBoardEntries(out);       /* 현장 묶음 합계↓ → 같은 현장 물량↓ (V2.3.2 · V2.4.5) */
   }
   function cardData(key, title, entries, cls){
     var sum = 0;
     entries.forEach(function(e){ sum += Number(e.it && e.it.qty) || 0; });
     return { key: key, title: title, entries: entries, sum: sum, count: entries.length, cls: cls };
   }
-  var leftEntries = entriesOf('본사분');
-  var topEntries = entriesOf('관수분');
-  var botEntries = entriesOf('공장분').concat(entriesOf('딜러분'));
-  var hasLeft = leftEntries.length > 0, hasRight = topEntries.length > 0 || botEntries.length > 0;
-  if (!hasLeft && !hasRight) return '';
-  var html = '<div class="board' + ((hasLeft && hasRight) ? '' : ' onecol') + '" id="board">';
-  if (hasLeft) html += '<div class="bcol left">' + boardCardHtml(cardData('본사분', '본사분', leftEntries, 'c-left'), dateStr, dstate) + '</div>';
-  if (hasLeft && hasRight) html += '<div class="bdiv" aria-hidden="true"></div>';
-  if (hasRight) {
-    html += '<div class="bcol right">' +
-      (topEntries.length ? boardCardHtml(cardData('관수분', '관수분', topEntries, 'c1'), dateStr, dstate) : '') +
-      (botEntries.length ? boardCardHtml(cardData('공장·딜러', '공장·딜러', botEntries, 'c2'), dateStr, dstate) : '') +
-    '</div>';
+  var groups = [
+    { key: '본사분', title: '본사분', cls: 'c-left', entries: entriesOf('본사분') },
+    { key: '관수분', title: '관수분', cls: 'c1', entries: entriesOf('관수분') },
+    { key: '공장·딜러', title: '공장·딜러', cls: 'c2', entries: sortBoardEntries(entriesOf('공장분').concat(entriesOf('딜러분'))) }
+  ].filter(function(g){ return g.entries.length > 0; });
+  if (!groups.length) return '';
+  var flat = [];
+  groups.forEach(function(g){
+    g.entries.forEach(function(e){ flat.push({ g: g, e: e, gk: planGroupKey(e.it) }); });
+  });
+  var cut = splitAtGroupBoundary(flat, Math.ceil(flat.length / 2));
+  if (!cut) {
+    /* 한 열 — 기존 onecol 모양 그대로 */
+    return '<div class="board onecol" id="board"><div class="bcol left">' +
+      groups.map(function(g){ return boardCardHtml(cardData(g.key, g.title, g.entries, g.cls), dateStr, dstate); }).join('') +
+      '</div></div>';
   }
-  html += '</div>';
-  return html;
+  function cardsOf(part){
+    var out = [], i = 0;
+    while (i < part.length){
+      var g = part[i].g, j = i;
+      while (j < part.length && part[j].g === g) j++;
+      var cont = (part[i].e !== g.entries[0]);
+      out.push(cardData(g.key + (cont ? '~' : ''), g.title + (cont ? ' (계속)' : ''), part.slice(i, j).map(function(x){ return x.e; }),
+        (g.cls || '') + (cont ? ' cont' : '')));
+      i = j;
+    }
+    return out;
+  }
+  return '<div class="board bal" id="board">' +
+    '<div class="bcol left">' + cardsOf(flat.slice(0, cut)).map(function(c){ return boardCardHtml(c, dateStr, dstate); }).join('') + '</div>' +
+    '<div class="bdiv" aria-hidden="true"></div>' +
+    '<div class="bcol right">' + cardsOf(flat.slice(cut)).map(function(c){ return boardCardHtml(c, dateStr, dstate); }).join('') + '</div>' +
+    '</div>';
 }
 /* ---------- V2.3: 현장 상세 시트 (#itemSheet) — 한눈에 현황판 행 탭 ----------
    풀네임 · 7자리 거래처 코드(복사 / 미등록이면 영업팀·관리자에게 `코드 등록`) · 규격·수량·혼화제·비고(입력)·비고(참고)
@@ -6149,6 +6220,7 @@ function renderItemSheet(){
   f += '<button type="button" class="ibtn ghost" id="itemHistoryBtn">거래처 이력 보기</button>';
   if (d.kind === 'sheet' && d.editable && d.fields.length > 0) {
     var editLabel = (d.fields.length === 1 && d.fields[0] === 'mix') ? '혼화제 수정' : '수정';
+    if (canAddDispatch()) f += '<button type="button" class="ibtn dup" id="itemDupBtn" aria-label="이 오더를 복제해 새 오더 추가">복제</button>';   /* V2.5.5: 편집 권한 + 추가 권한 있는 사용자만 */
     f += '<button type="button" class="ibtn edit" id="itemEditBtn">' + editLabel + '</button>';
     if (d.canDelete) f += '<button type="button" class="ibtn danger" id="itemDelBtn">삭제</button>';
   }
@@ -6199,6 +6271,16 @@ $('itemSheet').addEventListener('click', function(ev){
     return;
   }
   if (t.closest('#itemHistoryBtn')) { openItemHistory(); return; }
+  if (t.closest('#itemDupBtn')) {
+    var u = ITEM_CTX;
+    if (!u || u.kind !== 'sheet') return;
+    var d0 = DAYS[SHEET_DATE];
+    var found0 = d0 ? findItemByRow(d0, Number(u.row), u.secKey) : null;
+    if (!found0) return;
+    closeItemSheet(false);
+    startDuplicateItem(found0.it, found0.sec.key);   /* V2.5.5: 복제 → 새 오더 추가 폼 */
+    return;
+  }
   if (t.closest('#itemEditBtn')) {
     var e = ITEM_CTX;
     if (!e || e.kind !== 'sheet') return;
@@ -9247,6 +9329,8 @@ function renderSheet(resetScroll){
     if (ef) ef.addEventListener('submit', onEditSubmit);
     var ec = $('editCancelBtn');
     if (ec) ec.addEventListener('click', cancelEdit);
+    var edup = $('editDupBtn');                       /* V2.5.5: 수정 폼에서 복제 */
+    if (edup) edup.addEventListener('click', startDuplicateFromEdit);
     /* V2.4.3: 수정 폼 구분 슬라이드 — 행의 실제 구분이 기본 선택, 클릭하면 옮길 구분으로 변경 */
     var editSecBtns = bodyEl.querySelectorAll('#editForm .secbtn');
     var canMoveSec = editableFields().indexOf('name') >= 0;
@@ -9305,7 +9389,7 @@ function openDay(dateStr){
   var d = DAYS[dateStr];
   if (!actView && !d && !erpPlanFor(dateStr)) return;
   lastFocus = document.activeElement;
-  SHEET_DATE = dateStr; EDIT_ROW = 0; EDIT_SEC = ''; EDIT_TARGET_SEC = ''; ADD_OPEN = false; EDIT_BUSY = false; ADD_SEC = '본사분';
+  SHEET_DATE = dateStr; EDIT_ROW = 0; EDIT_SEC = ''; EDIT_TARGET_SEC = ''; ADD_OPEN = false; EDIT_BUSY = false; ADD_SEC = '본사분'; DUP_MODE = false; DUP_SRC = null;
   BOARD_ZOOM.z = 1; BOARD_ZOOM.pinch.on = false;   /* V2.5.4: 새 날짜는 항상 100%(자동 맞춤)에서 시작 */
   resetSheetSort();                              /* V1.9: 팝업을 새로 열 때는 기본 정렬(묶음 물량 많은 순) */
   REPORT_OPEN = false; REPORT_TEAM = ''; REPORT_BUSY = false;
@@ -9343,9 +9427,79 @@ function cancelEdit(){
   EDIT_ROW = 0; EDIT_SEC = ''; EDIT_TARGET_SEC = '';
   renderSheet(false);
 }
+/* ---------- V2.5.5: 오더 복제 — 기존 오더의 날짜·구분·현장명·규격·혼화제·수량·비고를 그대로 채운
+   새 오더 추가 폼(신규 추가 모드: EDIT_ROW=0)으로 전환한다. 저장 시 addDispatchItem 으로 새 행이 추가된다. */
+function startDuplicateItem(it, secKey, ov){
+  if (EDIT_BUSY || !SHEET_DATE || !canAddDispatch()) return;
+  var d = DAYS[SHEET_DATE];
+  if (!d || !d.tab || SHEET_DATE < getTodayStr()) { toast('지난 날짜에는 추가할 수 없어요.', 2200); return; }
+  var src = it || {}, o = ov || {};
+  var secK = (secKey && ADD_SECS.indexOf(secKey) >= 0) ? secKey : (ADD_SECS.indexOf(ADD_SEC) >= 0 ? ADD_SEC : '본사분');
+  var nameV = (o.name != null) ? o.name : (src.name || '');
+  var specV = (o.spec != null) ? o.spec : (src.spec || '');
+  var qtyV;
+  if (o.qty != null) qtyV = o.qty;
+  else qtyV = (src.qtyText != null && src.qtyText !== '') ? src.qtyText : (src.qty != null ? String(src.qty) : '');
+  var mixV, mixAuto = false;
+  if (o.mix != null) mixV = o.mix;
+  else {
+    var mixSaved = String(src.mix == null ? '' : src.mix).trim();
+    if (mixSaved) mixV = mixSaved;
+    else { var pa = plannedAdm(src); mixV = pa ? pa.adm : ''; mixAuto = !!(pa && pa.auto); }
+  }
+  var noteV = (o.note != null) ? o.note : (src.note || '');
+  var refV = (o.refNote != null) ? o.refNote : planRefNote(SHEET_DATE, secK, src);
+  /* 신규 추가 모드로 확실히 전환 — 수정 상태(EDIT_ROW/EDIT_SEC/EDIT_TARGET_SEC)를 비운다 */
+  ADD_OPEN = true; EDIT_ROW = 0; EDIT_SEC = ''; EDIT_TARGET_SEC = ''; EDIT_BUSY = false; REPORT_OPEN = false; REPORT_TEAM = '';
+  ADD_SEC = secK;
+  ADD_SELECTED_KEY = ''; ADD_MIX_AUTO = mixAuto ? mixV : ''; ADD_MIX_MANUAL = (!mixAuto && !!mixV); ADD_CURRENT_ENTRY = null; ADD_CHIP_MATCHES = [];
+  DUP_MODE = true; DUP_SRC = { row: Number(src.row) || 0, sec: secK, name: nameV };
+  renderSheet(true);
+  var nEl = $('addName'), sEl = $('addSpec'), qEl = $('addQty'), mEl = $('addMix'), noEl = $('addNote'), rEl = $('addRefNote');
+  if (nEl) nEl.value = nameV;
+  if (sEl) sEl.value = specV;
+  if (qEl) qEl.value = qtyV;
+  if (mEl) mEl.value = mixV;
+  if (noEl) noEl.value = noteV;
+  if (rEl) rEl.value = refV;
+  /* 복제값 기준으로 자동완성 칩·거래처 코드 표시만 갱신 (복제된 혼화제는 ADD_MIX_MANUAL 로 지킨다) */
+  try { refreshAddAssist(); } catch (e) {}
+  try { updateCodeHint('add'); } catch (e) {}
+  try {
+    var sb = $('sheetBody'); if (sb) sb.scrollTop = 0;
+    var target = sEl || qEl;
+    if (target) {
+      try { target.focus({ preventScroll: true }); } catch (e) { try { target.focus(); } catch (e2) {} }
+      try {
+        target.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        var sbEl = $('sheetBody');
+        if (sbEl) {
+          var br = sbEl.getBoundingClientRect(), tr = target.getBoundingClientRect();
+          if (tr.bottom > br.bottom - 16) {          /* 화면 맨 밑에 걸치지 않도록 살짝 더 올려 준다 */
+            var delta = Math.ceil(tr.bottom - (br.bottom - 16));
+            try { sbEl.scrollTo({ top: sbEl.scrollTop + delta, behavior: 'smooth' }); } catch (e2) { sbEl.scrollTop += delta; }
+          }
+        }
+      } catch (e) {}
+    }
+  } catch (e) {}
+}
+/* V2.5.5: 수정 폼에서 `복제` — 지금 입력칸에 보이는 값(수정 중인 값 포함)을 그대로 복제한다 */
+function startDuplicateFromEdit(){
+  if (EDIT_BUSY || !SHEET_DATE || !canAddDispatch()) return;
+  var d = DAYS[SHEET_DATE];
+  if (!d) return;
+  var found = findItemByRow(d, Number(EDIT_ROW), EDIT_SEC);
+  if (!found) return;
+  var val = function(id, fb){ var el = $(id); return el ? String(el.value == null ? '' : el.value).trim() : fb; };
+  startDuplicateItem(found.it, (EDIT_TARGET_SEC || EDIT_SEC), {
+    name: val('editName', found.it.name || ''), spec: val('editSpec', found.it.spec || ''),
+    qty: val('editQty', ''), mix: val('editMix', ''), note: val('editNote', ''), refNote: val('editRefNote', '')
+  });
+}
 function cancelAdd(){
   if (EDIT_BUSY) return;
-  ADD_OPEN = false;
+  ADD_OPEN = false; DUP_MODE = false; DUP_SRC = null;   /* V2.5.5 */
   renderSheet(true);
   $('sheetBody').scrollTop = 0;
 }
@@ -9355,6 +9509,7 @@ function onAddOpen(){
   if (!d || !d.tab || SHEET_DATE < getTodayStr()) return;
   ADD_OPEN = true; EDIT_ROW = 0; EDIT_SEC = ''; EDIT_TARGET_SEC = ''; REPORT_OPEN = false; REPORT_TEAM = '';
   if (ADD_SECS.indexOf(ADD_SEC) < 0) ADD_SEC = '본사분';
+  DUP_MODE = false; DUP_SRC = null;   /* V2.5.5: 일반 추가는 복제 모드 해제 */
   ADD_SELECTED_KEY = ''; ADD_MIX_AUTO = ''; ADD_MIX_MANUAL = false; ADD_CURRENT_ENTRY = null; ADD_CHIP_MATCHES = [];
   renderSheet(true);
   $('sheetBody').scrollTop = 0;
@@ -9587,7 +9742,7 @@ function onAddSubmit(ev){
     spec: spec, qty: q.num, mix: mix, note: note, refNote: refNote };
   var addSec = ADD_SEC;
   /* V2.1: 낙관적 업데이트 — 폼을 바로 닫고 화면을 먼저 바꾼 뒤 백그라운드로 저장 */
-  ADD_OPEN = false; EDIT_ROW = 0; EDIT_SEC = ''; EDIT_BUSY = false;
+  ADD_OPEN = false; EDIT_ROW = 0; EDIT_SEC = ''; EDIT_TARGET_SEC = ''; EDIT_BUSY = false; DUP_MODE = false; DUP_SRC = null;
   var id = optArm('save');
   if (!optApplyAdd(addPayload)) { optMark(id, true); optSettle(id, false, null); toast('저장에 실패해 되돌렸습니다: 이 날짜를 찾을 수 없어요.', 4200); return; }
   dataApi('addDispatchItem', [TOK, deviceName(), addPayload]).then(function(res){
@@ -10016,7 +10171,7 @@ function closeSheet(){
   fitResetBoard();   /* V2.3.6: 자동 맞춤 상태·컴팩트 클래스 초기화 */
   document.body.style.overflow = '';
   sheetGuardLeave();
-  EDIT_ROW = 0; EDIT_SEC = ''; EDIT_TARGET_SEC = ''; ADD_OPEN = false; EDIT_BUSY = false; SHEET_DATE = '';
+  EDIT_ROW = 0; EDIT_SEC = ''; EDIT_TARGET_SEC = ''; ADD_OPEN = false; EDIT_BUSY = false; SHEET_DATE = ''; DUP_MODE = false; DUP_SRC = null;
   REPORT_OPEN = false; REPORT_TEAM = ''; REPORT_BUSY = false;
   if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
 }
