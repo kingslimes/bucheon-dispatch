@@ -243,6 +243,19 @@ button:disabled{cursor:not-allowed;opacity:.55}
 html.kb-open .overlay{top:var(--vvtop);bottom:var(--kb);align-items:flex-start;padding-top:8px;padding-bottom:8px}
 html.kb-open .modal{max-height:calc(var(--vvh) - 16px)}
 html.kb-open .sheet-head{flex-shrink:0}
+/* ---------- V2.5.7: 모바일 키보드 대응 (visualViewport 높이 연동 + 입력칸 자동 상단 스크롤 + 입력 중 상단 컴팩트) ----------
+   - JS가 --kb-h(추정 키보드 높이) · --vv-h(보이는 영역 높이)를 갱신한다.
+   - html.kb-open 동안 #sheet 모달은 보이는 영역 높이 안으로 맞추고, #sheetBody 아래 여유를 확보해
+     마지막 입력칸·저장 버튼까지 키보드 위로 스크롤해 올릴 수 있게 한다(기본 최소 260px 여유).
+   - 추가·복제·수정 폼 입력 중(html.kb-form-compact)에는 위쪽 `팀장 보고` 카드와 `ERP 복사` 줄을 잠시 접는다. */
+:root{--kb-h:0px;--vv-h:100vh}
+html.kb-open #sheet .modal{max-height:calc(var(--vv-h, 100vh) - 16px)}
+/* #sheetBody 하단 여유: calc(--kb-h + 180px), 키보드 높이를 못 잡는 브라우저에서도 최소 260px.
+   border-box padding으로 주면 flex 아이템 최소 높이가 padding만큼 커져 모달 밖으로 넘치므로
+   같은 높이의 flex 스페이서(::after)로 스크롤 여유를 만든다. */
+html.kb-open #sheetBody::after{content:'';display:block;flex:0 0 auto;height:max(260px, calc(var(--kb-h, 0px) + 180px))}
+html.kb-form-compact #sheet .repcard,
+html.kb-form-compact #sheet .sheet-tools{display:none}
 /* V1.9.7: Enter 이동용 자동완성 항목 하이라이트(↑/↓ 키) */
 .acitem.active,.specitem.active{background:var(--navy-soft);box-shadow:inset 0 0 0 1.5px var(--navy)}
 /* V1.9.7: 현장명 입력칸 바로 아래 고정 표식 — 매칭된 7자리 거래처(현장) 코드 (드롭다운을 닫아도 남는 슬림한 한 줄) */
@@ -1960,7 +1973,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V2.5.6 · 제작자 : 이준규</span>
+    <span id="appVer">V2.5.7 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -2286,7 +2299,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V2.5.6';                         /* V2.5.6: KST 17:00 이후 ERP 비교(누락·변경·미확정·차이·추가·NEW·V) 표시 숨김 */
+var APP_VER = 'V2.5.7';                         /* V2.5.7: 모바일 키보드 대응(visualViewport 높이 연동 + 입력칸 자동 상단 스크롤 + 입력 중 상단 컴팩트) — V2.5.6: KST 17:00 이후 ERP 비교 숨김 유지 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -9382,6 +9395,7 @@ function renderSheet(resetScroll){
   }
   syncSecSliders();     /* V2.4.3: 구분 슬라이드 알약 위치를 렌더 직후 맞춘다 */
   scheduleFitBoard();   /* V2.3.6: 팝업 본문을 재고 전 기종 1화면에 맞게 자동 조절 */
+  kbAfterSheetRender(); /* V2.5.7: 다시 그린 뒤 키보드 상태·상단 컴팩트 정리 */
 }
 function setEditMixHint(on){
   var h = $('editMixAuto');
@@ -10198,6 +10212,7 @@ function closeSheet(){
   $('clientSheet').hidden = true; CLIENT_CTX = null;
   $('sheet').hidden = true;
   fitResetBoard();   /* V2.3.6: 자동 맞춤 상태·컴팩트 클래스 초기화 */
+  kbAfterSheetRender();   /* V2.5.7: 키보드 상태·상단 컴팩트 정리 */
   document.body.style.overflow = '';
   sheetGuardLeave();
   EDIT_ROW = 0; EDIT_SEC = ''; EDIT_TARGET_SEC = ''; ADD_OPEN = false; EDIT_BUSY = false; SHEET_DATE = ''; DUP_MODE = false; DUP_SRC = null;
@@ -10247,8 +10262,18 @@ document.addEventListener('keydown', function(ev){
    - 팝업 안 입력칸에 포커스가 가면 키보드 애니메이션이 끝날 무렵 그 칸이
      스크롤 영역의 위쪽 1/4쯤에 오도록 부드럽게 스크롤한다(아래 자동완성 목록 자리 확보).
    - 키보드가 내려가면(kb <= 80px) 변수·클래스를 원래대로 되돌린다. */
-var KB = { open: false, lastFocus: null, timer: 0, kb: 0, vvh: 0, vtop: 0 };
+/* V2.5.7: Android Chrome `interactive-widget=resizes-content` 대응
+   - resizes-content 에서는 키보드가 올라오면 window.innerHeight 자체가 줄어들어
+     (innerHeight - visualViewport.height) 계산이 0이 된다. 키보드가 없을 때의 기준 높이(KB.baseH)보다
+     innerHeight 가 120px 넘게 줄면 키보드가 열린 것으로 판정한다.
+   - 모바일 폭(≤768px)에서 #addForm/#editForm/#reportForm 의 input/textarea 가 포커스되면
+     키보드 높이를 계산하지 못하는 브라우저에서도 kb-open 을 붙인다(포커스 폴백).
+   - kb-open 중 #sheetBody 아래 여유(--kb-h + 180px, 최소 260px) 확보 · 추가/수정 폼 입력 중 상단 컴팩트
+     (html.kb-form-compact) — 포커스가 폼 밖으로 빠지면 200ms 뒤 원복한다. */
+var KB = { open: false, lastFocus: null, timer: 0, timer2: 0, blurTimer: 0, kb: 0, vvh: 0, vtop: 0, ih: 0, baseH: 0 };
 var KB_MIN = 80;
+var KB_BASE_MIN = 120;
+var KB_MOBILE_MAX = 768;
 var KB_MODAL_IDS = ['codeRegModal', 'delConfirm', 'clientSheet', 'searchSheet', 'itemSheet', 'sheet', 'adminModal', 'admResetModal', 'erpCompareModal', 'docsModal', 'docsDelModal'];
 function kbMetrics(){
   var vv = window.visualViewport;
@@ -10275,8 +10300,9 @@ function kbScrollParent(el, modal){
   return null;
 }
 /* 스크롤 영역 안에서 el을 키보드 위 보이는 영역 안으로 부드럽게 옮긴다.
-   alignTop=true 면 el 위쪽을 영역의 1/4쯤에 두어(아래 자동완성 목록 자리 남김), 아니면 영역 가운데. */
-function kbScrollElIntoView(el, alignTop){
+   alignTop=true 면 el 위쪽을 영역의 1/4쯤에 두어(아래 자동완성 목록 자리 남김), 아니면 영역 가운데.
+   V2.5.7 flushTop=true 면 보이는 영역 맨 위에서 16px 아래(12~24px)에 붙인다 — 현장명 자동완성 목록까지 위에 보이도록. */
+function kbScrollElIntoView(el, alignTop, flushTop){
   if (!el || !document.body.contains(el)) return false;
   var ov = kbOverlayOf(el);
   if (!ov) return false;
@@ -10288,10 +10314,13 @@ function kbScrollElIntoView(el, alignTop){
   var tr = el.getBoundingClientRect();
   var visTop = Math.max(sr.top, 0);
   var visBottom = Math.min(sr.bottom, window.innerHeight || sr.bottom);
+  var vv = window.visualViewport;
+  if (vv) visBottom = Math.min(visBottom, Math.round(vv.height + (vv.offsetTop || 0)));
   var visH = visBottom - visTop;
   if (visH <= 24) return false;
   var wantTop;
-  if (alignTop) wantTop = visTop + Math.min(96, Math.max(8, (visH - tr.height) * 0.22));
+  if (flushTop) wantTop = visTop + 16;
+  else if (alignTop) wantTop = visTop + Math.min(96, Math.max(8, (visH - tr.height) * 0.22));
   else wantTop = visTop + Math.max(0, (visH - tr.height) / 2);
   var delta = tr.top - wantTop;
   var maxTop = scroller.scrollHeight - scroller.clientHeight;
@@ -10303,59 +10332,115 @@ function kbScrollElIntoView(el, alignTop){
   catch (e) { scroller.scrollTop = next; }
   return true;
 }
+/* V2.5.7: 지금 키보드를 쓰는 입력칸 — 열린 팝업 안 #addForm/#editForm/#reportForm 의 input/textarea */
+function kbActiveFormInput(){
+  var a = document.activeElement;
+  if (!a || !a.tagName) return null;
+  var tag = a.tagName.toLowerCase();
+  if (tag !== 'input' && tag !== 'textarea') return null;
+  if (a.readOnly || a.disabled || a.type === 'hidden') return null;
+  if (!kbOverlayOf(a)) return null;
+  if (!a.closest || !a.closest('#addForm, #editForm, #reportForm')) return null;
+  return a;
+}
+function kbIsMobileW(){
+  return (window.innerWidth || document.documentElement.clientWidth || 0) <= KB_MOBILE_MAX;
+}
+function kbFieldBox(el){
+  return (el && el.closest && el.closest('.fld')) || el;
+}
+function kbRunFocusScroll(){
+  KB.timer = 0;
+  if (!document.documentElement.classList.contains('kb-open')) return;
+  var a = document.activeElement;
+  var el = KB.lastFocus;
+  if (a && kbOverlayOf(a) && a.tagName && /^(input|textarea|select)$/i.test(a.tagName)) el = a;
+  if ((!el || !kbOverlayOf(el)) && a && kbOverlayOf(a)) el = a;
+  if (!el) return;
+  var box = kbFieldBox(el);
+  var isForm = !!(el.closest && el.closest('#addForm, #editForm, #reportForm'));
+  kbScrollElIntoView(box, true, isForm);   /* V2.5.7: 폼 입력칸은 보이는 영역 상단 16px 아래로 */
+}
 function kbScheduleFocusScroll(delay){
   if (KB.timer) { clearTimeout(KB.timer); KB.timer = 0; }
-  KB.timer = setTimeout(function(){
-    KB.timer = 0;
-    if (!document.documentElement.classList.contains('kb-open')) return;
-    var el = KB.lastFocus;
-    if (!el || !kbOverlayOf(el)) {
-      var a = document.activeElement;
-      if (a && kbOverlayOf(a)) el = a;
-    }
-    if (!el) return;
-    var box = (el.closest && el.closest('.fld')) || el;
-    kbScrollElIntoView(box, true);
-  }, (delay == null ? 140 : delay));
+  if (KB.timer2) { clearTimeout(KB.timer2); KB.timer2 = 0; }
+  var d = (delay == null ? 140 : delay);
+  KB.timer = setTimeout(kbRunFocusScroll, d);
+  /* V2.5.7: 키보드 애니메이션이 끝날 무렵(약 260ms) 한 번 더 확인해 입력칸을 상단에 안착시킨다 */
+  var a = document.activeElement;
+  if (a && a.closest && a.closest('#addForm, #editForm, #reportForm')) {
+    KB.timer2 = setTimeout(function(){
+      KB.timer2 = 0;
+      if (!document.documentElement.classList.contains('kb-open')) return;
+      kbRunFocusScroll();
+    }, Math.max(260, d + 160));
+  }
 }
 function kbApply(){
   var m = kbMetrics();
   var root = document.documentElement;
+  var ih = Math.round(window.innerHeight || 0);
+  if (!KB.baseH || ih > KB.baseH) KB.baseH = ih;      /* V2.5.7: 키보드 없는 기준 높이(가장 큰 innerHeight) */
+  var kbBase = Math.max(0, (KB.baseH || ih) - ih);     /* resizes-content 로 줄어든 높이 */
   var was = KB.open;
-  var changed = (m.kb !== KB.kb || m.vvh !== KB.vvh || m.vtop !== KB.vtop);
-  KB.kb = m.kb; KB.vvh = m.vvh; KB.vtop = m.vtop;
-  if (m.kb > KB_MIN) {
-    root.style.setProperty('--kb', m.kb + 'px');
+  var changed = (m.kb !== KB.kb || m.vvh !== KB.vvh || m.vtop !== KB.vtop || ih !== KB.ih);
+  KB.kb = m.kb; KB.vvh = m.vvh; KB.vtop = m.vtop; KB.ih = ih;
+  var fi = kbActiveFormInput();
+  var formFallback = !!fi && kbIsMobileW();            /* V2.5.7: 모바일 폭에서 폼 입력칸 포커스 → kb-open 폴백 */
+  var kbDetected = (m.kb > KB_MIN) || (kbBase > KB_BASE_MIN);
+  var open = kbDetected || formFallback;
+  if (open) {
+    root.style.setProperty('--kb', m.kb + 'px');       /* resizes-content에서는 m.kb=0 (innerHeight가 이미 줄어듦) */
     root.style.setProperty('--vvh', m.vvh + 'px');
     root.style.setProperty('--vvtop', m.vtop + 'px');
+    root.style.setProperty('--vv-h', m.vvh + 'px');
+    var kbH = Math.max(m.kb, (kbBase > KB_BASE_MIN ? kbBase : 0));
+    root.style.setProperty('--kb-h', Math.round(kbH) + 'px');
     if (!root.classList.contains('kb-open')) root.classList.add('kb-open');
     KB.open = true;
+    var compact = !!(fi && fi.closest('#addForm, #editForm'));
+    root.classList.toggle('kb-form-compact', compact);
     if (KB.lastFocus && kbOverlayOf(KB.lastFocus)) {
       kbScheduleFocusScroll((was && !changed) ? 60 : 140);
-    } else if (!was) {
-      var a = document.activeElement;
-      if (a && kbOverlayOf(a) && a.tagName && a.tagName.toLowerCase() === 'input') { KB.lastFocus = a; kbScheduleFocusScroll(140); }
+    } else if (fi) {
+      KB.lastFocus = fi;
+      kbScheduleFocusScroll(140);
     }
   } else {
     root.classList.remove('kb-open');
+    root.classList.remove('kb-form-compact');
     root.style.setProperty('--kb', '0px');
     root.style.setProperty('--vvtop', '0px');
-    root.style.setProperty('--vvh', Math.round(window.innerHeight || m.vvh || 0) + 'px');
+    root.style.setProperty('--vvh', ih + 'px');
+    root.style.setProperty('--vv-h', ih + 'px');
+    root.style.setProperty('--kb-h', '0px');
     KB.open = false;
     if (KB.timer) { clearTimeout(KB.timer); KB.timer = 0; }
+    if (KB.timer2) { clearTimeout(KB.timer2); KB.timer2 = 0; }
   }
+}
+/* V2.5.7: #sheet 본문을 다시 그린 뒤(kbApply 훅) — 폼이 사라졌으면 컴팩트·키보드 상태를 정리 */
+function kbAfterSheetRender(){
+  try {
+    if (KB.blurTimer) { clearTimeout(KB.blurTimer); KB.blurTimer = 0; }
+    kbApply();
+  } catch (e) {}
 }
 function initKbAvoid(){
   var root = document.documentElement;
+  var ih0 = Math.round(window.innerHeight || 0);
   root.style.setProperty('--kb', '0px');
   root.style.setProperty('--vvtop', '0px');
-  root.style.setProperty('--vvh', Math.round(window.innerHeight || 0) + 'px');
+  root.style.setProperty('--vvh', ih0 + 'px');
+  root.style.setProperty('--vv-h', ih0 + 'px');
+  root.style.setProperty('--kb-h', '0px');
+  KB.baseH = ih0;
   var vv = window.visualViewport;
   if (vv) {
     try { vv.addEventListener('resize', kbApply); vv.addEventListener('scroll', kbApply); } catch (e) {}
   }
   window.addEventListener('resize', kbApply);
-  window.addEventListener('orientationchange', function(){ setTimeout(kbApply, 250); });
+  window.addEventListener('orientationchange', function(){ setTimeout(function(){ KB.baseH = Math.round(window.innerHeight || 0); kbApply(); }, 300); });
   document.addEventListener('focusin', function(ev){
     var t = ev.target;
     if (!t || !t.tagName) return;
@@ -10363,7 +10448,14 @@ function initKbAvoid(){
     if (tag !== 'input' && tag !== 'textarea' && tag !== 'select') return;
     if (!kbOverlayOf(t)) return;
     KB.lastFocus = t;
-    if (root.classList.contains('kb-open')) kbScheduleFocusScroll(90);
+    if (KB.blurTimer) { clearTimeout(KB.blurTimer); KB.blurTimer = 0; }
+    kbApply();   /* V2.5.7: 포커스 즉시 kb-open·상단 컴팩트 판정 + --kb-h 갱신 */
+    if (root.classList.contains('kb-open')) {
+      kbScheduleFocusScroll(tag === 'select' ? 120 : 60);
+      if (t.closest && t.closest('#addForm, #editForm, #reportForm')) {
+        setTimeout(function(){ if (document.documentElement.classList.contains('kb-open')) kbRunFocusScroll(); }, 260);
+      }
+    }
   });
   document.addEventListener('focusout', function(ev){
     if (ev.target !== KB.lastFocus) return;
@@ -10373,6 +10465,13 @@ function initKbAvoid(){
       if (!a || tag === 'body' || tag === 'button' || !kbOverlayOf(a)) KB.lastFocus = null;
       else KB.lastFocus = a;
     }, 60);
+    /* V2.5.7: 포커스가 폼 밖으로 빠지거나 키보드가 닫히면 200ms 뒤 원복 — 버튼 클릭·자동완성 선택이 끝난 뒤 */
+    if (KB.blurTimer) clearTimeout(KB.blurTimer);
+    KB.blurTimer = setTimeout(function(){
+      KB.blurTimer = 0;
+      if (kbActiveFormInput()) return;   /* 다른 입력칸으로 바로 옮긴 경우 유지 */
+      kbApply();
+    }, 200);
   });
   kbApply();
 }
