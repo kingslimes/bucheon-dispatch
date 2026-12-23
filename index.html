@@ -1185,13 +1185,18 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .ss-upload-btn{flex:none;height:38px;padding:0 13px;border:1.5px solid var(--navy);border-radius:10px;background:var(--navy-strong);color:#fff;font-family:inherit;font-size:12.5px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:5px}
 .ss-upload-btn:active{background:var(--navy)}
 .ss-upload-btn:disabled{opacity:.6;cursor:default}
+/* V2.4.4: 📋 붙여넣기 버튼 · Ctrl+V 안내 */
+.ss-paste-btn{flex:none;height:38px;padding:0 11px;border:1.5px solid #c7d7ea;border-radius:10px;background:var(--white);color:var(--navy);font-family:inherit;font-size:12.5px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.ss-paste-btn:active{background:var(--navy-soft)}
+.ss-paste-btn:disabled{opacity:.6;cursor:default}
+.ss-pastehint{margin:0;font-size:11px;font-weight:700;color:var(--slate-500);line-height:1.4;letter-spacing:-.01em}
 .ss-uploaderr{margin:0}
 .ss-foot{font-size:11px;padding-top:0}
 .sszoom{position:fixed;inset:0;z-index:130;background:#0f172a;display:block}
 .ss-zoom-scroll{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;display:block}
 .ss-zoom-scroll img{display:block;width:170%;min-width:760px;max-width:none;height:auto;margin:0 auto;background:#fff}
 .ss-zoom-close{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:2;background:rgba(255,255,255,.94);border-color:rgba(255,255,255,.5);color:var(--slate-800)}
-@media (max-width:360px){ .ss-uploadrow{flex-wrap:wrap} .ss-upload-btn{width:100%} }
+@media (max-width:360px){ .ss-uploadrow{flex-wrap:wrap} .ss-memo-input{flex:1 1 100%} .ss-upload-btn{flex:1 1 0;width:auto} .ss-paste-btn{flex:1 1 0} }
 /* ---------- V2.4: 홈 화면 한 화면 수납(fitHomeToViewport) — JS가 필요할 때만 #app 에 home-c1 → c2 → c3 → c4 를 차례로 붙인다 ----------
    헤더 → 월 이동 → 탭 바 → 요약 카드 → 달력 1~31일 → 하단 범례가 세로 스크롤 없이 한 화면에 들어가게 단계별로만 압축한다.
    · c1(약) 390×844급 · c2(중) · c3(강) 375×667급 · c4(최대) 360×640·6주 달급.
@@ -1723,7 +1728,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V2.4.3 · 제작자 : 이준규</span>
+    <span id="appVer">V2.4.4 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -1821,8 +1826,10 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
       <div class="ss-uploadrow">
         <input class="ss-memo-input" id="summaryShotMemoInput" type="text" maxlength="200" placeholder="메모 (선택, 예: 11시 기준 총괄표)" aria-label="총괄표 메모" autocomplete="off">
         <button class="ss-upload-btn" id="summaryShotUploadBtn" type="button">+ 사진 올리기</button>
+        <button class="ss-paste-btn" id="summaryShotPasteBtn" type="button" title="클립보드의 사진 붙여넣기" aria-label="클립보드 사진 붙여넣기">📋 붙여넣기</button>
         <input id="summaryShotFile" type="file" accept="image/*" hidden>
       </div>
+      <p class="ss-pastehint" id="summaryShotPasteHint">사진을 복사해 Ctrl+V 붙여넣기 가능 · 모바일은 📋 붙여넣기 버튼</p>
       <p class="formerr ss-uploaderr" id="summaryShotUploadErr" hidden></p>
     </div>
     <div class="sheet-foot ss-foot" id="summaryShotFoot"></div>
@@ -2028,7 +2035,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V2.4.3';                         /* V2.4.3: 추가·수정 폼 구분 슬라이드(본사 | 관수 | 공장 | 딜러) — 수정 시 다른 구분으로 이동 */
+var APP_VER = 'V2.4.4';                         /* V2.4.4: 총괄표 모달 사진 Ctrl+V 붙여넣기 · 📋 붙여넣기 버튼 (기존 업로드 파이프라인 재사용) */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -6766,6 +6773,7 @@ function setSummaryUploadBusy(on){
   }
   var mi = $('summaryShotMemoInput'); if (mi) mi.disabled = !!on;
   var fi = $('summaryShotFile'); if (fi) fi.disabled = !!on;
+  var pb = $('summaryShotPasteBtn'); if (pb) pb.disabled = !!on;  /* V2.4.4: 붙여넣기 버튼도 같이 잠금 */
 }
 function updateSummaryBadge(){
   var b = $('summaryShotBtn'), n = $('summaryShotBadge');
@@ -6974,21 +6982,22 @@ function compressSummaryImage(file){
     img.src = url;
   });
 }
-function onSummaryFileChosen(ev){
-  var input = ev && ev.target ? ev.target : $('summaryShotFile');
-  var file = input && input.files && input.files[0];
+/* V2.4.4: 파일 선택 · Ctrl+V paste · 📋 붙여넣기 버튼이 모두 이 압축·업로드 파이프라인 하나를 탄다. */
+function uploadSummaryShotFile(file){
   if (!file) return;
-  if (SUMMARY_UI.uploading) { try { input.value = ''; } catch (e) {} return; }
+  if (SUMMARY_UI.uploading) return;
+  var fi = $('summaryShotFile');
+  function clearInput(){ try { if (fi) fi.value = ''; } catch (e) {} }
   if (!canDeleteDispatch()) {
-    try { input.value = ''; } catch (e) {}
+    clearInput();
     SUMMARY_UI.uploadErr = '사진을 올릴 권한이 없습니다.';
     setSummaryUploadErr(SUMMARY_UI.uploadErr);
     return;
   }
   var ds = SUMMARY_UI.date || SHEET_DATE;
-  if (!ds) { try { input.value = ''; } catch (e) {} return; }
+  if (!ds) { clearInput(); return; }
   if (!/^image\//i.test(String(file.type || ''))) {
-    try { input.value = ''; } catch (e) {}
+    clearInput();
     SUMMARY_UI.uploadErr = 'JPG · PNG · WEBP 이미지만 올릴 수 있습니다.';
     setSummaryUploadErr(SUMMARY_UI.uploadErr);
     return;
@@ -7006,7 +7015,7 @@ function onSummaryFileChosen(ev){
   }).then(function(res){
     SUMMARY_UI.uploading = false;
     setSummaryUploadBusy(false);
-    try { input.value = ''; } catch (e) {}
+    clearInput();
     if (!res || res.ok === false) throw new Error((res && res.error) || 'UPLOAD_FAILED');
     var shots = (res && Array.isArray(res.shots)) ? res.shots.slice() : [];
     if (!shots.length && res && res.shot) shots = [res.shot];
@@ -7028,13 +7037,90 @@ function onSummaryFileChosen(ev){
   }).catch(function(e){
     SUMMARY_UI.uploading = false;
     setSummaryUploadBusy(false);
-    try { input.value = ''; } catch (e2) {}
+    clearInput();
     var m = (e && e.message) ? e.message : String(e || '');
     if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return; }
     var msg = summaryUploadErrMsg(e);
     SUMMARY_UI.uploadErr = msg;
     setSummaryUploadErr(msg);
     toast(msg, 3400);
+  });
+}
+function onSummaryFileChosen(ev){
+  var input = ev && ev.target ? ev.target : $('summaryShotFile');
+  var file = input && input.files && input.files[0];
+  if (!file) return;
+  if (SUMMARY_UI.uploading) { try { input.value = ''; } catch (e) {} return; }
+  uploadSummaryShotFile(file);
+}
+/* ---------- V2.4.4: 총괄표 모달 사진 Ctrl+V 붙여넣기 · 📋 붙여넣기 버튼 ---------- */
+function summaryClipboardImageFile(cd){
+  if (!cd) return null;
+  var items = cd.items || [];
+  for (var i = 0; i < items.length; i++) {
+    var it = items[i];
+    if (it && it.kind === 'file' && /^image\//i.test(String(it.type || ''))) {
+      var f = null;
+      try { f = it.getAsFile ? it.getAsFile() : null; } catch (e) { f = null; }
+      if (f) return f;
+    }
+  }
+  var files = cd.files || [];
+  for (var j = 0; j < files.length; j++) {
+    var fj = files[j];
+    if (fj && /^image\//i.test(String(fj.type || ''))) return fj;
+  }
+  return null;
+}
+function onSummaryPaste(ev){
+  var modal = $('summaryShotModal');
+  if (!modal || modal.hidden) return;          /* 총괄표 모달이 열려 있을 때만 동작 — 닫혀 있으면 손대지 않는다 */
+  var zoom = $('summaryZoom');
+  if (zoom && !zoom.hidden) return;            /* 크게 보기 중에는 끼어들지 않는다 */
+  var cd = ev && (ev.clipboardData || window.clipboardData);
+  var file = summaryClipboardImageFile(cd);
+  if (!file) {
+    toast('클립보드에 사진이 없어요');           /* 텍스트 붙여넣기는 막지 않고 짧게만 알린다 */
+    return;
+  }
+  if (ev.preventDefault) ev.preventDefault();
+  if (!canDeleteDispatch()) { toast('사진을 올릴 권한이 없습니다.', 3000); return; }
+  uploadSummaryShotFile(file);
+}
+function summaryReadClipboardImage(){
+  return new Promise(function(resolve, reject){
+    try {
+      if (!navigator.clipboard || typeof navigator.clipboard.read !== 'function') { reject(new Error('UNSUPPORTED')); return; }
+    } catch (e) { reject(new Error('UNSUPPORTED')); return; }
+    navigator.clipboard.read().then(function(list){
+      var pick = null, imgType = '';
+      var arr = list || [];
+      for (var i = 0; i < arr.length; i++) {
+        var it = arr[i], types = (it && it.types) ? it.types : [];
+        for (var j = 0; j < types.length; j++) {
+          if (/^image\//i.test(String(types[j]))) { pick = it; imgType = String(types[j]); break; }
+        }
+        if (pick) break;
+      }
+      if (!pick) { resolve(null); return; }
+      pick.getType(imgType).then(function(blob){
+        var f = null;
+        try { f = new File([blob], 'clipboard.' + (imgType.split('/')[1] || 'png'), { type: imgType }); }
+        catch (e) { f = blob; try { f.name = 'clipboard.' + (imgType.split('/')[1] || 'png'); } catch (e2) {} }
+        resolve(f);
+      }).catch(function(){ reject(new Error('DENIED')); });
+    }).catch(function(){ reject(new Error('DENIED')); });
+  });
+}
+function onSummaryPasteBtnClick(){
+  if (SUMMARY_UI.uploading || !canDeleteDispatch()) return;
+  var modal = $('summaryShotModal');
+  if (!modal || modal.hidden) return;
+  summaryReadClipboardImage().then(function(file){
+    if (file) uploadSummaryShotFile(file);
+    else toast('클립보드에 사진이 없어요');
+  }).catch(function(){
+    toast('Ctrl+V로 붙여넣어 주세요');       /* 미지원 브라우저 · 권한 거부 */
   });
 }
 function openSummaryZoom(){
@@ -7085,6 +7171,9 @@ if ($('summaryShotUploadBtn')) $('summaryShotUploadBtn').addEventListener('click
   var f = $('summaryShotFile');
   if (f) { try { f.click(); } catch (e) {} }
 });
+/* V2.4.4: 📋 붙여넣기 버튼 + 전역 paste 리스너(총괄표 모달이 열려 있을 때만 동작) */
+if ($('summaryShotPasteBtn')) $('summaryShotPasteBtn').addEventListener('click', onSummaryPasteBtnClick);
+document.addEventListener('paste', onSummaryPaste);
 
 /* ---------- V2.4: 홈 화면 한 화면 수납(fitHomeToViewport) ----------
    헤더 → 월 이동 → 탭 바 → 요약 카드 → 달력(1~31일) → 하단 범례가 세로 스크롤 없이 한 화면에 들어오도록,
