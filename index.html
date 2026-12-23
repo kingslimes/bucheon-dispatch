@@ -1501,7 +1501,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    #app 의 위·아래 패딩과 .topbar 의 위 패딩을 0으로 맞춰 첫 콘텐츠(로고) 위 여백 == footer 아래 여백이 되게 한다. */
 #app.home-center{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding-top:0;padding-bottom:0}
 #app.home-center .topbar{padding-top:0}
-/* ---------- V2.4: 팀장급 5명 전용 자료실(📁 자료실 탭 · #docsModal · 사진 확대 · 삭제 확인) ---------- */
+/* ---------- V2.4: 자료실(📁 자료실 탭 · #docsModal · 사진 확대 · 삭제 확인) ---------- */
 /* V2.5.3: 폴더 계층(빵부스러기 · 폴더 카드 · + 새 폴더) · 핀치/더블탭 확대 뷰어 · 교체(업데이트) 버튼 */
 #tabDocs{color:var(--navy-strong)}
 #tabDocs .vt-emoji{margin-right:3px;font-size:12.5px;line-height:1}
@@ -1590,8 +1590,8 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .docs-cat.admin{background:#d1fae5;color:#047857;border-color:#6ee7b7}
 .docs-cat.meeting{background:#f3e8ff;color:#7e22ce;border-color:#d8b4fe}
 .docs-memotxt{font-size:11.5px;font-weight:700;color:#475569;line-height:1.4;word-break:break-word;overflow-wrap:anywhere}
-.docs-acts{display:flex;flex-direction:column;gap:4px;flex:none}
-.docs-act{height:29px;padding:0 9px;border-radius:9px;font-family:inherit;font-size:11.5px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap;min-width:48px}
+.docs-acts{display:grid;grid-template-columns:1fr 1fr;gap:5px;flex:none;width:104px;align-content:start}
+.docs-act{width:100%;min-width:0;height:30px;padding:0 4px;border-radius:9px;font-family:inherit;font-size:11.5px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .docs-act.open{border:1px solid var(--navy);background:var(--white);color:var(--navy)}
 .docs-act.open:active{background:var(--navy-soft)}
 .docs-act.open:disabled{opacity:.55}
@@ -1645,7 +1645,8 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .docs-book-add{flex:none;height:34px;padding:0 10px;border:1.5px dashed #9db6d4;border-radius:10px;background:var(--white);color:var(--navy);font-family:inherit;font-size:11.5px;font-weight:800;line-height:1;letter-spacing:-.02em;white-space:nowrap}
 .docs-book-add:active{background:var(--navy-soft)}
 /* ② 모아보기 트레이 — 파일 카드를 끌어다 놓는 드롭 영역 + 담긴 파일 칩 */
-.docs-tray{flex:none;display:flex;flex-direction:column;gap:5px;padding:8px 14px 8px;border-bottom:1px solid #dbe4ef;background:#f3f8ff;transition:background .12s,box-shadow .12s}
+.docs-dock{flex:none;display:flex;flex-direction:column;min-height:0;border-top:1px solid #c7d6ea;box-shadow:0 -6px 16px rgba(15,23,42,.06)}
+.docs-tray{flex:none;display:flex;flex-direction:column;gap:5px;padding:8px 14px 8px;border-bottom:none;background:#f3f8ff;transition:background .12s,box-shadow .12s}
 .docs-tray.drop-over{background:#e3f0ff;box-shadow:inset 0 0 0 2px var(--navy)}
 .docs-tray-head{display:flex;align-items:center;gap:6px;min-width:0}
 .docs-tray-title{flex:0 1 auto;min-width:0;font-size:12.5px;font-weight:800;color:var(--navy-strong);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1675,7 +1676,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .docs-row[draggable="true"]{cursor:grab;-webkit-user-drag:element}
 .docs-row.dragging{opacity:.45}
 .docs-row.in-col{background:#f5f9ff}
-.docs-coladd{height:29px;padding:0 9px;border-radius:9px;font-family:inherit;font-size:11.5px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap;min-width:48px;border:1px solid #9db6d4;background:var(--white);color:var(--navy-strong)}
+.docs-coladd{width:100%;min-width:0;height:30px;padding:0 4px;border-radius:9px;font-family:inherit;font-size:11.5px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid #9db6d4;background:var(--white);color:var(--navy-strong)}
 .docs-coladd:active{background:var(--navy-soft)}
 .docs-coladd.on{border-color:var(--navy);background:var(--navy-strong);color:#fff}
 .docs-coladd.on:active{background:var(--navy)}
@@ -1776,8 +1777,9 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   .docs-thumb{width:48px;height:36px}
   .docs-name{font-size:13px}
   .docs-name-btn{font-size:13px}
-  .docs-act{padding:0 8px;min-width:44px}
-  .docs-coladd{padding:0 8px;min-width:44px}
+  .docs-acts{width:98px;gap:4px}
+  .docs-act{padding:0 3px;min-width:0}
+  .docs-coladd{padding:0 3px;min-width:0}
   .docs-folderbtn{padding:0 7px;font-size:11px}
   .docs-addbtn{padding:0 8px;font-size:11px}
   .docs-viewer-tools{right:8px}
@@ -2073,7 +2075,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <nav class="viewtabs" id="viewTabs" hidden aria-label="화면 전환">
     <button type="button" class="vtab active" id="tabCalendar" data-view="calendar">달력</button>
     <button type="button" class="vtab" id="tabMeeting" data-view="meeting" title="권한자 전용 비공개">주간회의<span class="hidebadge" title="권한자 전용 비공개" aria-label="권한자 전용 비공개">秘</span></button>
-    <button type="button" class="vtab" id="tabDocs" data-view="docs" title="팀장급 5명 전용 자료실" hidden><span class="vt-emoji" aria-hidden="true">📁</span>자료실</button>
+    <button type="button" class="vtab" id="tabDocs" data-view="docs" title="자료실" hidden><span class="vt-emoji" aria-hidden="true">📁</span>자료실</button>
   </nav>
 
   <section class="summary" aria-label="이번 달 요약">
@@ -2118,7 +2120,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V2.6 · 제작자 : 이준규</span>
+    <span id="appVer">V2.6.1 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -2237,37 +2239,16 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   </div>
 </div>
 
-<!-- ============ V2.4 → V2.5.3: 팀장급 5명 전용 자료실 (폴더 계층 · 빵부스러기 · 확대 뷰어 · 교체/삭제) ============ -->
+<!-- ============ V2.4 → V2.5.3: 자료실 (폴더 계층 · 빵부스러기 · 확대 뷰어 · 교체/삭제) ============ -->
 <div id="docsModal" class="overlay overlay-top" hidden>
   <div class="backdrop" id="docsBackdrop"></div>
   <div class="modal docsmodal" role="dialog" aria-modal="true" aria-labelledby="docsTitle">
     <div class="sheet-head docs-head">
       <div>
         <h2 id="docsTitle">📁 자료실</h2>
-        <div class="docs-sub" id="docsSub">팀장급 5명 전용 · 폴더별 자료</div>
+        <div class="docs-sub" id="docsSub">폴더별 자료</div>
       </div>
       <button class="closebtn" id="docsClose" type="button" aria-label="닫기">✕</button>
-    </div>
-    <!-- V2.6: 자료실 트리 — 부천공장 폴더 아래 📚 모아보기 책 목록 (+ 새 모아보기 · 이름 바꾸기 · 삭제) -->
-    <div class="docs-tree" id="docsTree" aria-label="자료실 트리 — 부천공장과 모아보기">
-      <div class="docs-tree-col">
-        <span class="docs-tree-root" id="docsTreeRoot">📁 부천공장</span>
-        <span class="docs-tree-branch" aria-hidden="true">└</span>
-      </div>
-      <div class="docs-tree-books" id="docsTreeBooks"></div>
-      <button type="button" class="docs-book-add" id="docsBookAdd">+ 새 모아보기</button>
-    </div>
-    <!-- V2.6: 모아보기 트레이 — 파일 카드를 끌어다 놓는 드롭 영역 + 담긴 파일 칩 + 저장 / 크게 보기 -->
-    <div class="docs-tray" id="docsTray" aria-label="모아보기 트레이">
-      <div class="docs-tray-head">
-        <span class="docs-tray-title" id="docsTrayTitle">📚 모아보기</span>
-        <span class="docs-tray-count" id="docsTrayCount">0개</span>
-        <span class="docs-tray-sp"></span>
-        <button type="button" class="docs-tray-btn save" id="docsTraySave">저장</button>
-        <button type="button" class="docs-tray-btn view" id="docsTrayView">크게 보기</button>
-      </div>
-      <div class="docs-tray-chips" id="docsTrayChips"></div>
-      <div class="docs-tray-hint" id="docsTrayHint">자료 카드를 여기로 끌어다 놓거나 카드의 <b>+ 담기</b>를 누르세요.</div>
     </div>
     <div class="docs-bar">
       <nav class="docs-crumb" id="docsCrumb" aria-label="자료 위치"></nav>
@@ -2311,6 +2292,30 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
       <div class="docs-folders" id="docsFolders" hidden></div>
       <div class="docs-empty" id="docsEmpty" hidden>올라온 자료가 없습니다. `+ 파일 올리기`로 첫 자료를 올려 보세요.</div>
       <div class="docs-list" id="docsList"></div>
+    </div>
+    <!-- V2.6.1: 모아보기 독(Dock) — 창 아래(파일 목록 아래 · 푸터 위) 고정: 책 트리 + 드래그앤드랍 트레이 + 저장/크게 보기 -->
+    <div class="docs-dock" id="docsDock">
+      <!-- V2.6: 자료실 트리 — 부천공장 폴더 아래 📚 모아보기 책 목록 (+ 새 모아보기 · 이름 바꾸기 · 삭제) -->
+      <div class="docs-tree" id="docsTree" aria-label="자료실 트리 — 부천공장과 모아보기">
+        <div class="docs-tree-col">
+          <span class="docs-tree-root" id="docsTreeRoot">📁 부천공장</span>
+          <span class="docs-tree-branch" aria-hidden="true">└</span>
+        </div>
+        <div class="docs-tree-books" id="docsTreeBooks"></div>
+        <button type="button" class="docs-book-add" id="docsBookAdd">+ 새 모아보기</button>
+      </div>
+      <!-- V2.6: 모아보기 트레이 — 파일 카드를 끌어다 놓는 드롭 영역 + 담긴 파일 칩 + 저장 / 크게 보기 -->
+      <div class="docs-tray" id="docsTray" aria-label="모아보기 트레이">
+        <div class="docs-tray-head">
+          <span class="docs-tray-title" id="docsTrayTitle">📚 모아보기</span>
+          <span class="docs-tray-count" id="docsTrayCount">0개</span>
+          <span class="docs-tray-sp"></span>
+          <button type="button" class="docs-tray-btn save" id="docsTraySave">저장</button>
+          <button type="button" class="docs-tray-btn view" id="docsTrayView">크게 보기</button>
+        </div>
+        <div class="docs-tray-chips" id="docsTrayChips"></div>
+        <div class="docs-tray-hint" id="docsTrayHint">자료 카드를 여기로 끌어다 놓거나 카드의 <b>+ 담기</b>를 누르세요.</div>
+      </div>
     </div>
     <div class="sheet-foot docs-foot" id="docsFoot"></div>
   </div>
@@ -2538,7 +2543,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V2.6';                           /* V2.6: 자료실 모아보기(드래그앤드랍 트레이 · 슬라이드 뷰어 + 상단 필름스트립) — V2.5.7 모바일 키보드 대응 유지 */
+var APP_VER = 'V2.6.1';                         /* V2.6.1: 자료실 화면 문구 정리 + 모아보기 독을 창 아래로 이동(권한 로직 무변경) — V2.6 모아보기·V2.5.7 모바일 키보드 대응 유지 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -4378,7 +4383,7 @@ function renderMonth(){
     }
   }
   var vt = $('viewTabs');
-  /* V2.4: 자료실 탭은 팀장급 5명(canUseDocs)에게만 — 서버가 perms.canUseDocs=false 로 내려주면 아예 안 보인다 */
+  /* V2.4: 자료실 탭은 권한자(canUseDocs)에게만 — 서버가 perms.canUseDocs=false 로 내려주면 아예 안 보인다 */
   if (vt) vt.hidden = !(canViewWeekly() || canUseDocs());
   var tmTab = $('tabMeeting'); if (tmTab) tmTab.hidden = !canViewWeekly();
   var tdTab = $('tabDocs'); if (tdTab) tdTab.hidden = !canUseDocs();
@@ -8448,7 +8453,7 @@ function initHomeFit(){
     }
   } catch (e3) {}
 }
-/* ---------- V2.4 → V2.5.3: 팀장급 5명 전용 자료실 — 폴더 계층(빵부스러기·폴더 카드) · 업로드(단일/청크) · 확대 뷰어(핀치·더블탭·+−1:1·드래그) · 교체/삭제 ----------
+/* ---------- V2.4 → V2.5.3: 자료실 — 폴더 계층(빵부스러기·폴더 카드) · 업로드(단일/청크) · 확대 뷰어(핀치·더블탭·+−1:1·드래그) · 교체/삭제 ----------
    · 서버: getDocs · getDocBlob · uploadDoc(3MB 이하 단일) · beginDocUpload/uploadDocChunk/finishDocUpload(3MB 조각 청크)
      · cancelDocUpload · deleteDoc(soft-delete). 서버가 5명(성하윤·유경종·김영만·김중석·이준규) 외 전부 FORBIDDEN.
    · 폴더: `folder` 열을 `부천공장/조직도` 같은 경로 문자열로 쓴다(Code.gs V2.5.3 이 경로를 정규화·검증).
@@ -8474,7 +8479,7 @@ var DOCS_UI = { docs: [], loadedAt: 0, loading: false, openToken: 0, q: '', path
   replaceId: '', replaceBusy: false, replaceFromViewer: false, viewerUrl: '', viewerName: '' };
 var DOCS_BLOB_CACHE = {};    /* id -> { url, mime, fileName } */
 var DOCS_THUMB_PENDING = {}; /* id -> true (썸네일 getDocBlob 요청 중) */
-/* V2.6: 자료실 모아보기 — 서버 `자료실모아보기` 탭(팀장급 5명 전용) · 트레이 · 슬라이드 뷰어 상태 */
+/* V2.6: 자료실 모아보기 — 서버 `자료실모아보기` 탭(권한자 전용) · 트레이 · 슬라이드 뷰어 상태 */
 var DOCS_COL = { list: [], loadedAt: 0, loading: false, activeId: '', items: [], seq: 0, dirty: false,
   busy: false, saving: false, saveTimer: 0, renamingId: '', delId: '', delBusy: false, dragId: '',
   pickSel: {}, pickerOpen: false, pendingOpenId: '', openTimer: 0 };
@@ -8758,9 +8763,9 @@ function renderDocsModal(){
     }
   }
   var sub = $('docsSub');
-  if (sub) sub.textContent = '팀장급 5명 전용 · ' + DOCS_ROOT_LABEL + (cur ? (' › ' + DOCS_UI.path.join(' › ')) : '') + ' · 총 ' + all.length + '개' + (q ? (' · 검색 ' + files.length + '개') : '');
+  if (sub) sub.textContent = DOCS_ROOT_LABEL + (cur ? (' › ' + DOCS_UI.path.join(' › ')) : '') + ' · 총 ' + all.length + '개' + (q ? (' · 검색 ' + files.length + '개') : '');
   var foot = $('docsFoot');
-  if (foot) foot.textContent = '자료실은 팀장급 5명만 볼 수 있습니다 · 파일은 비공개 Google Drive에 저장됩니다';
+  if (foot) foot.textContent = '권한이 부여된 계정만 열람 가능 · 파일은 비공개 Google Drive에 저장됩니다';
   syncDocsUploadLocation();
   docsLoadThumbs(files);
   renderDocsTray();   /* V2.6: 담긴 칩·담기 버튼 상태를 목록과 함께 맞춘다 */
@@ -9523,7 +9528,7 @@ if ($('docsDelOk')) $('docsDelOk').addEventListener('click', confirmDocsDelete);
 
 /* ---------- V2.6: 자료실 모아보기(발표용 슬라이드북) — 트리 · 드래그앤드랍 트레이 · 전체화면 슬라이드 뷰어 + 상단 필름스트립 ----------
    · 서버: listDocCollections · saveDocCollection(id,title,itemIdsJson) · deleteDocCollection — Code.gs V2.6 `자료실모아보기` 탭.
-     권한은 자료실과 같은 팀장급 5명(requireDocRoom_ · FORBIDDEN).
+     권한은 자료실과 같은 권한자(requireDocRoom_ · FORBIDDEN).
    · 트리: `자료실` 맨 앞 `📁 부천공장` 아래 `📚 모아보기 1` 책들 — 클릭하면 불러와 트레이 + 크게 보기(슬라이드 뷰어)로 바로 열림.
      ✏️(또는 이름 더블클릭) 이름 바꾸기 즉시 저장 · 🗑️ 삭제 · ＋ 새 모아보기.
    · 트레이: 자료실 파일 카드를 끌어다 놓거나 카드의 `+ 담기`(이미 담겼으면 ✓) → 칩으로 모아 보여 주고 자동 저장.
