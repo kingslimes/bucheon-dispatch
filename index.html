@@ -1704,7 +1704,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V2.4.1 · 제작자 : 이준규</span>
+    <span id="appVer">V2.4.2 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -2009,7 +2009,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V2.4.1';                         /* V2.4.1: 홈 달력 뷰 세로 가운데 정렬(위·아래 여백 동일) */
+var APP_VER = 'V2.4.2';                         /* V2.4.2: ERP 복사 TSV 정렬을 한눈에 현황판 화면 순서 그대로 통일 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -8732,7 +8732,9 @@ function planRowCode(rawName, planMatch){
 /* ---------- V2.0: 예정 오더 → 유니 ERP 일괄 입력용 TSV 복사 ----------
    1행(헤더): BUCHEON_ERP_V1<TAB>YYYY-MM-DD
    2행부터 오더 1건당 1줄: 거래처코드 · 품목코드 · 수량 · 단가유형(구분) · 비고(입력) · 혼화제 3자리 · 현장명
-   - 정렬: 거래처코드 오름차순(코드 없음 맨 뒤) → 구분(본사분·관수분·공장분·딜러분) → 규격
+   - 정렬(V2.4.2): `한눈에 현황판` 화면에 보이는 순서 그대로 — 본사분 → 관수분 → 공장·딜러(공장분+딜러분).
+     구역 안은 화면과 같은 sortBoardEntries(현장 묶음 합계↓ → 같은 현장 묶음 안 개별 물량↓)를 그대로 재사용한다.
+     예정_ERP 자동 예상은 화면 리스트와 같은 sortErpItems 순서 그대로.
    - 비고(참고) 내부 메모는 넣지 않는다. 셀 안의 탭·줄바꿈은 공백으로 치환해 열이 밀리지 않게 한다. */
 var ERP_HEADER_TAG = 'BUCHEON_ERP_V1';
 function erpCleanCell(v){
@@ -8751,14 +8753,30 @@ function buildErpTsv(dateStr){
   var d = DAYS[dateStr];
   if (!d) return out;
   var rows = [];
-  (d.sections || []).forEach(function(s){
-    var secKey = String(s.key == null ? '' : s.key);
-    var secRank = SEC_ORDER.indexOf(secKey); if (secRank < 0) secRank = 99;
-    (s.items || []).forEach(function(it, idx){
-      var q = Number(String(it.qty == null ? '' : it.qty).replace(/,/g, '').trim()) || 0;
-      if (!(q > 0)) return;
+  /* V2.4.2: 입력 순서 = `한눈에 현황판` 화면에 보이는 순서 그대로.
+     구역 순서는 본사분 → 관수분 → 공장·딜러(공장분+딜러분)이고, 구역 안 정렬은 화면의
+     sortBoardEntries(= sortPlanItems: 현장 묶음 합계↓ → 묶음 안 개별 물량↓)를 그대로 재사용한다. */
+  var secByKey = {};
+  (d.sections || []).forEach(function(s){ secByKey[String(s.key == null ? '' : s.key)] = s; });
+  function boardOrderEntries(keys){
+    var entries = [];
+    keys.forEach(function(k){
+      var sec = secByKey[k];
+      if (!sec) return;
+      (sec.items || []).forEach(function(it){
+        if (!((Number(it && it.qty) || 0) > 0)) return;   /* 화면(board)과 같은 수량>0 필터 */
+        entries.push({ secKey: k, it: it });
+      });
+    });
+    return sortBoardEntries(entries);
+  }
+  [['본사분'], ['관수분'], ['공장분', '딜러분']].forEach(function(keys){
+    boardOrderEntries(keys).forEach(function(e, idx){
+      var secKey = e.secKey, it = e.it;
+      var q = Number(it && it.qty) || 0;
       var pm = it.name ? matchPlanEntry(it.name) : null;
       var code = it.name ? planRowCode(it.name, pm) : '';
+      var secRank = SEC_ORDER.indexOf(secKey); if (secRank < 0) secRank = 99;
       rows.push({
         key: 's|' + secKey + '|' + (Number(it.row) || 0),   /* V2.3.4: 변경 판별용 행 키 */
         code: code, secKey: secKey, secRank: secRank,
@@ -8770,17 +8788,6 @@ function buildErpTsv(dateStr){
         _row: Number(it.row) || 0, _idx: idx
       });
     });
-  });
-  rows.sort(function(a, b){
-    if (a.code !== b.code) {
-      if (!a.code) return 1;
-      if (!b.code) return -1;
-      return a.code < b.code ? -1 : 1;
-    }
-    if (a.secRank !== b.secRank) return a.secRank - b.secRank;
-    if (a.itemCode !== b.itemCode) return a.itemCode < b.itemCode ? -1 : 1;
-    if (a._row !== b._row) return a._row - b._row;
-    return a._idx - b._idx;
   });
   var lines = [ERP_HEADER_TAG + '\t' + dateStr];
   var nocode = 0;
@@ -8794,10 +8801,12 @@ function buildErpTsv(dateStr){
 }
 function buildErpPlanTsv_(plan, dateStr){
   /* V2.2: `예정_ERP` 행 → 유니 ERP 일괄 입력 TSV. 구분(secKey)·비고(입력)는 예정_ERP 에 없으므로 빈 칸.
-     정렬은 시트 예정과 같은 규칙(거래처코드 오름차순·코드 없음 맨 뒤 → 규격 → seq 오름차순). */
+     V2.4.2: 정렬을 `한눈에 현황판`(예정_ERP 단일 리스트) 화면의 sortErpItems 결과 순서 그대로 맞춘다
+     (현장 묶음 합계↓ → 같은 현장 묶음 안 개별 물량↓ — V2.3.2 화면 정렬). */
   var out = { text: '', n: 0, nocode: 0, rows: [] };
   var rows = [];
-  ((plan && plan.items) || []).forEach(function(r, idx){
+  sortErpItems((plan && plan.items) || []).forEach(function(x){
+    var r = x.r, idx = x.idx;
     var q = Number(r && r.planned) || 0;
     if (!(q > 0)) return;
     var code = String(r && r.clientCode != null ? r.clientCode : '').trim();
@@ -8812,17 +8821,6 @@ function buildErpPlanTsv_(plan, dateStr){
       rawName: erpCleanCell(erpPlanRowName(r)),
       _row: 0, _idx: (Number(r && r.seq) || idx + 1)
     });
-  });
-  rows.sort(function(a, b){
-    if (a.code !== b.code) {
-      if (!a.code) return 1;
-      if (!b.code) return -1;
-      return a.code < b.code ? -1 : 1;
-    }
-    if (a.secRank !== b.secRank) return a.secRank - b.secRank;
-    if (a.itemCode !== b.itemCode) return a.itemCode < b.itemCode ? -1 : 1;
-    if (a._row !== b._row) return a._row - b._row;
-    return a._idx - b._idx;
   });
   var lines = [ERP_HEADER_TAG + '\t' + dateStr];
   var nocode = 0;
