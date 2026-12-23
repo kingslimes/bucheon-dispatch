@@ -1197,6 +1197,9 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 #erpCompareModal{z-index:135}
 .ecmodal{max-width:600px}
 .ec-subtitle{font-size:12px;font-weight:700;color:var(--slate-500);margin-top:2px}
+/* V2.5.6: 오후 5시 이후 ERP 비교 숨김 안내 한 줄 */
+.ec-cutnote{margin:10px 14px 0;padding:6px 10px;border-radius:8px;background:var(--slate-100);color:var(--slate-500);font-size:11px;font-weight:700;line-height:1.4;letter-spacing:-.01em;text-align:center}
+.ec-cutnote[hidden]{display:none!important}
 .ec-toolbar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px 0}
 .ec-toolbar[hidden]{display:none!important}
 .ec-vtabs{display:flex;align-items:center;gap:5px;padding:3px;border-radius:999px;background:var(--slate-100);border:1px solid var(--slate-200);min-width:0}
@@ -1957,7 +1960,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V2.5.5 · 제작자 : 이준규</span>
+    <span id="appVer">V2.5.6 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -2042,6 +2045,8 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
       </div>
       <button class="closebtn" id="closeErpCompare" type="button" aria-label="닫기">✕</button>
     </div>
+    <!-- V2.5.6: 오후 5시 이후 ERP 비교(누락·변경·미확정) 표시 숨김 안내 한 줄 -->
+    <div class="ec-cutnote" id="erpCutNote" hidden>오후 5시 이후에는 ERP 비교(누락·변경·미확정) 표시가 숨겨집니다.</div>
     <div class="ec-toolbar" id="erpToolbar" hidden>
       <div class="ec-vtabs" role="tablist" aria-label="ERP 데이터 보기">
         <button type="button" class="ec-vtab on" id="erpViewSummary" data-ec-view="summary" role="tab" aria-selected="true">대조 요약</button>
@@ -2281,7 +2286,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V2.5.5';                         /* V2.5.5: 동일 현장 오더 복제 버튼 — 기존 오더 값 그대로 새 오더 추가 폼으로 전환 */
+var APP_VER = 'V2.5.6';                         /* V2.5.6: KST 17:00 이후 ERP 비교(누락·변경·미확정·차이·추가·NEW·V) 표시 숨김 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -2566,6 +2571,21 @@ function getTodayStr(){
   var t = kstToday();
   if (/^\d{4}-\d{2}-\d{2}$/.test(t)) return t;
   return (DATA && DATA.today) || '';
+}
+/* V2.5.6: KST(Asia/Seoul) 기준 현재 시각(시) · 오후 5시(17:00) 이후 ERP 비교 표시 숨김 판정
+   — 브라우저 로컬 타임존에 의존하지 않고 Intl(Asia/Seoul) → 실패 시 UTC+9 로 계산한다. */
+function kstNowHour(){
+  try {
+    var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', hour: '2-digit', hour12: false }).formatToParts(new Date());
+    var o = {};
+    parts.forEach(function(p){ o[p.type] = p.value; });
+    var h = Number(o.hour);
+    if (isFinite(h)) return h === 24 ? 0 : h;
+  } catch (e) {}
+  return new Date(Date.now() + 9 * 3600 * 1000).getUTCHours();
+}
+function isAfterErpCutoff(){
+  return kstNowHour() >= 17;
 }
 
 /* ---------- 서버 호출 ---------- */
@@ -6317,7 +6337,7 @@ function buildSheetBody(d){
   /* V2.2: 예정_ERP 자동 예상 날짜 — 원본 시트의 구분·소계·수정/삭제를 무시하고 seq 순서 그대로 단일 읽기 전용 리스트 */
   var erpP = erpPlanFor(SHEET_DATE);
   if (erpP) {
-    var dstateE = canDeleteDispatch() ? erpDiffFor(SHEET_DATE) : null;   /* V2.3.4: 직전 ERP 복사 대비 변경 상태 */
+    var dstateE = (canDeleteDispatch() && !isAfterErpCutoff()) ? erpDiffFor(SHEET_DATE) : null;   /* V2.3.4: 직전 ERP 복사 대비 변경 상태 · V2.5.6: 17시 이후 숨김 */
     html += erpDiffBarHtml(SHEET_DATE, dstateE);
     if (canViewReports()) html += reportCardHtml();
     if (canDeleteDispatch()) {
@@ -6337,7 +6357,7 @@ function buildSheetBody(d){
   var erpOrderN = 0;
   (d.sections || []).forEach(function(s){ (s.items || []).forEach(function(it){ if ((Number(it.qty) || 0) > 0) erpOrderN++; }); });
   var erpCopyOk = !!(editable && SHEET_DATE && erpOrderN > 0 && canDeleteDispatch());
-  var dstateS = (canDeleteDispatch() && editable) ? erpDiffFor(SHEET_DATE) : null;   /* V2.3.4: 직전 ERP 복사 대비 변경 상태 */
+  var dstateS = (canDeleteDispatch() && editable && !isAfterErpCutoff()) ? erpDiffFor(SHEET_DATE) : null;   /* V2.3.4: 직전 ERP 복사 대비 변경 상태 · V2.5.6: 17시 이후 숨김 */
   if (dstateS) html += erpDiffBarHtml(SHEET_DATE, dstateS);
   if ((!ADD_OPEN && editable && addAllowed) || erpCopyOk) {
     html += '<div class="sheet-tools">' +
@@ -7501,6 +7521,7 @@ function erpCompareBuild_(compare, dateStr){
 /* 날짜별 대조 현황 메모 — renderSheet 한 번 그릴 때 한 번만 계산 */
 function erpCompareMarksFor_(dateStr){
   if (!dateStr) return null;
+  if (isAfterErpCutoff()) return null;   /* V2.5.6: 17시 이후 ERP 비교(V·라벨) 숨김 */
   if (Object.prototype.hasOwnProperty.call(ERP_MARK_CACHE, dateStr)) return ERP_MARK_CACHE[dateStr];
   var c = ERP_CACHE[dateStr];
   var cmp = (c && c.compare) ? c.compare : null;
@@ -7669,12 +7690,19 @@ function renderErpCompareModal(){
   var uploadBox = $('erpCompareUploadBox');
   if (uploadBox) uploadBox.hidden = !canDeleteDispatch();
   var cmp = ERP_UI.compare;
+  /* V2.5.6: 17시 이후 — `대조 요약` 탭 숨김 · 기본 `깔끔 표` · 상단 회색 안내 한 줄 */
+  var cut = isAfterErpCutoff();
+  var cutNote = $('erpCutNote');
+  if (cutNote) cutNote.hidden = !cut;
+  var sumTab = $('erpViewSummary');
+  if (sumTab) sumTab.hidden = cut;
+  var viewEff = (cut || ERP_UI.view === 'table') ? 'table' : ERP_UI.view;
   var toolbar = $('erpToolbar');
   if (toolbar) {
     toolbar.hidden = !cmp;
     var vts = toolbar.querySelectorAll('.ec-vtab');
     for (var vi = 0; vi < vts.length; vi++) {
-      var von = vts[vi].getAttribute('data-ec-view') === ERP_UI.view;
+      var von = vts[vi].getAttribute('data-ec-view') === viewEff;
       vts[vi].classList.toggle('on', von);
       vts[vi].setAttribute('aria-selected', von ? 'true' : 'false');
     }
@@ -7707,7 +7735,7 @@ function renderErpCompareModal(){
   }
   var res = erpCompareBuild_(cmp, ds);
   var c = res.counts;
-  if (ERP_UI.view === 'table') {
+  if (viewEff === 'table') {
     body.innerHTML = erpCleanTableHtml(res);
     if (foot) foot.textContent = '핵심 6열만 표시합니다 · 📥 엑셀 받기로 ERP 데이터를 내려받을 수 있습니다';
     return;
@@ -7736,6 +7764,7 @@ function renderErpCompareModal(){
 function updateErpCompareBadge(){
   var b = $('erpCompareBtn'), n = $('erpCompareBadge');
   if (!b || !n) return;
+  if (isAfterErpCutoff()) { n.hidden = true; n.textContent = ''; n.className = 'ecb'; b.setAttribute('aria-label', 'ERP 데이터 보기'); return; }   /* V2.5.6: 17시 이후 숫자 배지 숨김 */
   var ds = SHEET_DATE || '';
   var c = ds ? ERP_CACHE[ds] : null;
   var cmp = (c && c.compare) ? c.compare : null;
@@ -7798,7 +7827,7 @@ function openErpCompareModal(){
   ERP_UI.loading = !(c && c.loadedAt);
   ERP_UI.err = ''; ERP_UI.pending = null; ERP_UI.dateWarn = ''; ERP_UI.delConfirm = false;
   ERP_UI.deleting = false; ERP_UI.uploading = false; ERP_UI.downloading = false; ERP_UI.filter = 'problems';
-  ERP_UI.view = 'summary'; ERP_UI.dragOver = false;
+  ERP_UI.view = isAfterErpCutoff() ? 'table' : 'summary'; ERP_UI.dragOver = false;   /* V2.5.6: 17시 이후 깔끔 표 기본 */
   $('erpCompareModal').hidden = false;
   renderErpCompareModal();
   try { $('closeErpCompare').focus({ preventScroll: true }); } catch (e) {}
@@ -10750,6 +10779,7 @@ function erpItemChanges(prev, cur){
 }
 function erpDiffFor(dateStr){
   if (!dateStr) return null;
+  if (isAfterErpCutoff()) return null;   /* V2.5.6: 17시 이후 스냅샷 diff(변경·NEW·V) 숨김 */
   var snap = erpSnapLoad(dateStr);
   if (!snap) return null;
   var cur = erpCurrentItems(dateStr);
@@ -10810,6 +10840,7 @@ function erpDiffLineText(info){
 }
 function erpDiffBannerHtml(info){
   if (!info) return '';
+  if (isAfterErpCutoff()) return '';   /* V2.5.6: 17시 이후 숨김 */
   if (info.status === 'new') {
     return '<div class="idiff new" id="itemDiff"><span class="itag">NEW</span><span class="itxt">직전 복사 이후 신규 추가</span></div>';
   }
@@ -10825,6 +10856,7 @@ function erpDiffPreviewItem(x){
 }
 function erpDiffBarHtml(dateStr, dstate){
   if (!canDeleteDispatch()) return '';
+  if (isAfterErpCutoff()) return '';   /* V2.5.6: 17시 이후 직전 복사 대비 변경 바 숨김 */
   var diff = dstate || erpDiffFor(dateStr);
   if (!diff || !diff.hasSnap) return '';
   var nn = diff.newCount || 0, nc = diff.changedCount || 0, nd = diff.deletedCount || 0;
