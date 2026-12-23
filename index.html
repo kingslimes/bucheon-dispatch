@@ -1454,23 +1454,27 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 #app.home-center{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding-top:0;padding-bottom:0}
 #app.home-center .topbar{padding-top:0}
 /* ---------- V2.4: 팀장급 5명 전용 자료실(📁 자료실 탭 · #docsModal · 사진 확대 · 삭제 확인) ---------- */
+/* V2.5.3: 폴더 계층(빵부스러기 · 폴더 카드 · + 새 폴더) · 핀치/더블탭 확대 뷰어 · 교체(업데이트) 버튼 */
 #tabDocs{color:var(--navy-strong)}
 #tabDocs .vt-emoji{margin-right:3px;font-size:12.5px;line-height:1}
 #docsModal{z-index:125}
 .docsmodal{max-width:600px;height:min(86vh,760px);max-height:88vh}
 .docs-head{padding:14px 14px 10px 18px}
 .docs-head h2{font-size:16px;font-weight:800;color:var(--slate-900);letter-spacing:-.02em}
-.docs-sub{margin-top:2px;font-size:11.5px;font-weight:700;color:var(--slate-500);letter-spacing:-.01em}
+.docs-sub{margin-top:2px;font-size:11.5px;font-weight:700;color:var(--slate-500);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(72vw,420px)}
 .docs-bar{flex:none;display:flex;flex-direction:column;gap:7px;padding:9px 14px 9px;border-bottom:1px solid var(--slate-100);background:var(--white)}
-.docs-chips{display:flex;gap:5px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:1px}
-.docs-chips::-webkit-scrollbar{display:none}
-.docs-chip{flex:none;height:30px;padding:0 11px;border:1.5px solid var(--slate-200);border-radius:999px;background:var(--white);color:var(--slate-600);font-family:inherit;font-size:12px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap}
-.docs-chip.on{background:var(--navy-strong);border-color:var(--navy-strong);color:#fff;box-shadow:0 3px 8px rgba(23,48,79,.18)}
+.docs-crumb{display:flex;align-items:center;gap:2px;flex-wrap:wrap;min-height:26px;font-size:12.5px;font-weight:800;letter-spacing:-.01em}
+.docs-crumb-btn{border:none;background:none;padding:3px 6px;border-radius:8px;font-family:inherit;font-size:12.5px;font-weight:800;color:var(--navy);letter-spacing:-.01em;line-height:1.2;white-space:nowrap;max-width:190px;overflow:hidden;text-overflow:ellipsis}
+.docs-crumb-btn:active{background:var(--navy-soft)}
+.docs-crumb-btn.cur{color:var(--slate-900);background:var(--slate-100);pointer-events:none}
+.docs-crumb-sep{flex:none;color:var(--slate-400);font-size:12px;font-weight:800;padding:0 1px}
 .docs-tools{display:flex;align-items:center;gap:6px;min-width:0}
 .docs-search{flex:1 1 auto;min-width:0;height:36px;padding:0 10px;border:1.5px solid var(--slate-200);border-radius:10px;background:var(--white);color:var(--slate-900);font-family:inherit;font-size:13px;font-weight:600;outline:none}
 .docs-search:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(30,58,95,.12)}
 .docs-search::placeholder{color:var(--slate-400);font-weight:500}
-.docs-addbtn{flex:none;height:36px;padding:0 12px;border:1.5px solid var(--navy);border-radius:10px;background:var(--navy-strong);color:#fff;font-family:inherit;font-size:12px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.docs-folderbtn{flex:none;height:36px;padding:0 9px;border:1.5px solid var(--slate-300);border-radius:10px;background:var(--white);color:var(--navy);font-family:inherit;font-size:11.5px;font-weight:800;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.docs-folderbtn:active{background:var(--navy-soft)}
+.docs-addbtn{flex:none;height:36px;padding:0 10px;border:1.5px solid var(--navy);border-radius:10px;background:var(--navy-strong);color:#fff;font-family:inherit;font-size:11.5px;font-weight:800;line-height:1;letter-spacing:-.02em;white-space:nowrap}
 .docs-addbtn:active{background:var(--navy)}
 .docs-upload{flex:none;display:flex;flex-direction:column;gap:7px;padding:9px 14px 10px;border-bottom:1px solid #dbe4ef;background:#f7fafd}
 .docs-upload[hidden]{display:none!important}
@@ -1480,9 +1484,16 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .docs-filename{flex:1 1 auto;min-width:0;font-size:11.5px;font-weight:700;color:var(--slate-600);line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .docs-filename.has{color:var(--slate-900)}
 .docs-flab{flex:none;font-size:11.5px;font-weight:800;color:var(--slate-500);white-space:nowrap}
-.docs-select{flex:none;height:32px;padding:0 6px;border:1.5px solid var(--slate-200);border-radius:9px;background:#fff;color:var(--slate-800);font-family:inherit;font-size:12.5px;font-weight:800;outline:none}
+.docs-locpath{flex:1 1 auto;min-width:0;height:32px;display:flex;align-items:center;padding:0 9px;border:1.5px solid #cddcf0;border-radius:9px;background:var(--white);color:var(--navy-strong);font-size:12px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.docs-newfolderbtn{flex:none;height:32px;padding:0 9px;border:1.5px solid var(--navy);border-radius:9px;background:var(--white);color:var(--navy);font-family:inherit;font-size:11.5px;font-weight:800;line-height:1;white-space:nowrap}
+.docs-newfolderbtn:active{background:var(--navy-soft)}
+.docs-newrow[hidden],.docs-newhint[hidden]{display:none!important}
+.docs-newfolder{flex:1 1 auto;min-width:0;height:32px;padding:0 9px;border:1.5px solid var(--slate-200);border-radius:9px;background:#fff;color:var(--slate-900);font-family:inherit;font-size:12.5px;font-weight:600;outline:none}
+.docs-newfolder:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(30,58,95,.12)}
+.docs-newfolderadd{flex:none;height:32px;padding:0 12px;border:none;border-radius:9px;background:var(--navy-strong);color:#fff;font-family:inherit;font-size:12px;font-weight:800;line-height:1}
+.docs-newhint{margin:0;font-size:10.5px;font-weight:700;color:var(--slate-500);line-height:1.3}
 .docs-memo{flex:1 1 auto;min-width:0;height:32px;padding:0 9px;border:1.5px solid var(--slate-200);border-radius:9px;background:#fff;color:var(--slate-900);font-family:inherit;font-size:12.5px;font-weight:600;outline:none}
-.docs-memo:focus,.docs-select:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(30,58,95,.12)}
+.docs-memo:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(30,58,95,.12)}
 .docs-progress{display:flex;align-items:center;gap:7px;min-width:0}
 .docs-progress[hidden]{display:none!important}
 .docs-pbar{flex:1 1 auto;height:6px;border-radius:999px;background:#dbe4ef;overflow:hidden;min-width:0}
@@ -1491,22 +1502,40 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .docs-ubtns{display:flex;justify-content:flex-end;gap:6px}
 .docs-cancelbtn{height:32px;padding:0 12px;border:1px solid var(--slate-200);border-radius:9px;background:#fff;color:var(--slate-600);font-family:inherit;font-size:12px;font-weight:800;line-height:1}
 .docs-gobtn{height:32px;padding:0 14px;border:none;border-radius:9px;background:var(--navy-strong);color:#fff;font-family:inherit;font-size:12px;font-weight:800;line-height:1;box-shadow:0 3px 8px rgba(23,48,79,.2)}
-.docs-gobtn:disabled,.docs-cancelbtn:disabled,.docs-filebtn:disabled,.docs-addbtn:disabled,.docs-chip:disabled{opacity:.55}
+.docs-gobtn:disabled,.docs-cancelbtn:disabled,.docs-filebtn:disabled,.docs-addbtn:disabled,.docs-folderbtn:disabled,.docs-newfolderbtn:disabled,.docs-newfolderadd:disabled{opacity:.55}
 .docs-body{gap:0;padding:0 0 4px}
 .docs-empty{display:flex;align-items:center;justify-content:center;gap:6px;padding:30px 14px;text-align:center;font-size:12.5px;font-weight:600;color:var(--slate-500);line-height:1.5;word-break:keep-all}
 .docs-empty .sp{border-color:rgba(30,58,95,.2);border-top-color:var(--navy)}
+/* V2.5.3: 폴더 카드 (루트 `자료` → `📁 부천공장` → `📁 조직도`) */
+.docs-folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:8px;padding:10px 14px 8px}
+.docs-folders[hidden]{display:none!important}
+.docs-folder{display:flex;align-items:center;gap:8px;min-width:0;padding:9px 9px 9px 10px;border:1.5px solid var(--slate-200);border-radius:12px;background:var(--white);text-align:left;font-family:inherit;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.docs-folder:active{background:var(--navy-soft);border-color:#b9cde6}
+.docs-folder-ico{flex:none;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;background:#fff7db;border:1px solid #f4dfa0;font-size:16px;line-height:1}
+.docs-folder-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px;align-items:flex-start}
+.docs-folder-name{font-size:13px;font-weight:800;color:var(--slate-900);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.docs-folder-meta{font-size:10.5px;font-weight:700;color:var(--slate-500);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.docs-folder-arrow{flex:none;color:var(--slate-400);font-size:15px;font-weight:800;line-height:1}
 .docs-list{display:flex;flex-direction:column}
-.docs-row{display:grid;grid-template-columns:46px minmax(0,1fr) auto;column-gap:8px;align-items:start;padding:10px 14px 10px;border-top:1px solid var(--slate-100);min-width:0}
+.docs-row{display:grid;grid-template-columns:54px minmax(0,1fr) auto;column-gap:8px;align-items:start;padding:10px 14px 10px;border-top:1px solid var(--slate-100);min-width:0}
 .docs-row:first-child{border-top:none}
-.docs-badge{display:inline-flex;align-items:center;justify-content:center;height:22px;padding:0 5px;border-radius:6px;font-size:10px;font-weight:900;letter-spacing:.01em;line-height:1;border:1px solid transparent;white-space:nowrap;margin-top:1px}
+.docs-badge{display:inline-flex;align-items:center;justify-content:center;height:22px;width:46px;padding:0 5px;border-radius:6px;font-size:10px;font-weight:900;letter-spacing:.01em;line-height:1;border:1px solid transparent;white-space:nowrap;margin-top:1px}
 .docs-badge.pdf{background:#fef2f2;color:#b91c1c;border-color:#fecaca}
 .docs-badge.xlsx{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
 .docs-badge.img{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
 .docs-badge.ppt{background:#fff7ed;color:#c8470f;border-color:#fed7aa}
+/* V2.5.3: 이미지 썸네일 (조직도 등) */
+.docs-thumb{position:relative;width:54px;height:40px;border-radius:8px;border:1px solid var(--slate-200);background:var(--slate-100);overflow:hidden;display:inline-flex;align-items:center;justify-content:center}
+.docs-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.docs-thumb img[hidden]{display:none!important}
+.docs-thumb-ph{font-size:9px;font-weight:900;color:var(--slate-400);letter-spacing:.02em}
+.docs-thumb-ph[hidden]{display:none!important}
 .docs-main{min-width:0;display:flex;flex-direction:column;gap:3px}
 .docs-name{font-size:13.5px;font-weight:800;color:var(--slate-900);letter-spacing:-.01em;line-height:1.32;word-break:break-all;overflow-wrap:anywhere}
+.docs-name-btn{border:none;background:none;padding:0;margin:0;text-align:left;font-family:inherit;font-size:13.5px;font-weight:800;color:var(--slate-900);letter-spacing:-.01em;line-height:1.32;word-break:break-all;overflow-wrap:anywhere}
+.docs-name-btn:active{color:var(--navy)}
 .docs-meta{display:flex;align-items:center;flex-wrap:wrap;gap:3px 6px;min-width:0;font-size:11px;font-weight:700;color:var(--slate-500);line-height:1.35}
-.docs-cat{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:999px;font-size:10px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap;border:1px solid transparent}
+.docs-cat{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:999px;font-size:10px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap;border:1px solid transparent;max-width:150px;overflow:hidden;text-overflow:ellipsis}
 .docs-cat.common{background:var(--slate-100);color:var(--slate-600);border-color:var(--slate-200)}
 .docs-cat.sales{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
 .docs-cat.quality{background:#fef3c7;color:#b45309;border-color:#fcd34d}
@@ -1514,28 +1543,57 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .docs-cat.meeting{background:#f3e8ff;color:#7e22ce;border-color:#d8b4fe}
 .docs-memotxt{font-size:11.5px;font-weight:700;color:#475569;line-height:1.4;word-break:break-word;overflow-wrap:anywhere}
 .docs-acts{display:flex;flex-direction:column;gap:4px;flex:none}
-.docs-act{height:30px;padding:0 10px;border-radius:9px;font-family:inherit;font-size:11.5px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap;min-width:46px}
+.docs-act{height:29px;padding:0 9px;border-radius:9px;font-family:inherit;font-size:11.5px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap;min-width:48px}
 .docs-act.open{border:1px solid var(--navy);background:var(--white);color:var(--navy)}
 .docs-act.open:active{background:var(--navy-soft)}
 .docs-act.open:disabled{opacity:.55}
+.docs-act.swap{border:1px solid #9db6d4;background:var(--navy-soft);color:var(--navy-strong)}
+.docs-act.swap:active{background:#dce7f5}
 .docs-act.del{border:1px solid #fecaca;background:#fff;color:#dc2626}
 .docs-act.del:active{background:#fee2e2}
 .docs-foot{font-size:11px;padding-top:6px;text-align:center}
-/* 자료실 사진 확대 보기 */
-#docsViewer{position:fixed;inset:0;z-index:131;background:#0f172a;display:block}
-.docs-viewer-scroll{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;display:flex;align-items:center;justify-content:center}
-.docs-viewer-scroll img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;background:#fff}
-.docs-viewer-close{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:2;background:rgba(255,255,255,.94);border-color:rgba(255,255,255,.5);color:var(--slate-800)}
-.docs-viewer-dl{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:2;height:36px;padding:0 18px;border:none;border-radius:999px;background:rgba(255,255,255,.94);color:var(--navy-strong);font-family:inherit;font-size:12.5px;font-weight:800;line-height:1;box-shadow:0 6px 18px rgba(15,23,42,.3)}
+/* V2.5.3: 자료실 사진 확대 뷰어 — 핀치 · 더블탭 2배 확대/원복 · + − 1:1 · 확대 상태 드래그 · 원본 저장 · 교체 · 삭제 */
+#docsViewer{position:fixed;inset:0;z-index:131;background:#0b1220;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+.docs-viewer-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;cursor:grab}
+.docs-viewer-stage.dragging{cursor:grabbing}
+.docs-viewer-stage img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;background:#fff;transform-origin:center center;will-change:transform;pointer-events:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
+.docs-viewer-loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;color:#e2e8f0;font-size:12px;font-weight:700;pointer-events:none}
+.docs-viewer-loading[hidden]{display:none!important}
+.docs-viewer-top{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px 14px;pointer-events:none;background:linear-gradient(rgba(11,18,32,.76),rgba(11,18,32,0))}
+.docs-viewer-name{flex:1 1 auto;min-width:0;color:#f1f5f9;font-size:12.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.docs-viewer-close{flex:none;pointer-events:auto;background:rgba(255,255,255,.94);border-color:rgba(255,255,255,.5);color:var(--slate-800)}
+.docs-viewer-tools{position:absolute;right:10px;top:50%;transform:translateY(-50%);z-index:2;display:flex;flex-direction:column;gap:8px}
+.docs-vbtn{width:42px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(15,23,42,.72);color:#fff;font-family:inherit;font-size:20px;font-weight:800;line-height:1;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.docs-vbtn:active{background:rgba(255,255,255,.22)}
+.docs-vbtn-mid{font-size:12px;letter-spacing:-.02em;color:#dbeafe;border-color:rgba(255,255,255,.4)}
+.docs-viewer-bottom{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(rgba(11,18,32,0),rgba(11,18,32,.82))}
+.docs-vact{height:40px;padding:0 15px;border-radius:999px;border:none;font-family:inherit;font-size:12.5px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 6px 18px rgba(15,23,42,.3)}
+.docs-vact.save{background:rgba(255,255,255,.95);color:var(--navy-strong)}
+.docs-vact.swap{background:rgba(219,234,254,.95);color:var(--navy-strong)}
+.docs-vact.del{background:rgba(254,226,226,.95);color:#b91c1c}
+.docs-vact:active{filter:brightness(.94)}
+.docs-vact:disabled,.docs-vbtn:disabled{opacity:.55}
 #docsDelModal{z-index:140}
 @media (max-width:400px){
   .docs-head{padding:12px 12px 9px 14px}
   .docs-bar{padding:8px 10px 8px}
   .docs-upload{padding:8px 10px 9px}
-  .docs-row{padding:9px 10px 9px;grid-template-columns:42px minmax(0,1fr) auto;column-gap:6px}
-  .docs-badge{font-size:9.5px;padding:0 4px}
+  .docs-folders{padding:8px 10px 6px;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:7px}
+  .docs-row{padding:9px 10px 9px;grid-template-columns:48px minmax(0,1fr) auto;column-gap:6px}
+  .docs-badge{font-size:9.5px;padding:0 4px;width:42px}
+  .docs-thumb{width:48px;height:36px}
   .docs-name{font-size:13px}
-  .docs-act{padding:0 8px;min-width:42px}
+  .docs-name-btn{font-size:13px}
+  .docs-act{padding:0 8px;min-width:44px}
+  .docs-folderbtn{padding:0 7px;font-size:11px}
+  .docs-addbtn{padding:0 8px;font-size:11px}
+  .docs-viewer-tools{right:8px}
+  .docs-vbtn{width:40px;height:40px}
+}
+@media (max-width:359px){
+  .docs-search{font-size:12px;padding:0 7px}
+  .docs-folderbtn{padding:0 6px;font-size:10.5px}
+  .docs-addbtn{padding:0 7px;font-size:10.5px}
 }
 /* ---------- V2.3.6: 한눈에 현황판 전 기종 1화면 자동 맞춤 (fitBoardToViewport) ----------
    구조: #sheetBody > #fitBox > #fitWrap(보고카드 · 도구 · 보드/ERP · 안내).
@@ -1867,7 +1925,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V2.5.2 · 제작자 : 이준규</span>
+    <span id="appVer">V2.5.3 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -1976,28 +2034,22 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   </div>
 </div>
 
-<!-- ============ V2.4: 팀장급 5명 전용 자료실 (팀장급 5명에게만 탭·모달 노출) ============ -->
+<!-- ============ V2.4 → V2.5.3: 팀장급 5명 전용 자료실 (폴더 계층 · 빵부스러기 · 확대 뷰어 · 교체/삭제) ============ -->
 <div id="docsModal" class="overlay overlay-top" hidden>
   <div class="backdrop" id="docsBackdrop"></div>
   <div class="modal docsmodal" role="dialog" aria-modal="true" aria-labelledby="docsTitle">
     <div class="sheet-head docs-head">
       <div>
         <h2 id="docsTitle">📁 자료실</h2>
-        <div class="docs-sub" id="docsSub">팀장급 5명 전용 · 공통 · 영업 · 품질 · 관리 · 회의</div>
+        <div class="docs-sub" id="docsSub">팀장급 5명 전용 · 폴더별 자료</div>
       </div>
       <button class="closebtn" id="docsClose" type="button" aria-label="닫기">✕</button>
     </div>
     <div class="docs-bar">
-      <div class="docs-chips" id="docsFilter" role="group" aria-label="자료 분류">
-        <button type="button" class="docs-chip on" data-docs-cat="전체">전체</button>
-        <button type="button" class="docs-chip" data-docs-cat="공통">공통</button>
-        <button type="button" class="docs-chip" data-docs-cat="영업">영업</button>
-        <button type="button" class="docs-chip" data-docs-cat="품질">품질</button>
-        <button type="button" class="docs-chip" data-docs-cat="관리">관리</button>
-        <button type="button" class="docs-chip" data-docs-cat="회의">회의</button>
-      </div>
+      <nav class="docs-crumb" id="docsCrumb" aria-label="자료 위치"></nav>
       <div class="docs-tools">
         <input class="docs-search" id="docsSearch" type="search" placeholder="파일명 · 메모 검색" aria-label="자료 검색" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+        <button type="button" class="docs-folderbtn" id="docsNewFolderTop" title="현재 폴더 아래에 새 폴더 만들기">+ 새 폴더</button>
         <button type="button" class="docs-addbtn" id="docsAddBtn">+ 파일 올리기</button>
       </div>
     </div>
@@ -2008,14 +2060,16 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
         <input id="docsFile" type="file" accept=".pdf,.xlsx,.xls,.csv,.ppt,.pptx,.jpg,.jpeg,.png,.webp,.heic,application/pdf,image/*" hidden>
       </div>
       <div class="docs-urow">
-        <label class="docs-flab" for="docsFolderSel">분류</label>
-        <select class="docs-select" id="docsFolderSel" aria-label="자료 분류 선택">
-          <option value="공통">공통</option>
-          <option value="영업">영업</option>
-          <option value="품질">품질</option>
-          <option value="관리">관리</option>
-          <option value="회의">회의</option>
-        </select>
+        <span class="docs-flab">올릴 위치</span>
+        <span class="docs-locpath" id="docsUploadPath" aria-live="polite">📁 자료</span>
+        <button type="button" class="docs-newfolderbtn" id="docsNewFolderBtn">+ 새 폴더</button>
+      </div>
+      <div class="docs-urow docs-newrow" id="docsNewFolderRow" hidden>
+        <input class="docs-newfolder" id="docsNewFolderName" type="text" maxlength="60" placeholder="새 폴더 이름 (예: 회의자료)" aria-label="새 폴더 이름" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done">
+        <button type="button" class="docs-newfolderadd" id="docsNewFolderAdd">추가</button>
+      </div>
+      <p class="docs-newhint" id="docsNewFolderHint" hidden>새 폴더는 첫 파일을 올리면 만들어집니다.</p>
+      <div class="docs-urow">
         <input class="docs-memo" id="docsMemo" type="text" maxlength="200" placeholder="한 줄 메모 (선택)" aria-label="자료 메모" autocomplete="off">
       </div>
       <div class="docs-progress" id="docsProgress" hidden>
@@ -2030,18 +2084,36 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
     </div>
     <div class="sheet-body docs-body" id="docsBody">
       <div class="docs-empty" id="docsLoading" hidden><span class="sp" aria-hidden="true"></span>불러오는 중…</div>
+      <div class="docs-folders" id="docsFolders" hidden></div>
       <div class="docs-empty" id="docsEmpty" hidden>올라온 자료가 없습니다. `+ 파일 올리기`로 첫 자료를 올려 보세요.</div>
       <div class="docs-list" id="docsList"></div>
     </div>
     <div class="sheet-foot docs-foot" id="docsFoot"></div>
   </div>
 </div>
+<!-- V2.5.3: 자료실 교체(업데이트)용 파일 선택 — 숨김 input -->
+<input id="docsReplaceFile" type="file" accept=".pdf,.xlsx,.xls,.csv,.ppt,.pptx,.jpg,.jpeg,.png,.webp,.heic,application/pdf,image/*" hidden>
 
-<!-- V2.4: 자료실 사진 확대 보기 -->
+<!-- V2.5.3: 자료실 사진 확대 뷰어 (핀치 · 더블탭 2배 · + − 1:1 · 드래그 · 원본 저장 · 교체 · 삭제) -->
 <div id="docsViewer" hidden>
-  <div class="docs-viewer-scroll" id="docsViewerScroll"><img id="docsViewerImg" alt="자료 사진 크게 보기"></div>
-  <button type="button" class="closebtn docs-viewer-close" id="docsViewerClose" aria-label="확대 닫기">✕</button>
-  <button type="button" class="docs-viewer-dl" id="docsViewerDl">받기</button>
+  <div class="docs-viewer-stage" id="docsViewerStage">
+    <img id="docsViewerImg" alt="자료 사진 크게 보기" draggable="false">
+    <div class="docs-viewer-loading" id="docsViewerLoading" hidden><span class="sp" aria-hidden="true"></span>불러오는 중…</div>
+  </div>
+  <div class="docs-viewer-top">
+    <span class="docs-viewer-name" id="docsViewerName"></span>
+    <button type="button" class="closebtn docs-viewer-close" id="docsViewerClose" aria-label="확대 닫기">✕</button>
+  </div>
+  <div class="docs-viewer-tools" role="group" aria-label="확대 도구">
+    <button type="button" class="docs-vbtn" id="docsZoomIn" aria-label="확대">＋</button>
+    <button type="button" class="docs-vbtn docs-vbtn-mid" id="docsZoomReset" aria-label="원본 크기 1:1">1:1</button>
+    <button type="button" class="docs-vbtn" id="docsZoomOut" aria-label="축소">−</button>
+  </div>
+  <div class="docs-viewer-bottom">
+    <button type="button" class="docs-vact swap" id="docsViewerSwap">교체</button>
+    <button type="button" class="docs-vact del" id="docsViewerDel">삭제</button>
+    <button type="button" class="docs-vact save" id="docsViewerDl">원본 저장</button>
+  </div>
 </div>
 
 <!-- V2.4: 자료실 삭제 확인 -->
@@ -2169,7 +2241,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V2.5.2';                         /* V2.5.2: 새로고침·폴드 세로 찌그러짐 수정 + 깔끔 표 머리글 고정 배경 */
+var APP_VER = 'V2.5.3';                         /* V2.5.3: 자료실 폴더 계층·빵부스러기·확대 뷰어·교체/삭제 + 조직도 업로드 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -7836,13 +7908,17 @@ function initHomeFit(){
     }
   } catch (e3) {}
 }
-/* ---------- V2.4: 팀장급 5명 전용 자료실 — 탭 · 모달 · 업로드(단일/청크) · 열기/받기 · 사진 확대 · 삭제 ----------
+/* ---------- V2.4 → V2.5.3: 팀장급 5명 전용 자료실 — 폴더 계층(빵부스러기·폴더 카드) · 업로드(단일/청크) · 확대 뷰어(핀치·더블탭·+−1:1·드래그) · 교체/삭제 ----------
    · 서버: getDocs · getDocBlob · uploadDoc(3MB 이하 단일) · beginDocUpload/uploadDocChunk/finishDocUpload(3MB 조각 청크)
      · cancelDocUpload · deleteDoc(soft-delete). 서버가 5명(성하윤·유경종·김영만·김중석·이준규) 외 전부 FORBIDDEN.
-   · 화면: PERMS.canUseDocs 일 때만 자료실 탭·모달이 보인다 — 나머지 16명은 아예 안 보인다.
-   · 파일은 서버가 base64 dataUrl 로 내려주고 화면은 Blob URL 로만 쓴다(공개 링크 없음).
-   · 사진 → 앱 안 확대 모달 / PDF → 새 탭(안 되면 받기) / 엑셀·PPT → 받기 */
-var DOCS_FOLDERS = ['공통', '영업', '품질', '관리', '회의'];
+   · 폴더: `folder` 열을 `부천공장/조직도` 같은 경로 문자열로 쓴다(Code.gs V2.5.3 이 경로를 정규화·검증).
+     루트(`자료`) → 폴더 카드 → 빵부스러기(자료 > 부천공장 > 조직도) 클릭 이동. 폴더는 파일 경로에서 자동으로 만들어진다.
+   · 교체(업데이트): 새 파일을 같은 폴더·같은 이름으로 먼저 올리고, 성공한 뒤에만 기존 파일을 삭제한다(유실 방지).
+   · 이미지 업로드: 재압축하지 않고 원본 바이트 그대로 올린다 — 조직도 같은 고해상도 자료의 글씨가 뭉개지지 않게
+     (긴 변 2400px·q0.90 같은 축소/압축도 하지 않음). */
+var DOCS_FOLDERS = ['부천공장', '부천공장/조직도', '회의자료', '품질·공정', '인사·행정'];
+var DOCS_FOLDER_ORDER = ['부천공장', '조직도', '회의자료', '품질·공정', '인사·행정'];
+var DOCS_ROOT_LABEL = '자료';
 var DOCS_MAX_BYTES = 20 * 1024 * 1024;
 var DOCS_CHUNK_BYTES = 3 * 1024 * 1024;
 var DOCS_EXT_MIME = {
@@ -7853,9 +7929,11 @@ var DOCS_EXT_MIME = {
 };
 var DOCS_EXT_KIND = { pdf: 'pdf', xlsx: 'xlsx', xls: 'xlsx', csv: 'xlsx', pptx: 'ppt', ppt: 'ppt', jpg: 'img', jpeg: 'img', png: 'img', webp: 'img', heic: 'img' };
 var DOCS_CAT_CLASS = { '공통': 'common', '영업': 'sales', '품질': 'quality', '관리': 'admin', '회의': 'meeting' };
-var DOCS_UI = { docs: [], loadedAt: 0, loading: false, openToken: 0, cat: '전체', q: '', uploadOpen: false, uploading: false,
-  chosenFile: null, uploadErr: '', delId: '', delBusy: false, openBusyId: '', viewerUrl: '', viewerName: '' };
+var DOCS_UI = { docs: [], loadedAt: 0, loading: false, openToken: 0, q: '', path: [], uploadOpen: false, uploading: false,
+  uploadFolder: '', newFolderOpen: false, chosenFile: null, uploadErr: '', delId: '', delBusy: false, openBusyId: '',
+  replaceId: '', replaceBusy: false, replaceFromViewer: false, viewerUrl: '', viewerName: '' };
 var DOCS_BLOB_CACHE = {};    /* id -> { url, mime, fileName } */
+var DOCS_THUMB_PENDING = {}; /* id -> true (썸네일 getDocBlob 요청 중) */
 
 function canUseDocs(){ return !!(PERMS && PERMS.canUseDocs); }
 function docsExtOf(name){ var m = /\.([a-z0-9]+)\s*$/i.exec(String(name || '')); return m ? m[1].toLowerCase() : ''; }
@@ -7893,13 +7971,83 @@ function docsErrMsg(e){
   if (m === 'FORBIDDEN') return '자료실을 쓸 수 있는 권한이 없습니다.';
   if (m === 'FILE_TOO_LARGE') return '파일은 최대 20MB까지 올릴 수 있습니다.';
   if (m === 'BAD_FILE_TYPE' || m === 'BAD_MIME') return 'PDF · 엑셀(xlsx/xls/csv) · 사진(jpg/png/webp/heic) · PPT(pptx/ppt)만 올릴 수 있습니다.';
-  if (m === 'BAD_FOLDER') return '분류를 다시 선택해 주세요.';
+  if (m === 'BAD_FOLDER') return '폴더 이름을 다시 확인해 주세요.';
   if (m === 'FILE_REQUIRED' || m === 'FILE_INVALID') return '파일을 읽지 못했습니다. 다른 파일을 선택해 주세요.';
   if (m === 'CHUNK_TOO_LARGE' || m === 'SIZE_MISMATCH' || m === 'INCOMPLETE') return '업로드가 중간에 끊겼습니다. 같은 파일로 다시 시도해 주세요.';
   if (m === 'BUSY') return '잠시 뒤 다시 시도해 주세요.';
   if (m === 'NOT_FOUND') return '자료를 찾을 수 없습니다. 새로고침해 주세요.';
   return '파일을 올리지 못했습니다. 잠시 뒤 다시 시도해 주세요.';
 }
+
+/* ---------- V2.5.3: 폴더 경로 도우미 ---------- */
+function docsNormPath(p){
+  var parts = String(p == null ? '' : p).split('/'), out = [];
+  for (var i = 0; i < parts.length; i++) {
+    var s = parts[i].replace(/\s+/g, ' ').trim();
+    if (s) out.push(s);
+  }
+  return out.join('/');
+}
+function docsCurPath(){ return (DOCS_UI.path || []).join('/'); }
+function docsFolderText(p){
+  var n = docsNormPath(p);
+  return n ? n.split('/').join(' › ') : DOCS_ROOT_LABEL;
+}
+function docsFolderCheck(name){
+  var s = String(name == null ? '' : name).replace(/\s+/g, ' ').trim();
+  if (!s) return '새 폴더 이름을 입력해 주세요.';
+  var parts = s.split('/'), any = 0;
+  for (var i = 0; i < parts.length; i++) {
+    var p = parts[i].replace(/\s+/g, ' ').trim();
+    if (!p) continue;
+    any++;
+    if (p === '.' || p === '..' || /[\\:*?"<>|]/.test(p)) return '폴더 이름에 \\ : * ? " < > | 문자는 쓸 수 없습니다.';
+    if (p.length > 40) return '폴더 이름은 한 단계 40자까지 쓸 수 있습니다.';
+  }
+  if (!any) return '새 폴더 이름을 입력해 주세요.';
+  return '';
+}
+function docsFolderCmp(a, b){
+  var an = String(a).split('/').pop(), bn = String(b).split('/').pop();
+  var ai = DOCS_FOLDER_ORDER.indexOf(an), bi = DOCS_FOLDER_ORDER.indexOf(bn);
+  if (ai < 0) ai = 900; if (bi < 0) bi = 900;
+  if (ai !== bi) return ai - bi;
+  try { return an.localeCompare(bn, 'ko', { numeric: true }); } catch (e) { return an < bn ? -1 : (an > bn ? 1 : 0); }
+}
+function docsTreeBuild(docs){
+  var nodes = {};
+  function ensure(path){
+    if (nodes[path]) return nodes[path];
+    var segs = path ? path.split('/') : [];
+    var n = { path: path, name: segs.length ? segs[segs.length - 1] : DOCS_ROOT_LABEL,
+              parent: segs.length > 1 ? segs.slice(0, -1).join('/') : '',
+              children: [], files: [], count: 0 };
+    nodes[path] = n;
+    if (path && n.parent && !nodes[n.parent]) ensure(n.parent);
+    return n;
+  }
+  ensure('');
+  (docs || []).forEach(function(d){
+    var p = docsNormPath(d && d.folder);
+    ensure(p).files.push(d);
+  });
+  Object.keys(nodes).forEach(function(p){
+    if (!p) return;
+    var n = nodes[p], par = nodes[n.parent || ''];
+    if (par && par.children.indexOf(p) < 0) par.children.push(p);
+  });
+  Object.keys(nodes).forEach(function(p){ nodes[p].children.sort(docsFolderCmp); });
+  function count(p){
+    var n = nodes[p]; if (!n) return 0;
+    var c = n.files.length;
+    for (var i = 0; i < n.children.length; i++) c += count(n.children[i]);
+    n.count = c;
+    return c;
+  }
+  count('');
+  return nodes;
+}
+
 function setDocsUploadErr(msg){
   var el = $('docsUploadErr'); if (!el) return;
   if (msg) { el.hidden = false; el.textContent = msg; } else { el.hidden = true; el.textContent = ''; }
@@ -7913,10 +8061,23 @@ function setDocsProgress(on, pct, text){
   $('docsPtext').textContent = text || ('올리는 중… ' + p + '%');
 }
 function setDocsUploadBusy(on){
-  ['docsFileBtn', 'docsUploadGo', 'docsUploadCancel', 'docsAddBtn', 'docsFile', 'docsFolderSel', 'docsMemo', 'docsSearch'].forEach(function(id){
+  ['docsFileBtn', 'docsUploadGo', 'docsUploadCancel', 'docsAddBtn', 'docsFile', 'docsMemo', 'docsSearch',
+   'docsNewFolderTop', 'docsNewFolderBtn', 'docsNewFolderName', 'docsNewFolderAdd'].forEach(function(id){
     var el = $(id); if (el) el.disabled = !!on;
   });
-  Array.prototype.forEach.call(document.querySelectorAll('#docsFilter .docs-chip'), function(b){ b.disabled = !!on; });
+}
+function syncDocsUploadLocation(){
+  var el = $('docsUploadPath');
+  if (el) el.textContent = '📁 ' + (DOCS_UI.uploadFolder ? (DOCS_ROOT_LABEL + ' › ' + DOCS_UI.uploadFolder.split('/').join(' › ')) : DOCS_ROOT_LABEL);
+  var row = $('docsNewFolderRow'); if (row) row.hidden = !DOCS_UI.newFolderOpen;
+  var hint = $('docsNewFolderHint');
+  if (hint) {
+    var uf = docsNormPath(DOCS_UI.uploadFolder);
+    var extra = !!(uf && uf !== docsCurPath());
+    hint.hidden = !(DOCS_UI.newFolderOpen || extra);
+  }
+  var nf = $('docsNewFolderBtn');
+  if (nf) nf.textContent = DOCS_UI.newFolderOpen ? '접기' : '+ 새 폴더';
 }
 function syncDocsUploadBox(){
   var box = $('docsUploadBox'); if (!box) return;
@@ -7933,57 +8094,128 @@ function syncDocsUploadBox(){
     }
   }
   setDocsUploadErr(DOCS_UI.uploadErr);
+  syncDocsUploadLocation();
 }
-function docsFiltered(){
-  var cat = DOCS_UI.cat || '전체';
-  var q = String(DOCS_UI.q || '').trim().toLowerCase();
+function docsSearchMatches(q){
+  var s = String(q || '').trim().toLowerCase();
+  if (!s) return [];
   return (DOCS_UI.docs || []).filter(function(d){
-    if (cat !== '전체' && d.folder !== cat) return false;
-    if (!q) return true;
     var hay = [d.fileName, d.memo, docsUploaderName(d), d.folder].join(' ').toLowerCase();
-    return hay.indexOf(q) >= 0;
+    return hay.indexOf(s) >= 0;
   });
+}
+function docsFolderCardHtml(n){
+  var childN = (n.children || []).length;
+  var meta = '항목 ' + (Number(n.count) || 0) + '개';
+  if (childN) meta += ' · 폴더 ' + childN + '개';
+  return '<button type="button" class="docs-folder" data-docs-folder="' + esc(n.path) + '" aria-label="' + esc(n.name + ' 폴더 열기, ' + meta) + '">' +
+    '<span class="docs-folder-ico" aria-hidden="true">📁</span>' +
+    '<span class="docs-folder-main"><span class="docs-folder-name">' + esc(n.name) + '</span>' +
+    '<span class="docs-folder-meta">' + esc(meta) + '</span></span>' +
+    '<span class="docs-folder-arrow" aria-hidden="true">›</span></button>';
 }
 function docsRowHtml(d){
   var kind = docsKindOf(d);
-  var catCls = DOCS_CAT_CLASS[d.folder] || 'common';
+  var lead;
+  if (kind === 'img') {
+    lead = '<span class="docs-thumb" data-docs-thumb="' + esc(d.id) + '"><span class="docs-thumb-ph">IMG</span><img alt="" hidden></span>';
+  } else {
+    lead = '<span class="docs-badge ' + kind + '">' + esc(docsBadgeText(d)) + '</span>';
+  }
   var actLabel = (kind === 'img' || kind === 'pdf') ? '열기' : '받기';
+  var folderTxt = docsFolderText(d.folder);
+  var catCls = DOCS_CAT_CLASS[String(d.folder || '')] || 'common';
   var html = '<div class="docs-row" data-doc-id="' + esc(d.id) + '">';
-  html += '<span class="docs-badge ' + kind + '">' + esc(docsBadgeText(d)) + '</span>';
+  html += lead;
   html += '<div class="docs-main">';
-  html += '<div class="docs-name">' + esc(d.fileName || '') + '</div>';
-  html += '<div class="docs-meta"><span class="docs-cat ' + catCls + '">' + esc(d.folder || '공통') + '</span>';
+  html += '<button type="button" class="docs-name-btn docs-name" data-docs-open="' + esc(d.id) + '" aria-label="' + esc((d.fileName || '') + ' ' + actLabel) + '">' + esc(d.fileName || '') + '</button>';
+  html += '<div class="docs-meta"><span class="docs-cat ' + catCls + '" title="' + esc(folderTxt) + '">📁 ' + esc(folderTxt) + '</span>';
   html += '<span>' + esc(docsUploaderName(d)) + ' · ' + esc(d.uploadedAt || '') + ' · ' + esc(docsSizeText(d.sizeBytes)) + '</span></div>';
   if (d.memo) html += '<div class="docs-memotxt">' + esc(d.memo) + '</div>';
   html += '</div>';
   html += '<div class="docs-acts">';
-  html += '<button type="button" class="docs-act open" data-docs-open="' + esc(d.id) + '" aria-label="' + esc(d.fileName || '') + ' ' + actLabel + '">' + actLabel + '</button>';
-  html += '<button type="button" class="docs-act del" data-docs-del="' + esc(d.id) + '" aria-label="' + esc(d.fileName || '') + ' 삭제">삭제</button>';
+  html += '<button type="button" class="docs-act open" data-docs-open="' + esc(d.id) + '" aria-label="' + esc((d.fileName || '') + ' ' + actLabel) + '">' + actLabel + '</button>';
+  html += '<button type="button" class="docs-act swap" data-docs-replace="' + esc(d.id) + '" aria-label="' + esc((d.fileName || '') + ' 교체(새 파일로 업데이트)') + '">교체</button>';
+  html += '<button type="button" class="docs-act del" data-docs-del="' + esc(d.id) + '" aria-label="' + esc((d.fileName || '') + ' 삭제') + '">삭제</button>';
   html += '</div></div>';
   return html;
 }
+function renderDocsCrumb(){
+  var el = $('docsCrumb'); if (!el) return;
+  var segs = DOCS_UI.path || [];
+  var html = '<button type="button" class="docs-crumb-btn' + (!segs.length ? ' cur' : '') + '" data-docs-crumb="0"' + (!segs.length ? ' aria-current="page"' : '') + '>' + esc(DOCS_ROOT_LABEL) + '</button>';
+  for (var i = 0; i < segs.length; i++) {
+    var last = (i === segs.length - 1);
+    html += '<span class="docs-crumb-sep" aria-hidden="true">›</span>';
+    html += '<button type="button" class="docs-crumb-btn' + (last ? ' cur' : '') + '" data-docs-crumb="' + (i + 1) + '"' + (last ? ' aria-current="page"' : '') + '>' + esc(segs[i]) + '</button>';
+  }
+  el.innerHTML = html;
+}
+function docsThumbApply(id, url){
+  try {
+    var els = document.querySelectorAll('.docs-thumb[data-docs-thumb]');
+    for (var i = 0; i < els.length; i++) {
+      if (els[i].getAttribute('data-docs-thumb') !== id) continue;
+      var img = els[i].querySelector('img'), ph = els[i].querySelector('.docs-thumb-ph');
+      if (img && url) { img.src = url; img.hidden = false; if (ph) ph.hidden = true; }
+    }
+  } catch (e) {}
+}
+function docsLoadThumbs(files){
+  (files || []).forEach(function(d){
+    if (!d || docsKindOf(d) !== 'img') return;
+    var c = DOCS_BLOB_CACHE[d.id];
+    if (c && c.url) { docsThumbApply(d.id, c.url); return; }
+    if (DOCS_THUMB_PENDING[d.id]) return;
+    DOCS_THUMB_PENDING[d.id] = true;
+    dataApi('getDocBlob', [TOK, deviceName(), d.id]).then(function(res){
+      DOCS_THUMB_PENDING[d.id] = false;
+      var url = (res && res.dataUrl) || '';
+      if (!url || url.indexOf('data:') !== 0) return;
+      var entry = { url: docsDataUrlToBlobUrl(url) || url, mime: (res && res.mime) || d.mimeType || '', fileName: (res && res.fileName) || d.fileName || 'download' };
+      DOCS_BLOB_CACHE[d.id] = entry;
+      docsThumbApply(d.id, entry.url);
+    }).catch(function(){ DOCS_THUMB_PENDING[d.id] = false; });
+  });
+}
 function renderDocsModal(){
-  var loading = $('docsLoading'), empty = $('docsEmpty'), listEl = $('docsList');
+  var loading = $('docsLoading'), empty = $('docsEmpty'), listEl = $('docsList'), foldersEl = $('docsFolders');
   if (!listEl) return;
   var all = DOCS_UI.docs || [];
   if (loading) loading.hidden = !(DOCS_UI.loading && !all.length);
-  var arr = docsFiltered();
-  var filtering = (DOCS_UI.cat !== '전체') || !!String(DOCS_UI.q || '').trim();
+  var tree = docsTreeBuild(all);
+  var cur = docsCurPath();
+  if (cur && !tree[cur]) { DOCS_UI.path = []; cur = ''; DOCS_UI.uploadFolder = ''; }
+  renderDocsCrumb();
+  var q = String(DOCS_UI.q || '').trim();
+  var folders = [], files = [];
+  if (q) {
+    files = docsSearchMatches(q);
+  } else {
+    var node = tree[cur] || tree[''];
+    folders = (node.children || []).map(function(p){ return tree[p]; }).filter(function(x){ return !!x; });
+    files = (node.files || []).slice();
+  }
+  if (foldersEl) {
+    foldersEl.innerHTML = folders.map(docsFolderCardHtml).join('');
+    foldersEl.hidden = !folders.length;
+  }
+  listEl.innerHTML = files.map(docsRowHtml).join('');
   if (empty) {
-    if (arr.length || DOCS_UI.loading) { empty.hidden = true; empty.textContent = ''; }
+    if (files.length || folders.length || DOCS_UI.loading) { empty.hidden = true; empty.textContent = ''; }
     else {
       empty.hidden = false;
-      empty.textContent = filtering ? '검색 · 분류 조건에 맞는 자료가 없습니다.' : '올라온 자료가 없습니다. `+ 파일 올리기`로 첫 자료를 올려 보세요.';
+      empty.textContent = q ? '검색어에 맞는 자료가 없습니다.'
+        : (cur ? '이 폴더에는 자료가 없습니다. `+ 파일 올리기`로 올려 보세요.'
+               : '올라온 자료가 없습니다. `+ 새 폴더` → `+ 파일 올리기`로 첫 자료를 올려 보세요.');
     }
   }
-  listEl.innerHTML = arr.map(docsRowHtml).join('');
   var sub = $('docsSub');
-  if (sub) sub.textContent = '팀장급 5명 전용 · 총 ' + all.length + '개' + (filtering ? (' · 표시 ' + arr.length + '개') : '');
+  if (sub) sub.textContent = '팀장급 5명 전용 · ' + DOCS_ROOT_LABEL + (cur ? (' › ' + DOCS_UI.path.join(' › ')) : '') + ' · 총 ' + all.length + '개' + (q ? (' · 검색 ' + files.length + '개') : '');
   var foot = $('docsFoot');
   if (foot) foot.textContent = '자료실은 팀장급 5명만 볼 수 있습니다 · 파일은 비공개 Google Drive에 저장됩니다';
-  Array.prototype.forEach.call(document.querySelectorAll('#docsFilter .docs-chip'), function(b){
-    b.classList.toggle('on', (b.getAttribute('data-docs-cat') || '전체') === (DOCS_UI.cat || '전체'));
-  });
+  syncDocsUploadLocation();
+  docsLoadThumbs(files);
 }
 function loadDocsList(force){
   if (!TOK || !canUseDocs()) return Promise.resolve([]);
@@ -8011,8 +8243,11 @@ function openDocsModal(){
   var token = ++DOCS_UI.openToken;
   DOCS_UI.uploading = false;
   DOCS_UI.uploadOpen = false; DOCS_UI.uploadErr = ''; DOCS_UI.chosenFile = null;
+  DOCS_UI.newFolderOpen = false; DOCS_UI.uploadFolder = ''; DOCS_UI.path = [];
+  DOCS_UI.q = ''; DOCS_UI.replaceId = ''; DOCS_UI.replaceBusy = false;
   DOCS_UI.loading = true;
-  if ($('docsSearch')) $('docsSearch').value = DOCS_UI.q || '';
+  if ($('docsSearch')) $('docsSearch').value = '';
+  if ($('docsNewFolderName')) $('docsNewFolderName').value = '';
   try { $('docsMemo').value = ''; } catch (e) {}
   syncDocsUploadBox();
   setDocsUploadBusy(false);
@@ -8029,12 +8264,20 @@ function openDocsModal(){
 }
 function closeDocsModal(refocus, force){
   var m = $('docsModal'); if (!m || m.hidden) return;
-  if (DOCS_UI.uploading && !force) return;   /* 올리는 중에는 닫지 않는다 */
+  if ((DOCS_UI.uploading || DOCS_UI.replaceBusy) && !force) return;   /* 올리는 중에는 닫지 않는다 */
   closeDocsViewer(); closeDocsDelete(false);
   m.hidden = true;
   DOCS_UI.openToken++; DOCS_UI.loading = false; DOCS_UI.uploadOpen = false; DOCS_UI.chosenFile = null; DOCS_UI.uploadErr = '';
-  DOCS_UI.openBusyId = ''; DOCS_UI.uploading = false;
+  DOCS_UI.newFolderOpen = false; DOCS_UI.uploadFolder = '';
+  DOCS_UI.openBusyId = ''; DOCS_UI.uploading = false; DOCS_UI.replaceId = '';
   if (refocus && $('tabDocs')) { try { $('tabDocs').focus({ preventScroll: true }); } catch (e) {} }
+}
+function docsSetPath(pathArr){
+  DOCS_UI.path = (pathArr || []).slice();
+  DOCS_UI.q = ''; if ($('docsSearch')) $('docsSearch').value = '';
+  DOCS_UI.uploadFolder = docsCurPath();
+  DOCS_UI.newFolderOpen = false;
+  renderDocsModal();
 }
 function docsDataUrlToBlobUrl(dataUrl){
   try {
@@ -8058,13 +8301,11 @@ function docsSaveAs(url, fileName){
     setTimeout(function(){ try { document.body.removeChild(a); } catch (e) {} }, 80);
   } catch (e2) {}
 }
-function setDocsRowBusy(id, on){
+function docsSetRowActionsDisabled(id, on){
   try {
     var idEsc = (window.CSS && CSS.escape) ? CSS.escape(id) : String(id).replace(/"/g, '\\"');
     var btns = document.querySelectorAll('.docs-row[data-doc-id="' + idEsc + '"] .docs-act');
     Array.prototype.forEach.call(btns, function(b){ b.disabled = !!on; });
-    var openB = document.querySelector('.docs-row[data-doc-id="' + idEsc + '"] .docs-act.open');
-    if (openB && !on) openB.textContent = openB.textContent;
   } catch (e) {}
 }
 function docsFind(id){
@@ -8076,7 +8317,7 @@ function docsOpenItem(id){
   var d = docsFind(id);
   if (!d || DOCS_UI.openBusyId) return;
   DOCS_UI.openBusyId = id;
-  setDocsRowBusy(id, true);
+  docsSetRowActionsDisabled(id, true);
   var cached = DOCS_BLOB_CACHE[id];
   var P = cached ? Promise.resolve(cached) : dataApi('getDocBlob', [TOK, deviceName(), id]).then(function(res){
     var url = (res && res.dataUrl) || '';
@@ -8088,9 +8329,9 @@ function docsOpenItem(id){
   });
   P.then(function(entry){
     DOCS_UI.openBusyId = '';
-    setDocsRowBusy(id, false);
+    docsSetRowActionsDisabled(id, false);
     var kind = docsKindOf(d);
-    if (kind === 'img') { openDocsViewer(entry); return; }
+    if (kind === 'img') { openDocsViewer(entry, id); return; }
     if (kind === 'pdf') {
       var w = null;
       try { w = window.open(entry.url, '_blank'); } catch (e) { w = null; }
@@ -8102,7 +8343,7 @@ function docsOpenItem(id){
     toast('파일을 받았습니다.');
   }).catch(function(e){
     DOCS_UI.openBusyId = '';
-    setDocsRowBusy(id, false);
+    docsSetRowActionsDisabled(id, false);
     var m = (e && e.message) ? e.message : String(e || '');
     if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return; }
     if (m === 'FORBIDDEN') { toast('자료실을 볼 수 있는 권한이 없습니다.', 3400); return; }
@@ -8110,20 +8351,335 @@ function docsOpenItem(id){
     toast('파일을 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.', 3400);
   });
 }
-function openDocsViewer(entry){
+
+/* ---------- V2.5.3: 자료실 사진 확대 뷰어 (핀치 · 더블탭 2배 확대/원복 · + − 1:1 · 드래그 이동 · 원본 저장 · 교체 · 삭제) ---------- */
+var DOCS_VIEW = { open: false, id: '', scale: 1, tx: 0, ty: 0, baseW: 0, baseH: 0, natW: 0, natH: 0,
+  naturalScale: 1, maxScale: 6, imgLoaded: false, pointers: {}, pinch: null, panLast: null,
+  moved: false, downAt: 0, downX: 0, downY: 0, lastTap: 0, lastTapX: 0, lastTapY: 0 };
+
+function docsViewerStageEl(){ return $('docsViewerStage'); }
+function docsViewerStageSize(){
+  var st = docsViewerStageEl();
+  return st ? { w: st.clientWidth, h: st.clientHeight, cx: st.clientWidth / 2, cy: st.clientHeight / 2 } : { w: 0, h: 0, cx: 0, cy: 0 };
+}
+function docsViewerApply(){
+  var img = $('docsViewerImg'); if (!img) return;
+  img.style.transform = 'translate3d(' + DOCS_VIEW.tx.toFixed(1) + 'px,' + DOCS_VIEW.ty.toFixed(1) + 'px,0) scale(' + DOCS_VIEW.scale.toFixed(4) + ')';
+}
+function docsViewerClamp(){
+  var s = docsViewerStageSize();
+  var mx = Math.max(0, (DOCS_VIEW.baseW * DOCS_VIEW.scale - s.w) / 2);
+  var my = Math.max(0, (DOCS_VIEW.baseH * DOCS_VIEW.scale - s.h) / 2);
+  if (DOCS_VIEW.tx > mx) DOCS_VIEW.tx = mx; else if (DOCS_VIEW.tx < -mx) DOCS_VIEW.tx = -mx;
+  if (DOCS_VIEW.ty > my) DOCS_VIEW.ty = my; else if (DOCS_VIEW.ty < -my) DOCS_VIEW.ty = -my;
+}
+function docsViewerSetScale(next, ax, ay){
+  var s = docsViewerStageSize();
+  var px = (ax == null ? s.cx : ax) - s.cx, py = (ay == null ? s.cy : ay) - s.cy;
+  var old = DOCS_VIEW.scale || 1;
+  var sc = Math.max(1, Math.min(DOCS_VIEW.maxScale, Number(next) || 1));
+  var k = sc / old;
+  DOCS_VIEW.tx = px - k * (px - DOCS_VIEW.tx);
+  DOCS_VIEW.ty = py - k * (py - DOCS_VIEW.ty);
+  DOCS_VIEW.scale = sc;
+  docsViewerClamp();
+  docsViewerApply();
+  return sc;
+}
+function docsViewerReset(){
+  DOCS_VIEW.scale = 1; DOCS_VIEW.tx = 0; DOCS_VIEW.ty = 0;
+  docsViewerApply();
+}
+function docsViewerZoomStep(f){
+  docsViewerSetScale((DOCS_VIEW.scale || 1) * f);
+}
+function docsViewerNatural(){
+  var ns = DOCS_VIEW.naturalScale || 1;
+  if (ns < 1) ns = 1;
+  if (Math.abs(DOCS_VIEW.scale - ns) <= ns * 0.04) { docsViewerReset(); return; }
+  DOCS_VIEW.scale = Math.min(DOCS_VIEW.maxScale, ns);
+  DOCS_VIEW.tx = 0; DOCS_VIEW.ty = 0;
+  docsViewerClamp(); docsViewerApply();
+}
+function docsViewerTapZoom(clientX, clientY){
+  var st = docsViewerStageEl(); if (!st) return;
+  if (DOCS_VIEW.scale > 1.05) { docsViewerReset(); return; }
+  var r = st.getBoundingClientRect();
+  docsViewerSetScale(2, clientX - r.left, clientY - r.top);
+}
+function docsViewerLayout(){
+  var img = $('docsViewerImg'); if (!img || !img.naturalWidth || !img.naturalHeight) return;
+  var s = docsViewerStageSize();
+  if (!(s.w > 0) || !(s.h > 0)) return;
+  var nw = img.naturalWidth, nh = img.naturalHeight;
+  var fit = Math.min(s.w / nw, s.h / nh);
+  if (fit > 1) fit = 1;
+  var bw = nw * fit, bh = nh * fit;
+  img.style.width = bw.toFixed(2) + 'px'; img.style.height = bh.toFixed(2) + 'px';
+  img.style.maxWidth = 'none'; img.style.maxHeight = 'none';
+  DOCS_VIEW.natW = nw; DOCS_VIEW.natH = nh;
+  DOCS_VIEW.baseW = bw; DOCS_VIEW.baseH = bh;
+  DOCS_VIEW.naturalScale = fit > 0 ? (1 / fit) : 1;
+  if (DOCS_VIEW.naturalScale < 1) DOCS_VIEW.naturalScale = 1;
+  DOCS_VIEW.maxScale = Math.max(6, DOCS_VIEW.naturalScale * 1.5);
+  DOCS_VIEW.imgLoaded = true;
+  var ld = $('docsViewerLoading'); if (ld) ld.hidden = true;
+  docsViewerClamp(); docsViewerApply();
+}
+function openDocsViewer(entry, docId){
   if (!entry || !entry.url) return;
   DOCS_UI.viewerUrl = entry.url;
   DOCS_UI.viewerName = entry.fileName || 'download';
-  $('docsViewerImg').src = entry.url;
-  $('docsViewer').hidden = false;
+  DOCS_VIEW.id = docId || '';
+  DOCS_VIEW.open = true;
+  DOCS_VIEW.imgLoaded = false;
+  DOCS_VIEW.scale = 1; DOCS_VIEW.tx = 0; DOCS_VIEW.ty = 0;
+  DOCS_VIEW.pointers = {}; DOCS_VIEW.pinch = null; DOCS_VIEW.panLast = null;
+  DOCS_VIEW.moved = false; DOCS_VIEW.lastTap = 0;
+  var v = $('docsViewer'); if (v) v.hidden = false;
+  var nm = $('docsViewerName'); if (nm) nm.textContent = DOCS_UI.viewerName;
+  var ld = $('docsViewerLoading'); if (ld) ld.hidden = false;
+  var sw = $('docsViewerSwap'); if (sw) sw.disabled = false;
+  var img = $('docsViewerImg');
+  if (!img) return;
+  img.style.transform = 'none';
+  img.style.width = ''; img.style.height = ''; img.style.maxWidth = ''; img.style.maxHeight = '';
+  img.onload = function(){ docsViewerLayout(); };
+  img.onerror = function(){ var l = $('docsViewerLoading'); if (l) l.hidden = true; };
+  img.src = entry.url;
   try { $('docsViewerClose').focus({ preventScroll: true }); } catch (e) {}
+  if (img.complete && img.naturalWidth) { try { docsViewerLayout(); } catch (e2) {} }
 }
 function closeDocsViewer(){
   var v = $('docsViewer'); if (!v || v.hidden) return;
   v.hidden = true;
-  try { $('docsViewerImg').removeAttribute('src'); } catch (e) {}
+  var img = $('docsViewerImg');
+  try { img.removeAttribute('src'); img.onload = null; img.onerror = null; img.style.transform = 'none'; } catch (e) {}
+  DOCS_VIEW.open = false; DOCS_VIEW.id = ''; DOCS_VIEW.imgLoaded = false;
+  DOCS_VIEW.scale = 1; DOCS_VIEW.tx = 0; DOCS_VIEW.ty = 0;
+  DOCS_VIEW.pointers = {}; DOCS_VIEW.pinch = null; DOCS_VIEW.panLast = null; DOCS_VIEW.moved = false; DOCS_VIEW.lastTap = 0;
   DOCS_UI.viewerUrl = ''; DOCS_UI.viewerName = '';
 }
+function docsViewerPointerArr(){
+  var arr = [], ptrs = DOCS_VIEW.pointers || {}, ks = Object.keys(ptrs);
+  for (var i = 0; i < ks.length; i++) arr.push(ptrs[ks[i]]);
+  return arr;
+}
+function docsViewerDist(a, b){ var dx = a.x - b.x, dy = a.y - b.y; return Math.sqrt(dx * dx + dy * dy); }
+function docsViewerMid(a, b){ return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; }
+function docsViewerResetPinch(){
+  var arr = docsViewerPointerArr();
+  if (arr.length >= 2) {
+    DOCS_VIEW.pinch = { dist: Math.max(1, docsViewerDist(arr[0], arr[1])), scale: DOCS_VIEW.scale };
+  } else DOCS_VIEW.pinch = null;
+}
+function docsViewerOnDown(ev){
+  if (!DOCS_VIEW.open) return;
+  if (ev.pointerType === 'mouse' && ev.button != null && ev.button !== 0) return;
+  try { ev.preventDefault(); } catch (e) {}
+  var st = docsViewerStageEl();
+  try { if (st && st.setPointerCapture) st.setPointerCapture(ev.pointerId); } catch (e2) {}
+  DOCS_VIEW.pointers[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+  var arr = docsViewerPointerArr();
+  if (arr.length === 1) {
+    DOCS_VIEW.panLast = { x: ev.clientX, y: ev.clientY };
+    DOCS_VIEW.moved = false;
+    DOCS_VIEW.downAt = Date.now();
+    DOCS_VIEW.downX = ev.clientX; DOCS_VIEW.downY = ev.clientY;
+    try { if (st) st.classList.add('dragging'); } catch (e3) {}
+    DOCS_VIEW.pinch = null;
+  } else if (arr.length === 2) {
+    DOCS_VIEW.moved = true;   /* 두 손가락 = 핀치(탭 아님) */
+    docsViewerResetPinch();
+  }
+}
+function docsViewerOnMove(ev){
+  if (!DOCS_VIEW.open) return;
+  if (!DOCS_VIEW.pointers[ev.pointerId]) return;
+  DOCS_VIEW.pointers[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+  var arr = docsViewerPointerArr();
+  if (arr.length >= 2 && DOCS_VIEW.pinch) {
+    var a = arr[0], b = arr[1];
+    var dist = Math.max(1, docsViewerDist(a, b));
+    var mid = docsViewerMid(a, b);
+    var st = docsViewerStageEl();
+    var r = st ? st.getBoundingClientRect() : { left: 0, top: 0 };
+    var target = Math.max(1, Math.min(DOCS_VIEW.maxScale, DOCS_VIEW.pinch.scale * (dist / DOCS_VIEW.pinch.dist)));
+    var old = DOCS_VIEW.scale || 1;
+    var k = target / old;
+    var s = docsViewerStageSize();
+    var px = (mid.x - r.left) - s.cx, py = (mid.y - r.top) - s.cy;
+    DOCS_VIEW.tx = px - k * (px - DOCS_VIEW.tx);
+    DOCS_VIEW.ty = py - k * (py - DOCS_VIEW.ty);
+    DOCS_VIEW.scale = target;
+    docsViewerClamp(); docsViewerApply();
+    try { ev.preventDefault(); } catch (e) {}
+    return;
+  }
+  if (arr.length === 1 && DOCS_VIEW.panLast) {
+    var dx = ev.clientX - DOCS_VIEW.panLast.x, dy = ev.clientY - DOCS_VIEW.panLast.y;
+    if (Math.abs(ev.clientX - DOCS_VIEW.downX) > 6 || Math.abs(ev.clientY - DOCS_VIEW.downY) > 6) DOCS_VIEW.moved = true;
+    if (DOCS_VIEW.scale > 1.001 && (dx || dy)) {
+      DOCS_VIEW.tx += dx; DOCS_VIEW.ty += dy;
+      docsViewerClamp(); docsViewerApply();
+    }
+    DOCS_VIEW.panLast = { x: ev.clientX, y: ev.clientY };
+    try { ev.preventDefault(); } catch (e) {}
+  }
+}
+function docsViewerOnUp(ev){
+  if (!DOCS_VIEW.open) return;
+  if (!DOCS_VIEW.pointers[ev.pointerId]) return;
+  delete DOCS_VIEW.pointers[ev.pointerId];
+  var arr = docsViewerPointerArr();
+  var st = docsViewerStageEl();
+  if (arr.length === 0) {
+    DOCS_VIEW.pinch = null; DOCS_VIEW.panLast = null;
+    try { if (st) st.classList.remove('dragging'); } catch (e) {}
+    if (!DOCS_VIEW.moved && ev.type !== 'pointercancel') {
+      var now = Date.now();
+      var movedFar = Math.abs(ev.clientX - DOCS_VIEW.downX) > 8 || Math.abs(ev.clientY - DOCS_VIEW.downY) > 8;
+      if (!movedFar) {
+        if (DOCS_VIEW.lastTap && (now - DOCS_VIEW.lastTap) < 330 &&
+            Math.abs(ev.clientX - DOCS_VIEW.lastTapX) < 36 && Math.abs(ev.clientY - DOCS_VIEW.lastTapY) < 36) {
+          DOCS_VIEW.lastTap = 0;
+          docsViewerTapZoom(ev.clientX, ev.clientY);   /* 더블탭: 2배 확대 ↔ 원복 */
+        } else {
+          DOCS_VIEW.lastTap = now; DOCS_VIEW.lastTapX = ev.clientX; DOCS_VIEW.lastTapY = ev.clientY;
+        }
+      }
+    }
+  } else if (arr.length === 1) {
+    DOCS_VIEW.pinch = null;
+    DOCS_VIEW.panLast = { x: arr[0].x, y: arr[0].y };
+    DOCS_VIEW.moved = true;     /* 핀치 뒤 남은 손가락은 드래그로 */
+  }
+}
+function docsViewerOnWheel(ev){
+  if (!DOCS_VIEW.open) return;
+  try { ev.preventDefault(); } catch (e) {}
+  var st = docsViewerStageEl(); if (!st) return;
+  var r = st.getBoundingClientRect();
+  var f = ev.deltaY < 0 ? 1.18 : (1 / 1.18);
+  docsViewerSetScale((DOCS_VIEW.scale || 1) * f, ev.clientX - r.left, ev.clientY - r.top);
+}
+
+/* ---------- V2.5.3: 교체(업데이트) — 같은 폴더·이름으로 새 파일을 먼저 올린 뒤 성공하면 기존 파일을 삭제(유실 방지) ---------- */
+function docsTriggerReplace(id){
+  var d = docsFind(id);
+  if (!d || DOCS_UI.replaceBusy || DOCS_UI.uploading) return;
+  DOCS_UI.replaceId = id;
+  DOCS_UI.replaceFromViewer = !!($('docsViewer') && !$('docsViewer').hidden && DOCS_VIEW.id === id);
+  var inp = $('docsReplaceFile');
+  if (inp) { try { inp.value = ''; inp.click(); } catch (e) {} }
+}
+function docsReplaceNameFor(d, newFile){
+  var ext = docsExtOf(newFile && newFile.name);
+  var oldName = String((d && d.fileName) || '');
+  var oldExt = docsExtOf(oldName);
+  if (oldExt && oldExt === ext && oldName) return oldName;
+  var base = oldExt ? oldName.slice(0, oldName.length - oldExt.length - 1) : oldName.replace(/\.$/, '');
+  if (!base) base = String((newFile && newFile.name) || 'file').replace(/\.[a-z0-9]+$/i, '');
+  return base + '.' + ext;
+}
+function onDocsReplaceChosen(ev){
+  var input = ev && ev.target ? ev.target : $('docsReplaceFile');
+  var file = input && input.files && input.files[0];
+  var id = DOCS_UI.replaceId;
+  if (!file || !id) return;
+  var d = docsFind(id);
+  if (!d) return;
+  var ext = docsExtOf(file.name);
+  if (!DOCS_EXT_KIND[ext]) { toast('PDF · 엑셀 · 사진 · PPT 파일만 올릴 수 있습니다.', 3400); try { input.value = ''; } catch (e) {} return; }
+  if (!(file.size > 0)) { toast('빈 파일은 올릴 수 없습니다.', 3200); return; }
+  if (file.size > DOCS_MAX_BYTES) { toast('파일은 최대 20MB까지 올릴 수 있습니다. (이 파일 ' + docsSizeText(file.size) + ')', 3600); return; }
+  docsDoReplace(id, file);
+}
+function docsDoReplace(id, file){
+  var d = docsFind(id);
+  if (!d || DOCS_UI.replaceBusy) return;
+  DOCS_UI.replaceBusy = true;
+  var folder = docsNormPath(d.folder);
+  var ext = docsExtOf(file.name);
+  var newName = docsReplaceNameFor(d, file);
+  var mime = DOCS_EXT_MIME[ext] || file.type || '';
+  var memo = d.memo || '';
+  var fromViewer = DOCS_UI.replaceFromViewer;
+  if (fromViewer) { var sw = $('docsViewerSwap'); if (sw) sw.disabled = true; var dl = $('docsViewerDel'); if (dl) dl.disabled = true; }
+  docsSetRowActionsDisabled(id, true);
+  toast('새 파일로 교체하는 중…', 1600);
+  var newDocId = '';
+  var chain;
+  if (file.size <= DOCS_CHUNK_BYTES) {
+    chain = docsReadBase64(file).then(function(b64){
+      return dataApi('uploadDoc', [TOK, deviceName(), folder, newName, mime, b64, memo]);
+    });
+  } else {
+    var total = Math.ceil(file.size / DOCS_CHUNK_BYTES), uploadId = '';
+    chain = dataApi('beginDocUpload', [TOK, deviceName(), folder, newName, mime, file.size, memo]).then(function(res){
+      uploadId = (res && res.uploadId) ? String(res.uploadId) : '';
+      if (!uploadId) throw new Error('UPLOAD_FAILED');
+      var c = Promise.resolve();
+      for (var i = 0; i < total; i++) {
+        (function(idx){
+          c = c.then(function(){
+            var s = idx * DOCS_CHUNK_BYTES, e = Math.min(file.size, s + DOCS_CHUNK_BYTES);
+            return docsReadBase64(file.slice(s, e)).then(function(b64){
+              return dataApi('uploadDocChunk', [TOK, deviceName(), uploadId, idx, b64]);
+            });
+          });
+        })(i);
+      }
+      return c.then(function(){ return dataApi('finishDocUpload', [TOK, deviceName(), uploadId]); });
+    }).catch(function(e){
+      if (uploadId) { try { dataApi('cancelDocUpload', [TOK, deviceName(), uploadId]).catch(function(){}); } catch (e2) {} }
+      throw e;
+    });
+  }
+  chain.then(function(res){
+    var newDoc = (res && res.doc) ? res.doc : null;
+    if (!newDoc || !newDoc.id) throw new Error('UPLOAD_FAILED');
+    newDocId = newDoc.id;
+    if (res && Array.isArray(res.docs)) { DOCS_UI.docs = res.docs; DOCS_UI.loadedAt = Date.now(); }
+    /* 새 파일이 Drive에 저장된 뒤에만 기존 파일을 삭제한다 — 삭제가 실패해도 유실 없음 */
+    return dataApi('deleteDoc', [TOK, deviceName(), id]).then(function(delRes){
+      var list = (delRes && Array.isArray(delRes.docs)) ? delRes.docs : null;
+      if (list) DOCS_UI.docs = list;
+      else DOCS_UI.docs = (DOCS_UI.docs || []).filter(function(x){ return x.id !== id; });
+      if (!docsFind(newDocId)) DOCS_UI.docs = [newDoc].concat(DOCS_UI.docs || []);
+      DOCS_UI.loadedAt = Date.now();
+      DOCS_UI.replaceBusy = false;
+      var c = DOCS_BLOB_CACHE[id];
+      if (c && c.url && String(c.url).indexOf('blob:') === 0) { try { URL.revokeObjectURL(c.url); } catch (e) {} }
+      delete DOCS_BLOB_CACHE[id];
+      var sw = $('docsViewerSwap'); if (sw) sw.disabled = false;
+      var db = $('docsViewerDel'); if (db) db.disabled = false;
+      docsSetRowActionsDisabled(id, false);
+      var wasViewer = (fromViewer && DOCS_VIEW.id === id);
+      if (wasViewer) { closeDocsViewer(); renderDocsModal(); docsOpenItem(newDocId); }
+      else { renderDocsModal(); }
+      toast('새 파일로 교체했습니다. 이전 파일은 삭제됐습니다.', 3200);
+    });
+  }).catch(function(e){
+    DOCS_UI.replaceBusy = false;
+    var sw = $('docsViewerSwap'); if (sw) sw.disabled = false;
+    var db = $('docsViewerDel'); if (db) db.disabled = false;
+    docsSetRowActionsDisabled(id, false);
+    var m = (e && e.message) ? e.message : String(e || '');
+    if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return; }
+    if (newDocId) {
+      /* 새 파일은 올라갔는데 기존 파일 삭제만 실패 — 목록을 새 상태로 맞추고 안내 */
+      DOCS_UI.loadedAt = 0;
+      DOCS_UI.docs = (DOCS_UI.docs || []).filter(function(x){ return x.id !== id; });
+      renderDocsModal();
+      loadDocsList(true).then(function(){ renderDocsModal(); });
+      toast('새 파일은 올라갔지만 기존 파일을 삭제하지 못했습니다. 목록에서 기존 파일을 삭제해 주세요.', 4600);
+      return;
+    }
+    toast(docsErrMsg(e), 3600);
+  });
+}
+
 function openDocsDelete(id){
   var d = docsFind(id);
   if (!d) return;
@@ -8153,6 +8709,7 @@ function confirmDocsDelete(){
     if (c && c.url && String(c.url).indexOf('blob:') === 0) { try { URL.revokeObjectURL(c.url); } catch (e) {} }
     delete DOCS_BLOB_CACHE[id];
     closeDocsDelete(false);
+    if (DOCS_VIEW.open && DOCS_VIEW.id === id) closeDocsViewer();
     renderDocsModal();
     toast('자료를 삭제했습니다.');
   }).catch(function(e){
@@ -8177,6 +8734,7 @@ function docsReadBase64(blobPart){
   });
 }
 function onDocsFileChosen(ev){
+  /* V2.5.3: 업로드는 원본 파일 바이트를 그대로 보낸다 — 이미지를 재압축(저화질 변환)하지 않는다. */
   var input = ev && ev.target ? ev.target : $('docsFile');
   var file = input && input.files && input.files[0];
   if (!file) { DOCS_UI.chosenFile = null; syncDocsUploadBox(); return; }
@@ -8207,6 +8765,36 @@ function onDocsFileChosen(ev){
   DOCS_UI.chosenFile = file;
   syncDocsUploadBox();
 }
+function docsOpenNewFolder(){
+  if (DOCS_UI.uploading || DOCS_UI.replaceBusy) return;
+  DOCS_UI.uploadOpen = true;
+  DOCS_UI.uploadErr = '';
+  DOCS_UI.uploadFolder = docsCurPath();
+  DOCS_UI.newFolderOpen = true;
+  syncDocsUploadBox();
+  try { $('docsNewFolderName').focus({ preventScroll: true }); } catch (e) {}
+}
+function docsCommitNewFolder(){
+  if (DOCS_UI.uploading) return;
+  var inp = $('docsNewFolderName');
+  var raw = String((inp && inp.value) || '').trim();
+  var bad = docsFolderCheck(raw);
+  if (bad) { DOCS_UI.uploadErr = bad; setDocsUploadErr(bad); try { inp.focus(); } catch (e) {} return; }
+  var segs = raw.split('/').map(function(x){ return x.replace(/\s+/g, ' ').trim(); }).filter(function(x){ return !!x; });
+  var base = docsNormPath(DOCS_UI.uploadFolder || docsCurPath());
+  var joined = docsNormPath(base + '/' + segs.join('/'));
+  if (joined.length > 80 || joined.split('/').length > 4) {
+    DOCS_UI.uploadErr = '폴더 경로는 최대 4단계 · 80자까지입니다.';
+    setDocsUploadErr(DOCS_UI.uploadErr);
+    return;
+  }
+  DOCS_UI.uploadFolder = joined;
+  DOCS_UI.newFolderOpen = false;
+  DOCS_UI.uploadErr = '';
+  try { if (inp) inp.value = ''; } catch (e2) {}
+  syncDocsUploadBox();
+  toast('올릴 위치를 ‘' + joined.split('/').join(' › ') + '’(으)로 정했습니다.');
+}
 function docsDoUpload(){
   if (DOCS_UI.uploading || !canUseDocs()) return;
   var file = DOCS_UI.chosenFile;
@@ -8214,8 +8802,15 @@ function docsDoUpload(){
   var ext = docsExtOf(file.name);
   if (!DOCS_EXT_KIND[ext]) { DOCS_UI.uploadErr = 'PDF · 엑셀 · 사진 · PPT 파일만 올릴 수 있습니다.'; setDocsUploadErr(DOCS_UI.uploadErr); return; }
   if (file.size > DOCS_MAX_BYTES) { DOCS_UI.uploadErr = '파일은 최대 20MB까지 올릴 수 있습니다.'; setDocsUploadErr(DOCS_UI.uploadErr); return; }
-  var folder = String($('docsFolderSel').value || '공통');
-  if (DOCS_FOLDERS.indexOf(folder) < 0) folder = '공통';
+  var folder = docsNormPath(DOCS_UI.uploadFolder || docsCurPath());
+  if (!folder) {
+    DOCS_UI.uploadErr = '폴더를 먼저 정해 주세요. + 새 폴더로 폴더 이름을 만들면 그 폴더에 올라갑니다.';
+    DOCS_UI.newFolderOpen = true;
+    setDocsUploadErr(DOCS_UI.uploadErr);
+    syncDocsUploadLocation();
+    try { $('docsNewFolderName').focus({ preventScroll: true }); } catch (e0) {}
+    return;
+  }
   var memo = String($('docsMemo').value || '').trim().slice(0, 200);
   var mime = DOCS_EXT_MIME[ext] || file.type || '';
   DOCS_UI.uploading = true; DOCS_UI.uploadErr = '';
@@ -8260,7 +8855,8 @@ function docsDoUpload(){
     var docs = (res && Array.isArray(res.docs)) ? res.docs : null;
     if (docs) { DOCS_UI.docs = docs; DOCS_UI.loadedAt = Date.now(); }
     else if (res && res.doc) { DOCS_UI.docs = [res.doc].concat(DOCS_UI.docs || []); }
-    DOCS_UI.uploadOpen = false; DOCS_UI.chosenFile = null;
+    DOCS_UI.uploadOpen = false; DOCS_UI.chosenFile = null; DOCS_UI.newFolderOpen = false;
+    DOCS_UI.path = folder.split('/'); DOCS_UI.uploadFolder = folder;
     try { $('docsFile').value = ''; $('docsMemo').value = ''; } catch (e) {}
     syncDocsUploadBox();
     renderDocsModal();
@@ -8278,15 +8874,14 @@ function docsDoUpload(){
 }
 if ($('docsModal')) $('docsModal').addEventListener('click', function(ev){
   var t = ev.target;
-  var chip = t && t.closest ? t.closest('.docs-chip') : null;
-  if (chip) {
-    if (DOCS_UI.uploading) return;
-    DOCS_UI.cat = chip.getAttribute('data-docs-cat') || '전체';
-    renderDocsModal();
-    return;
-  }
+  var fb = t && t.closest ? t.closest('[data-docs-folder]') : null;
+  if (fb) { docsSetPath(String(fb.getAttribute('data-docs-folder') || '').split('/')); return; }
+  var cr = t && t.closest ? t.closest('[data-docs-crumb]') : null;
+  if (cr) { var n = Number(cr.getAttribute('data-docs-crumb')); docsSetPath((DOCS_UI.path || []).slice(0, n)); return; }
   var op = t && t.closest ? t.closest('[data-docs-open]') : null;
   if (op) { docsOpenItem(op.getAttribute('data-docs-open')); return; }
+  var rp = t && t.closest ? t.closest('[data-docs-replace]') : null;
+  if (rp) { docsTriggerReplace(rp.getAttribute('data-docs-replace')); return; }
   var dl = t && t.closest ? t.closest('[data-docs-del]') : null;
   if (dl) { openDocsDelete(dl.getAttribute('data-docs-del')); return; }
 });
@@ -8298,9 +8893,24 @@ if ($('docsAddBtn')) $('docsAddBtn').addEventListener('click', function(){
   if (DOCS_UI.uploading) return;
   DOCS_UI.uploadOpen = !DOCS_UI.uploadOpen;
   DOCS_UI.uploadErr = '';
-  if (DOCS_UI.uploadOpen) DOCS_UI.chosenFile = null;
+  DOCS_UI.newFolderOpen = false;
+  if (DOCS_UI.uploadOpen) {
+    DOCS_UI.chosenFile = null;
+    DOCS_UI.uploadFolder = docsCurPath();
+    if (!DOCS_UI.uploadFolder) DOCS_UI.newFolderOpen = true;   /* 루트에서 바로 올리면 새 폴더 이름부터 */
+  }
   syncDocsUploadBox();
-  if (DOCS_UI.uploadOpen) { try { $('docsFileBtn').focus({ preventScroll: true }); } catch (e) {} }
+  if (DOCS_UI.uploadOpen) { try { (DOCS_UI.newFolderOpen ? $('docsNewFolderName') : $('docsFileBtn')).focus({ preventScroll: true }); } catch (e) {} }
+});
+if ($('docsNewFolderTop')) $('docsNewFolderTop').addEventListener('click', docsOpenNewFolder);
+if ($('docsNewFolderBtn')) $('docsNewFolderBtn').addEventListener('click', function(){
+  if (DOCS_UI.uploading) return;
+  if (DOCS_UI.newFolderOpen) { DOCS_UI.newFolderOpen = false; syncDocsUploadBox(); return; }
+  docsOpenNewFolder();
+});
+if ($('docsNewFolderAdd')) $('docsNewFolderAdd').addEventListener('click', docsCommitNewFolder);
+if ($('docsNewFolderName')) $('docsNewFolderName').addEventListener('keydown', function(ev){
+  if (ev.key === 'Enter') { ev.preventDefault(); docsCommitNewFolder(); }
 });
 if ($('docsFileBtn')) $('docsFileBtn').addEventListener('click', function(){
   if (DOCS_UI.uploading) return;
@@ -8309,15 +8919,37 @@ if ($('docsFileBtn')) $('docsFileBtn').addEventListener('click', function(){
 if ($('docsFile')) $('docsFile').addEventListener('change', onDocsFileChosen);
 if ($('docsUploadCancel')) $('docsUploadCancel').addEventListener('click', function(){
   if (DOCS_UI.uploading) return;
-  DOCS_UI.uploadOpen = false; DOCS_UI.uploadErr = ''; DOCS_UI.chosenFile = null;
+  DOCS_UI.uploadOpen = false; DOCS_UI.uploadErr = ''; DOCS_UI.chosenFile = null; DOCS_UI.newFolderOpen = false;
+  DOCS_UI.uploadFolder = docsCurPath();
   try { $('docsFile').value = ''; } catch (e) {}
   syncDocsUploadBox();
 });
 if ($('docsUploadGo')) $('docsUploadGo').addEventListener('click', docsDoUpload);
+if ($('docsReplaceFile')) $('docsReplaceFile').addEventListener('change', onDocsReplaceChosen);
 if ($('docsViewerClose')) $('docsViewerClose').addEventListener('click', closeDocsViewer);
-if ($('docsViewerScroll')) $('docsViewerScroll').addEventListener('click', function(ev){ if (ev.target === ev.currentTarget) closeDocsViewer(); });
 if ($('docsViewerDl')) $('docsViewerDl').addEventListener('click', function(){
-  if (DOCS_UI.viewerUrl) { docsSaveAs(DOCS_UI.viewerUrl, DOCS_UI.viewerName); toast('사진을 받았습니다.'); }
+  if (DOCS_UI.viewerUrl) { docsSaveAs(DOCS_UI.viewerUrl, DOCS_UI.viewerName); toast('원본 사진을 받았습니다.'); }
+});
+if ($('docsViewerSwap')) $('docsViewerSwap').addEventListener('click', function(){
+  if (DOCS_VIEW.id) docsTriggerReplace(DOCS_VIEW.id);
+});
+if ($('docsViewerDel')) $('docsViewerDel').addEventListener('click', function(){
+  if (DOCS_VIEW.id) openDocsDelete(DOCS_VIEW.id);
+});
+if ($('docsZoomIn')) $('docsZoomIn').addEventListener('click', function(){ docsViewerZoomStep(1.4); });
+if ($('docsZoomOut')) $('docsZoomOut').addEventListener('click', function(){ docsViewerZoomStep(1 / 1.4); });
+if ($('docsZoomReset')) $('docsZoomReset').addEventListener('click', docsViewerNatural);
+(function(){
+  var st = docsViewerStageEl();
+  if (!st) return;
+  st.addEventListener('pointerdown', docsViewerOnDown);
+  st.addEventListener('pointermove', docsViewerOnMove);
+  st.addEventListener('pointerup', docsViewerOnUp);
+  st.addEventListener('pointercancel', docsViewerOnUp);
+  st.addEventListener('wheel', docsViewerOnWheel, { passive: false });
+})();
+window.addEventListener('resize', function(){
+  if (DOCS_VIEW.open && DOCS_VIEW.imgLoaded) { try { docsViewerLayout(); } catch (e) {} }
 });
 if ($('docsDelBackdrop')) $('docsDelBackdrop').addEventListener('click', function(){ closeDocsDelete(true); });
 if ($('docsDelCancel')) $('docsDelCancel').addEventListener('click', function(){ closeDocsDelete(true); });
