@@ -1173,8 +1173,15 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .ss-loading{display:flex;align-items:center;justify-content:center;gap:6px;padding:40px 10px;font-size:12.5px;font-weight:700;color:var(--slate-500);text-align:center}
 .ss-loading .sp{border-color:rgba(30,58,95,.2);border-top-color:var(--navy)}
 .ss-err{padding:24px 12px;text-align:center;font-size:12.5px;font-weight:700;color:#b91c1c;line-height:1.5}
-.ss-meta{flex:none;border:1px solid var(--slate-200);border-radius:12px;background:var(--white);padding:8px 10px;display:flex;flex-direction:column;gap:3px}
+.ss-meta{flex:none;border:1px solid var(--slate-200);border-radius:12px;background:var(--white);padding:8px 10px;display:flex;flex-direction:row;align-items:flex-start;justify-content:space-between;gap:8px}
+.ss-metamain{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
 .ss-metarow{display:flex;align-items:center;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;font-size:11.5px;font-weight:700;color:var(--slate-600);line-height:1.4}
+/* V2.4.6: 올라간 총괄표 사진 삭제 버튼 — 정보 카드 오른쪽 위, 영업팀·관리자에게만 표시 */
+.ss-del-btn{flex:none;height:30px;padding:0 11px;border:1.5px solid #fca5a5;border-radius:999px;background:var(--white);color:#b91c1c;font-family:inherit;font-size:11.5px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+.ss-del-btn:active{background:#fef2f2}
+.ss-del-btn:disabled{opacity:.55;cursor:default}
+.ss-del-btn[hidden]{display:none!important}
+#ssDelModal{z-index:141}
 .ss-metarow b{color:var(--slate-900);font-weight:800}
 .ss-memo{font-size:12.5px;font-weight:700;color:var(--slate-800);line-height:1.45;word-break:break-word;overflow-wrap:anywhere}
 .ss-upload{flex:none;border-top:1px solid var(--slate-100);background:#fbfdff;padding:9px 14px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:7px}
@@ -1728,7 +1735,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V2.4.5 · 제작자 : 이준규</span>
+    <span id="appVer">V2.4.6 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -1815,11 +1822,15 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
         <div class="ss-err" id="summaryShotErr" hidden></div>
       </div>
       <div class="ss-meta" id="summaryShotMeta" hidden>
-        <div class="ss-metarow">
-          <span id="summaryShotBy"></span>
-          <span id="summaryShotTime"></span>
+        <div class="ss-metamain">
+          <div class="ss-metarow">
+            <span id="summaryShotBy"></span>
+            <span id="summaryShotTime"></span>
+          </div>
+          <div class="ss-memo" id="summaryShotMemo" hidden></div>
         </div>
-        <div class="ss-memo" id="summaryShotMemo" hidden></div>
+        <!-- V2.4.6: 올라간 사진 삭제 — 영업팀·관리자에게만 표시(renderSummaryModal) -->
+        <button class="ss-del-btn" id="summaryShotDelBtn" type="button" aria-label="이 총괄표 사진 삭제" hidden>삭제</button>
       </div>
     </div>
     <div class="ss-upload" id="summaryShotUploadBox" hidden>
@@ -1840,6 +1851,19 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 <div id="summaryZoom" class="overlay sszoom" hidden>
   <div class="ss-zoom-scroll" id="summaryZoomScroll"><img id="summaryZoomImg" alt="총괄표 크게 보기"></div>
   <button class="closebtn ss-zoom-close" id="closeSummaryZoom" type="button" aria-label="확대 닫기">✕</button>
+</div>
+
+<!-- V2.4.6: 총괄표 사진 삭제 확인 -->
+<div id="ssDelModal" class="overlay overlay-top" hidden>
+  <div class="backdrop" id="ssDelBackdrop"></div>
+  <div class="modal dmodal" role="alertdialog" aria-modal="true" aria-labelledby="ssDelTitle" aria-describedby="ssDelMsg">
+    <h2 id="ssDelTitle">총괄표 사진 삭제</h2>
+    <p class="dmsg" id="ssDelMsg">이 총괄표 사진을 삭제할까요?</p>
+    <p class="dsub2" id="ssDelSub"></p>
+    <p class="dsub2">Drive 휴지통으로 옮기고 목록에서 지웁니다.</p>
+    <p class="formerr" id="ssDelErr" hidden></p>
+    <div class="dbtns"><button type="button" class="btn-ghost" id="ssDelCancel">취소</button><button type="button" class="btn-danger" id="ssDelOk">삭제</button></div>
+  </div>
 </div>
 
 <!-- ============ V2.4: 팀장급 5명 전용 자료실 (팀장급 5명에게만 탭·모달 노출) ============ -->
@@ -2035,7 +2059,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V2.4.5';                         /* V2.4.5: 7자리 거래처코드 기준 묶음·정렬 통일 (같은 코드는 이름이 달라도 한 묶음) */
+var APP_VER = 'V2.4.6';                         /* V2.4.6: 총괄표 모달에 올라간 사진 삭제 버튼(영업팀·관리자) */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -6743,7 +6767,7 @@ function closeClientModal(){
 var SUMMARY_CACHE = {};        /* date -> { shots:[], loadedAt, loading, promise } */
 var SUMMARY_IMG_CACHE = {};    /* fileId -> dataUrl */
 var SUMMARY_MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
-var SUMMARY_UI = { date:'', list:[], activeSeq:0, activeFileId:'', loading:false, uploading:false, imgReq:0, openToken:0, zoom:false, uploadErr:'' };
+var SUMMARY_UI = { date:'', list:[], activeSeq:0, activeFileId:'', loading:false, uploading:false, deleting:false, delSeq:0, imgReq:0, openToken:0, zoom:false, uploadErr:'' };
 
 function summaryDateLabel(ds){
   var p = String(ds || '').split('-');
@@ -6870,6 +6894,8 @@ function renderSummaryModal(){
   if (!tabsEl) return;
   $('summaryShotSub').textContent = ds ? summaryDateLabel(ds) : '';
   if (uploadBox) uploadBox.hidden = !canDeleteDispatch();
+  var delBtn = $('summaryShotDelBtn');
+  if (delBtn) { delBtn.hidden = !canDeleteDispatch(); delBtn.disabled = !!SUMMARY_UI.deleting; }   /* V2.4.6: 영업팀·관리자만 */
   if (loadingEl) loadingEl.hidden = !(SUMMARY_UI.loading && !list.length);
   setSummaryUploadErr(SUMMARY_UI.uploadErr);
   if (!list.length) {
@@ -6923,6 +6949,7 @@ function openSummaryShotModal(){
   SUMMARY_UI.activeFileId = '';
   SUMMARY_UI.loading = !(c && c.loadedAt);
   SUMMARY_UI.uploadErr = '';
+  SUMMARY_UI.deleting = false; SUMMARY_UI.delSeq = 0;
   setSummaryUploadErr('');
   $('summaryShotModal').hidden = false;
   renderSummaryModal();
@@ -6937,9 +6964,10 @@ function closeSummaryShotModal(refocus){
   var m = $('summaryShotModal');
   if (!m || m.hidden) return;
   closeSummaryZoom();
+  var sdm = $('ssDelModal'); if (sdm) sdm.hidden = true;
   m.hidden = true;
   SUMMARY_UI.date = ''; SUMMARY_UI.list = []; SUMMARY_UI.activeSeq = 0; SUMMARY_UI.activeFileId = '';
-  SUMMARY_UI.loading = false; SUMMARY_UI.imgReq++; SUMMARY_UI.openToken++; SUMMARY_UI.uploadErr = '';
+  SUMMARY_UI.loading = false; SUMMARY_UI.deleting = false; SUMMARY_UI.delSeq = 0; SUMMARY_UI.imgReq++; SUMMARY_UI.openToken++; SUMMARY_UI.uploadErr = '';
   if (refocus && SHEET_DATE && !$('sheet').hidden) { try { $('summaryShotBtn').focus({ preventScroll: true }); } catch (e) {} }
 }
 function summaryApproxBytes(dataUrl){
@@ -7130,6 +7158,86 @@ function onSummaryPasteBtnClick(){
     toast('Ctrl+V로 붙여넣어 주세요');       /* 미지원 브라우저 · 권한 거부 */
   });
 }
+/* ---------- V2.4.6: 올라간 총괄표 사진 삭제(영업팀·관리자)
+   - 정보 카드의 `삭제` → #ssDelModal 확인 → deleteSummaryShot(tok, device, date, seq)
+   - 성공: 남은 사진이 있으면 최신 탭 자동 선택, 0장이면 빈 상태 · 헤더 배지 즉시 갱신 · 토스트
+   - 실패: 확인 팝업에 오류 문구 + 에러 토스트, 버튼 복원 */
+function summaryDeleteErrMsg(e){
+  var m = (e && e.message) ? e.message : String(e || '');
+  if (m === 'FORBIDDEN') return '사진을 삭제할 권한이 없습니다.';
+  if (m === 'NOT_FOUND') return '이미 삭제된 사진입니다.';
+  if (m === 'BUSY') return '잠시 뒤 다시 시도해 주세요.';
+  return '사진을 삭제하지 못했습니다. 잠시 뒤 다시 시도해 주세요.';
+}
+function summaryActiveShot(){
+  var list = SUMMARY_UI.list || [];
+  for (var i = 0; i < list.length; i++) if (list[i] && list[i].seq === SUMMARY_UI.activeSeq) return list[i];
+  return null;
+}
+function openSummaryShotDelete(){
+  if (SUMMARY_UI.deleting || !canDeleteDispatch()) return;
+  var ds = SUMMARY_UI.date || SHEET_DATE;
+  var shot = summaryActiveShot();
+  if (!ds || !shot) return;
+  SUMMARY_UI.delSeq = shot.seq;
+  var msg = $('ssDelMsg'); if (msg) msg.textContent = '이 총괄표 사진을 삭제할까요?';
+  var sub = $('ssDelSub');
+  if (sub) sub.textContent = [summaryDateLabel(ds), shot.uploadedAt ? ('올린 시각 ' + shot.uploadedAt) : '', shot.uploadedBy ? ('올린 사람 ' + shot.uploadedBy) : ''].filter(function(x){ return !!x; }).join(' · ');
+  var er = $('ssDelErr'); if (er) { er.hidden = true; er.textContent = ''; }
+  var ok = $('ssDelOk'); if (ok) { ok.disabled = false; ok.textContent = '삭제'; }
+  $('ssDelModal').hidden = false;
+  try { $('ssDelCancel').focus({ preventScroll: true }); } catch (e) {}
+}
+function closeSummaryShotDelete(refocus){
+  var m = $('ssDelModal'); if (!m || m.hidden) return;
+  m.hidden = true;
+  SUMMARY_UI.delSeq = 0;
+  if (refocus && $('summaryShotModal') && !$('summaryShotModal').hidden) { try { $('summaryShotDelBtn').focus({ preventScroll: true }); } catch (e) {} }
+}
+function confirmSummaryShotDelete(){
+  if (SUMMARY_UI.deleting || !canDeleteDispatch()) return;
+  var ds = SUMMARY_UI.date || SHEET_DATE;
+  var seq = SUMMARY_UI.delSeq;
+  if (!ds || !seq) return;
+  var shot = summaryActiveShot();
+  var fileId = (shot && shot.seq === seq) ? shot.fileId : '';
+  SUMMARY_UI.deleting = true;
+  var ok = $('ssDelOk'), db = $('summaryShotDelBtn');
+  if (ok) { ok.disabled = true; ok.textContent = '삭제 중…'; }
+  if (db) db.disabled = true;
+  var er = $('ssDelErr'); if (er) { er.hidden = true; er.textContent = ''; }
+  dataApi('deleteSummaryShot', [TOK, deviceName(), ds, seq]).then(function(res){
+    SUMMARY_UI.deleting = false;
+    if (ok) { ok.disabled = false; ok.textContent = '삭제'; }
+    if (db) db.disabled = false;
+    if (!res || res.ok === false) throw new Error((res && res.error) || 'DELETE_FAILED');
+    closeSummaryShotDelete(false);
+    var shots = (res && Array.isArray(res.shots)) ? res.shots.slice() : (SUMMARY_UI.list || []).filter(function(s){ return s && s.seq !== seq; });
+    var cached = fileId ? SUMMARY_IMG_CACHE[fileId] : '';
+    if (cached && String(cached).indexOf('blob:') === 0) { try { URL.revokeObjectURL(cached); } catch (eRev) {} }
+    if (fileId) delete SUMMARY_IMG_CACHE[fileId];
+    SUMMARY_CACHE[ds] = { shots: shots.slice(), loadedAt: Date.now(), loading: false, promise: null };
+    if (SUMMARY_UI.date === ds) {
+      SUMMARY_UI.list = shots;
+      SUMMARY_UI.activeSeq = shots.length ? shots[0].seq : 0;   /* 남은 사진이 있으면 최신 탭 자동 선택 */
+      SUMMARY_UI.activeFileId = '';
+      SUMMARY_UI.loading = false;
+      renderSummaryModal();
+    }
+    if (SHEET_DATE === ds) updateSummaryBadge();
+    toast('총괄표 사진을 삭제했습니다.');
+  }).catch(function(e){
+    SUMMARY_UI.deleting = false;
+    if (ok) { ok.disabled = false; ok.textContent = '삭제'; }
+    if (db) db.disabled = false;
+    var m = (e && e.message) ? e.message : String(e || '');
+    if (m.indexOf('AUTH_REQUIRED') >= 0) { closeSummaryShotDelete(false); handleAuthRequiredInApp(); return; }
+    var msg = summaryDeleteErrMsg(e);
+    var er2 = $('ssDelErr');
+    if (er2 && $('ssDelModal') && !$('ssDelModal').hidden) { er2.hidden = false; er2.textContent = msg; }
+    toast(msg, 3400);
+  });
+}
 function openSummaryZoom(){
   var img = $('summaryShotImg');
   var src = img ? img.src : '';
@@ -7181,6 +7289,11 @@ if ($('summaryShotUploadBtn')) $('summaryShotUploadBtn').addEventListener('click
 /* V2.4.4: 📋 붙여넣기 버튼 + 전역 paste 리스너(총괄표 모달이 열려 있을 때만 동작) */
 if ($('summaryShotPasteBtn')) $('summaryShotPasteBtn').addEventListener('click', onSummaryPasteBtnClick);
 document.addEventListener('paste', onSummaryPaste);
+/* V2.4.6: 총괄표 사진 삭제 버튼 · 확인 모달 */
+if ($('summaryShotDelBtn')) $('summaryShotDelBtn').addEventListener('click', openSummaryShotDelete);
+if ($('ssDelCancel')) $('ssDelCancel').addEventListener('click', function(){ if (!SUMMARY_UI.deleting) closeSummaryShotDelete(true); });
+if ($('ssDelBackdrop')) $('ssDelBackdrop').addEventListener('click', function(){ if (!SUMMARY_UI.deleting) closeSummaryShotDelete(true); });
+if ($('ssDelOk')) $('ssDelOk').addEventListener('click', confirmSummaryShotDelete);
 
 /* ---------- V2.4: 홈 화면 한 화면 수납(fitHomeToViewport) ----------
    헤더 → 월 이동 → 탭 바 → 요약 카드 → 달력(1~31일) → 하단 범례가 세로 스크롤 없이 한 화면에 들어오도록,
@@ -8648,6 +8761,7 @@ document.addEventListener('keydown', function(ev){
   if ($('docsDelModal') && !$('docsDelModal').hidden) { closeDocsDelete(true); return; }
   if ($('docsViewer') && !$('docsViewer').hidden) { closeDocsViewer(); return; }
   if ($('docsModal') && !$('docsModal').hidden) { closeDocsModal(true); return; }
+  if ($('ssDelModal') && !$('ssDelModal').hidden) { if (!SUMMARY_UI.deleting) closeSummaryShotDelete(true); return; }
   if (!$('summaryZoom').hidden) { closeSummaryZoom(); return; }
   if (!$('summaryShotModal').hidden) { closeSummaryShotModal(true); return; }
   if (!$('admResetModal').hidden) { closeAdmReset(); return; }
@@ -8669,7 +8783,7 @@ document.addEventListener('keydown', function(ev){
    - 키보드가 내려가면(kb <= 80px) 변수·클래스를 원래대로 되돌린다. */
 var KB = { open: false, lastFocus: null, timer: 0, kb: 0, vvh: 0, vtop: 0 };
 var KB_MIN = 80;
-var KB_MODAL_IDS = ['codeRegModal', 'delConfirm', 'clientSheet', 'searchSheet', 'itemSheet', 'sheet', 'adminModal', 'admResetModal', 'summaryShotModal', 'docsModal', 'docsDelModal'];
+var KB_MODAL_IDS = ['codeRegModal', 'delConfirm', 'clientSheet', 'searchSheet', 'itemSheet', 'sheet', 'adminModal', 'admResetModal', 'summaryShotModal', 'docsModal', 'docsDelModal', 'ssDelModal'];
 function kbMetrics(){
   var vv = window.visualViewport;
   var ih = Math.round(window.innerHeight || 0);
