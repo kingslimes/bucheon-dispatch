@@ -59,11 +59,12 @@ button{cursor:pointer}
 button:disabled{cursor:not-allowed;opacity:.55}
 
 /* ---------- 토스트 ---------- */
+/* V2.6.3: 알림말(토스트)이 자료실·전체화면 뷰어 등 모든 모달(z-index 최대 145) 뒤로 가려지던 문제 수정 — 최상위 20000 + 하단 safe-area 보정 */
 .toast{
-  position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);
+  position:fixed;left:50%;bottom:max(22px, calc(16px + env(safe-area-inset-bottom)));transform:translate(-50%,16px);
   background:var(--slate-900);color:#fff;padding:10px 16px;border-radius:999px;
   font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;
-  z-index:120;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 8px 22px rgba(15,23,42,.25);
+  z-index:20000;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 8px 22px rgba(15,23,42,.25);
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
@@ -2130,7 +2131,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V2.6.2 · 제작자 : 이준규</span>
+    <span id="appVer">V2.6.3 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -2562,7 +2563,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V2.6.2';                         /* V2.6.2: 자료실 모음집 공용(📚 공용 모음집) vs 개인(🔒 내 모음집) 분리 — scope(shared|private)·ownerId 서버 필터, V2.6.1 독·2×2·필름스트립 유지 */
+var APP_VER = 'V2.6.3';                         /* V2.6.3: 알림말(토스트) 최상위 표시 수정 — .toast z-index 120→20000(모달·전체화면 뷰어 최대 145 위) + bottom safe-area 보정 · V2.6.2 공용/내 모음집 분리 유지 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
