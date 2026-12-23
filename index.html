@@ -1173,6 +1173,201 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .ss-zoom-scroll img{display:block;width:170%;min-width:760px;max-width:none;height:auto;margin:0 auto;background:#fff}
 .ss-zoom-close{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:2;background:rgba(255,255,255,.94);border-color:rgba(255,255,255,.5);color:var(--slate-800)}
 @media (max-width:360px){ .ss-uploadrow{flex-wrap:wrap} .ss-upload-btn{width:100%} }
+/* ---------- V2.4: 홈 화면 한 화면 수납(fitHomeToViewport) — JS가 필요할 때만 #app 에 home-c1 → c2 → c3 → c4 를 차례로 붙인다 ----------
+   헤더 → 월 이동 → 탭 바 → 요약 카드 → 달력 1~31일 → 하단 범례가 세로 스크롤 없이 한 화면에 들어가게 단계별로만 압축한다.
+   · c1(약) 390×844급 · c2(중) · c3(강) 375×667급 · c4(최대) 360×640·6주 달급.
+   344×882(폴드6 접은 화면) · 430×932 · 768×1024 · 1024×768 · 1280×800 은 단계 없이 그대로 들어간다. */
+#app.home-c1{padding-bottom:10px}
+#app.home-c1 .controls{margin:2px 0 6px}
+#app.home-c1 .viewtabs{margin:0 0 8px}
+#app.home-c1 .summary{padding:12px 13px 10px;margin-bottom:10px}
+#app.home-c1 .sum-actual{margin-top:6px}
+#app.home-c1 .sum-actual>div{padding:7px 9px}
+#app.home-c1 .calwrap{padding:9px 8px 9px}
+#app.home-c1 .calnote{margin:6px 4px 0;font-size:10.5px;gap:4px 8px}
+#app.home-c1 .calnote i{width:9px;height:9px;margin-right:3px}
+#app.home-c1 .foot{margin-top:6px;font-size:10.5px}
+
+#app.home-c2 .topbar{padding:10px 0 6px}
+#app.home-c2 .controls{row-gap:5px;margin:2px 0 5px}
+#app.home-c2 .navbtn{width:32px;height:32px;font-size:18px}
+#app.home-c2 .monthtitle{font-size:15.5px}
+#app.home-c2 .actions>.ghost.small,#app.home-c2 .actions>.searchbtn{height:32px}
+#app.home-c2 .viewtabs{padding:3px;margin:0 0 6px}
+#app.home-c2 .vtab{height:31px;font-size:12.5px}
+#app.home-c2 .summary{padding:10px 11px 8px;margin-bottom:8px}
+#app.home-c2 .sum-main strong{font-size:23px}
+#app.home-c2 .dirnote{margin-top:4px;padding:4px 7px}
+#app.home-c2 .sum-actual{margin-top:4px;gap:5px}
+#app.home-c2 .sum-actual>div{padding:5px 8px}
+#app.home-c2 .sum-actual .sa-val{font-size:13.5px}
+#app.home-c2 .calwrap{padding:8px 6px 8px}
+#app.home-c2 .weekhead{margin-bottom:2px}
+#app.home-c2 .grid{gap:3px}
+#app.home-c2 .day{min-height:50px;padding:3px 3px}
+#app.home-c2 .calnote{margin:5px 3px 0;font-size:10px;gap:3px 7px}
+#app.home-c2 .calnote i{width:8px;height:8px}
+#app.home-c2 .foot{margin-top:4px;font-size:10px}
+
+#app.home-c3{padding-bottom:4px}
+#app.home-c3 .topbar{padding:8px 0 5px}
+#app.home-c3 .brand-logo{width:30px;height:30px;border-radius:9px}
+#app.home-c3 .brand h1{font-size:14.5px}
+#app.home-c3 .brand .sub{font-size:9.5px}
+#app.home-c3 .user .adminpill,#app.home-c3 .user .ghost.small{height:26px;padding:0 7px;font-size:11px}
+#app.home-c3 .controls{row-gap:4px;margin:2px 0 4px}
+#app.home-c3 .navbtn{width:30px;height:30px;font-size:17px;border-radius:9px}
+#app.home-c3 .monthtitle{min-width:102px;font-size:15px}
+#app.home-c3 .actions>.ghost.small,#app.home-c3 .actions>.searchbtn{height:30px}
+#app.home-c3 .viewtabs{padding:3px;margin:0 0 5px;border-radius:10px}
+#app.home-c3 .vtab{height:29px;font-size:12px}
+#app.home-c3 .summary{padding:8px 10px 7px;margin-bottom:6px;border-radius:13px}
+#app.home-c3 .sum-main .lab{font-size:11.5px}
+#app.home-c3 .sum-main strong{font-size:21px}
+#app.home-c3 .sum-target{margin-top:2px;gap:4px 6px}
+#app.home-c3 #sumTargetSeg{font-size:10.5px}
+#app.home-c3 .pacepill{font-size:9.5px;padding:1px 7px}
+#app.home-c3 .dirnote{margin-top:4px;padding:4px 7px;border-radius:8px}
+#app.home-c3 .dirnote .dnlab{font-size:9.5px;padding:1px 6px}
+#app.home-c3 .dirnote .dntext{font-size:10.5px}
+#app.home-c3 .sum-actual{margin-top:4px;gap:4px}
+#app.home-c3 .sum-actual>div{padding:4px 6px 4px;border-radius:9px}
+#app.home-c3 .sum-actual .lab{font-size:9.5px}
+#app.home-c3 .sum-actual em{font-size:8.5px}
+#app.home-c3 .sum-actual .sa-val{font-size:12.5px}
+#app.home-c3 .calwrap{padding:6px 5px 6px;border-radius:13px}
+#app.home-c3 .weekhead{margin-bottom:2px;gap:3px}
+#app.home-c3 .weekhead span{font-size:10px;padding:1px 0}
+#app.home-c3 .grid{gap:3px}
+#app.home-c3 .day{min-height:42px;padding:2px 2px;border-radius:8px}
+#app.home-c3 .day .dnum{font-size:10.5px}
+#app.home-c3 .day .wico{width:9px;height:9px}
+#app.home-c3 .day .wico svg{width:9px;height:9px}
+#app.home-c3 .day .wtmp{font-size:6.8px;margin-top:0}
+#app.home-c3 .day .vol{font-size:9.5px;padding:1px 3px;letter-spacing:-.05em}
+#app.home-c3 .day .vol.none{font-size:8px;padding:1px 2px}
+#app.home-c3 .day .hname{font-size:7px}
+#app.home-c3 .day.today{padding-left:4px;box-shadow:inset 2px 0 0 #1e3a5f}
+#app.home-c3 .day.today .dtoday{font-size:8.5px;top:4px;right:2px}
+#app.home-c3 .day.today .dhead .wico{top:17px;right:2px;width:9px;height:9px}
+#app.home-c3 .day.today .dhead .wico svg{width:9px;height:9px}
+#app.home-c3 .day.today .wtmp{padding-right:11px}
+#app.home-c3 .calnote{margin:4px 2px 0;font-size:9.5px;gap:2px 6px;line-height:1.3}
+#app.home-c3 .calnote i{width:7px;height:7px;margin-right:2px}
+#app.home-c3 .foot{margin-top:3px;font-size:10px;gap:4px 8px}
+
+/* c4: 아주 낮은 화면(360×640) 또는 6주짜리 달 — 글자 크기는 최대한 지키고 여백·칸 높이만 더 줄인다 */
+#app.home-c4{padding-bottom:2px}
+#app.home-c4 .topbar{padding:6px 0 4px}
+#app.home-c4 .brand-logo{width:27px;height:27px;border-radius:8px}
+#app.home-c4 .brand h1{font-size:14px}
+#app.home-c4 .brand .sub{font-size:9px}
+#app.home-c4 .controls{row-gap:3px;margin:2px 0 3px}
+#app.home-c4 .navbtn{width:28px;height:28px;font-size:16px}
+#app.home-c4 .monthtitle{font-size:14px;min-width:96px}
+#app.home-c4 .actions>.ghost.small,#app.home-c4 .actions>.searchbtn{height:28px;font-size:11.5px}
+#app.home-c4 .viewtabs{padding:2px;margin:0 0 4px}
+#app.home-c4 .vtab{height:27px;font-size:11.5px}
+#app.home-c4 .summary{padding:6px 9px 5px;margin-bottom:4px}
+#app.home-c4 .sum-main strong{font-size:19px}
+#app.home-c4 .sum-main .lab{font-size:11px}
+#app.home-c4 .dirnote{margin-top:3px;padding:3px 6px}
+#app.home-c4 .sum-actual{margin-top:3px}
+#app.home-c4 .sum-actual>div{padding:3px 6px 3px}
+#app.home-c4 .sum-actual .sa-val{font-size:12px}
+#app.home-c4 .calwrap{padding:4px 4px 5px}
+#app.home-c4 .weekhead{margin-bottom:1px}
+#app.home-c4 .grid{gap:2px}
+#app.home-c4 .day{min-height:38px;padding:1px 2px;border-radius:7px}
+#app.home-c4 .day .vol{font-size:9px;padding:0 2px}
+#app.home-c4 .day .vol.none{font-size:7.8px}
+#app.home-c4 .calnote{margin:3px 2px 0;font-size:9px;gap:1px 5px}
+#app.home-c4 .calnote .calupd{display:none}
+#app.home-c4 .foot{margin-top:2px;font-size:9.5px}
+/* ---------- V2.4: 팀장급 5명 전용 자료실(📁 자료실 탭 · #docsModal · 사진 확대 · 삭제 확인) ---------- */
+#tabDocs{color:var(--navy-strong)}
+#tabDocs .vt-emoji{margin-right:3px;font-size:12.5px;line-height:1}
+#docsModal{z-index:125}
+.docsmodal{max-width:600px;height:min(86vh,760px);max-height:88vh}
+.docs-head{padding:14px 14px 10px 18px}
+.docs-head h2{font-size:16px;font-weight:800;color:var(--slate-900);letter-spacing:-.02em}
+.docs-sub{margin-top:2px;font-size:11.5px;font-weight:700;color:var(--slate-500);letter-spacing:-.01em}
+.docs-bar{flex:none;display:flex;flex-direction:column;gap:7px;padding:9px 14px 9px;border-bottom:1px solid var(--slate-100);background:var(--white)}
+.docs-chips{display:flex;gap:5px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:1px}
+.docs-chips::-webkit-scrollbar{display:none}
+.docs-chip{flex:none;height:30px;padding:0 11px;border:1.5px solid var(--slate-200);border-radius:999px;background:var(--white);color:var(--slate-600);font-family:inherit;font-size:12px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.docs-chip.on{background:var(--navy-strong);border-color:var(--navy-strong);color:#fff;box-shadow:0 3px 8px rgba(23,48,79,.18)}
+.docs-tools{display:flex;align-items:center;gap:6px;min-width:0}
+.docs-search{flex:1 1 auto;min-width:0;height:36px;padding:0 10px;border:1.5px solid var(--slate-200);border-radius:10px;background:var(--white);color:var(--slate-900);font-family:inherit;font-size:13px;font-weight:600;outline:none}
+.docs-search:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(30,58,95,.12)}
+.docs-search::placeholder{color:var(--slate-400);font-weight:500}
+.docs-addbtn{flex:none;height:36px;padding:0 12px;border:1.5px solid var(--navy);border-radius:10px;background:var(--navy-strong);color:#fff;font-family:inherit;font-size:12px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.docs-addbtn:active{background:var(--navy)}
+.docs-upload{flex:none;display:flex;flex-direction:column;gap:7px;padding:9px 14px 10px;border-bottom:1px solid #dbe4ef;background:#f7fafd}
+.docs-upload[hidden]{display:none!important}
+.docs-urow{display:flex;align-items:center;gap:6px;min-width:0}
+.docs-filebtn{flex:none;height:34px;padding:0 11px;border:1px dashed #9db6d4;border-radius:9px;background:var(--navy-soft);color:var(--navy);font-family:inherit;font-size:12px;font-weight:800;line-height:1;white-space:nowrap}
+.docs-filebtn:active{background:#dce7f5}
+.docs-filename{flex:1 1 auto;min-width:0;font-size:11.5px;font-weight:700;color:var(--slate-600);line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.docs-filename.has{color:var(--slate-900)}
+.docs-flab{flex:none;font-size:11.5px;font-weight:800;color:var(--slate-500);white-space:nowrap}
+.docs-select{flex:none;height:32px;padding:0 6px;border:1.5px solid var(--slate-200);border-radius:9px;background:#fff;color:var(--slate-800);font-family:inherit;font-size:12.5px;font-weight:800;outline:none}
+.docs-memo{flex:1 1 auto;min-width:0;height:32px;padding:0 9px;border:1.5px solid var(--slate-200);border-radius:9px;background:#fff;color:var(--slate-900);font-family:inherit;font-size:12.5px;font-weight:600;outline:none}
+.docs-memo:focus,.docs-select:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(30,58,95,.12)}
+.docs-progress{display:flex;align-items:center;gap:7px;min-width:0}
+.docs-progress[hidden]{display:none!important}
+.docs-pbar{flex:1 1 auto;height:6px;border-radius:999px;background:#dbe4ef;overflow:hidden;min-width:0}
+.docs-pbar i{display:block;height:100%;width:0;background:var(--navy);border-radius:999px;transition:width .2s}
+.docs-ptext{flex:none;font-size:11px;font-weight:800;color:var(--navy);white-space:nowrap;font-variant-numeric:tabular-nums}
+.docs-ubtns{display:flex;justify-content:flex-end;gap:6px}
+.docs-cancelbtn{height:32px;padding:0 12px;border:1px solid var(--slate-200);border-radius:9px;background:#fff;color:var(--slate-600);font-family:inherit;font-size:12px;font-weight:800;line-height:1}
+.docs-gobtn{height:32px;padding:0 14px;border:none;border-radius:9px;background:var(--navy-strong);color:#fff;font-family:inherit;font-size:12px;font-weight:800;line-height:1;box-shadow:0 3px 8px rgba(23,48,79,.2)}
+.docs-gobtn:disabled,.docs-cancelbtn:disabled,.docs-filebtn:disabled,.docs-addbtn:disabled,.docs-chip:disabled{opacity:.55}
+.docs-body{gap:0;padding:0 0 4px}
+.docs-empty{display:flex;align-items:center;justify-content:center;gap:6px;padding:30px 14px;text-align:center;font-size:12.5px;font-weight:600;color:var(--slate-500);line-height:1.5;word-break:keep-all}
+.docs-empty .sp{border-color:rgba(30,58,95,.2);border-top-color:var(--navy)}
+.docs-list{display:flex;flex-direction:column}
+.docs-row{display:grid;grid-template-columns:46px minmax(0,1fr) auto;column-gap:8px;align-items:start;padding:10px 14px 10px;border-top:1px solid var(--slate-100);min-width:0}
+.docs-row:first-child{border-top:none}
+.docs-badge{display:inline-flex;align-items:center;justify-content:center;height:22px;padding:0 5px;border-radius:6px;font-size:10px;font-weight:900;letter-spacing:.01em;line-height:1;border:1px solid transparent;white-space:nowrap;margin-top:1px}
+.docs-badge.pdf{background:#fef2f2;color:#b91c1c;border-color:#fecaca}
+.docs-badge.xlsx{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
+.docs-badge.img{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+.docs-badge.ppt{background:#fff7ed;color:#c8470f;border-color:#fed7aa}
+.docs-main{min-width:0;display:flex;flex-direction:column;gap:3px}
+.docs-name{font-size:13.5px;font-weight:800;color:var(--slate-900);letter-spacing:-.01em;line-height:1.32;word-break:break-all;overflow-wrap:anywhere}
+.docs-meta{display:flex;align-items:center;flex-wrap:wrap;gap:3px 6px;min-width:0;font-size:11px;font-weight:700;color:var(--slate-500);line-height:1.35}
+.docs-cat{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:999px;font-size:10px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap;border:1px solid transparent}
+.docs-cat.common{background:var(--slate-100);color:var(--slate-600);border-color:var(--slate-200)}
+.docs-cat.sales{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+.docs-cat.quality{background:#fef3c7;color:#b45309;border-color:#fcd34d}
+.docs-cat.admin{background:#d1fae5;color:#047857;border-color:#6ee7b7}
+.docs-cat.meeting{background:#f3e8ff;color:#7e22ce;border-color:#d8b4fe}
+.docs-memotxt{font-size:11.5px;font-weight:700;color:#475569;line-height:1.4;word-break:break-word;overflow-wrap:anywhere}
+.docs-acts{display:flex;flex-direction:column;gap:4px;flex:none}
+.docs-act{height:30px;padding:0 10px;border-radius:9px;font-family:inherit;font-size:11.5px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap;min-width:46px}
+.docs-act.open{border:1px solid var(--navy);background:var(--white);color:var(--navy)}
+.docs-act.open:active{background:var(--navy-soft)}
+.docs-act.open:disabled{opacity:.55}
+.docs-act.del{border:1px solid #fecaca;background:#fff;color:#dc2626}
+.docs-act.del:active{background:#fee2e2}
+.docs-foot{font-size:11px;padding-top:6px;text-align:center}
+/* 자료실 사진 확대 보기 */
+#docsViewer{position:fixed;inset:0;z-index:131;background:#0f172a;display:block}
+.docs-viewer-scroll{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;display:flex;align-items:center;justify-content:center}
+.docs-viewer-scroll img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;background:#fff}
+.docs-viewer-close{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:2;background:rgba(255,255,255,.94);border-color:rgba(255,255,255,.5);color:var(--slate-800)}
+.docs-viewer-dl{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:2;height:36px;padding:0 18px;border:none;border-radius:999px;background:rgba(255,255,255,.94);color:var(--navy-strong);font-family:inherit;font-size:12.5px;font-weight:800;line-height:1;box-shadow:0 6px 18px rgba(15,23,42,.3)}
+#docsDelModal{z-index:140}
+@media (max-width:400px){
+  .docs-head{padding:12px 12px 9px 14px}
+  .docs-bar{padding:8px 10px 8px}
+  .docs-upload{padding:8px 10px 9px}
+  .docs-row{padding:9px 10px 9px;grid-template-columns:42px minmax(0,1fr) auto;column-gap:6px}
+  .docs-badge{font-size:9.5px;padding:0 4px}
+  .docs-name{font-size:13px}
+  .docs-act{padding:0 8px;min-width:42px}
+}
 /* ---------- V2.3.6: 한눈에 현황판 전 기종 1화면 자동 맞춤 (fitBoardToViewport) ----------
    구조: #sheetBody > #fitBox > #fitWrap(보고카드 · 도구 · 보드/ERP · 안내).
    · 1.0에 안 들어가면 #sheet 에 fit-d1 → fit-d2 → fit-d3 를 차례로 붙여 여백·행높이·글자를 컴팩트하게 줄이고,
@@ -1458,6 +1653,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <nav class="viewtabs" id="viewTabs" hidden aria-label="화면 전환">
     <button type="button" class="vtab active" id="tabCalendar" data-view="calendar">달력</button>
     <button type="button" class="vtab" id="tabMeeting" data-view="meeting" title="권한자 전용 비공개">주간회의<span class="hidebadge" title="권한자 전용 비공개" aria-label="권한자 전용 비공개">秘</span></button>
+    <button type="button" class="vtab" id="tabDocs" data-view="docs" title="팀장급 5명 전용 자료실" hidden><span class="vt-emoji" aria-hidden="true">📁</span>자료실</button>
   </nav>
 
   <section class="summary" aria-label="이번 달 요약">
@@ -1502,7 +1698,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V2.3.6 · 제작자 : 이준규</span>
+    <span id="appVer">V2.4 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -1612,6 +1808,86 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 <div id="summaryZoom" class="overlay sszoom" hidden>
   <div class="ss-zoom-scroll" id="summaryZoomScroll"><img id="summaryZoomImg" alt="총괄표 크게 보기"></div>
   <button class="closebtn ss-zoom-close" id="closeSummaryZoom" type="button" aria-label="확대 닫기">✕</button>
+</div>
+
+<!-- ============ V2.4: 팀장급 5명 전용 자료실 (팀장급 5명에게만 탭·모달 노출) ============ -->
+<div id="docsModal" class="overlay overlay-top" hidden>
+  <div class="backdrop" id="docsBackdrop"></div>
+  <div class="modal docsmodal" role="dialog" aria-modal="true" aria-labelledby="docsTitle">
+    <div class="sheet-head docs-head">
+      <div>
+        <h2 id="docsTitle">📁 자료실</h2>
+        <div class="docs-sub" id="docsSub">팀장급 5명 전용 · 공통 · 영업 · 품질 · 관리 · 회의</div>
+      </div>
+      <button class="closebtn" id="docsClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="docs-bar">
+      <div class="docs-chips" id="docsFilter" role="group" aria-label="자료 분류">
+        <button type="button" class="docs-chip on" data-docs-cat="전체">전체</button>
+        <button type="button" class="docs-chip" data-docs-cat="공통">공통</button>
+        <button type="button" class="docs-chip" data-docs-cat="영업">영업</button>
+        <button type="button" class="docs-chip" data-docs-cat="품질">품질</button>
+        <button type="button" class="docs-chip" data-docs-cat="관리">관리</button>
+        <button type="button" class="docs-chip" data-docs-cat="회의">회의</button>
+      </div>
+      <div class="docs-tools">
+        <input class="docs-search" id="docsSearch" type="search" placeholder="파일명 · 메모 검색" aria-label="자료 검색" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+        <button type="button" class="docs-addbtn" id="docsAddBtn">+ 파일 올리기</button>
+      </div>
+    </div>
+    <div class="docs-upload" id="docsUploadBox" hidden>
+      <div class="docs-urow">
+        <button type="button" class="docs-filebtn" id="docsFileBtn">파일 선택</button>
+        <span class="docs-filename" id="docsFileName">PDF · 엑셀 · 사진 · PPT · 최대 20MB</span>
+        <input id="docsFile" type="file" accept=".pdf,.xlsx,.xls,.csv,.ppt,.pptx,.jpg,.jpeg,.png,.webp,.heic,application/pdf,image/*" hidden>
+      </div>
+      <div class="docs-urow">
+        <label class="docs-flab" for="docsFolderSel">분류</label>
+        <select class="docs-select" id="docsFolderSel" aria-label="자료 분류 선택">
+          <option value="공통">공통</option>
+          <option value="영업">영업</option>
+          <option value="품질">품질</option>
+          <option value="관리">관리</option>
+          <option value="회의">회의</option>
+        </select>
+        <input class="docs-memo" id="docsMemo" type="text" maxlength="200" placeholder="한 줄 메모 (선택)" aria-label="자료 메모" autocomplete="off">
+      </div>
+      <div class="docs-progress" id="docsProgress" hidden>
+        <div class="docs-pbar"><i id="docsPfill"></i></div>
+        <span class="docs-ptext" id="docsPtext">올리는 중…</span>
+      </div>
+      <p class="formerr" id="docsUploadErr" hidden></p>
+      <div class="docs-ubtns">
+        <button type="button" class="docs-cancelbtn" id="docsUploadCancel">닫기</button>
+        <button type="button" class="docs-gobtn" id="docsUploadGo">올리기</button>
+      </div>
+    </div>
+    <div class="sheet-body docs-body" id="docsBody">
+      <div class="docs-empty" id="docsLoading" hidden><span class="sp" aria-hidden="true"></span>불러오는 중…</div>
+      <div class="docs-empty" id="docsEmpty" hidden>올라온 자료가 없습니다. `+ 파일 올리기`로 첫 자료를 올려 보세요.</div>
+      <div class="docs-list" id="docsList"></div>
+    </div>
+    <div class="sheet-foot docs-foot" id="docsFoot"></div>
+  </div>
+</div>
+
+<!-- V2.4: 자료실 사진 확대 보기 -->
+<div id="docsViewer" hidden>
+  <div class="docs-viewer-scroll" id="docsViewerScroll"><img id="docsViewerImg" alt="자료 사진 크게 보기"></div>
+  <button type="button" class="closebtn docs-viewer-close" id="docsViewerClose" aria-label="확대 닫기">✕</button>
+  <button type="button" class="docs-viewer-dl" id="docsViewerDl">받기</button>
+</div>
+
+<!-- V2.4: 자료실 삭제 확인 -->
+<div id="docsDelModal" class="overlay overlay-top" hidden>
+  <div class="backdrop" id="docsDelBackdrop"></div>
+  <div class="modal dmodal" role="alertdialog" aria-modal="true" aria-labelledby="docsDelTitle" aria-describedby="docsDelMsg">
+    <h2 id="docsDelTitle">자료 삭제</h2>
+    <p class="dmsg" id="docsDelMsg"></p>
+    <p class="dsub2">목록에서 숨겨집니다. 시트 기록은 deleted=TRUE 로 남습니다.</p>
+    <p class="formerr" id="docsDelErr" hidden></p>
+    <div class="dbtns"><button type="button" class="btn-ghost" id="docsDelCancel">취소</button><button type="button" class="btn-danger" id="docsDelOk">삭제</button></div>
+  </div>
 </div>
 
 <!-- ============ V1.9.2: 예정 항목 삭제 확인 모달 ============ -->
@@ -1727,7 +2003,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V2.3.6';                       /* V2.3.6: 한눈에 현황판 전 기종 1화면 자동 맞춤 + 홈 화면 반응형 보정 */
+var APP_VER = 'V2.4';                           /* V2.4: 팀장급 5명 전용 자료실(📁 자료실 탭 · #docsModal) */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -2722,6 +2998,9 @@ function lockScreen(msg){
   NET_RETRY_ACTION = null;
   $('sheet').hidden = true;
   if ($('adminModal')) closeAdminModal(true);
+  if ($('docsModal')) closeDocsModal(true, true);
+  closeDocsViewer(); closeDocsDelete(false);
+  DOCS_UI.docs = []; DOCS_UI.loadedAt = 0; DOCS_BLOB_CACHE = {};
   document.body.style.overflow = '';
   lockMsg(msg || '', msg ? '' : '');
   showLock(1);
@@ -2903,6 +3182,8 @@ $('logoutBtn').addEventListener('click', function(){
   $('sheet').hidden = true; document.body.style.overflow = '';
   $('pwInput').value = ''; $('codeInput').value = '';
   closeAdminModal(true);
+  closeDocsModal(true, true); closeDocsViewer(); closeDocsDelete(false);
+  DOCS_UI.docs = []; DOCS_UI.loadedAt = 0; DOCS_BLOB_CACHE = {};
   lockMsg('로그아웃했습니다. 다시 로그인해 주세요.', 'info');
   showLock(1);
 });
@@ -3543,7 +3824,10 @@ function renderMonth(){
     }
   }
   var vt = $('viewTabs');
-  if (vt) vt.hidden = !canViewWeekly();
+  /* V2.4: 자료실 탭은 팀장급 5명(canUseDocs)에게만 — 서버가 perms.canUseDocs=false 로 내려주면 아예 안 보인다 */
+  if (vt) vt.hidden = !(canViewWeekly() || canUseDocs());
+  var tmTab = $('tabMeeting'); if (tmTab) tmTab.hidden = !canViewWeekly();
+  var tdTab = $('tabDocs'); if (tdTab) tdTab.hidden = !canUseDocs();
   if (!canViewWeekly() && VIEW !== 'calendar') applyView('calendar');
   renderDirectorNote();
   renderMeetingView();
@@ -3645,6 +3929,7 @@ function renderMonth(){
     }
   }
   $('grid').innerHTML = html;
+  scheduleHomeFit();   /* V2.4: 홈 한 화면 수납 */
 }
 /* V1.8.4: 오늘~오늘+14일(2주 이내) 평일(주말·공휴일 제외) 여부 — `입력값 없음` 점선 알약 표시 범위 */
 function addDaysStr(ds, n){
@@ -4218,11 +4503,14 @@ function applyView(v){
   if (tm) tm.classList.toggle('active', v === 'meeting');
   if (v === 'meeting') renderMeetingView();
   try { window.scrollTo(0, 0); } catch (e) {}
+  scheduleHomeFit();   /* V2.4: 달력 탭이면 한 화면 수납 다시 계산, 회의 탭이면 단계 해제 */
 }
 $('viewTabs').addEventListener('click', function(ev){
   var b = ev.target.closest ? ev.target.closest('.vtab') : null;
   if (!b) return;
-  applyView(b.getAttribute('data-view') || 'calendar');
+  var dv = b.getAttribute('data-view') || 'calendar';
+  if (dv === 'docs') { openDocsModal(); return; }   /* V2.4: 자료실 탭 → 모달 */
+  applyView(dv);
 });
 
 /* ---------- V1.9.6: 달력 좌우 스와이프 월 이동 (감도 밸런스 조정) ----------
@@ -6727,6 +7015,534 @@ if ($('summaryShotUploadBtn')) $('summaryShotUploadBtn').addEventListener('click
   if (f) { try { f.click(); } catch (e) {} }
 });
 
+/* ---------- V2.4: 홈 화면 한 화면 수납(fitHomeToViewport) ----------
+   헤더 → 월 이동 → 탭 바 → 요약 카드 → 달력(1~31일) → 하단 범례가 세로 스크롤 없이 한 화면에 들어오도록,
+   넘칠 때만 #app 에 home-c1 → c2 → c3 → c4 를 차례로 붙여 여백·칸 높이·글자를 단계별로 줄인다.
+   (들어가는 화면은 아무 단계도 붙이지 않는다 · 달력 탭이 아닐 때는 모두 떼어 둔다) */
+var HOME_FIT_CLASSES = ['home-c1', 'home-c2', 'home-c3', 'home-c4'];
+var HOME_FIT_QUEUED = false;
+function homeFitVh(){
+  try { var vv = window.visualViewport; if (vv && vv.height && Math.abs(vv.height - window.innerHeight) < 2) return Math.round(vv.height); } catch (e) {}
+  return Math.round(window.innerHeight || document.documentElement.clientHeight || 0);
+}
+function scheduleHomeFit(){
+  if (HOME_FIT_QUEUED) return;
+  HOME_FIT_QUEUED = true;
+  var run = function(){ HOME_FIT_QUEUED = false; try { fitHomeToViewport(); } catch (e) {} };
+  try { requestAnimationFrame(run); } catch (e) { setTimeout(run, 16); }
+}
+function fitHomeToViewport(){
+  var app = $('app');
+  if (!app || app.hidden) return;
+  var mv = $('meetingView');
+  if (mv && !mv.hidden) {   /* 주간회의 탭: 요약·달력이 숨겨져 있으니 달력 탭 전용 단계는 떼어 둔다 */
+    HOME_FIT_CLASSES.forEach(function(c){ app.classList.remove(c); });
+    return;
+  }
+  var vh = homeFitVh();
+  if (!(vh > 0)) return;
+  var i;
+  for (i = 0; i < HOME_FIT_CLASSES.length; i++) app.classList.remove(HOME_FIT_CLASSES[i]);
+  var docH = function(){ return document.documentElement.scrollHeight || document.body.scrollHeight || 0; };
+  if (docH() <= vh + 1) return;
+  for (i = 0; i < HOME_FIT_CLASSES.length; i++) {
+    app.classList.add(HOME_FIT_CLASSES[i]);
+    if (docH() <= vh + 1) break;
+  }
+}
+function initHomeFit(){
+  window.addEventListener('resize', scheduleHomeFit);
+  window.addEventListener('orientationchange', function(){ setTimeout(scheduleHomeFit, 220); });
+  try { var vv = window.visualViewport; if (vv) vv.addEventListener('resize', scheduleHomeFit); } catch (e) {}
+  try { if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(function(){ scheduleHomeFit(); }); } catch (e2) {}
+}
+/* ---------- V2.4: 팀장급 5명 전용 자료실 — 탭 · 모달 · 업로드(단일/청크) · 열기/받기 · 사진 확대 · 삭제 ----------
+   · 서버: getDocs · getDocBlob · uploadDoc(3MB 이하 단일) · beginDocUpload/uploadDocChunk/finishDocUpload(3MB 조각 청크)
+     · cancelDocUpload · deleteDoc(soft-delete). 서버가 5명(성하윤·유경종·김영만·김중석·이준규) 외 전부 FORBIDDEN.
+   · 화면: PERMS.canUseDocs 일 때만 자료실 탭·모달이 보인다 — 나머지 16명은 아예 안 보인다.
+   · 파일은 서버가 base64 dataUrl 로 내려주고 화면은 Blob URL 로만 쓴다(공개 링크 없음).
+   · 사진 → 앱 안 확대 모달 / PDF → 새 탭(안 되면 받기) / 엑셀·PPT → 받기 */
+var DOCS_FOLDERS = ['공통', '영업', '품질', '관리', '회의'];
+var DOCS_MAX_BYTES = 20 * 1024 * 1024;
+var DOCS_CHUNK_BYTES = 3 * 1024 * 1024;
+var DOCS_EXT_MIME = {
+  pdf: 'application/pdf',
+  xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', xls: 'application/vnd.ms-excel', csv: 'text/csv',
+  pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', ppt: 'application/vnd.ms-powerpoint',
+  jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', heic: 'image/heic'
+};
+var DOCS_EXT_KIND = { pdf: 'pdf', xlsx: 'xlsx', xls: 'xlsx', csv: 'xlsx', pptx: 'ppt', ppt: 'ppt', jpg: 'img', jpeg: 'img', png: 'img', webp: 'img', heic: 'img' };
+var DOCS_CAT_CLASS = { '공통': 'common', '영업': 'sales', '품질': 'quality', '관리': 'admin', '회의': 'meeting' };
+var DOCS_UI = { docs: [], loadedAt: 0, loading: false, openToken: 0, cat: '전체', q: '', uploadOpen: false, uploading: false,
+  chosenFile: null, uploadErr: '', delId: '', delBusy: false, openBusyId: '', viewerUrl: '', viewerName: '' };
+var DOCS_BLOB_CACHE = {};    /* id -> { url, mime, fileName } */
+
+function canUseDocs(){ return !!(PERMS && PERMS.canUseDocs); }
+function docsExtOf(name){ var m = /\.([a-z0-9]+)\s*$/i.exec(String(name || '')); return m ? m[1].toLowerCase() : ''; }
+function docsKindOf(d){
+  var ext = docsExtOf(d && d.fileName), k = DOCS_EXT_KIND[ext];
+  if (k) return k;
+  var mt = String((d && d.mimeType) || '').toLowerCase();
+  if (mt.indexOf('image/') === 0) return 'img';
+  if (mt === 'application/pdf') return 'pdf';
+  if (mt.indexOf('presentation') >= 0 || mt.indexOf('powerpoint') >= 0) return 'ppt';
+  return 'xlsx';
+}
+function docsBadgeText(d){
+  var k = docsKindOf(d);
+  if (k === 'img') return 'IMG';
+  if (k === 'ppt') return 'PPT';
+  if (k === 'pdf') return 'PDF';
+  return 'XLSX';
+}
+function docsSizeText(b){
+  var n = Number(b) || 0;
+  if (n >= 1024 * 1024) return (Math.round(n / 1048576 * 10) / 10) + 'MB';
+  if (n >= 1024) return Math.round(n / 1024) + 'KB';
+  return n + 'B';
+}
+function docsUploaderName(d){
+  var n = String((d && d.uploaderName) || '').trim();
+  if (n) return n;
+  var e = String((d && d.uploadedBy) || '');
+  var at = e.indexOf('@');
+  return at > 0 ? e.slice(0, at) : (e || '-');
+}
+function docsErrMsg(e){
+  var m = (e && e.message) ? e.message : String(e || '');
+  if (m === 'FORBIDDEN') return '자료실을 쓸 수 있는 권한이 없습니다.';
+  if (m === 'FILE_TOO_LARGE') return '파일은 최대 20MB까지 올릴 수 있습니다.';
+  if (m === 'BAD_FILE_TYPE' || m === 'BAD_MIME') return 'PDF · 엑셀(xlsx/xls/csv) · 사진(jpg/png/webp/heic) · PPT(pptx/ppt)만 올릴 수 있습니다.';
+  if (m === 'BAD_FOLDER') return '분류를 다시 선택해 주세요.';
+  if (m === 'FILE_REQUIRED' || m === 'FILE_INVALID') return '파일을 읽지 못했습니다. 다른 파일을 선택해 주세요.';
+  if (m === 'CHUNK_TOO_LARGE' || m === 'SIZE_MISMATCH' || m === 'INCOMPLETE') return '업로드가 중간에 끊겼습니다. 같은 파일로 다시 시도해 주세요.';
+  if (m === 'BUSY') return '잠시 뒤 다시 시도해 주세요.';
+  if (m === 'NOT_FOUND') return '자료를 찾을 수 없습니다. 새로고침해 주세요.';
+  return '파일을 올리지 못했습니다. 잠시 뒤 다시 시도해 주세요.';
+}
+function setDocsUploadErr(msg){
+  var el = $('docsUploadErr'); if (!el) return;
+  if (msg) { el.hidden = false; el.textContent = msg; } else { el.hidden = true; el.textContent = ''; }
+}
+function setDocsProgress(on, pct, text){
+  var box = $('docsProgress'); if (!box) return;
+  box.hidden = !on;
+  if (!on) return;
+  var p = Math.max(0, Math.min(100, Number(pct) || 0));
+  $('docsPfill').style.width = p + '%';
+  $('docsPtext').textContent = text || ('올리는 중… ' + p + '%');
+}
+function setDocsUploadBusy(on){
+  ['docsFileBtn', 'docsUploadGo', 'docsUploadCancel', 'docsAddBtn', 'docsFile', 'docsFolderSel', 'docsMemo', 'docsSearch'].forEach(function(id){
+    var el = $(id); if (el) el.disabled = !!on;
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#docsFilter .docs-chip'), function(b){ b.disabled = !!on; });
+}
+function syncDocsUploadBox(){
+  var box = $('docsUploadBox'); if (!box) return;
+  box.hidden = !DOCS_UI.uploadOpen;
+  if (!DOCS_UI.uploadOpen) { DOCS_UI.chosenFile = null; try { $('docsFile').value = ''; } catch (e) {} }
+  var fn = $('docsFileName');
+  if (fn) {
+    if (DOCS_UI.chosenFile) {
+      fn.textContent = DOCS_UI.chosenFile.name + ' (' + docsSizeText(DOCS_UI.chosenFile.size) + ')';
+      fn.classList.add('has');
+    } else {
+      fn.textContent = 'PDF · 엑셀 · 사진 · PPT · 최대 20MB';
+      fn.classList.remove('has');
+    }
+  }
+  setDocsUploadErr(DOCS_UI.uploadErr);
+}
+function docsFiltered(){
+  var cat = DOCS_UI.cat || '전체';
+  var q = String(DOCS_UI.q || '').trim().toLowerCase();
+  return (DOCS_UI.docs || []).filter(function(d){
+    if (cat !== '전체' && d.folder !== cat) return false;
+    if (!q) return true;
+    var hay = [d.fileName, d.memo, docsUploaderName(d), d.folder].join(' ').toLowerCase();
+    return hay.indexOf(q) >= 0;
+  });
+}
+function docsRowHtml(d){
+  var kind = docsKindOf(d);
+  var catCls = DOCS_CAT_CLASS[d.folder] || 'common';
+  var actLabel = (kind === 'img' || kind === 'pdf') ? '열기' : '받기';
+  var html = '<div class="docs-row" data-doc-id="' + esc(d.id) + '">';
+  html += '<span class="docs-badge ' + kind + '">' + esc(docsBadgeText(d)) + '</span>';
+  html += '<div class="docs-main">';
+  html += '<div class="docs-name">' + esc(d.fileName || '') + '</div>';
+  html += '<div class="docs-meta"><span class="docs-cat ' + catCls + '">' + esc(d.folder || '공통') + '</span>';
+  html += '<span>' + esc(docsUploaderName(d)) + ' · ' + esc(d.uploadedAt || '') + ' · ' + esc(docsSizeText(d.sizeBytes)) + '</span></div>';
+  if (d.memo) html += '<div class="docs-memotxt">' + esc(d.memo) + '</div>';
+  html += '</div>';
+  html += '<div class="docs-acts">';
+  html += '<button type="button" class="docs-act open" data-docs-open="' + esc(d.id) + '" aria-label="' + esc(d.fileName || '') + ' ' + actLabel + '">' + actLabel + '</button>';
+  html += '<button type="button" class="docs-act del" data-docs-del="' + esc(d.id) + '" aria-label="' + esc(d.fileName || '') + ' 삭제">삭제</button>';
+  html += '</div></div>';
+  return html;
+}
+function renderDocsModal(){
+  var loading = $('docsLoading'), empty = $('docsEmpty'), listEl = $('docsList');
+  if (!listEl) return;
+  var all = DOCS_UI.docs || [];
+  if (loading) loading.hidden = !(DOCS_UI.loading && !all.length);
+  var arr = docsFiltered();
+  var filtering = (DOCS_UI.cat !== '전체') || !!String(DOCS_UI.q || '').trim();
+  if (empty) {
+    if (arr.length || DOCS_UI.loading) { empty.hidden = true; empty.textContent = ''; }
+    else {
+      empty.hidden = false;
+      empty.textContent = filtering ? '검색 · 분류 조건에 맞는 자료가 없습니다.' : '올라온 자료가 없습니다. `+ 파일 올리기`로 첫 자료를 올려 보세요.';
+    }
+  }
+  listEl.innerHTML = arr.map(docsRowHtml).join('');
+  var sub = $('docsSub');
+  if (sub) sub.textContent = '팀장급 5명 전용 · 총 ' + all.length + '개' + (filtering ? (' · 표시 ' + arr.length + '개') : '');
+  var foot = $('docsFoot');
+  if (foot) foot.textContent = '자료실은 팀장급 5명만 볼 수 있습니다 · 파일은 비공개 Google Drive에 저장됩니다';
+  Array.prototype.forEach.call(document.querySelectorAll('#docsFilter .docs-chip'), function(b){
+    b.classList.toggle('on', (b.getAttribute('data-docs-cat') || '전체') === (DOCS_UI.cat || '전체'));
+  });
+}
+function loadDocsList(force){
+  if (!TOK || !canUseDocs()) return Promise.resolve([]);
+  if (!force && DOCS_UI.loadedAt && (Date.now() - DOCS_UI.loadedAt < 15000)) return Promise.resolve(DOCS_UI.docs || []);
+  DOCS_UI.loading = true;
+  return dataApi('getDocs', [TOK, deviceName()]).then(function(res){
+    var docs = (res && Array.isArray(res.docs)) ? res.docs : [];
+    if (res && Array.isArray(res.folders) && res.folders.length) DOCS_FOLDERS = res.folders.slice();
+    if (res && Number(res.maxBytes) > 0) DOCS_MAX_BYTES = Number(res.maxBytes);
+    if (res && Number(res.chunkBytes) > 0) DOCS_CHUNK_BYTES = Number(res.chunkBytes);
+    DOCS_UI.docs = docs; DOCS_UI.loadedAt = Date.now(); DOCS_UI.loading = false;
+    return docs;
+  }).catch(function(e){
+    DOCS_UI.loading = false;
+    var m = (e && e.message) ? e.message : String(e || '');
+    if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return DOCS_UI.docs || []; }
+    if (m === 'FORBIDDEN') toast('자료실을 볼 수 있는 권한이 없습니다.', 3400);
+    else toast('자료 목록을 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.', 3400);
+    return DOCS_UI.docs || [];
+  });
+}
+function openDocsModal(){
+  if (!canUseDocs()) return;
+  closeDocsViewer(); closeDocsDelete(false);
+  var token = ++DOCS_UI.openToken;
+  DOCS_UI.uploading = false;
+  DOCS_UI.uploadOpen = false; DOCS_UI.uploadErr = ''; DOCS_UI.chosenFile = null;
+  DOCS_UI.loading = true;
+  if ($('docsSearch')) $('docsSearch').value = DOCS_UI.q || '';
+  try { $('docsMemo').value = ''; } catch (e) {}
+  syncDocsUploadBox();
+  setDocsUploadBusy(false);
+  setDocsProgress(false, 0, '');
+  $('docsModal').hidden = false;
+  renderDocsModal();
+  try { $('docsClose').focus({ preventScroll: true }); } catch (e2) {}
+  loadDocsList(true).then(function(docs){
+    if (token !== DOCS_UI.openToken || $('docsModal').hidden) return;
+    DOCS_UI.docs = docs || [];
+    DOCS_UI.loading = false;
+    renderDocsModal();
+  });
+}
+function closeDocsModal(refocus, force){
+  var m = $('docsModal'); if (!m || m.hidden) return;
+  if (DOCS_UI.uploading && !force) return;   /* 올리는 중에는 닫지 않는다 */
+  closeDocsViewer(); closeDocsDelete(false);
+  m.hidden = true;
+  DOCS_UI.openToken++; DOCS_UI.loading = false; DOCS_UI.uploadOpen = false; DOCS_UI.chosenFile = null; DOCS_UI.uploadErr = '';
+  DOCS_UI.openBusyId = ''; DOCS_UI.uploading = false;
+  if (refocus && $('tabDocs')) { try { $('tabDocs').focus({ preventScroll: true }); } catch (e) {} }
+}
+function docsDataUrlToBlobUrl(dataUrl){
+  try {
+    var parts = String(dataUrl || '').split(',');
+    if (parts.length < 2) return '';
+    var m = /^data:([^;]+)(;base64)?/i.exec(parts[0]);
+    if (!m) return '';
+    var bin = m[2] ? atob(parts[1]) : decodeURIComponent(parts[1]);
+    var arr = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return URL.createObjectURL(new Blob([arr], { type: m[1] || 'application/octet-stream' }));
+  } catch (e) { return ''; }
+}
+function docsSaveAs(url, fileName){
+  try {
+    var a = document.createElement('a');
+    a.href = url; a.download = fileName || 'download';
+    a.rel = 'noopener'; a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ try { document.body.removeChild(a); } catch (e) {} }, 80);
+  } catch (e2) {}
+}
+function setDocsRowBusy(id, on){
+  try {
+    var idEsc = (window.CSS && CSS.escape) ? CSS.escape(id) : String(id).replace(/"/g, '\\"');
+    var btns = document.querySelectorAll('.docs-row[data-doc-id="' + idEsc + '"] .docs-act');
+    Array.prototype.forEach.call(btns, function(b){ b.disabled = !!on; });
+    var openB = document.querySelector('.docs-row[data-doc-id="' + idEsc + '"] .docs-act.open');
+    if (openB && !on) openB.textContent = openB.textContent;
+  } catch (e) {}
+}
+function docsFind(id){
+  var arr = DOCS_UI.docs || [];
+  for (var i = 0; i < arr.length; i++) if (arr[i] && arr[i].id === id) return arr[i];
+  return null;
+}
+function docsOpenItem(id){
+  var d = docsFind(id);
+  if (!d || DOCS_UI.openBusyId) return;
+  DOCS_UI.openBusyId = id;
+  setDocsRowBusy(id, true);
+  var cached = DOCS_BLOB_CACHE[id];
+  var P = cached ? Promise.resolve(cached) : dataApi('getDocBlob', [TOK, deviceName(), id]).then(function(res){
+    var url = (res && res.dataUrl) || '';
+    if (!url || url.indexOf('data:') !== 0) throw new Error('FILE_INVALID');
+    var blobUrl = docsDataUrlToBlobUrl(url);
+    var entry = { url: blobUrl || url, mime: (res && res.mime) || d.mimeType || '', fileName: (res && res.fileName) || d.fileName || 'download' };
+    DOCS_BLOB_CACHE[id] = entry;
+    return entry;
+  });
+  P.then(function(entry){
+    DOCS_UI.openBusyId = '';
+    setDocsRowBusy(id, false);
+    var kind = docsKindOf(d);
+    if (kind === 'img') { openDocsViewer(entry); return; }
+    if (kind === 'pdf') {
+      var w = null;
+      try { w = window.open(entry.url, '_blank'); } catch (e) { w = null; }
+      if (w) { toast('새 탭에서 PDF를 열었습니다.'); }
+      else { docsSaveAs(entry.url, entry.fileName); toast('PDF를 받았습니다. 받은 파일에서 열어 보세요.', 3200); }
+      return;
+    }
+    docsSaveAs(entry.url, entry.fileName);
+    toast('파일을 받았습니다.');
+  }).catch(function(e){
+    DOCS_UI.openBusyId = '';
+    setDocsRowBusy(id, false);
+    var m = (e && e.message) ? e.message : String(e || '');
+    if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return; }
+    if (m === 'FORBIDDEN') { toast('자료실을 볼 수 있는 권한이 없습니다.', 3400); return; }
+    if (m === 'NOT_FOUND') { toast('자료를 찾을 수 없습니다. 새로고침해 주세요.', 3400); return; }
+    toast('파일을 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.', 3400);
+  });
+}
+function openDocsViewer(entry){
+  if (!entry || !entry.url) return;
+  DOCS_UI.viewerUrl = entry.url;
+  DOCS_UI.viewerName = entry.fileName || 'download';
+  $('docsViewerImg').src = entry.url;
+  $('docsViewer').hidden = false;
+  try { $('docsViewerClose').focus({ preventScroll: true }); } catch (e) {}
+}
+function closeDocsViewer(){
+  var v = $('docsViewer'); if (!v || v.hidden) return;
+  v.hidden = true;
+  try { $('docsViewerImg').removeAttribute('src'); } catch (e) {}
+  DOCS_UI.viewerUrl = ''; DOCS_UI.viewerName = '';
+}
+function openDocsDelete(id){
+  var d = docsFind(id);
+  if (!d) return;
+  DOCS_UI.delId = id;
+  $('docsDelMsg').textContent = '‘' + (d.fileName || '') + '’ 자료를 삭제할까요?';
+  var er = $('docsDelErr'); if (er) { er.hidden = true; er.textContent = ''; }
+  $('docsDelModal').hidden = false;
+  try { $('docsDelCancel').focus({ preventScroll: true }); } catch (e) {}
+}
+function closeDocsDelete(refocus){
+  var m = $('docsDelModal'); if (!m || m.hidden) return;
+  m.hidden = true;
+  DOCS_UI.delId = '';
+  if (refocus && $('docsModal') && !$('docsModal').hidden) { try { $('docsClose').focus({ preventScroll: true }); } catch (e) {} }
+}
+function confirmDocsDelete(){
+  var id = DOCS_UI.delId;
+  if (!id || DOCS_UI.delBusy) return;
+  DOCS_UI.delBusy = true;
+  var okBtn = $('docsDelOk'); if (okBtn) okBtn.disabled = true;
+  dataApi('deleteDoc', [TOK, deviceName(), id]).then(function(res){
+    DOCS_UI.delBusy = false; if (okBtn) okBtn.disabled = false;
+    var docs = (res && Array.isArray(res.docs)) ? res.docs : null;
+    if (docs) DOCS_UI.docs = docs;
+    else DOCS_UI.docs = (DOCS_UI.docs || []).filter(function(x){ return x.id !== id; });
+    var c = DOCS_BLOB_CACHE[id];
+    if (c && c.url && String(c.url).indexOf('blob:') === 0) { try { URL.revokeObjectURL(c.url); } catch (e) {} }
+    delete DOCS_BLOB_CACHE[id];
+    closeDocsDelete(false);
+    renderDocsModal();
+    toast('자료를 삭제했습니다.');
+  }).catch(function(e){
+    DOCS_UI.delBusy = false; if (okBtn) okBtn.disabled = false;
+    var m = (e && e.message) ? e.message : String(e || '');
+    if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return; }
+    var msg = (m === 'FORBIDDEN') ? '삭제할 권한이 없습니다.' : (m === 'NOT_FOUND' ? '이미 삭제된 자료입니다.' : '삭제하지 못했습니다. 잠시 뒤 다시 시도해 주세요.');
+    var er = $('docsDelErr'); if (er) { er.hidden = false; er.textContent = msg; }
+    toast(msg, 3200);
+  });
+}
+function docsReadBase64(blobPart){
+  return new Promise(function(resolve, reject){
+    var fr = new FileReader();
+    fr.onload = function(){
+      var s = String(fr.result || '');
+      var i = s.indexOf(',');
+      resolve(i >= 0 ? s.slice(i + 1) : s);
+    };
+    fr.onerror = function(){ reject(new Error('FILE_INVALID')); };
+    fr.readAsDataURL(blobPart);
+  });
+}
+function onDocsFileChosen(ev){
+  var input = ev && ev.target ? ev.target : $('docsFile');
+  var file = input && input.files && input.files[0];
+  if (!file) { DOCS_UI.chosenFile = null; syncDocsUploadBox(); return; }
+  if (DOCS_UI.uploading) { try { input.value = ''; } catch (e) {} return; }
+  DOCS_UI.uploadErr = '';
+  var ext = docsExtOf(file.name);
+  if (!DOCS_EXT_KIND[ext]) {
+    DOCS_UI.chosenFile = null;
+    DOCS_UI.uploadErr = 'PDF · 엑셀(xlsx/xls/csv) · 사진(jpg/png/webp/heic) · PPT(pptx/ppt)만 올릴 수 있습니다.';
+    try { input.value = ''; } catch (e2) {}
+    syncDocsUploadBox();
+    return;
+  }
+  if (file.size > DOCS_MAX_BYTES) {
+    DOCS_UI.chosenFile = null;
+    DOCS_UI.uploadErr = '파일은 최대 20MB까지 올릴 수 있습니다. (이 파일 ' + docsSizeText(file.size) + ')';
+    try { input.value = ''; } catch (e3) {}
+    syncDocsUploadBox();
+    return;
+  }
+  if (!(file.size > 0)) {
+    DOCS_UI.chosenFile = null;
+    DOCS_UI.uploadErr = '빈 파일은 올릴 수 없습니다.';
+    try { input.value = ''; } catch (e4) {}
+    syncDocsUploadBox();
+    return;
+  }
+  DOCS_UI.chosenFile = file;
+  syncDocsUploadBox();
+}
+function docsDoUpload(){
+  if (DOCS_UI.uploading || !canUseDocs()) return;
+  var file = DOCS_UI.chosenFile;
+  if (!file) { DOCS_UI.uploadErr = '파일을 먼저 선택해 주세요.'; setDocsUploadErr(DOCS_UI.uploadErr); return; }
+  var ext = docsExtOf(file.name);
+  if (!DOCS_EXT_KIND[ext]) { DOCS_UI.uploadErr = 'PDF · 엑셀 · 사진 · PPT 파일만 올릴 수 있습니다.'; setDocsUploadErr(DOCS_UI.uploadErr); return; }
+  if (file.size > DOCS_MAX_BYTES) { DOCS_UI.uploadErr = '파일은 최대 20MB까지 올릴 수 있습니다.'; setDocsUploadErr(DOCS_UI.uploadErr); return; }
+  var folder = String($('docsFolderSel').value || '공통');
+  if (DOCS_FOLDERS.indexOf(folder) < 0) folder = '공통';
+  var memo = String($('docsMemo').value || '').trim().slice(0, 200);
+  var mime = DOCS_EXT_MIME[ext] || file.type || '';
+  DOCS_UI.uploading = true; DOCS_UI.uploadErr = '';
+  setDocsUploadErr(''); setDocsUploadBusy(true); setDocsProgress(true, 0, '올리는 중…');
+  var work;
+  if (file.size <= DOCS_CHUNK_BYTES) {
+    work = docsReadBase64(file).then(function(b64){
+      setDocsProgress(true, 35, '올리는 중…');
+      return dataApi('uploadDoc', [TOK, deviceName(), folder, file.name, mime, b64, memo]);
+    });
+  } else {
+    var total = Math.ceil(file.size / DOCS_CHUNK_BYTES);
+    var uploadId = '';
+    work = dataApi('beginDocUpload', [TOK, deviceName(), folder, file.name, mime, file.size, memo]).then(function(res){
+      uploadId = (res && res.uploadId) ? String(res.uploadId) : '';
+      if (!uploadId) throw new Error('UPLOAD_FAILED');
+      var chain = Promise.resolve();
+      for (var i = 0; i < total; i++) {
+        (function(idx){
+          chain = chain.then(function(){
+            var s = idx * DOCS_CHUNK_BYTES, e = Math.min(file.size, s + DOCS_CHUNK_BYTES);
+            return docsReadBase64(file.slice(s, e)).then(function(b64){
+              return dataApi('uploadDocChunk', [TOK, deviceName(), uploadId, idx, b64]);
+            }).then(function(){
+              setDocsProgress(true, Math.round(((idx + 1) / (total + 1)) * 100), '올리는 중… 조각 ' + (idx + 1) + '/' + total);
+            });
+          });
+        })(i);
+      }
+      return chain.then(function(){
+        setDocsProgress(true, 94, '파일을 정리하는 중…');
+        return dataApi('finishDocUpload', [TOK, deviceName(), uploadId]);
+      });
+    }).catch(function(e){
+      if (uploadId) { try { dataApi('cancelDocUpload', [TOK, deviceName(), uploadId]).catch(function(){}); } catch (e2) {} }
+      throw e;
+    });
+  }
+  work.then(function(res){
+    DOCS_UI.uploading = false; DOCS_UI.uploadErr = '';
+    setDocsUploadBusy(false); setDocsProgress(false, 0, '');
+    var docs = (res && Array.isArray(res.docs)) ? res.docs : null;
+    if (docs) { DOCS_UI.docs = docs; DOCS_UI.loadedAt = Date.now(); }
+    else if (res && res.doc) { DOCS_UI.docs = [res.doc].concat(DOCS_UI.docs || []); }
+    DOCS_UI.uploadOpen = false; DOCS_UI.chosenFile = null;
+    try { $('docsFile').value = ''; $('docsMemo').value = ''; } catch (e) {}
+    syncDocsUploadBox();
+    renderDocsModal();
+    toast('자료를 올렸습니다.');
+  }).catch(function(e){
+    DOCS_UI.uploading = false;
+    setDocsUploadBusy(false); setDocsProgress(false, 0, '');
+    var m = (e && e.message) ? e.message : String(e || '');
+    if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return; }
+    var msg = docsErrMsg(e);
+    DOCS_UI.uploadErr = msg;
+    setDocsUploadErr(msg);
+    toast(msg, 3400);
+  });
+}
+if ($('docsModal')) $('docsModal').addEventListener('click', function(ev){
+  var t = ev.target;
+  var chip = t && t.closest ? t.closest('.docs-chip') : null;
+  if (chip) {
+    if (DOCS_UI.uploading) return;
+    DOCS_UI.cat = chip.getAttribute('data-docs-cat') || '전체';
+    renderDocsModal();
+    return;
+  }
+  var op = t && t.closest ? t.closest('[data-docs-open]') : null;
+  if (op) { docsOpenItem(op.getAttribute('data-docs-open')); return; }
+  var dl = t && t.closest ? t.closest('[data-docs-del]') : null;
+  if (dl) { openDocsDelete(dl.getAttribute('data-docs-del')); return; }
+});
+if ($('docsBackdrop')) $('docsBackdrop').addEventListener('click', function(){ closeDocsModal(true); });
+if ($('docsClose')) $('docsClose').addEventListener('click', function(){ closeDocsModal(true); });
+if ($('docsSearch')) $('docsSearch').addEventListener('input', function(){ DOCS_UI.q = $('docsSearch').value || ''; renderDocsModal(); });
+if ($('docsSearch')) $('docsSearch').addEventListener('keydown', function(ev){ if (ev.key === 'Enter') ev.preventDefault(); });
+if ($('docsAddBtn')) $('docsAddBtn').addEventListener('click', function(){
+  if (DOCS_UI.uploading) return;
+  DOCS_UI.uploadOpen = !DOCS_UI.uploadOpen;
+  DOCS_UI.uploadErr = '';
+  if (DOCS_UI.uploadOpen) DOCS_UI.chosenFile = null;
+  syncDocsUploadBox();
+  if (DOCS_UI.uploadOpen) { try { $('docsFileBtn').focus({ preventScroll: true }); } catch (e) {} }
+});
+if ($('docsFileBtn')) $('docsFileBtn').addEventListener('click', function(){
+  if (DOCS_UI.uploading) return;
+  var f = $('docsFile'); if (f) { try { f.click(); } catch (e) {} }
+});
+if ($('docsFile')) $('docsFile').addEventListener('change', onDocsFileChosen);
+if ($('docsUploadCancel')) $('docsUploadCancel').addEventListener('click', function(){
+  if (DOCS_UI.uploading) return;
+  DOCS_UI.uploadOpen = false; DOCS_UI.uploadErr = ''; DOCS_UI.chosenFile = null;
+  try { $('docsFile').value = ''; } catch (e) {}
+  syncDocsUploadBox();
+});
+if ($('docsUploadGo')) $('docsUploadGo').addEventListener('click', docsDoUpload);
+if ($('docsViewerClose')) $('docsViewerClose').addEventListener('click', closeDocsViewer);
+if ($('docsViewerScroll')) $('docsViewerScroll').addEventListener('click', function(ev){ if (ev.target === ev.currentTarget) closeDocsViewer(); });
+if ($('docsViewerDl')) $('docsViewerDl').addEventListener('click', function(){
+  if (DOCS_UI.viewerUrl) { docsSaveAs(DOCS_UI.viewerUrl, DOCS_UI.viewerName); toast('사진을 받았습니다.'); }
+});
+if ($('docsDelBackdrop')) $('docsDelBackdrop').addEventListener('click', function(){ closeDocsDelete(true); });
+if ($('docsDelCancel')) $('docsDelCancel').addEventListener('click', function(){ closeDocsDelete(true); });
+if ($('docsDelOk')) $('docsDelOk').addEventListener('click', confirmDocsDelete);
+
 function renderSheet(resetScroll){
   var dateStr = SHEET_DATE;
   var d = DAYS[dateStr];
@@ -7557,6 +8373,9 @@ $('searchBody').addEventListener('click', function(ev){
 });
 document.addEventListener('keydown', function(ev){
   if (ev.key !== 'Escape') return;
+  if ($('docsDelModal') && !$('docsDelModal').hidden) { closeDocsDelete(true); return; }
+  if ($('docsViewer') && !$('docsViewer').hidden) { closeDocsViewer(); return; }
+  if ($('docsModal') && !$('docsModal').hidden) { closeDocsModal(true); return; }
   if (!$('summaryZoom').hidden) { closeSummaryZoom(); return; }
   if (!$('summaryShotModal').hidden) { closeSummaryShotModal(true); return; }
   if (!$('admResetModal').hidden) { closeAdmReset(); return; }
@@ -7578,7 +8397,7 @@ document.addEventListener('keydown', function(ev){
    - 키보드가 내려가면(kb <= 80px) 변수·클래스를 원래대로 되돌린다. */
 var KB = { open: false, lastFocus: null, timer: 0, kb: 0, vvh: 0, vtop: 0 };
 var KB_MIN = 80;
-var KB_MODAL_IDS = ['codeRegModal', 'delConfirm', 'clientSheet', 'searchSheet', 'itemSheet', 'sheet', 'adminModal', 'admResetModal', 'summaryShotModal'];
+var KB_MODAL_IDS = ['codeRegModal', 'delConfirm', 'clientSheet', 'searchSheet', 'itemSheet', 'sheet', 'adminModal', 'admResetModal', 'summaryShotModal', 'docsModal', 'docsDelModal'];
 function kbMetrics(){
   var vv = window.visualViewport;
   var ih = Math.round(window.innerHeight || 0);
@@ -8334,6 +9153,7 @@ bindFormEnterNav($('codeRegForm'));   /* V2.1: 코드 등록 2칸 — Enter 다�
 syncPendingUi();                      /* V2.1: data-pending-writes="0" 초기 상태 */
 initKbAvoid();
 initFitBoard();                       /* V2.3.6: 창 크기·회전·visualViewport 변화 시 한눈에 현황판 다시 맞춤 */
+initHomeFit();                        /* V2.4: 홈 화면 한 화면 수납(필요할 때만 home-c1→c2→c3) */
 
 /* ---------- 시작 ---------- */
 /* V1.6.1: 후보 수집 순서 고정 — ① localStorage bcd_tok_v1 ② IDB bcd_tok_v1 ③ localStorage hanilTok ④ IDB hanilTok
