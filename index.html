@@ -415,6 +415,25 @@ html.kb-open .sheet-head{flex-shrink:0}
 .segbtn{height:36px;border:1px solid #c7d7ea;background:var(--white);color:var(--navy);border-radius:9px;
   font-size:12.5px;font-weight:800;padding:0;letter-spacing:-.02em}
 .segbtn.active{background:var(--navy-strong);color:#fff;border-color:var(--navy-strong);box-shadow:0 3px 8px rgba(23,48,79,.2)}
+/* ---------- V2.4.3: 추가·수정 폼 구분 슬라이드(본사 | 관수 | 공장 | 딜러) — 레미콘 영업지도 V2.5 알약형 세그먼트 ---------- */
+.sectrack{position:relative;display:flex;align-items:stretch;padding:3px;border-radius:999px;
+  background:linear-gradient(180deg,#e5ecf5,#eef3f9);border:1px solid #d3deec;
+  box-shadow:inset 0 1px 3px rgba(15,23,42,.09), 0 1px 0 rgba(255,255,255,.8);overflow:hidden}
+.sectrack.disabled{opacity:.6}
+.secpill{position:absolute;top:3px;bottom:3px;left:0;width:0;z-index:0;pointer-events:none;border-radius:999px;
+  background:linear-gradient(180deg,#2d588a 0%,#1e3a5f 62%,#17304f 100%);
+  box-shadow:0 2px 7px rgba(16,36,59,.38),inset 0 1px 0 rgba(255,255,255,.22);
+  transition:transform .26s cubic-bezier(.22,.72,.24,1),width .26s cubic-bezier(.22,.72,.24,1)}
+.secbtn{position:relative;z-index:1;flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;
+  min-height:36px;padding:0 4px;border:0;border-radius:999px;background:transparent;white-space:nowrap;
+  font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.02em;line-height:1;color:#475569;
+  transition:color .18s ease}
+.secbtn.on{color:#fff}
+.secbtn:active{opacity:.86}
+.secbtn:disabled{cursor:default}
+/* V2.4.3 (사용자 지시): 날짜 상세 팝업(#sheet)은 ✕ 버튼으로만 닫는다 — 배경 영역은 탭해도 닫히지 않고 배경 스크롤도 막는다 */
+#sheet .backdrop{touch-action:none;-webkit-user-select:none;user-select:none}
+#sheet .sheet-body{overscroll-behavior:contain}
 
 /* ---------- V1.7: + 현장 추가 — 실적상세 자동완성·최근 규격 칩·혼화제 자동 입력 ---------- */
 .acwrap{position:relative}
@@ -1704,7 +1723,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V2.4.2 · 제작자 : 이준규</span>
+    <span id="appVer">V2.4.3 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -2009,7 +2028,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V2.4.2';                         /* V2.4.2: ERP 복사 TSV 정렬을 한눈에 현황판 화면 순서 그대로 통일 */
+var APP_VER = 'V2.4.3';                         /* V2.4.3: 추가·수정 폼 구분 슬라이드(본사 | 관수 | 공장 | 딜러) — 수정 시 다른 구분으로 이동 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -3185,7 +3204,7 @@ $('logoutBtn').addEventListener('click', function(){
   AUTH_FAILED = {}; NET_AUTO_TRIED = false; clearNetRetryTimer(); NET_RETRY_ACTION = null; hideNetWarn();
   closeSummaryShotModal(false); closeSummaryZoom();
   SUMMARY_CACHE = {}; SUMMARY_IMG_CACHE = {};
-  $('sheet').hidden = true; document.body.style.overflow = '';
+  $('sheet').hidden = true; document.body.style.overflow = ''; sheetGuardLeave();
   $('pwInput').value = ''; $('codeInput').value = '';
   closeAdminModal(true);
   closeDocsModal(true, true); closeDocsViewer(); closeDocsDelete(false);
@@ -4654,9 +4673,10 @@ $('grid').addEventListener('keydown', function(ev){
 
 /* ---------- 날짜 상세 팝업 ---------- */
 var lastFocus = null, lastClientFocus = null;
-var SHEET_DATE = '', EDIT_ROW = 0, EDIT_SEC = '', ADD_OPEN = false, EDIT_BUSY = false, ADD_SEC = '본사분';
+var SHEET_DATE = '', EDIT_ROW = 0, EDIT_SEC = '', EDIT_TARGET_SEC = '', ADD_OPEN = false, EDIT_BUSY = false, ADD_SEC = '본사분';
 var REPORT_OPEN = false, REPORT_TEAM = '', REPORT_BUSY = false;
-var ADD_SECS = ['본사분', '공장분', '관수분', '딜러분'];
+/* V2.4.3: 표시·저장 순서 = SEC_ORDER (`본사 | 관수 | 공장 | 딜러`) */
+var ADD_SECS = ['본사분', '관수분', '공장분', '딜러분'];
 /* V1.7: 거래처 월간 모음 팝업 · + 현장 추가 자동완성 상태 */
 var CLIENT_CTX = null;
 var ADD_SELECTED_KEY = '', ADD_MIX_AUTO = '', ADD_MIX_MANUAL = false;
@@ -4743,11 +4763,58 @@ function setFormBusy(kind, busy){
   }
   if (cb) cb.disabled = !!busy;
 }
+/* ---------- V2.4.3: 추가·수정 폼 구분 슬라이드(본사 | 관수 | 공장 | 딜러) ---------- */
+function secShortLabel(key){ return String(key == null ? '' : key).replace(/분$/, ''); }
+function secSegHtml(kind, curKey, locked){
+  var cur = (curKey && ADD_SECS.indexOf(curKey) >= 0) ? curKey : ADD_SECS[0];
+  var labelId = kind + 'SecLabel';
+  var btns = ADD_SECS.map(function(k){
+    var on = (k === cur);
+    return '<button type="button" class="secbtn' + (on ? ' on' : '') + '" data-sec="' + esc(k) + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (locked ? ' disabled aria-disabled="true"' : '') + '>' + esc(secShortLabel(k)) + '</button>';
+  }).join('');
+  return '<div class="fld"><span class="flab" id="' + labelId + '">구분</span>' +
+    '<div class="sectrack' + (locked ? ' disabled' : '') + '" role="group" aria-labelledby="' + labelId + '">' +
+      '<span class="secpill" aria-hidden="true"></span>' + btns +
+    '</div></div>';
+}
+function moveSecPill(track){
+  if (!track) return;
+  var pill = track.querySelector('.secpill');
+  var b = track.querySelector('.secbtn.on');
+  if (!pill) return;
+  if (!b) { pill.style.width = '0'; return; }
+  pill.style.width = b.offsetWidth + 'px';
+  pill.style.transform = 'translateX(' + (b.offsetLeft - track.clientLeft) + 'px)';
+}
+function moveSecPillsIn(root){
+  var scope = root || document;
+  Array.prototype.forEach.call(scope.querySelectorAll('#sheetBody .sectrack'), moveSecPill);
+}
+function syncSecSliders(){
+  var run = function(){ moveSecPillsIn(document); };
+  if (window.requestAnimationFrame) requestAnimationFrame(run); else setTimeout(run, 16);
+}
+function onSecBtnPick(b, list){
+  Array.prototype.forEach.call(list, function(x){
+    var on = (x === b);
+    x.classList.toggle('on', on);
+    x.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  var tr = b.closest ? b.closest('.sectrack') : null;
+  moveSecPill(tr);
+}
+if (typeof window !== 'undefined') {
+  window.addEventListener('resize', function(){ syncSecSliders(); });
+  window.addEventListener('orientationchange', function(){ setTimeout(syncSecSliders, 260); });
+  try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ syncSecSliders(); }); } catch (e) {}
+}
 /* V1.5: 권한(editableFields)에 따라 편집 가능한 칸만 열고 나머지는 읽기 전용으로 둔다 */
 var EDIT_MIX_AUTO = '';      /* V1.8.4: 수정 폼에서 자동으로 채운 혼화제 값(사용자가 직접 고치면 해제) */
 function editFormHtml(sec, it){
   var qtyVal = (it.qtyText != null && it.qtyText !== '') ? it.qtyText : (it.qty != null ? String(it.qty) : '');
   var fields = editableFields();
+  var curTarget = (EDIT_TARGET_SEC && ADD_SECS.indexOf(EDIT_TARGET_SEC) >= 0) ? EDIT_TARGET_SEC : sec.key;
+  var canMove = fields.indexOf('name') >= 0;
   var mixVal = String(it.mix == null ? '' : it.mix).trim();
   var mixAuto = false;
   if (!mixVal && fields.indexOf('mix') >= 0) {
@@ -4759,6 +4826,7 @@ function editFormHtml(sec, it){
   function ro(f){ return fields.indexOf(f) >= 0 ? '' : ' readonly aria-readonly="true"'; }
   return '<li class="item editing" data-row="' + it.row + '" data-sec="' + esc(sec.key) + '">' +
     '<form class="editform" id="editForm" data-row="' + it.row + '" data-sec="' + esc(sec.key) + '" novalidate>' +
+      secSegHtml('edit', curTarget, !canMove) +   /* V2.4.3: 구분 슬라이드 — 기본 선택 = 행의 실제 구분 */
       '<div class="fgrid">' +
         '<div class="fld full"><label for="editName">현장명(거래처)</label><div class="acwrap"><input id="editName" type="text" maxlength="80" value="' + esc(it.name || '') + '" placeholder="거래처·현장명·7자리 코드 검색" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="editNameList"' + ro('name') + '><div class="aclist" id="editNameList" role="listbox" hidden></div></div>' +
           '<div class="codehint" id="editCodeHint" aria-live="polite" hidden><span class="ck">거래처 코드</span><span class="cv" id="editCodeVal"></span><button type="button" class="ccopy" id="editCodeCopy" aria-label="거래처 코드 복사">복사</button></div></div>' +
@@ -4817,15 +4885,12 @@ function reportFormHtml(){
   '</form>';
 }
 function addFormHtml(){
-  var seg = ADD_SECS.map(function(k){
-    var on = (ADD_SEC === k);
-    return '<button type="button" class="segbtn' + (on ? ' active' : '') + '" data-addsec="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + k + '</button>';
-  }).join('');
+  /* V2.4.3: 구분 선택 슬라이드(본사 | 관수 | 공장 | 딜러) — 기본값 ADD_SEC(본사분) */
   /* V1.7: 실적상세 기반 자동완성 + 최근 규격·혼화제 칩 + 혼화제 자동 입력 */
   return '<section class="addcard" id="addCard">' +
     '<header class="sech"><span class="secname">새 현장 추가</span><span class="seccount">시트에 바로 저장됩니다</span></header>' +
     '<form class="addform" id="addForm" novalidate>' +
-      '<div class="fld"><span class="flab" id="addSecLabel">구분</span><div class="seg" role="group" aria-labelledby="addSecLabel">' + seg + '</div></div>' +
+      secSegHtml('add', ADD_SEC, false) +
       '<div class="fld"><label for="addName">현장명</label><div class="acwrap"><input id="addName" type="text" maxlength="80" placeholder="거래처·현장명·7자리 코드 검색 (단축명·풀네임)" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="addNameList"><div class="aclist" id="addNameList" role="listbox" hidden></div></div>' +
         '<div class="codehint" id="addCodeHint" aria-live="polite" hidden><span class="ck">거래처 코드</span><span class="cv" id="addCodeVal"></span><button type="button" class="ccopy" id="addCodeCopy" aria-label="거래처 코드 복사">복사</button></div></div>' +
       '<div class="fld" id="addChipsFld" hidden><span class="flab">최근 규격 · 혼화제</span><div class="addchips" id="addSpecChips"></div></div>' +
@@ -7672,14 +7737,12 @@ function renderSheet(resetScroll){
     if (af) af.addEventListener('submit', onAddSubmit);
     var ac = $('addCancelBtn');
     if (ac) ac.addEventListener('click', cancelAdd);
-    Array.prototype.forEach.call(bodyEl.querySelectorAll('#addForm .segbtn'), function(b){
+    var addSecBtns = bodyEl.querySelectorAll('#addForm .secbtn');
+    Array.prototype.forEach.call(addSecBtns, function(b){
       b.addEventListener('click', function(){
-        ADD_SEC = b.getAttribute('data-addsec') || '본사분';
-        Array.prototype.forEach.call(bodyEl.querySelectorAll('#addForm .segbtn'), function(x){
-          var on = (x === b);
-          x.classList.toggle('active', on);
-          x.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
+        if (b.disabled) return;
+        ADD_SEC = b.getAttribute('data-sec') || '본사분';
+        onSecBtnPick(b, addSecBtns);
       });
     });
     initAddAssist();
@@ -7690,6 +7753,17 @@ function renderSheet(resetScroll){
     if (ef) ef.addEventListener('submit', onEditSubmit);
     var ec = $('editCancelBtn');
     if (ec) ec.addEventListener('click', cancelEdit);
+    /* V2.4.3: 수정 폼 구분 슬라이드 — 행의 실제 구분이 기본 선택, 클릭하면 옮길 구분으로 변경 */
+    var editSecBtns = bodyEl.querySelectorAll('#editForm .secbtn');
+    var canMoveSec = editableFields().indexOf('name') >= 0;
+    Array.prototype.forEach.call(editSecBtns, function(b){
+      b.addEventListener('click', function(){
+        if (b.disabled || !canMoveSec) return;
+        EDIT_TARGET_SEC = b.getAttribute('data-sec') || EDIT_SEC;
+        onSecBtnPick(b, editSecBtns);
+        showFormErr('editErr', '');
+      });
+    });
     /* V1.9.2: 수정 모달 현장명(거래처) 입력칸 — 7자리 코드·거래처명 자동완성 */
     initEditNameAssist();
     bindFormEnterNav($('editForm'));   /* V1.9.7: Enter → 다음 칸 이동 + enterkeyhint */
@@ -7699,6 +7773,7 @@ function renderSheet(resetScroll){
     if (es) es.addEventListener('input', function(){ applyEditAutoMix(); });
     if (em) em.addEventListener('input', function(){ EDIT_MIX_AUTO = ''; setEditMixHint(false); });
   }
+  syncSecSliders();     /* V2.4.3: 구분 슬라이드 알약 위치를 렌더 직후 맞춘다 */
   scheduleFitBoard();   /* V2.3.6: 팝업 본문을 재고 전 기종 1화면에 맞게 자동 조절 */
 }
 function setEditMixHint(on){
@@ -7736,7 +7811,7 @@ function openDay(dateStr){
   var d = DAYS[dateStr];
   if (!actView && !d && !erpPlanFor(dateStr)) return;
   lastFocus = document.activeElement;
-  SHEET_DATE = dateStr; EDIT_ROW = 0; EDIT_SEC = ''; ADD_OPEN = false; EDIT_BUSY = false; ADD_SEC = '본사분';
+  SHEET_DATE = dateStr; EDIT_ROW = 0; EDIT_SEC = ''; EDIT_TARGET_SEC = ''; ADD_OPEN = false; EDIT_BUSY = false; ADD_SEC = '본사분';
   resetSheetSort();                              /* V1.9: 팝업을 새로 열 때는 기본 정렬(묶음 물량 많은 순) */
   REPORT_OPEN = false; REPORT_TEAM = ''; REPORT_BUSY = false;
   $('clientSheet').hidden = true; CLIENT_CTX = null;
@@ -7744,6 +7819,7 @@ function openDay(dateStr){
   closeSummaryShotModal(false);
   $('sheet').hidden = false;
   document.body.style.overflow = 'hidden';
+  sheetGuardEnter();   /* V2.4.3: 뒤로가기(popstate)로 화면이 넘어가지 않게 히스토리 가드 */
   renderSheet(true);
   loadSummaryShots(dateStr, false);
   try { $('closeSheet').focus({ preventScroll: true }); } catch (e) {}
@@ -7752,7 +7828,10 @@ function startEdit(row, secKey, focusField){
   if (EDIT_BUSY || !editableFields().length) return;
   var d = DAYS[SHEET_DATE];
   if (!d || !row) return;
-  EDIT_ROW = row; EDIT_SEC = (secKey && ADD_SECS.indexOf(secKey) >= 0) ? secKey : ADD_SEC; ADD_OPEN = false; REPORT_OPEN = false;
+  /* V2.4.3: 구분이 비거나 잘못되면 `본사분`이 아니라 그 행이 있는 실제 구역을 찾아 기본 선택한다 */
+  var secK = (secKey && ADD_SECS.indexOf(secKey) >= 0) ? secKey : '';
+  if (!secK) { var ff = findItemByRow(d, row); secK = ff ? ff.sec.key : (ADD_SECS.indexOf(ADD_SEC) >= 0 ? ADD_SEC : '본사분'); }
+  EDIT_ROW = row; EDIT_SEC = secK; EDIT_TARGET_SEC = secK; ADD_OPEN = false; REPORT_OPEN = false;
   renderSheet(false);
   try {
     var fields = editableFields();
@@ -7767,7 +7846,7 @@ function startEdit(row, secKey, focusField){
 }
 function cancelEdit(){
   if (EDIT_BUSY) return;
-  EDIT_ROW = 0; EDIT_SEC = '';
+  EDIT_ROW = 0; EDIT_SEC = ''; EDIT_TARGET_SEC = '';
   renderSheet(false);
 }
 function cancelAdd(){
@@ -7780,7 +7859,8 @@ function onAddOpen(){
   if (EDIT_BUSY || !SHEET_DATE || !canAddDispatch()) return;
   var d = DAYS[SHEET_DATE];
   if (!d || !d.tab || SHEET_DATE < getTodayStr()) return;
-  ADD_OPEN = true; EDIT_ROW = 0; EDIT_SEC = ''; REPORT_OPEN = false; REPORT_TEAM = '';
+  ADD_OPEN = true; EDIT_ROW = 0; EDIT_SEC = ''; EDIT_TARGET_SEC = ''; REPORT_OPEN = false; REPORT_TEAM = '';
+  if (ADD_SECS.indexOf(ADD_SEC) < 0) ADD_SEC = '본사분';
   ADD_SELECTED_KEY = ''; ADD_MIX_AUTO = ''; ADD_MIX_MANUAL = false; ADD_CURRENT_ENTRY = null; ADD_CHIP_MATCHES = [];
   renderSheet(true);
   $('sheetBody').scrollTop = 0;
@@ -7922,7 +8002,12 @@ function onEditSubmit(ev){
   if (!found) { showFormErr('editErr', '시트에서 이 항목을 찾을 수 없어요. 새로고침한 뒤 다시 시도해 주세요.'); return; }
   var fields = editableFields();
   if (!fields.length) { showFormErr('editErr', '이 작업을 할 권한이 없어요.'); return; }
+  /* V2.4.3: 수정 폼 슬라이드에서 고른 구분이 원래 구분과 다르면 구분 이동으로 저장한다 */
+  var targetSec = (EDIT_TARGET_SEC && ADD_SECS.indexOf(EDIT_TARGET_SEC) >= 0) ? EDIT_TARGET_SEC : secKey;
+  var moving = (targetSec !== secKey);
+  if (moving && fields.indexOf('name') < 0) { showFormErr('editErr', '이 작업을 할 권한이 없어요.'); return; }
   var payload = { date: SHEET_DATE, sheetName: d.tab, sectionKey: secKey, rowNumber: row };
+  if (moving) payload.targetSectionKey = targetSec;
   var badFormula = function(v){ return /^=/.test(v); };
   if (fields.indexOf('name') >= 0) {
     var name = $('editName').value.trim();
@@ -7959,7 +8044,7 @@ function onEditSubmit(ev){
   if (SHEET_DATE < getTodayStr()) { showFormErr('editErr', '지난 날짜는 수정할 수 없어요.'); return; }
   showFormErr('editErr', '');
   /* V2.1: 낙관적 업데이트 — 폼을 바로 닫고 화면을 먼저 바꾼 뒤 백그라운드로 저장 */
-  EDIT_ROW = 0; EDIT_SEC = ''; ADD_OPEN = false; EDIT_BUSY = false; EDIT_MIX_AUTO = '';
+  EDIT_ROW = 0; EDIT_SEC = ''; EDIT_TARGET_SEC = ''; ADD_OPEN = false; EDIT_BUSY = false; EDIT_MIX_AUTO = '';
   var id = optArm('save');
   if (!optApplyEdit(payload)) { optMark(id, true); optSettle(id, false, null); toast('저장에 실패해 되돌렸습니다: 시트에서 이 항목을 찾을 수 없어요.', 4200); return; }
   dataApi('updateDispatchItem', [TOK, deviceName(), payload]).then(function(res){
@@ -7969,7 +8054,7 @@ function onEditSubmit(ev){
       return;
     }
     var r = optSettle(id, true, res);
-    if (r.adopted && !r.failedAny) toast('저장됨');
+    if (r.adopted && !r.failedAny) toast(moving ? (targetSec + '으로 이동됨') : '저장됨');
   }).catch(function(e){
     var m = (e && e.message) ? e.message : String(e || '');
     if (m.indexOf('AUTH_REQUIRED') >= 0) { optMark(id, true); optSettle(id, false, null); handleAuthRequiredInApp(); return; }
@@ -8210,6 +8295,31 @@ function optApplyEdit(payload){
   if (idx < 0) return false;
   var it = sec.items[idx];
   var cur = { name: it.name, spec: it.spec };
+  /* V2.4.3: 구분 이동 — 원본 구역에서 빼서 대상 구역 끝에 넣는다(서버 응답 달력으로 곧 확정된다) */
+  var targetKey = (payload.targetSectionKey && ADD_SECS.indexOf(payload.targetSectionKey) >= 0) ? payload.targetSectionKey : payload.sectionKey;
+  if (targetKey !== payload.sectionKey) {
+    var tsec = findSecIn(day, targetKey);
+    if (!tsec) return false;
+    if (!Array.isArray(tsec.items)) tsec.items = [];
+    var tmpRow = nextTempRowIn(day);
+    var moved = { row: tmpRow, name: it.name, spec: it.spec, qty: Number(it.qty) || 0,
+      qtyText: String(it.qtyText != null && it.qtyText !== '' ? it.qtyText : (it.qty == null ? '' : it.qty)),
+      mix: it.mix || '', note: it.note || '' };
+    if (payload.name !== undefined) moved.name = payload.name;
+    if (payload.spec !== undefined) moved.spec = payload.spec;
+    if (payload.qty !== undefined) { moved.qty = Number(payload.qty) || 0; moved.qtyText = String(payload.qty); }
+    if (payload.mix !== undefined) moved.mix = payload.mix;
+    if (payload.note !== undefined) moved.note = payload.note;
+    if (payload.refNote !== undefined) {
+      optRefNoteDrop(next, payload.date, payload.sectionKey, cur.name, cur.spec);
+      if (payload.refNote) optRefNotePut(next, payload.date, targetKey, moved.name, moved.spec, payload.refNote);
+    }
+    sec.items.splice(idx, 1);
+    tsec.items.push(moved);
+    recalcDaySums(day);
+    commitOptimisticData(next);
+    return true;
+  }
   if (payload.name !== undefined) it.name = payload.name;
   if (payload.spec !== undefined) it.spec = payload.spec;
   if (payload.qty !== undefined) { it.qty = Number(payload.qty) || 0; it.qtyText = String(payload.qty); }
@@ -8370,6 +8480,39 @@ $('sheetBody').addEventListener('click', function(ev){
     });
   }
 });
+/* ---------- V2.4.3 (사용자 지시): 날짜 상세 팝업(#sheet)은 ✕ 버튼으로만 닫는다 ----------
+   - 배경(backdrop) 탭으로 닫지 않는다.
+   - Esc 로 #sheet 자체는 닫지 않는다(안에 열린 하위 시트·확인창만 그대로 닫힘).
+   - 브라우저 뒤로가기(popstate)로 화면이 넘어가지 않도록 히스토리 가드를 둔다:
+     열 때 같은 URL 로 history.pushState(상태 표시만) → 뒤로가기가 오면 같은 상태를 다시 쌓아 팝업 유지,
+     ✕ 로 닫을 때 우리가 쌓은 상태면 history.back() 으로 치워 URL·이전 기록은 그대로 둔다.
+     pushState 를 막는 환경에서는 조용히 건너뛴다. */
+var SHEET_GUARD = { armed: false, tag: 'bcdSheetGuard' };
+function sheetGuardActive(){ var el = $('sheet'); return !!(el && !el.hidden); }
+function sheetGuardEnter(){
+  if (SHEET_GUARD.armed) return;
+  try {
+    var cur = history.state;
+    if (cur && cur.bcdSheet === SHEET_GUARD.tag) { SHEET_GUARD.armed = true; return; }
+    history.pushState({ bcdSheet: SHEET_GUARD.tag, t: Date.now() }, '');
+    SHEET_GUARD.armed = true;
+  } catch (e) { SHEET_GUARD.armed = false; }
+}
+function sheetGuardLeave(){
+  if (!SHEET_GUARD.armed) return;
+  SHEET_GUARD.armed = false;
+  try {
+    var cur = history.state;
+    if (cur && cur.bcdSheet === SHEET_GUARD.tag) history.back();
+  } catch (e) {}
+}
+window.addEventListener('popstate', function(){
+  if (!sheetGuardActive()) return;               /* 팝업이 닫혀 있을 때는 평소대로 뒤로가기 동작 */
+  try {
+    history.pushState({ bcdSheet: SHEET_GUARD.tag, t: Date.now() }, '');
+    SHEET_GUARD.armed = true;
+  } catch (e) {}
+});
 function closeSheet(){
   if ($('sheet').hidden) return;
   closeSummaryShotModal(false);
@@ -8379,12 +8522,14 @@ function closeSheet(){
   $('sheet').hidden = true;
   fitResetBoard();   /* V2.3.6: 자동 맞춤 상태·컴팩트 클래스 초기화 */
   document.body.style.overflow = '';
-  EDIT_ROW = 0; EDIT_SEC = ''; ADD_OPEN = false; EDIT_BUSY = false; SHEET_DATE = '';
+  sheetGuardLeave();
+  EDIT_ROW = 0; EDIT_SEC = ''; EDIT_TARGET_SEC = ''; ADD_OPEN = false; EDIT_BUSY = false; SHEET_DATE = '';
   REPORT_OPEN = false; REPORT_TEAM = ''; REPORT_BUSY = false;
   if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
 }
 $('closeSheet').addEventListener('click', closeSheet);
-$('backdrop').addEventListener('click', closeSheet);
+/* V2.4.3 (사용자 지시): 배경 탭으로는 닫지 않는다 — ✕ 버튼으로만 닫힘 */
+$('backdrop').addEventListener('click', function(ev){ ev.preventDefault(); });
 $('closeClient').addEventListener('click', closeClientModal);
 $('clientBackdrop').addEventListener('click', closeClientModal);
 $('clientSearchBtn').addEventListener('click', openSearchModal);
@@ -8416,7 +8561,7 @@ document.addEventListener('keydown', function(ev){
   if (!$('searchSheet').hidden) { closeSearchModal(); return; }
   if (!$('itemSheet').hidden) { closeItemSheet(true); return; }
   if (!$('clientSheet').hidden) { closeClientModal(); return; }
-  if (!$('sheet').hidden) closeSheet();
+  /* V2.4.3 (사용자 지시): Esc 로 #sheet 는 닫지 않는다 — 오른쪽 위 ✕ 버튼으로만 닫힘 */
 });
 
 /* ---------- V1.9.7: 모바일·태블릿 키보드 가림 방지 ----------
@@ -9232,6 +9377,8 @@ function boot(){
     k = u.searchParams.get('k');
     if (k) { u.searchParams.delete('k'); history.replaceState(null, '', u.pathname + u.search + u.hash); }
   } catch (e) {}
+  /* V2.4.3: 새로고침 뒤 남은 #sheet 히스토리 가드 표시만 정리(URL·해시는 그대로) */
+  try { if (history.state && history.state.bcdSheet === SHEET_GUARD.tag) history.replaceState(null, ''); } catch (e) {}
   try { $('idInput').value = localStorage.getItem(ID_KEY) || ''; } catch (e) {}
 
   collectCandidates(k, function(cands){
