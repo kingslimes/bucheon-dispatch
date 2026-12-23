@@ -1621,6 +1621,150 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .docs-vact.del{background:rgba(254,226,226,.95);color:#b91c1c}
 .docs-vact:active{filter:brightness(.94)}
 .docs-vact:disabled,.docs-vbtn:disabled{opacity:.55}
+/* ---------- V2.6: 자료실 모아보기(발표용 슬라이드북) — 트리 · 드래그앤드랍 트레이 · 전체화면 슬라이드 뷰어 + 상단 필름스트립 ---------- */
+/* ① 자료실 트리 — 부천공장 폴더 아래 📚 모아보기 책 목록 */
+.docs-tree{flex:none;display:flex;align-items:center;gap:6px;min-width:0;padding:7px 14px 7px 18px;border-bottom:1px solid var(--slate-100);background:#f8fbff}
+.docs-tree-col{flex:none;display:flex;align-items:center;gap:3px}
+.docs-tree-root{font-size:12px;font-weight:800;color:var(--slate-700);letter-spacing:-.01em;white-space:nowrap}
+.docs-tree-branch{color:var(--slate-400);font-size:11px;font-weight:800;line-height:1}
+.docs-tree-books{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 2px}
+.docs-tree-books::-webkit-scrollbar{display:none}
+.docs-book{flex:none;display:inline-flex;align-items:center;height:34px;border:1.5px solid var(--slate-200);border-radius:10px;background:var(--white);overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.docs-book.active{border-color:var(--navy);background:var(--navy-soft);box-shadow:0 0 0 2px rgba(30,58,95,.12)}
+.docs-book.drop-over{border-color:#c8470f;background:#fff3e8;box-shadow:0 0 0 2px rgba(200,71,15,.2)}
+.docs-book-main{display:inline-flex;align-items:center;gap:3px;height:100%;padding:0 8px;border:none;background:none;font-family:inherit;font-size:12px;font-weight:800;color:var(--slate-900);letter-spacing:-.01em;line-height:1;white-space:nowrap;max-width:150px}
+.docs-book-main:active{background:rgba(30,58,95,.08)}
+.docs-book-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:118px}
+.docs-book-n{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--navy-strong);color:#fff;font-size:9.5px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.docs-book-edit,.docs-book-del{flex:none;width:28px;height:100%;border:none;border-left:1px solid var(--slate-200);background:var(--white);font-size:12.5px;line-height:1;padding:0}
+.docs-book-edit:active,.docs-book-del:active{background:var(--slate-100)}
+.docs-book.editing{padding-left:2px}
+.docs-book-ico{font-size:12.5px;line-height:1}
+.docs-book-input{width:112px;height:30px;border:none;background:transparent;font-family:inherit;font-size:12.5px;font-weight:800;color:var(--slate-900);outline:none;padding:0 3px}
+.docs-book-ok{flex:none;height:100%;padding:0 9px;border:none;border-left:1px solid var(--slate-200);background:var(--navy-strong);color:#fff;font-family:inherit;font-size:11.5px;font-weight:800;line-height:1}
+.docs-book-add{flex:none;height:34px;padding:0 10px;border:1.5px dashed #9db6d4;border-radius:10px;background:var(--white);color:var(--navy);font-family:inherit;font-size:11.5px;font-weight:800;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.docs-book-add:active{background:var(--navy-soft)}
+/* ② 모아보기 트레이 — 파일 카드를 끌어다 놓는 드롭 영역 + 담긴 파일 칩 */
+.docs-tray{flex:none;display:flex;flex-direction:column;gap:5px;padding:8px 14px 8px;border-bottom:1px solid #dbe4ef;background:#f3f8ff;transition:background .12s,box-shadow .12s}
+.docs-tray.drop-over{background:#e3f0ff;box-shadow:inset 0 0 0 2px var(--navy)}
+.docs-tray-head{display:flex;align-items:center;gap:6px;min-width:0}
+.docs-tray-title{flex:0 1 auto;min-width:0;font-size:12.5px;font-weight:800;color:var(--navy-strong);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.docs-tray-count{flex:none;font-size:11px;font-weight:800;color:var(--slate-500);white-space:nowrap;font-variant-numeric:tabular-nums}
+.docs-tray-sp{flex:1 1 auto}
+.docs-tray-btn{flex:none;height:30px;padding:0 11px;border-radius:9px;font-family:inherit;font-size:11.5px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.docs-tray-btn.save{border:1.5px solid var(--navy);background:var(--white);color:var(--navy)}
+.docs-tray-btn.save:active{background:var(--navy-soft)}
+.docs-tray-btn.view{border:1.5px solid var(--navy);background:var(--navy-strong);color:#fff}
+.docs-tray-btn.view:active{background:var(--navy)}
+.docs-tray-btn:disabled{opacity:.45}
+.docs-tray-chips{display:flex;align-items:center;gap:5px;min-width:0;min-height:34px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:1px 1px 2px}
+.docs-tray-chips::-webkit-scrollbar{display:none}
+.docs-tray-chips.empty{min-height:12px}
+.docs-chip{flex:none;display:inline-flex;align-items:center;height:32px;border:1.5px solid #c7d6ea;border-radius:9px;background:var(--white);overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.docs-chip-open{display:inline-flex;align-items:center;gap:4px;height:100%;padding:0 6px;border:none;background:none;font-family:inherit;font-size:11.5px;font-weight:800;color:var(--slate-900);line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.docs-chip-open:active{background:var(--navy-soft)}
+.docs-chip-emoji{font-size:14px;line-height:1}
+.docs-chip .docs-thumb{width:28px;height:22px;border-radius:5px}
+.docs-chip .docs-thumb .docs-thumb-ph{font-size:7px}
+.docs-chip-name{max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.docs-chip-x{flex:none;width:24px;height:100%;border:none;border-left:1px solid #dbe4ef;background:#f8fafc;color:var(--slate-500);font-family:inherit;font-size:14px;font-weight:800;line-height:1;padding:0}
+.docs-chip-x:active{background:#fee2e2;color:#b91c1c}
+.docs-tray-hint{margin:0;font-size:10.5px;font-weight:700;color:var(--slate-500);line-height:1.35;word-break:keep-all}
+.docs-tray-hint[hidden]{display:none!important}
+.docs-tray-hint b{color:var(--navy);font-weight:800}
+.docs-row[draggable="true"]{cursor:grab;-webkit-user-drag:element}
+.docs-row.dragging{opacity:.45}
+.docs-row.in-col{background:#f5f9ff}
+.docs-coladd{height:29px;padding:0 9px;border-radius:9px;font-family:inherit;font-size:11.5px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap;min-width:48px;border:1px solid #9db6d4;background:var(--white);color:var(--navy-strong)}
+.docs-coladd:active{background:var(--navy-soft)}
+.docs-coladd.on{border-color:var(--navy);background:var(--navy-strong);color:#fff}
+.docs-coladd.on:active{background:var(--navy)}
+/* ③ 전체화면 슬라이드 뷰어 + 상단 필름스트립 */
+#docsSlide{position:fixed;inset:0;z-index:135;display:flex;flex-direction:column;background:#0b1220;color:#f8fafc;touch-action:none;-webkit-user-select:none;user-select:none}
+#docsSlide[hidden]{display:none!important}
+.dsl-head{flex:none;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px 10px;background:#0f172a;border-bottom:1px solid rgba(255,255,255,.08);min-width:0}
+.dsl-back{flex:none;height:36px;padding:0 12px;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:rgba(255,255,255,.1);color:#fff;font-family:inherit;font-size:12.5px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.dsl-back:active{background:rgba(255,255,255,.22)}
+.dsl-mid{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.dsl-title{flex:0 1 auto;min-width:0;font-size:12px;font-weight:800;color:#cbd5e1;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dsl-counter{flex:none;height:30px;display:inline-flex;align-items:center;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-size:12.5px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dsl-film{flex:none;display:flex;align-items:center;gap:6px;padding:6px 10px;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:#0b1324;border-bottom:1px solid rgba(255,255,255,.1);scroll-behavior:smooth}
+.dsl-film::-webkit-scrollbar{display:none}
+.dsl-film-item{flex:none;position:relative;display:inline-flex;align-items:center;justify-content:center;width:46px;height:42px;padding:2px;border:2px solid rgba(255,255,255,.18);border-radius:9px;background:#1e293b;opacity:.62;overflow:hidden}
+.dsl-film-item.active{border-color:#93c5fd;box-shadow:0 0 0 2px rgba(147,197,253,.45);opacity:1;background:#334155}
+.dsl-film-item:active{opacity:.9}
+.dsl-film-thumb{width:38px;height:34px;border-radius:5px;border-color:rgba(255,255,255,.2);background:#0f172a}
+.dsl-film-thumb .docs-thumb-ph{font-size:7px;color:#94a3b8}
+.dsl-film-emoji{font-size:22px;line-height:1}
+.dsl-film-n{position:absolute;right:2px;bottom:1px;min-width:13px;height:13px;padding:0 3px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:rgba(11,18,32,.82);color:#e2e8f0;font-size:8.5px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.dsl-body{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;touch-action:pan-y}
+.dsl-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;cursor:grab}
+.dsl-stage[hidden]{display:none!important}
+.dsl-stage.dragging{cursor:grabbing}
+.dsl-stage img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;background:#fff;transform-origin:center center;will-change:transform;pointer-events:none;-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
+.dsl-loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;color:#e2e8f0;font-size:12px;font-weight:700;pointer-events:none}
+.dsl-loading[hidden]{display:none!important}
+.dsl-cardwrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px 58px}
+.dsl-cardwrap[hidden]{display:none!important}
+.dsl-card{width:100%;max-width:360px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px 18px 20px;border-radius:18px;background:#fff;color:var(--slate-900);box-shadow:0 18px 48px rgba(0,0,0,.45);text-align:center}
+.dsl-card-ico{font-size:52px;line-height:1}
+.dsl-card-name{font-size:15px;font-weight:800;color:var(--slate-900);letter-spacing:-.01em;line-height:1.35;word-break:break-all;overflow-wrap:anywhere}
+.dsl-card-meta{font-size:11.5px;font-weight:700;color:var(--slate-500);line-height:1.4;word-break:break-all}
+.dsl-card-btns{display:flex;gap:8px;margin-top:4px}
+.dsl-card-btns button{height:40px;padding:0 18px;border-radius:11px;border:none;font-family:inherit;font-size:13px;font-weight:800;line-height:1;letter-spacing:-.01em}
+.dsl-card-btns #dslOpen{background:var(--navy-strong);color:#fff}
+.dsl-card-btns #dslDownload{background:var(--navy-soft);color:var(--navy-strong);border:1.5px solid #9db6d4}
+.dsl-zoom{position:absolute;right:8px;top:8px;z-index:3;display:flex;flex-direction:row;gap:6px}
+.dsl-zoom[hidden]{display:none!important}
+.dsl-zoom .docs-vbtn{width:38px;height:38px;font-size:18px;border-radius:10px}
+.dsl-zoom .docs-vbtn-mid{font-size:11px}
+.dsl-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:42px;height:52px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.28);border-radius:12px;background:rgba(15,23,42,.62);color:#fff;font-family:inherit;font-size:17px;font-weight:800;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.dsl-nav.prev{left:8px}
+.dsl-nav.next{right:8px}
+.dsl-nav:active{background:rgba(255,255,255,.22)}
+.dsl-nav:disabled{opacity:.28}
+.dsl-foot{flex:none;display:flex;align-items:center;gap:6px;padding:8px 10px calc(10px + env(safe-area-inset-bottom));background:#0f172a;border-top:1px solid rgba(255,255,255,.08)}
+.dsl-act{flex:1 1 0;min-width:0;height:42px;padding:0 4px;border-radius:11px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#f8fafc;font-family:inherit;font-size:12.5px;font-weight:800;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.dsl-act.add{background:rgba(219,234,254,.95);color:var(--navy-strong);border-color:transparent}
+.dsl-act.remove{background:rgba(254,226,226,.95);color:#b91c1c;border-color:transparent}
+.dsl-act:active{filter:brightness(.92)}
+.dsl-act:disabled{opacity:.35}
+/* ④ 모아보기 추가 피커 · 삭제 확인 */
+#docsColPick{z-index:142}
+.docs-pick{max-width:520px;height:min(82vh,680px);max-height:86vh}
+.docs-pick-list{display:flex;flex-direction:column;gap:0;padding:0 0 6px;overflow-y:auto;flex:1 1 auto;min-height:0}
+.docs-pick-row{display:flex;align-items:center;gap:8px;width:100%;padding:9px 14px;border:none;border-top:1px solid var(--slate-100);background:var(--white);text-align:left;font-family:inherit;min-width:0}
+.docs-pick-row:first-child{border-top:none}
+.docs-pick-row:active{background:var(--slate-100)}
+.docs-pick-row.on{background:#edf5ff}
+.docs-pick-row.already{opacity:.6}
+.docs-pick-box{flex:none;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--slate-300);border-radius:6px;font-size:13px;font-weight:900;color:transparent;line-height:1}
+.docs-pick-row.on .docs-pick-box{background:var(--navy-strong);border-color:var(--navy-strong);color:#fff}
+.docs-pick-row.already .docs-pick-box{background:var(--slate-200);border-color:var(--slate-300);color:var(--slate-600)}
+.docs-pick-ico{flex:none;font-size:16px;line-height:1}
+.docs-pick-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.docs-pick-name{font-size:12.5px;font-weight:800;color:var(--slate-900);line-height:1.3;word-break:break-all;overflow-wrap:anywhere}
+.docs-pick-meta{font-size:10.5px;font-weight:700;color:var(--slate-500);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.docs-pick-tag{flex:none;font-size:10px;font-weight:800;color:var(--navy);white-space:nowrap}
+.docs-pick-foot{flex:none;display:flex;align-items:center;justify-content:flex-end;gap:6px;padding:8px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--slate-100)}
+#docsColDelModal{z-index:145}
+@media (max-width:400px){
+  .docs-tree{padding:6px 10px 6px 12px}
+  .docs-tray{padding:7px 10px 7px}
+  .docs-book-main{max-width:128px;padding:0 7px}
+  .docs-book-name{max-width:98px}
+  .docs-book-edit,.docs-book-del{width:26px}
+  .docs-chip-name{max-width:76px}
+  .dsl-head{padding-left:8px;padding-right:8px;gap:6px}
+  .dsl-back{padding:0 10px;font-size:12px}
+  .dsl-film{padding:6px 8px}
+  .dsl-nav{width:38px;height:48px}
+  .dsl-nav.prev{left:6px}
+  .dsl-nav.next{right:6px}
+  .dsl-foot{gap:5px;padding-left:8px;padding-right:8px}
+  .dsl-act{font-size:11.5px;height:40px}
+  .dsl-cardwrap{padding:12px 52px}
+}
 #docsDelModal{z-index:140}
 @media (max-width:400px){
   .docs-head{padding:12px 12px 9px 14px}
@@ -1633,6 +1777,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   .docs-name{font-size:13px}
   .docs-name-btn{font-size:13px}
   .docs-act{padding:0 8px;min-width:44px}
+  .docs-coladd{padding:0 8px;min-width:44px}
   .docs-folderbtn{padding:0 7px;font-size:11px}
   .docs-addbtn{padding:0 8px;font-size:11px}
   .docs-viewer-tools{right:8px}
@@ -1973,7 +2118,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V2.5.7 · 제작자 : 이준규</span>
+    <span id="appVer">V2.6 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -2103,6 +2248,27 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
       </div>
       <button class="closebtn" id="docsClose" type="button" aria-label="닫기">✕</button>
     </div>
+    <!-- V2.6: 자료실 트리 — 부천공장 폴더 아래 📚 모아보기 책 목록 (+ 새 모아보기 · 이름 바꾸기 · 삭제) -->
+    <div class="docs-tree" id="docsTree" aria-label="자료실 트리 — 부천공장과 모아보기">
+      <div class="docs-tree-col">
+        <span class="docs-tree-root" id="docsTreeRoot">📁 부천공장</span>
+        <span class="docs-tree-branch" aria-hidden="true">└</span>
+      </div>
+      <div class="docs-tree-books" id="docsTreeBooks"></div>
+      <button type="button" class="docs-book-add" id="docsBookAdd">+ 새 모아보기</button>
+    </div>
+    <!-- V2.6: 모아보기 트레이 — 파일 카드를 끌어다 놓는 드롭 영역 + 담긴 파일 칩 + 저장 / 크게 보기 -->
+    <div class="docs-tray" id="docsTray" aria-label="모아보기 트레이">
+      <div class="docs-tray-head">
+        <span class="docs-tray-title" id="docsTrayTitle">📚 모아보기</span>
+        <span class="docs-tray-count" id="docsTrayCount">0개</span>
+        <span class="docs-tray-sp"></span>
+        <button type="button" class="docs-tray-btn save" id="docsTraySave">저장</button>
+        <button type="button" class="docs-tray-btn view" id="docsTrayView">크게 보기</button>
+      </div>
+      <div class="docs-tray-chips" id="docsTrayChips"></div>
+      <div class="docs-tray-hint" id="docsTrayHint">자료 카드를 여기로 끌어다 놓거나 카드의 <b>+ 담기</b>를 누르세요.</div>
+    </div>
     <div class="docs-bar">
       <nav class="docs-crumb" id="docsCrumb" aria-label="자료 위치"></nav>
       <div class="docs-tools">
@@ -2171,6 +2337,79 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
     <button type="button" class="docs-vact swap" id="docsViewerSwap">교체</button>
     <button type="button" class="docs-vact del" id="docsViewerDel">삭제</button>
     <button type="button" class="docs-vact save" id="docsViewerDl">원본 저장</button>
+  </div>
+</div>
+
+<!-- V2.6: 모아보기 전체화면 슬라이드 뷰어 — 상단 필름스트립 + ◀ ▶ · ← 뒤로 가기 · ＋ 추가 · − 빼기 · ◀ 순서 / 순서 ▶ -->
+<div id="docsSlide" hidden>
+  <div class="dsl-head">
+    <button type="button" class="dsl-back" id="dslBack">← 뒤로 가기</button>
+    <div class="dsl-mid">
+      <span class="dsl-title" id="dslTitle">📚 모아보기</span>
+      <span class="dsl-counter" id="dslCounter">0 / 0</span>
+    </div>
+  </div>
+  <div class="dsl-film" id="dslFilm" role="listbox" aria-label="모아보기 미리보기 필름스트립"></div>
+  <div class="dsl-body" id="dslBody">
+    <div class="dsl-stage" id="dslStage" hidden>
+      <img id="dslImg" alt="모아보기 사진 크게 보기" draggable="false">
+      <div class="dsl-loading" id="dslLoading" hidden><span class="sp" aria-hidden="true"></span>불러오는 중…</div>
+    </div>
+    <div class="dsl-cardwrap" id="dslCardWrap" hidden>
+      <div class="dsl-card" id="dslCard">
+        <span class="dsl-card-ico" id="dslCardIco" aria-hidden="true">📕</span>
+        <span class="dsl-card-name" id="dslCardName"></span>
+        <span class="dsl-card-meta" id="dslCardMeta"></span>
+        <div class="dsl-card-btns">
+          <button type="button" id="dslOpen">열기</button>
+          <button type="button" id="dslDownload">다운로드</button>
+        </div>
+      </div>
+    </div>
+    <div class="dsl-zoom" id="dslZoom" role="group" aria-label="확대 도구" hidden>
+      <button type="button" class="docs-vbtn" id="dslZoomIn" aria-label="확대">＋</button>
+      <button type="button" class="docs-vbtn docs-vbtn-mid" id="dslZoomReset" aria-label="원본 크기 1:1">1:1</button>
+      <button type="button" class="docs-vbtn" id="dslZoomOut" aria-label="축소">−</button>
+    </div>
+    <button type="button" class="dsl-nav prev" id="dslPrev" aria-label="이전 자료">◀</button>
+    <button type="button" class="dsl-nav next" id="dslNext" aria-label="다음 자료">▶</button>
+  </div>
+  <div class="dsl-foot">
+    <button type="button" class="dsl-act add" id="dslAdd">+ 추가</button>
+    <button type="button" class="dsl-act remove" id="dslRemove">− 빼기</button>
+    <button type="button" class="dsl-act order" id="dslOrderPrev">◀ 순서</button>
+    <button type="button" class="dsl-act order" id="dslOrderNext">순서 ▶</button>
+  </div>
+</div>
+
+<!-- V2.6: 모아보기에 자료 추가 — 자료실 파일 체크 피커 (슬라이드 뷰어의 ＋ 추가에서 열림) -->
+<div id="docsColPick" class="overlay overlay-top" hidden>
+  <div class="backdrop" id="docsPickBackdrop"></div>
+  <div class="modal docs-pick" role="dialog" aria-modal="true" aria-labelledby="docsPickTitle">
+    <div class="sheet-head docs-head">
+      <div>
+        <h2 id="docsPickTitle">+ 모아보기에 추가</h2>
+        <div class="docs-sub" id="docsPickSub">자료실 파일을 골라 바로 담습니다.</div>
+      </div>
+      <button class="closebtn" id="docsPickClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="docs-pick-list" id="docsPickList"></div>
+    <div class="docs-pick-foot">
+      <button type="button" class="docs-cancelbtn" id="docsPickCancel">닫기</button>
+      <button type="button" class="docs-gobtn" id="docsPickAdd">선택한 파일 담기</button>
+    </div>
+  </div>
+</div>
+
+<!-- V2.6: 모아보기 삭제 확인 -->
+<div id="docsColDelModal" class="overlay overlay-top" hidden>
+  <div class="backdrop" id="docsColDelBackdrop"></div>
+  <div class="modal dmodal" role="alertdialog" aria-modal="true" aria-labelledby="docsColDelTitle" aria-describedby="docsColDelMsg">
+    <h2 id="docsColDelTitle">모아보기 삭제</h2>
+    <p class="dmsg" id="docsColDelMsg"></p>
+    <p class="dsub2">모아보기 목록만 지워집니다. 자료실 파일은 그대로 남습니다.</p>
+    <p class="formerr" id="docsColDelErr" hidden></p>
+    <div class="dbtns"><button type="button" class="btn-ghost" id="docsColDelCancel">취소</button><button type="button" class="btn-danger" id="docsColDelOk">삭제</button></div>
   </div>
 </div>
 
@@ -2299,7 +2538,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V2.5.7';                         /* V2.5.7: 모바일 키보드 대응(visualViewport 높이 연동 + 입력칸 자동 상단 스크롤 + 입력 중 상단 컴팩트) — V2.5.6: KST 17:00 이후 ERP 비교 숨김 유지 */
+var APP_VER = 'V2.6';                           /* V2.6: 자료실 모아보기(드래그앤드랍 트레이 · 슬라이드 뷰어 + 상단 필름스트립) — V2.5.7 모바일 키보드 대응 유지 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -8235,6 +8474,11 @@ var DOCS_UI = { docs: [], loadedAt: 0, loading: false, openToken: 0, q: '', path
   replaceId: '', replaceBusy: false, replaceFromViewer: false, viewerUrl: '', viewerName: '' };
 var DOCS_BLOB_CACHE = {};    /* id -> { url, mime, fileName } */
 var DOCS_THUMB_PENDING = {}; /* id -> true (썸네일 getDocBlob 요청 중) */
+/* V2.6: 자료실 모아보기 — 서버 `자료실모아보기` 탭(팀장급 5명 전용) · 트레이 · 슬라이드 뷰어 상태 */
+var DOCS_COL = { list: [], loadedAt: 0, loading: false, activeId: '', items: [], seq: 0, dirty: false,
+  busy: false, saving: false, saveTimer: 0, renamingId: '', delId: '', delBusy: false, dragId: '',
+  pickSel: {}, pickerOpen: false, pendingOpenId: '', openTimer: 0 };
+var DOCS_SLIDE = { open: false, index: 0, token: 0, zoomable: false };
 
 function canUseDocs(){ return !!(PERMS && PERMS.canUseDocs); }
 function docsExtOf(name){ var m = /\.([a-z0-9]+)\s*$/i.exec(String(name || '')); return m ? m[1].toLowerCase() : ''; }
@@ -8417,6 +8661,7 @@ function docsFolderCardHtml(n){
 }
 function docsRowHtml(d){
   var kind = docsKindOf(d);
+  var inCol = (DOCS_COL.items || []).indexOf(d.id) >= 0;   /* V2.6: 모아보기에 담긴 카드 표시 */
   var lead;
   if (kind === 'img') {
     lead = '<span class="docs-thumb" data-docs-thumb="' + esc(d.id) + '"><span class="docs-thumb-ph">IMG</span><img alt="" hidden></span>';
@@ -8426,7 +8671,7 @@ function docsRowHtml(d){
   var actLabel = (kind === 'img' || kind === 'pdf') ? '열기' : '받기';
   var folderTxt = docsFolderText(d.folder);
   var catCls = DOCS_CAT_CLASS[String(d.folder || '')] || 'common';
-  var html = '<div class="docs-row" data-doc-id="' + esc(d.id) + '">';
+  var html = '<div class="docs-row' + (inCol ? ' in-col' : '') + '" data-doc-id="' + esc(d.id) + '" draggable="true">';
   html += lead;
   html += '<div class="docs-main">';
   html += '<button type="button" class="docs-name-btn docs-name" data-docs-open="' + esc(d.id) + '" aria-label="' + esc((d.fileName || '') + ' ' + actLabel) + '">' + esc(d.fileName || '') + '</button>';
@@ -8435,6 +8680,7 @@ function docsRowHtml(d){
   if (d.memo) html += '<div class="docs-memotxt">' + esc(d.memo) + '</div>';
   html += '</div>';
   html += '<div class="docs-acts">';
+  html += '<button type="button" class="docs-coladd' + (inCol ? ' on' : '') + '" data-col-toggle="' + esc(d.id) + '" aria-pressed="' + (inCol ? 'true' : 'false') + '" aria-label="' + esc((d.fileName || '') + (inCol ? ' 모아보기에서 빼기' : ' 모아보기에 담기')) + '">' + (inCol ? '✓ 담김' : '+ 담기') + '</button>';
   html += '<button type="button" class="docs-act open" data-docs-open="' + esc(d.id) + '" aria-label="' + esc((d.fileName || '') + ' ' + actLabel) + '">' + actLabel + '</button>';
   html += '<button type="button" class="docs-act swap" data-docs-replace="' + esc(d.id) + '" aria-label="' + esc((d.fileName || '') + ' 교체(새 파일로 업데이트)') + '">교체</button>';
   html += '<button type="button" class="docs-act del" data-docs-del="' + esc(d.id) + '" aria-label="' + esc((d.fileName || '') + ' 삭제') + '">삭제</button>';
@@ -8517,6 +8763,7 @@ function renderDocsModal(){
   if (foot) foot.textContent = '자료실은 팀장급 5명만 볼 수 있습니다 · 파일은 비공개 Google Drive에 저장됩니다';
   syncDocsUploadLocation();
   docsLoadThumbs(files);
+  renderDocsTray();   /* V2.6: 담긴 칩·담기 버튼 상태를 목록과 함께 맞춘다 */
 }
 function loadDocsList(force){
   if (!TOK || !canUseDocs()) return Promise.resolve([]);
@@ -8528,6 +8775,7 @@ function loadDocsList(force){
     if (res && Number(res.maxBytes) > 0) DOCS_MAX_BYTES = Number(res.maxBytes);
     if (res && Number(res.chunkBytes) > 0) DOCS_CHUNK_BYTES = Number(res.chunkBytes);
     DOCS_UI.docs = docs; DOCS_UI.loadedAt = Date.now(); DOCS_UI.loading = false;
+    docsColPruneMissing();   /* V2.6: 자료실에서 사라진 파일은 모아보기에서도 뺀다 */
     return docs;
   }).catch(function(e){
     DOCS_UI.loading = false;
@@ -8541,6 +8789,8 @@ function loadDocsList(force){
 function openDocsModal(){
   if (!canUseDocs()) return;
   closeDocsViewer(); closeDocsDelete(false);
+  closeDocsSlide(false); closeDocsColPicker(true); docsColCloseDelete(false);
+  DOCS_COL.renamingId = ''; DOCS_COL.delId = ''; DOCS_COL.dragId = '';
   var token = ++DOCS_UI.openToken;
   DOCS_UI.uploading = false;
   DOCS_UI.uploadOpen = false; DOCS_UI.uploadErr = ''; DOCS_UI.chosenFile = null;
@@ -8556,17 +8806,22 @@ function openDocsModal(){
   $('docsModal').hidden = false;
   renderDocsModal();
   try { $('docsClose').focus({ preventScroll: true }); } catch (e2) {}
+  docsTreeRender();
   loadDocsList(true).then(function(docs){
     if (token !== DOCS_UI.openToken || $('docsModal').hidden) return;
     DOCS_UI.docs = docs || [];
     DOCS_UI.loading = false;
     renderDocsModal();
   });
+  loadDocsCols(true);   /* V2.6: 모아보기 목록도 함께 불러온다 */
 }
 function closeDocsModal(refocus, force){
   var m = $('docsModal'); if (!m || m.hidden) return;
   if ((DOCS_UI.uploading || DOCS_UI.replaceBusy) && !force) return;   /* 올리는 중에는 닫지 않는다 */
-  closeDocsViewer(); closeDocsDelete(false);
+  if (DOCS_COL.dirty && DOCS_COL.activeId) { try { docsColSave(true); } catch (eSave) {} }   /* V2.6: 자동 저장 못 끝낸 변경을 보낸다 */
+  if (DOCS_COL.saveTimer) { clearTimeout(DOCS_COL.saveTimer); DOCS_COL.saveTimer = 0; }
+  closeDocsSlide(false); closeDocsColPicker(true); docsColCloseDelete(false); closeDocsViewer(); closeDocsDelete(false);
+  DOCS_COL.renamingId = ''; DOCS_COL.dragId = '';
   m.hidden = true;
   DOCS_UI.openToken++; DOCS_UI.loading = false; DOCS_UI.uploadOpen = false; DOCS_UI.chosenFile = null; DOCS_UI.uploadErr = '';
   DOCS_UI.newFolderOpen = false; DOCS_UI.uploadFolder = '';
@@ -8658,13 +8913,16 @@ var DOCS_VIEW = { open: false, id: '', scale: 1, tx: 0, ty: 0, baseW: 0, baseH: 
   naturalScale: 1, maxScale: 6, imgLoaded: false, pointers: {}, pinch: null, panLast: null,
   moved: false, downAt: 0, downX: 0, downY: 0, lastTap: 0, lastTapX: 0, lastTapY: 0 };
 
-function docsViewerStageEl(){ return $('docsViewerStage'); }
+function docsZoomIsSlide(){ return !!(DOCS_SLIDE && DOCS_SLIDE.open); }   /* V2.6: 모아보기 슬라이드 사진도 같은 핀치/더블탭 확대 뷰어를 쓴다 */
+function docsViewerStageEl(){ return docsZoomIsSlide() ? $('dslStage') : $('docsViewerStage'); }
+function docsViewerImgEl(){ return docsZoomIsSlide() ? $('dslImg') : $('docsViewerImg'); }
+function docsViewerLoadingEl(){ return docsZoomIsSlide() ? $('dslLoading') : $('docsViewerLoading'); }
 function docsViewerStageSize(){
   var st = docsViewerStageEl();
   return st ? { w: st.clientWidth, h: st.clientHeight, cx: st.clientWidth / 2, cy: st.clientHeight / 2 } : { w: 0, h: 0, cx: 0, cy: 0 };
 }
 function docsViewerApply(){
-  var img = $('docsViewerImg'); if (!img) return;
+  var img = docsViewerImgEl(); if (!img) return;
   img.style.transform = 'translate3d(' + DOCS_VIEW.tx.toFixed(1) + 'px,' + DOCS_VIEW.ty.toFixed(1) + 'px,0) scale(' + DOCS_VIEW.scale.toFixed(4) + ')';
 }
 function docsViewerClamp(){
@@ -8709,7 +8967,7 @@ function docsViewerTapZoom(clientX, clientY){
   docsViewerSetScale(2, clientX - r.left, clientY - r.top);
 }
 function docsViewerLayout(){
-  var img = $('docsViewerImg'); if (!img || !img.naturalWidth || !img.naturalHeight) return;
+  var img = docsViewerImgEl(); if (!img || !img.naturalWidth || !img.naturalHeight) return;
   var s = docsViewerStageSize();
   if (!(s.w > 0) || !(s.h > 0)) return;
   var nw = img.naturalWidth, nh = img.naturalHeight;
@@ -8724,7 +8982,7 @@ function docsViewerLayout(){
   if (DOCS_VIEW.naturalScale < 1) DOCS_VIEW.naturalScale = 1;
   DOCS_VIEW.maxScale = Math.max(6, DOCS_VIEW.naturalScale * 1.5);
   DOCS_VIEW.imgLoaded = true;
-  var ld = $('docsViewerLoading'); if (ld) ld.hidden = true;
+  var ld = docsViewerLoadingEl(); if (ld) ld.hidden = true;
   docsViewerClamp(); docsViewerApply();
 }
 function openDocsViewer(entry, docId){
@@ -8837,6 +9095,11 @@ function docsViewerOnUp(ev){
   if (arr.length === 0) {
     DOCS_VIEW.pinch = null; DOCS_VIEW.panLast = null;
     try { if (st) st.classList.remove('dragging'); } catch (e) {}
+    /* V2.6: 슬라이드 뷰어 — 확대(scale>1)가 아닐 때 좌우로 쓸면 이전/다음 슬라이드 */
+    if (DOCS_SLIDE.open && (DOCS_VIEW.scale || 1) <= 1.001 && ev.type !== 'pointercancel') {
+      var sdx = ev.clientX - DOCS_VIEW.downX, sdy = ev.clientY - DOCS_VIEW.downY;
+      if (Math.abs(sdx) >= 48 && Math.abs(sdx) > Math.abs(sdy) * 1.2) { docsSlideGo(sdx < 0 ? 1 : -1); return; }
+    }
     if (!DOCS_VIEW.moved && ev.type !== 'pointercancel') {
       var now = Date.now();
       var movedFar = Math.abs(ev.clientX - DOCS_VIEW.downX) > 8 || Math.abs(ev.clientY - DOCS_VIEW.downY) > 8;
@@ -8956,6 +9219,7 @@ function docsDoReplace(id, file){
       var sw = $('docsViewerSwap'); if (sw) sw.disabled = false;
       var db = $('docsViewerDel'); if (db) db.disabled = false;
       docsSetRowActionsDisabled(id, false);
+      docsColReplaceRef(id, newDocId);   /* V2.6: 모아보기에 담긴 옛 파일 id 를 새 파일 id 로 이어 준다 */
       var wasViewer = (fromViewer && DOCS_VIEW.id === id);
       if (wasViewer) { closeDocsViewer(); renderDocsModal(); docsOpenItem(newDocId); }
       else { renderDocsModal(); }
@@ -9011,6 +9275,7 @@ function confirmDocsDelete(){
     delete DOCS_BLOB_CACHE[id];
     closeDocsDelete(false);
     if (DOCS_VIEW.open && DOCS_VIEW.id === id) closeDocsViewer();
+    docsColDropRef(id);   /* V2.6: 삭제된 파일은 모아보기에서도 뺀다 */
     renderDocsModal();
     toast('자료를 삭제했습니다.');
   }).catch(function(e){
@@ -9255,6 +9520,835 @@ window.addEventListener('resize', function(){
 if ($('docsDelBackdrop')) $('docsDelBackdrop').addEventListener('click', function(){ closeDocsDelete(true); });
 if ($('docsDelCancel')) $('docsDelCancel').addEventListener('click', function(){ closeDocsDelete(true); });
 if ($('docsDelOk')) $('docsDelOk').addEventListener('click', confirmDocsDelete);
+
+/* ---------- V2.6: 자료실 모아보기(발표용 슬라이드북) — 트리 · 드래그앤드랍 트레이 · 전체화면 슬라이드 뷰어 + 상단 필름스트립 ----------
+   · 서버: listDocCollections · saveDocCollection(id,title,itemIdsJson) · deleteDocCollection — Code.gs V2.6 `자료실모아보기` 탭.
+     권한은 자료실과 같은 팀장급 5명(requireDocRoom_ · FORBIDDEN).
+   · 트리: `자료실` 맨 앞 `📁 부천공장` 아래 `📚 모아보기 1` 책들 — 클릭하면 불러와 트레이 + 크게 보기(슬라이드 뷰어)로 바로 열림.
+     ✏️(또는 이름 더블클릭) 이름 바꾸기 즉시 저장 · 🗑️ 삭제 · ＋ 새 모아보기.
+   · 트레이: 자료실 파일 카드를 끌어다 놓거나 카드의 `+ 담기`(이미 담겼으면 ✓) → 칩으로 모아 보여 주고 자동 저장.
+   · 크게 보기: 담긴 파일만 1/N 로 넘기며(◀ ▶ · 좌우 스와이프 · ←/→ 키), 상단 필름스트립 미리보기(누르면 점프·현재 슬라이드 자동 가운데),
+     사진은 기존 핀치/더블탭 확대 뷰어 그대로, PDF·엑셀·PPT 는 파일 카드 + 열기/다운로드.
+     ← 뒤로 가기 · ＋ 추가(체크 피커) · − 빼기 · ◀ 순서 / 순서 ▶. */
+function docsColFind(id){
+  var list = DOCS_COL.list || [];
+  for (var i = 0; i < list.length; i++) if (list[i] && list[i].id === id) return list[i];
+  return null;
+}
+function docsColActive(){ return DOCS_COL.activeId ? docsColFind(DOCS_COL.activeId) : null; }
+function docsColItemsDocs(){
+  var out = [], items = DOCS_COL.items || [];
+  for (var i = 0; i < items.length; i++) { var d = docsFind(items[i]); if (d) out.push(d); }
+  return out;
+}
+function docsColEmoji(kind){
+  if (kind === 'pdf') return '📕';
+  if (kind === 'xlsx') return '📗';
+  if (kind === 'ppt') return '📙';
+  if (kind === 'img') return '🖼️';
+  return '📄';
+}
+function docsShortName(name){
+  var t = String(name || '');
+  if (t.length <= 13) return t;
+  var ext = docsExtOf(t);
+  var base = ext ? t.slice(0, t.length - ext.length - 1) : t;
+  return base.slice(0, 11) + '…' + (ext ? '.' + ext : '');
+}
+function docsColNextDefaultName(){
+  var used = {};
+  (DOCS_COL.list || []).forEach(function(c){
+    var m = /^모아보기\s*(\d+)$/.exec(String((c && c.title) || '').trim());
+    if (m) used[Number(m[1])] = true;
+  });
+  var n = 1; while (used[n]) n++;
+  return '모아보기 ' + n;
+}
+function docsColErrText(e){
+  var m = (e && e.message) ? e.message : String(e || '');
+  if (m === 'FORBIDDEN') return '모아보기를 쓸 수 있는 권한이 없습니다.';
+  if (m === 'BUSY') return '잠시 뒤 다시 시도해 주세요.';
+  if (m === 'NOT_FOUND') return '모아보기를 찾을 수 없습니다. 새로고침해 주세요.';
+  if (m === 'BAD_REQUEST') return '모아보기 요청을 다시 확인해 주세요.';
+  return '모아보기를 저장하지 못했습니다. 잠시 뒤 다시 시도해 주세요.';
+}
+
+/* ---- V2.6: 트리(📁 부천공장 └ 📚 모아보기 1 · 모아보기 2 · ＋ 새 모아보기) ---- */
+function docsTreeRender(){
+  var box = $('docsTreeBooks'); if (!box) return;
+  var list = DOCS_COL.list || [];
+  var html = '';
+  for (var i = 0; i < list.length; i++) {
+    var c = list[i];
+    if (DOCS_COL.renamingId === c.id) {
+      html += '<span class="docs-book editing" data-col-id="' + esc(c.id) + '">' +
+        '<span class="docs-book-ico" aria-hidden="true">📚</span>' +
+        '<input class="docs-book-input" id="docsBookRename" type="text" maxlength="40" value="' + esc(c.title) + '" aria-label="모아보기 이름 바꾸기" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done">' +
+        '<button type="button" class="docs-book-ok" id="docsBookRenameOk" aria-label="이름 저장">확인</button>' +
+        '</span>';
+    } else {
+      var n = (c.itemIds || []).length;
+      var active = (DOCS_COL.activeId === c.id);
+      html += '<span class="docs-book' + (active ? ' active' : '') + '" data-col-book="' + esc(c.id) + '" data-col-id="' + esc(c.id) + '">' +
+        '<button type="button" class="docs-book-main" data-col-open="' + esc(c.id) + '" title="' + esc(c.title + ' 불러와 크게 보기 (' + n + '개)') + '" aria-label="' + esc('📚 ' + c.title + ' 불러와 크게 보기 (' + n + '개)') + '">' +
+        '<span class="docs-book-name">📚 ' + esc(c.title) + '</span><span class="docs-book-n">' + n + '</span></button>' +
+        '<button type="button" class="docs-book-edit" data-col-rename="' + esc(c.id) + '" aria-label="' + esc(c.title + ' 이름 바꾸기') + '" title="이름 바꾸기">✏️</button>' +
+        '<button type="button" class="docs-book-del" data-col-del="' + esc(c.id) + '" aria-label="' + esc(c.title + ' 삭제') + '" title="모아보기 삭제">🗑️</button>' +
+        '</span>';
+    }
+  }
+  box.innerHTML = html;
+  if (DOCS_COL.renamingId) { try { var inp = $('docsBookRename'); if (inp) { inp.focus(); inp.select(); } } catch (e) {} }
+}
+
+/* ---- V2.6: 트레이(담긴 파일 칩 · 저장 · 크게 보기) ---- */
+function docsChipHtml(d){
+  var kind = docsKindOf(d);
+  var ico;
+  if (kind === 'img') ico = '<span class="docs-thumb docs-chip-thumb" data-docs-thumb="' + esc(d.id) + '"><span class="docs-thumb-ph">IMG</span><img alt="" hidden></span>';
+  else ico = '<span class="docs-chip-emoji" aria-hidden="true">' + docsColEmoji(kind) + '</span>';
+  return '<span class="docs-chip" data-chip-id="' + esc(d.id) + '" title="' + esc(d.fileName || '') + '">' +
+    '<button type="button" class="docs-chip-open" data-chip-open="' + esc(d.id) + '" aria-label="' + esc((d.fileName || '') + ' 크게 보기') + '">' +
+    ico + '<span class="docs-chip-name">' + esc(docsShortName(d.fileName)) + '</span></button>' +
+    '<button type="button" class="docs-chip-x" data-col-remove="' + esc(d.id) + '" aria-label="' + esc((d.fileName || '') + ' 모아보기에서 빼기') + '">×</button>' +
+    '</span>';
+}
+function renderDocsTray(){
+  var titleEl = $('docsTrayTitle'), cntEl = $('docsTrayCount'), chips = $('docsTrayChips'), hint = $('docsTrayHint');
+  if (!chips) return;
+  var col = docsColActive();
+  var docs = docsColItemsDocs();
+  if (titleEl) titleEl.textContent = col ? ('📚 ' + col.title) : '📚 모아보기 없음';
+  if (cntEl) cntEl.textContent = docs.length + '개';
+  chips.innerHTML = docs.map(docsChipHtml).join('');
+  chips.classList.toggle('empty', !docs.length);
+  if (hint) {
+    if (!docs.length) {
+      hint.hidden = false;
+      hint.innerHTML = col
+        ? '자료 카드를 여기로 끌어다 놓거나 카드의 <b>+ 담기</b>를 누르면 담깁니다.'
+        : '<b>+ 새 모아보기</b>를 만들거나 자료 카드를 이곳으로 끌어다 놓으세요.';
+    } else hint.hidden = true;
+  }
+  var saveBtn = $('docsTraySave'); if (saveBtn) saveBtn.disabled = !col;
+  var viewBtn = $('docsTrayView'); if (viewBtn) viewBtn.disabled = !docs.length;
+  docsLoadThumbs(docs);
+}
+function renderDocsCol(){
+  docsTreeRender();
+  renderDocsTray();
+  renderDocsModal();
+}
+
+/* ---- V2.6: 모아보기 목록 불러오기 · 누락 정리 · 자동 저장 ---- */
+function docsColPruneMissing(){
+  if (!DOCS_UI.loadedAt) return;
+  var items = DOCS_COL.items || [];
+  if (!items.length) return;
+  var keep = items.filter(function(id){ return !!docsFind(id); });
+  if (keep.length !== items.length) { DOCS_COL.items = keep; DOCS_COL.seq++; DOCS_COL.dirty = true; }
+}
+function loadDocsCols(){
+  if (!TOK || !canUseDocs()) return Promise.resolve([]);
+  DOCS_COL.loading = true;
+  return dataApi('listDocCollections', [TOK, deviceName()]).then(function(res){
+    DOCS_COL.loading = false;
+    DOCS_COL.list = (res && Array.isArray(res.collections)) ? res.collections : [];
+    DOCS_COL.loadedAt = Date.now();
+    var act = docsColFind(DOCS_COL.activeId) || DOCS_COL.list[0] || null;
+    if (act) { DOCS_COL.activeId = act.id; DOCS_COL.items = (act.itemIds || []).slice(); }
+    else { DOCS_COL.activeId = ''; DOCS_COL.items = []; }
+    DOCS_COL.seq++; DOCS_COL.dirty = false;
+    docsColPruneMissing();
+    renderDocsCol();
+    return DOCS_COL.list;
+  }).catch(function(e){
+    DOCS_COL.loading = false;
+    var m = (e && e.message) ? e.message : String(e || '');
+    if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return []; }
+    if (m === 'FORBIDDEN') toast('자료실을 볼 수 있는 권한이 없습니다.', 3400);
+    else toast('모아보기 목록을 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.', 3200);
+    docsTreeRender();
+    return [];
+  });
+}
+function docsColQueueSave(){
+  if (DOCS_COL.saveTimer) clearTimeout(DOCS_COL.saveTimer);
+  DOCS_COL.saveTimer = setTimeout(function(){ DOCS_COL.saveTimer = 0; docsColSave(true); }, 450);
+}
+function docsColSave(auto, cb){
+  if (!DOCS_COL.activeId) {
+    if (!auto) toast('모아보기를 먼저 고르거나 + 새 모아보기를 눌러 주세요.', 2800);
+    return Promise.resolve(null);
+  }
+  var col = docsColFind(DOCS_COL.activeId);
+  if (!col) return Promise.resolve(null);
+  var title = col.title || '모아보기';
+  var ids = (DOCS_COL.items || []).slice();
+  var mySeq = DOCS_COL.seq;
+  DOCS_COL.saving = true;
+  var saveBtn = $('docsTraySave'); if (saveBtn) saveBtn.disabled = true;
+  return dataApi('saveDocCollection', [TOK, deviceName(), DOCS_COL.activeId, title, JSON.stringify(ids)]).then(function(res){
+    DOCS_COL.saving = false;
+    if (saveBtn) saveBtn.disabled = false;
+    if (res && Array.isArray(res.collections)) DOCS_COL.list = res.collections;
+    if (res && res.collection && res.collection.id === DOCS_COL.activeId) {
+      var cc = docsColFind(DOCS_COL.activeId);
+      if (cc && DOCS_COL.seq === mySeq) cc.itemIds = (res.collection.itemIds || []).slice();
+    }
+    if (DOCS_COL.seq === mySeq) DOCS_COL.dirty = false;
+    else docsColQueueSave();   /* 저장 중에 또 바뀌었으면 한 번 더 */
+    docsTreeRender();
+    if (!auto) toast('📚 ‘' + title + '’ 모아보기를 저장했습니다.', 2200);
+    if (typeof cb === 'function') cb(res);
+    return res;
+  }).catch(function(e){
+    DOCS_COL.saving = false;
+    if (saveBtn) saveBtn.disabled = false;
+    var m = (e && e.message) ? e.message : String(e || '');
+    if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return null; }
+    toast(docsColErrText(e), 3400);
+    return null;
+  });
+}
+function docsColCreate(cb){
+  if (DOCS_COL.busy || !canUseDocs()) return;
+  DOCS_COL.busy = true;
+  var name = docsColNextDefaultName();
+  dataApi('saveDocCollection', [TOK, deviceName(), '', name, '[]']).then(function(res){
+    DOCS_COL.busy = false;
+    if (res && Array.isArray(res.collections)) DOCS_COL.list = res.collections;
+    var c = (res && res.collection) ? res.collection : null;
+    if (c && c.id) {
+      DOCS_COL.activeId = c.id; DOCS_COL.items = []; DOCS_COL.seq++; DOCS_COL.dirty = false;
+      DOCS_COL.renamingId = '';
+    }
+    renderDocsCol();
+    toast('📚 새 모아보기 ‘' + name + '’을(를) 만들었습니다. ✏️로 이름을 바꿀 수 있어요.', 3200);
+    if (typeof cb === 'function') cb(c);
+  }).catch(function(e){
+    DOCS_COL.busy = false;
+    var m = (e && e.message) ? e.message : String(e || '');
+    if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return; }
+    toast(docsColErrText(e), 3400);
+  });
+}
+function docsColSelect(id, opts){
+  var c = docsColFind(id); if (!c) return;
+  if (DOCS_COL.activeId && DOCS_COL.activeId !== id && DOCS_COL.dirty) docsColSave(true);
+  DOCS_COL.activeId = id;
+  var raw = (c.itemIds || []).slice();
+  var kept = raw.filter(function(x){ return !!docsFind(x); });
+  DOCS_COL.items = kept;
+  DOCS_COL.seq++; DOCS_COL.dirty = (kept.length !== raw.length);
+  DOCS_COL.renamingId = '';
+  renderDocsCol();
+  if (kept.length !== raw.length) docsColQueueSave();
+  if (opts && opts.openViewer) {
+    if (kept.length) openDocsSlide(0);
+    else toast('‘' + c.title + '’에 담긴 자료가 없습니다. 자료 카드를 끌어다 놓거나 + 담기를 눌러 보세요.', 3000);
+  }
+}
+function docsColAdd(id, targetColId){
+  var d = docsFind(id); if (!d) return;
+  if (targetColId && targetColId !== DOCS_COL.activeId) {
+    var tc = docsColFind(targetColId);
+    if (!tc) return;
+    DOCS_COL.activeId = targetColId;
+    DOCS_COL.items = (tc.itemIds || []).slice().filter(function(x){ return !!docsFind(x); });
+    DOCS_COL.seq++;
+  }
+  if (!DOCS_COL.activeId) { docsColCreate(function(){ docsColAdd(id); }); return; }
+  if ((DOCS_COL.items || []).indexOf(id) >= 0) {
+    var ac = docsColActive();
+    toast('이미 ‘' + ((ac && ac.title) || '모아보기') + '’에 담겨 있습니다.', 1800);
+    return;
+  }
+  DOCS_COL.items.push(id); DOCS_COL.seq++; DOCS_COL.dirty = true;
+  renderDocsCol();
+  docsColQueueSave();
+  toast('모아보기에 담았습니다. (' + DOCS_COL.items.length + '개)', 1800);
+}
+function docsColRemove(id){
+  var i = (DOCS_COL.items || []).indexOf(id);
+  if (i < 0) return;
+  DOCS_COL.items.splice(i, 1); DOCS_COL.seq++; DOCS_COL.dirty = true;
+  renderDocsCol();
+  docsColQueueSave();
+  toast('모아보기에서 뺐습니다.', 1600);
+}
+function docsColToggle(id){
+  if ((DOCS_COL.items || []).indexOf(id) >= 0) docsColRemove(id); else docsColAdd(id);
+}
+/** V2.6: 자료실 파일 교체(옛 id 삭제 → 새 id) — 모아보기들의 참조도 새 id 로 이어 저장한다. */
+function docsColReplaceRef(oldId, newId){
+  if (!oldId || !newId) return;
+  var changed = [], hitAny = false;
+  (DOCS_COL.list || []).forEach(function(c){
+    var ids = (c.itemIds || []).slice(), hit = false;
+    for (var i = 0; i < ids.length; i++) if (ids[i] === oldId) { ids[i] = newId; hit = true; }
+    if (hit) { c.itemIds = ids; changed.push(c); }
+  });
+  var ai = (DOCS_COL.items || []).indexOf(oldId);
+  if (ai >= 0) { DOCS_COL.items[ai] = newId; DOCS_COL.seq++; DOCS_COL.dirty = true; hitAny = true; }
+  if (changed.length) {
+    changed.forEach(function(c){
+      var items = (c.id === DOCS_COL.activeId) ? (DOCS_COL.items || []).slice() : (c.itemIds || []).slice();
+      dataApi('saveDocCollection', [TOK, deviceName(), c.id, c.title, JSON.stringify(items)]).catch(function(){});
+    });
+    hitAny = true;
+  }
+  if (hitAny) renderDocsCol();
+}
+/** V2.6: 자료실 파일 삭제 — 모아보기들에서도 그 id 를 빼고 저장한다. */
+function docsColDropRef(id){
+  if (!id) return;
+  var changed = [], hitAny = false;
+  (DOCS_COL.list || []).forEach(function(c){
+    var ids = (c.itemIds || []).filter(function(x){ return x !== id; });
+    if (ids.length !== (c.itemIds || []).length) { c.itemIds = ids; changed.push(c); }
+  });
+  var ai = (DOCS_COL.items || []).indexOf(id);
+  if (ai >= 0) { DOCS_COL.items.splice(ai, 1); DOCS_COL.seq++; DOCS_COL.dirty = true; hitAny = true; }
+  changed.forEach(function(c){
+    var items = (c.id === DOCS_COL.activeId) ? (DOCS_COL.items || []).slice() : (c.itemIds || []).slice();
+    dataApi('saveDocCollection', [TOK, deviceName(), c.id, c.title, JSON.stringify(items)]).catch(function(){});
+  });
+  if (hitAny || changed.length) renderDocsCol();
+}
+/** V2.6: 모아보기 이름 바꾸기 — ✏️ / 이름 더블클릭 → Enter·확인·포커스 아웃이면 즉시 저장 */
+function docsColStartRename(id){
+  var c = docsColFind(id); if (!c) return;
+  DOCS_COL.renamingId = id;
+  docsTreeRender();
+  try { var inp = $('docsBookRename'); if (inp) { inp.focus(); inp.select(); } } catch (e) {}
+}
+function docsColCancelRename(){
+  if (!DOCS_COL.renamingId) return;
+  DOCS_COL.renamingId = '';
+  docsTreeRender();
+}
+function docsColCommitRename(soft){
+  var id = DOCS_COL.renamingId; if (!id) return;
+  var inp = $('docsBookRename');
+  var raw = inp ? String(inp.value || '').replace(/\s+/g, ' ').trim() : '';
+  if (!raw) {
+    if (soft) { docsColCancelRename(); return; }
+    toast('모아보기 이름을 입력해 주세요.', 2400);
+    try { if (inp) inp.focus(); } catch (e) {}
+    return;
+  }
+  if (raw.length > 40) raw = raw.slice(0, 40);
+  DOCS_COL.renamingId = '';
+  var c = docsColFind(id);
+  if (!c) { docsTreeRender(); return; }
+  var old = c.title;
+  if (raw === old) { docsTreeRender(); return; }
+  c.title = raw;
+  var items = (DOCS_COL.activeId === id) ? (DOCS_COL.items || []).slice() : (c.itemIds || []).slice();
+  docsTreeRender(); renderDocsTray();
+  dataApi('saveDocCollection', [TOK, deviceName(), id, raw, JSON.stringify(items)]).then(function(res){
+    if (res && Array.isArray(res.collections)) DOCS_COL.list = res.collections;
+    if (DOCS_COL.activeId === id) DOCS_COL.dirty = false;
+    renderDocsCol();
+    toast('모아보기 이름을 ‘' + raw + '’(으)로 바꾸고 저장했습니다.', 2400);
+  }).catch(function(e){
+    c.title = old;
+    renderDocsCol();
+    var m = (e && e.message) ? e.message : String(e || '');
+    if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return; }
+    toast(docsColErrText(e), 3400);
+  });
+}
+function docsColOpenDelete(id){
+  var c = docsColFind(id); if (!c) return;
+  DOCS_COL.delId = id;
+  $('docsColDelMsg').textContent = '‘📚 ' + c.title + '’ 모아보기를 삭제할까요?';
+  var er = $('docsColDelErr'); if (er) { er.hidden = true; er.textContent = ''; }
+  $('docsColDelModal').hidden = false;
+  try { $('docsColDelCancel').focus({ preventScroll: true }); } catch (e) {}
+}
+function docsColCloseDelete(refocus){
+  var m = $('docsColDelModal'); if (!m || m.hidden) return;
+  m.hidden = true;
+  DOCS_COL.delId = '';
+  if (refocus) { try { var b = $('docsBookAdd'); if (b) b.focus({ preventScroll: true }); } catch (e) {} }
+}
+function docsColConfirmDelete(){
+  var id = DOCS_COL.delId;
+  if (!id || DOCS_COL.delBusy) return;
+  DOCS_COL.delBusy = true;
+  var okBtn = $('docsColDelOk'); if (okBtn) okBtn.disabled = true;
+  dataApi('deleteDocCollection', [TOK, deviceName(), id]).then(function(res){
+    DOCS_COL.delBusy = false; if (okBtn) okBtn.disabled = false;
+    if (res && Array.isArray(res.collections)) DOCS_COL.list = res.collections;
+    else DOCS_COL.list = (DOCS_COL.list || []).filter(function(c){ return c.id !== id; });
+    if (DOCS_COL.activeId === id) {
+      var first = (DOCS_COL.list || [])[0] || null;
+      DOCS_COL.activeId = first ? first.id : '';
+      DOCS_COL.items = first ? (first.itemIds || []).slice() : [];
+      DOCS_COL.seq++; DOCS_COL.dirty = false;
+    }
+    docsColCloseDelete(false);
+    renderDocsCol();
+    toast('모아보기를 삭제했습니다.', 2200);
+  }).catch(function(e){
+    DOCS_COL.delBusy = false; if (okBtn) okBtn.disabled = false;
+    var m = (e && e.message) ? e.message : String(e || '');
+    if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return; }
+    var msg = (m === 'NOT_FOUND') ? '이미 삭제된 모아보기입니다.' : docsColErrText(e);
+    var er = $('docsColDelErr'); if (er) { er.hidden = false; er.textContent = msg; }
+    toast(msg, 3200);
+  });
+}
+
+/* ---- V2.6: 체크 피커(＋ 추가) — 현재 자료실 파일을 체크해서 바로 담기 ---- */
+function docsColPickerRender(){
+  var listEl = $('docsPickList'); if (!listEl) return;
+  var docs = DOCS_UI.docs || [];
+  var col = docsColActive();
+  var sub = $('docsPickSub');
+  if (sub) sub.textContent = '자료실 파일 ' + docs.length + '개 · ‘' + ((col && col.title) || '모아보기') + '’에 담을 파일을 체크하세요.';
+  if (!docs.length) { listEl.innerHTML = '<div class="docs-empty">자료실에 올라온 파일이 없습니다.</div>'; return; }
+  var html = '';
+  for (var i = 0; i < docs.length; i++) {
+    var d = docs[i];
+    var already = (DOCS_COL.items || []).indexOf(d.id) >= 0;
+    var on = already || !!DOCS_COL.pickSel[d.id];
+    var kind = docsKindOf(d);
+    html += '<button type="button" class="docs-pick-row' + (on ? ' on' : '') + (already ? ' already' : '') + '" data-pick-id="' + esc(d.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (already ? ' data-pick-already="1"' : '') + '>' +
+      '<span class="docs-pick-box" aria-hidden="true">' + (on ? '✓' : '') + '</span>' +
+      '<span class="docs-pick-ico" aria-hidden="true">' + docsColEmoji(kind) + '</span>' +
+      '<span class="docs-pick-main"><span class="docs-pick-name">' + esc(d.fileName || '') + '</span>' +
+      '<span class="docs-pick-meta">📁 ' + esc(docsFolderText(d.folder)) + ' · ' + esc(docsUploaderName(d)) + ' · ' + esc(docsSizeText(d.sizeBytes)) + '</span></span>' +
+      (already ? '<span class="docs-pick-tag">✓ 담김</span>' : '') +
+      '</button>';
+  }
+  listEl.innerHTML = html;
+  docsLoadThumbs(docs);
+}
+function openDocsColPicker(){
+  if (!canUseDocs() || !DOCS_COL.activeId) { toast('모아보기를 먼저 고르거나 + 새 모아보기를 눌러 주세요.', 2800); return; }
+  DOCS_COL.pickSel = {};
+  DOCS_COL.pickerOpen = true;
+  $('docsColPick').hidden = false;
+  docsColPickerRender();
+  try { $('docsPickCancel').focus({ preventScroll: true }); } catch (e) {}
+  if (!((DOCS_UI.docs || []).length)) {
+    loadDocsList(true).then(function(){ if (DOCS_COL.pickerOpen) docsColPickerRender(); });
+  }
+}
+function closeDocsColPicker(refocus){
+  var m = $('docsColPick'); if (!m || m.hidden) return;
+  m.hidden = true;
+  DOCS_COL.pickerOpen = false;
+  DOCS_COL.pickSel = {};
+  if (refocus && DOCS_SLIDE.open && $('dslAdd')) { try { $('dslAdd').focus({ preventScroll: true }); } catch (e) {} }
+}
+function docsColPickerToggle(id){
+  if (!id) return;
+  if ((DOCS_COL.items || []).indexOf(id) >= 0) return;   /* 이미 담긴 파일은 그대로 */
+  if (DOCS_COL.pickSel[id]) delete DOCS_COL.pickSel[id]; else DOCS_COL.pickSel[id] = true;
+  docsColPickerRender();
+}
+function docsColPickerConfirm(){
+  var sel = DOCS_COL.pickSel || {};
+  var added = 0, ids = Object.keys(sel);
+  for (var i = 0; i < ids.length; i++) {
+    if (sel[ids[i]] && docsFind(ids[i]) && (DOCS_COL.items || []).indexOf(ids[i]) < 0) { DOCS_COL.items.push(ids[i]); added++; }
+  }
+  closeDocsColPicker(true);
+  if (!added) { toast('새로 담을 파일을 체크해 주세요.', 2400); return; }
+  DOCS_COL.seq++; DOCS_COL.dirty = true;
+  renderDocsCol();
+  docsColQueueSave();
+  if (DOCS_SLIDE.open) { docsSlideCounter(); docsSlideRenderFilm(); }
+  toast(added + '개를 모아보기에 담았습니다.', 2200);
+}
+
+/* ---- V2.6: 전체화면 슬라이드 뷰어(크게 보기) — 1/N · ◀ ▶ · 좌우 스와이프 · ←/→ 키 · 상단 필름스트립 ---- */
+function docsSlideCurDoc(){
+  var items = DOCS_COL.items || [];
+  var id = items[DOCS_SLIDE.index];
+  return id ? docsFind(id) : null;
+}
+function docsSlideTitleText(){
+  var col = docsColActive();
+  return '📚 ' + ((col && col.title) || '모아보기');
+}
+function docsSlideCounter(){
+  var n = (DOCS_COL.items || []).length;
+  var i = DOCS_SLIDE.index;
+  var c = $('dslCounter'); if (c) c.textContent = n ? ((i + 1) + ' / ' + n) : '0 / 0';
+  var p = $('dslPrev'), q = $('dslNext'), op = $('dslOrderPrev'), on = $('dslOrderNext');
+  if (p) p.disabled = i <= 0;
+  if (q) q.disabled = i >= n - 1;
+  if (op) op.disabled = i <= 0;
+  if (on) on.disabled = i >= n - 1;
+}
+function docsSlideRenderFilm(){
+  var film = $('dslFilm'); if (!film) return;
+  var items = DOCS_COL.items || [];
+  var html = '', docs = [];
+  for (var i = 0; i < items.length; i++) {
+    var d = docsFind(items[i]); if (!d) continue;
+    docs.push(d);
+    var kind = docsKindOf(d);
+    var ico = (kind === 'img')
+      ? '<span class="docs-thumb dsl-film-thumb" data-docs-thumb="' + esc(d.id) + '"><span class="docs-thumb-ph">IMG</span><img alt="" hidden></span>'
+      : '<span class="dsl-film-emoji" aria-hidden="true">' + docsColEmoji(kind) + '</span>';
+    var active = (i === DOCS_SLIDE.index);
+    html += '<button type="button" class="dsl-film-item' + (active ? ' active' : '') + '" data-dsl-jump="' + i + '" role="option" aria-selected="' + (active ? 'true' : 'false') + '" aria-label="' + esc((i + 1) + '번째 ' + (d.fileName || '')) + '"' + (active ? ' aria-current="true"' : '') + '>' + ico + '<span class="dsl-film-n">' + (i + 1) + '</span></button>';
+  }
+  film.innerHTML = html;
+  docsLoadThumbs(docs);
+  var act = film.querySelector('.dsl-film-item.active');
+  if (act && act.scrollIntoView) { try { act.scrollIntoView({ inline: 'center', behavior: 'smooth', block: 'nearest' }); } catch (e) {} }
+}
+function docsSlideGetEntry(d){
+  var id = d.id;
+  var cached = DOCS_BLOB_CACHE[id];
+  if (cached && cached.url) return Promise.resolve(cached);
+  return dataApi('getDocBlob', [TOK, deviceName(), id]).then(function(res){
+    var url = (res && res.dataUrl) || '';
+    if (!url || url.indexOf('data:') !== 0) throw new Error('FILE_INVALID');
+    var blobUrl = docsDataUrlToBlobUrl(url);
+    var entry = { url: blobUrl || url, mime: (res && res.mime) || d.mimeType || '', fileName: (res && res.fileName) || d.fileName || 'download' };
+    DOCS_BLOB_CACHE[id] = entry;
+    return entry;
+  });
+}
+function renderDocsSlide(){
+  if (!DOCS_SLIDE.open) return;
+  var items = DOCS_COL.items || [];
+  if (!items.length) { closeDocsSlide(false); return; }
+  if (DOCS_SLIDE.index < 0) DOCS_SLIDE.index = 0;
+  if (DOCS_SLIDE.index >= items.length) DOCS_SLIDE.index = items.length - 1;
+  var titleEl = $('dslTitle'); if (titleEl) titleEl.textContent = docsSlideTitleText();
+  docsSlideCounter();
+  docsSlideRenderFilm();
+  var d = docsSlideCurDoc();
+  if (!d) return;
+  var kind = docsKindOf(d);
+  var stage = $('dslStage'), cardWrap = $('dslCardWrap'), zoom = $('dslZoom');
+  DOCS_SLIDE.token++;
+  var token = DOCS_SLIDE.token;
+  DOCS_VIEW.open = false; DOCS_VIEW.imgLoaded = false; DOCS_VIEW.scale = 1; DOCS_VIEW.tx = 0; DOCS_VIEW.ty = 0;
+  if (kind === 'img') {
+    DOCS_SLIDE.zoomable = true;
+    if (stage) stage.hidden = false;
+    if (cardWrap) cardWrap.hidden = true;
+    if (zoom) zoom.hidden = false;
+    var img = $('dslImg');
+    if (img) {
+      img.style.transform = 'none'; img.style.width = ''; img.style.height = ''; img.style.maxWidth = ''; img.style.maxHeight = '';
+      img.removeAttribute('src'); img.onload = null; img.onerror = null;
+    }
+    var ld = $('dslLoading'); if (ld) ld.hidden = false;
+    docsSlideGetEntry(d).then(function(entry){
+      if (token !== DOCS_SLIDE.token || !DOCS_SLIDE.open) return;
+      if (!img) return;
+      DOCS_VIEW.open = true; DOCS_VIEW.imgLoaded = false;
+      DOCS_VIEW.scale = 1; DOCS_VIEW.tx = 0; DOCS_VIEW.ty = 0;
+      img.onload = function(){ if (token !== DOCS_SLIDE.token) return; try { docsViewerLayout(); } catch (e) {} };
+      img.onerror = function(){ var l = $('dslLoading'); if (l) l.hidden = true; };
+      img.src = entry.url;
+      if (img.complete && img.naturalWidth) { try { docsViewerLayout(); } catch (e2) {} }
+    }).catch(function(e){
+      if (token !== DOCS_SLIDE.token) return;
+      var l = $('dslLoading'); if (l) l.hidden = true;
+      var m = (e && e.message) ? e.message : String(e || '');
+      if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return; }
+      toast('사진을 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.', 3000);
+    });
+  } else {
+    DOCS_SLIDE.zoomable = false;
+    if (stage) stage.hidden = true;
+    if (cardWrap) cardWrap.hidden = false;
+    if (zoom) zoom.hidden = true;
+    var ico = $('dslCardIco'); if (ico) ico.textContent = docsColEmoji(kind);
+    var nm = $('dslCardName'); if (nm) nm.textContent = d.fileName || '';
+    var meta = $('dslCardMeta');
+    if (meta) meta.textContent = docsBadgeText(d) + ' · ' + docsSizeText(d.sizeBytes) + ' · ' + docsFolderText(d.folder) + ' · ' + docsUploaderName(d) + ' · ' + (d.uploadedAt || '');
+  }
+}
+function openDocsSlide(idx){
+  if (!canUseDocs()) return;
+  var items = DOCS_COL.items || [];
+  if (!items.length) { toast('모아보기에 담긴 자료가 없습니다. 먼저 파일을 담아 주세요.', 2800); return; }
+  DOCS_SLIDE.open = true;
+  DOCS_SLIDE.index = Math.max(0, Math.min(items.length - 1, Number(idx) || 0));
+  var v = $('docsSlide'); if (v) v.hidden = false;
+  renderDocsSlide();
+  try { if ($('dslBack')) $('dslBack').focus({ preventScroll: true }); } catch (e) {}
+}
+function closeDocsSlide(refocus){
+  var v = $('docsSlide'); if (!v || v.hidden) return;
+  v.hidden = true;
+  DOCS_SLIDE.open = false; DOCS_SLIDE.token++; DOCS_SLIDE.zoomable = false;
+  DOCS_VIEW.open = false; DOCS_VIEW.imgLoaded = false; DOCS_VIEW.scale = 1; DOCS_VIEW.tx = 0; DOCS_VIEW.ty = 0;
+  try { var im = $('dslImg'); if (im) { im.removeAttribute('src'); im.onload = null; im.onerror = null; im.style.transform = 'none'; im.style.width = ''; im.style.height = ''; } } catch (e) {}
+  if (DOCS_COL.dirty && DOCS_COL.activeId) docsColSave(true);
+  renderDocsCol();
+  if (refocus && $('docsTrayView')) { try { $('docsTrayView').focus({ preventScroll: true }); } catch (e2) {} }
+}
+function docsSlideShow(idx){
+  if (!DOCS_SLIDE.open) return;
+  DOCS_SLIDE.index = idx;
+  renderDocsSlide();
+}
+function docsSlideGo(delta){
+  if (!DOCS_SLIDE.open) return;
+  var n = (DOCS_COL.items || []).length;
+  var next = DOCS_SLIDE.index + delta;
+  if (next < 0 || next >= n) return;
+  docsSlideShow(next);
+}
+function docsSlideMove(delta){
+  if (!DOCS_SLIDE.open) return;
+  var arr = DOCS_COL.items || [];
+  var i = DOCS_SLIDE.index, j = i + delta;
+  if (j < 0 || j >= arr.length) return;
+  var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  DOCS_SLIDE.index = j;
+  DOCS_COL.seq++; DOCS_COL.dirty = true;
+  renderDocsCol();
+  renderDocsSlide();
+  docsColQueueSave();
+  toast('순서를 ' + (delta < 0 ? '앞으로' : '뒤로') + ' 옮겼습니다. 저장합니다.', 1600);
+}
+function docsSlideRemove(){
+  if (!DOCS_SLIDE.open) return;
+  var arr = DOCS_COL.items || [];
+  if (!arr.length) return;
+  var id = arr[DOCS_SLIDE.index];
+  var d = docsFind(id);
+  arr.splice(DOCS_SLIDE.index, 1);
+  DOCS_COL.seq++; DOCS_COL.dirty = true;
+  if (!arr.length) {
+    docsColQueueSave();
+    closeDocsSlide(true);
+    toast('‘' + ((d && d.fileName) || '자료') + '’을(를) 모아보기에서 뺐습니다. 담긴 자료가 없습니다.', 2800);
+    return;
+  }
+  if (DOCS_SLIDE.index >= arr.length) DOCS_SLIDE.index = arr.length - 1;
+  renderDocsCol();
+  renderDocsSlide();
+  docsColQueueSave();
+  toast('‘' + ((d && d.fileName) || '자료') + '’을(를) 모아보기에서 뺐습니다.', 2200);
+}
+function docsSlideOpenFile(){
+  var d = docsSlideCurDoc(); if (!d) return;
+  var kind = docsKindOf(d);
+  docsSlideGetEntry(d).then(function(entry){
+    if (kind === 'pdf') {
+      var w = null;
+      try { w = window.open(entry.url, '_blank'); } catch (e) { w = null; }
+      if (w) toast('새 탭에서 PDF를 열었습니다.');
+      else { docsSaveAs(entry.url, entry.fileName); toast('PDF를 받았습니다. 받은 파일에서 열어 보세요.', 3200); }
+      return;
+    }
+    docsSaveAs(entry.url, entry.fileName);
+    toast('파일을 받았습니다.');
+  }).catch(function(e){
+    var m = (e && e.message) ? e.message : String(e || '');
+    if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return; }
+    toast('파일을 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.', 3200);
+  });
+}
+function docsSlideDownloadFile(){
+  var d = docsSlideCurDoc(); if (!d) return;
+  docsSlideGetEntry(d).then(function(entry){
+    docsSaveAs(entry.url, entry.fileName);
+    toast('파일을 받았습니다.');
+  }).catch(function(e){
+    var m = (e && e.message) ? e.message : String(e || '');
+    if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return; }
+    toast('파일을 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.', 3200);
+  });
+}
+
+/* ---- V2.6: 드래그 앤 드랍 · 트리 · 트레이 · 슬라이드 뷰어 · 피커 이벤트 ---- */
+function docsClearDropHighlight(){
+  try {
+    var els = document.querySelectorAll('.drop-over');
+    for (var i = 0; i < els.length; i++) els[i].classList.remove('drop-over');
+  } catch (e) {}
+}
+function docsDragDataId(ev){
+  var id = '';
+  try { if (ev.dataTransfer) id = ev.dataTransfer.getData('text/plain') || ''; } catch (e) {}
+  if (!id) id = DOCS_COL.dragId || '';
+  return String(id || '').trim();
+}
+if ($('docsList')) {
+  $('docsList').addEventListener('dragstart', function(ev){
+    var row = ev.target && ev.target.closest ? ev.target.closest('.docs-row') : null;
+    if (!row) return;
+    var id = row.getAttribute('data-doc-id') || '';
+    if (!id) return;
+    DOCS_COL.dragId = id;
+    try { ev.dataTransfer.effectAllowed = 'copy'; ev.dataTransfer.setData('text/plain', id); } catch (e) {}
+    row.classList.add('dragging');
+  });
+  $('docsList').addEventListener('dragend', function(){
+    DOCS_COL.dragId = '';
+    try { var rs = document.querySelectorAll('#docsList .docs-row.dragging'); for (var i = 0; i < rs.length; i++) rs[i].classList.remove('dragging'); } catch (e) {}
+    docsClearDropHighlight();
+  });
+}
+if ($('docsTreeBooks')) {
+  $('docsTreeBooks').addEventListener('dblclick', function(ev){
+    var b = ev.target && ev.target.closest ? ev.target.closest('[data-col-book]') : null;
+    if (!b) return;
+    /* V2.6: 이름 더블클릭 = 이름 바꾸기 — 클릭 한 번에 예약된 '불러와 크게 보기'는 취소한다 */
+    if (DOCS_COL.openTimer) { clearTimeout(DOCS_COL.openTimer); DOCS_COL.openTimer = 0; }
+    DOCS_COL.pendingOpenId = '';
+    docsColStartRename(b.getAttribute('data-col-book'));
+  });
+  $('docsTreeBooks').addEventListener('keydown', function(ev){
+    var t = ev.target;
+    if (!t || t.id !== 'docsBookRename') return;
+    if (ev.key === 'Enter') { ev.preventDefault(); ev.stopPropagation(); docsColCommitRename(false); return; }
+    if (ev.key === 'Escape' || ev.key === 'Esc') { ev.preventDefault(); ev.stopPropagation(); docsColCancelRename(); return; }
+  });
+  $('docsTreeBooks').addEventListener('focusout', function(ev){
+    var t = ev.target;
+    if (!t || t.id !== 'docsBookRename') return;
+    setTimeout(function(){
+      if (DOCS_COL.renamingId && $('docsBookRename')) docsColCommitRename(true);
+    }, 90);
+  });
+  /* 트리의 📚 모아보기 책 위로 파일 카드 끌어다 놓기 → 그 모아보기에 바로 담기 */
+  $('docsTreeBooks').addEventListener('dragover', function(ev){
+    var b = ev.target && ev.target.closest ? ev.target.closest('[data-col-book]') : null;
+    if (!b) { docsClearDropHighlight(); return; }
+    ev.preventDefault();
+    try { if (ev.dataTransfer) ev.dataTransfer.dropEffect = 'copy'; } catch (e) {}
+    if (!b.classList.contains('drop-over')) { docsClearDropHighlight(); b.classList.add('drop-over'); }
+  });
+  $('docsTreeBooks').addEventListener('dragleave', function(ev){
+    var b = ev.target && ev.target.closest ? ev.target.closest('[data-col-book]') : null;
+    if (b) b.classList.remove('drop-over');
+  });
+  $('docsTreeBooks').addEventListener('drop', function(ev){
+    var b = ev.target && ev.target.closest ? ev.target.closest('[data-col-book]') : null;
+    if (!b) return;
+    ev.preventDefault();
+    docsClearDropHighlight();
+    var cid = b.getAttribute('data-col-book') || '';
+    var id = docsDragDataId(ev);
+    DOCS_COL.dragId = '';
+    if (id) docsColAdd(id, cid);
+  });
+}
+if ($('docsTray')) {
+  $('docsTray').addEventListener('dragover', function(ev){
+    ev.preventDefault();
+    try { if (ev.dataTransfer) ev.dataTransfer.dropEffect = 'copy'; } catch (e) {}
+    $('docsTray').classList.add('drop-over');
+  });
+  $('docsTray').addEventListener('dragleave', function(ev){
+    if (!ev.relatedTarget || !$('docsTray').contains(ev.relatedTarget)) $('docsTray').classList.remove('drop-over');
+  });
+  $('docsTray').addEventListener('drop', function(ev){
+    ev.preventDefault();
+    docsClearDropHighlight();
+    var id = docsDragDataId(ev);
+    DOCS_COL.dragId = '';
+    if (id) docsColAdd(id);
+  });
+  if ($('docsTraySave')) $('docsTraySave').addEventListener('click', function(){ docsColSave(false); });
+  if ($('docsTrayView')) $('docsTrayView').addEventListener('click', function(){
+    if (!(DOCS_COL.items || []).length) { toast('먼저 모아보기에 자료를 담아 주세요.', 2600); return; }
+    openDocsSlide(0);
+  });
+}
+if ($('docsModal')) $('docsModal').addEventListener('click', function(ev){
+  var t = ev.target;
+  if (!t || !t.closest) return;
+  var cbAdd = t.closest('#docsBookAdd'); if (cbAdd) { docsColCreate(); return; }
+  var cbOk = t.closest('#docsBookRenameOk'); if (cbOk) { docsColCommitRename(false); return; }
+  var cOpen = t.closest('[data-col-open]'); if (cOpen) {
+    /* 한 번 클릭 = 불러와 크게 보기 · 더블클릭(이름 바꾸기)과 구분하려고 260ms 기다린다 */
+    var openId = cOpen.getAttribute('data-col-open') || '';
+    if (DOCS_COL.openTimer) clearTimeout(DOCS_COL.openTimer);
+    DOCS_COL.pendingOpenId = openId;
+    DOCS_COL.openTimer = setTimeout(function(){
+      DOCS_COL.openTimer = 0;
+      var pid = DOCS_COL.pendingOpenId; DOCS_COL.pendingOpenId = '';
+      if (pid) docsColSelect(pid, { openViewer: true });
+    }, 260);
+    return;
+  }
+  var cRen = t.closest('[data-col-rename]'); if (cRen) { if (DOCS_COL.renamingId) docsColCommitRename(false); docsColStartRename(cRen.getAttribute('data-col-rename')); return; }
+  var cDel = t.closest('[data-col-del]'); if (cDel) { docsColOpenDelete(cDel.getAttribute('data-col-del')); return; }
+  var cTog = t.closest('[data-col-toggle]'); if (cTog) { docsColToggle(cTog.getAttribute('data-col-toggle')); return; }
+  var cRem = t.closest('[data-col-remove]'); if (cRem) { docsColRemove(cRem.getAttribute('data-col-remove')); return; }
+  var cChip = t.closest('[data-chip-open]'); if (cChip) {
+    var cid = cChip.getAttribute('data-chip-open');
+    var idx = (DOCS_COL.items || []).indexOf(cid);
+    openDocsSlide(idx < 0 ? 0 : idx);
+    return;
+  }
+});
+if ($('docsColDelBackdrop')) $('docsColDelBackdrop').addEventListener('click', function(){ docsColCloseDelete(true); });
+if ($('docsColDelCancel')) $('docsColDelCancel').addEventListener('click', function(){ docsColCloseDelete(true); });
+if ($('docsColDelOk')) $('docsColDelOk').addEventListener('click', docsColConfirmDelete);
+if ($('docsPickBackdrop')) $('docsPickBackdrop').addEventListener('click', function(){ closeDocsColPicker(true); });
+if ($('docsPickClose')) $('docsPickClose').addEventListener('click', function(){ closeDocsColPicker(true); });
+if ($('docsPickCancel')) $('docsPickCancel').addEventListener('click', function(){ closeDocsColPicker(true); });
+if ($('docsPickAdd')) $('docsPickAdd').addEventListener('click', docsColPickerConfirm);
+if ($('docsPickList')) $('docsPickList').addEventListener('click', function(ev){
+  var r = ev.target && ev.target.closest ? ev.target.closest('[data-pick-id]') : null;
+  if (!r) return;
+  docsColPickerToggle(r.getAttribute('data-pick-id'));
+});
+if ($('dslBack')) $('dslBack').addEventListener('click', function(){ closeDocsSlide(true); });
+if ($('dslPrev')) $('dslPrev').addEventListener('click', function(){ docsSlideGo(-1); });
+if ($('dslNext')) $('dslNext').addEventListener('click', function(){ docsSlideGo(1); });
+if ($('dslZoomIn')) $('dslZoomIn').addEventListener('click', function(){ docsViewerZoomStep(1.4); });
+if ($('dslZoomOut')) $('dslZoomOut').addEventListener('click', function(){ docsViewerZoomStep(1 / 1.4); });
+if ($('dslZoomReset')) $('dslZoomReset').addEventListener('click', docsViewerNatural);
+if ($('dslAdd')) $('dslAdd').addEventListener('click', function(){ openDocsColPicker(); });
+if ($('dslRemove')) $('dslRemove').addEventListener('click', docsSlideRemove);
+if ($('dslOrderPrev')) $('dslOrderPrev').addEventListener('click', function(){ docsSlideMove(-1); });
+if ($('dslOrderNext')) $('dslOrderNext').addEventListener('click', function(){ docsSlideMove(1); });
+if ($('dslOpen')) $('dslOpen').addEventListener('click', docsSlideOpenFile);
+if ($('dslDownload')) $('dslDownload').addEventListener('click', docsSlideDownloadFile);
+if ($('dslFilm')) $('dslFilm').addEventListener('click', function(ev){
+  var b = ev.target && ev.target.closest ? ev.target.closest('[data-dsl-jump]') : null;
+  if (!b) return;
+  var i = Number(b.getAttribute('data-dsl-jump'));
+  if (!isNaN(i) && i !== DOCS_SLIDE.index) docsSlideShow(i);
+});
+(function(){
+  var st = $('dslStage');
+  if (!st) return;
+  st.addEventListener('pointerdown', docsViewerOnDown);
+  st.addEventListener('pointermove', docsViewerOnMove);
+  st.addEventListener('pointerup', docsViewerOnUp);
+  st.addEventListener('pointercancel', docsViewerOnUp);
+  st.addEventListener('wheel', docsViewerOnWheel, { passive: false });
+})();
+(function(){
+  var body = $('dslBody');
+  if (!body) return;
+  var sw = null;
+  body.addEventListener('pointerdown', function(ev){
+    if (!DOCS_SLIDE.open) { sw = null; return; }
+    if (ev.target && ev.target.closest && ev.target.closest('button')) { sw = null; return; }
+    if (ev.target && ev.target.closest && ev.target.closest('#dslStage')) { sw = null; return; }   /* 사진 슬라이드 스와이프는 #dslStage 핸들러가 처리 */
+    sw = { x: ev.clientX, y: ev.clientY };
+  });
+  body.addEventListener('pointerup', function(ev){
+    if (!sw || !DOCS_SLIDE.open) return;
+    var dx = ev.clientX - sw.x, dy = ev.clientY - sw.y; sw = null;
+    if (DOCS_SLIDE.zoomable) return;   /* 사진 슬라이드는 #dslStage 포인터 핸들러가 처리 */
+    if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.2) docsSlideGo(dx < 0 ? 1 : -1);
+  });
+})();
+
 
 function renderSheet(resetScroll){
   var dateStr = SHEET_DATE;
@@ -10240,7 +11334,17 @@ $('searchBody').addEventListener('click', function(ev){
   openClientFromSearch(b.getAttribute('data-skey') || '');
 });
 document.addEventListener('keydown', function(ev){
-  if (ev.key !== 'Escape') return;
+  if (ev.key !== 'Escape' && ev.key !== 'Esc') {
+    /* V2.6: 모아보기 슬라이드 뷰어 — ← / → 로 이전·다음 슬라이드 */
+    if ($('docsSlide') && !$('docsSlide').hidden) {
+      if (ev.key === 'ArrowLeft') { ev.preventDefault(); docsSlideGo(-1); return; }
+      if (ev.key === 'ArrowRight') { ev.preventDefault(); docsSlideGo(1); return; }
+    }
+    return;
+  }
+  if ($('docsColDelModal') && !$('docsColDelModal').hidden) { docsColCloseDelete(true); return; }
+  if ($('docsColPick') && !$('docsColPick').hidden) { closeDocsColPicker(true); return; }
+  if ($('docsSlide') && !$('docsSlide').hidden) { closeDocsSlide(true); return; }
   if ($('docsDelModal') && !$('docsDelModal').hidden) { closeDocsDelete(true); return; }
   if ($('docsViewer') && !$('docsViewer').hidden) { closeDocsViewer(); return; }
   if ($('docsModal') && !$('docsModal').hidden) { closeDocsModal(true); return; }
