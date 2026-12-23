@@ -1622,13 +1622,22 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .docs-vact:active{filter:brightness(.94)}
 .docs-vact:disabled,.docs-vbtn:disabled{opacity:.55}
 /* ---------- V2.6: 자료실 모아보기(발표용 슬라이드북) — 트리 · 드래그앤드랍 트레이 · 전체화면 슬라이드 뷰어 + 상단 필름스트립 ---------- */
-/* ① 자료실 트리 — 부천공장 폴더 아래 📚 모아보기 책 목록 */
-.docs-tree{flex:none;display:flex;align-items:center;gap:6px;min-width:0;padding:7px 14px 7px 18px;border-bottom:1px solid var(--slate-100);background:#f8fbff}
+/* ① 자료실 트리 — 0행: 📚 공용 모음집 | 🔒 내 모음집 토글 + 새 모아보기 · 1행: 부천공장 폴더 아래 책 목록 */
+.docs-tree{flex:none;display:flex;flex-direction:column;gap:4px;min-width:0;padding:6px 14px 6px 14px;border-bottom:1px solid var(--slate-100);background:#f8fbff}
+.docs-scope-row{display:flex;align-items:center;gap:6px;min-width:0}
+.docs-scope{flex:none;display:inline-flex;align-items:center;gap:2px;padding:2px;border-radius:11px;background:#e3ecf8}
+.docs-scope-btn{flex:none;height:32px;padding:0 10px;border:none;border-radius:9px;background:transparent;color:var(--slate-600);font-family:inherit;font-size:11.5px;font-weight:800;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.docs-scope-btn:active{background:rgba(30,58,95,.08)}
+.docs-scope-btn.active{background:var(--white);color:var(--navy-strong);box-shadow:0 1px 3px rgba(15,23,42,.14)}
+.docs-scope-btn[data-docs-scope="private"].active{background:var(--navy-strong);color:#fff}
+.docs-scope-sp{flex:1 1 auto}
+.docs-tree-row{display:flex;align-items:center;gap:6px;min-width:0}
 .docs-tree-col{flex:none;display:flex;align-items:center;gap:3px}
 .docs-tree-root{font-size:12px;font-weight:800;color:var(--slate-700);letter-spacing:-.01em;white-space:nowrap}
 .docs-tree-branch{color:var(--slate-400);font-size:11px;font-weight:800;line-height:1}
 .docs-tree-books{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 2px}
 .docs-tree-books::-webkit-scrollbar{display:none}
+.docs-tree-empty{font-size:11px;font-weight:700;color:var(--slate-500);white-space:nowrap;padding:0 2px;line-height:1.3}
 .docs-book{flex:none;display:inline-flex;align-items:center;height:34px;border:1.5px solid var(--slate-200);border-radius:10px;background:var(--white);overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.04)}
 .docs-book.active{border-color:var(--navy);background:var(--navy-soft);box-shadow:0 0 0 2px rgba(30,58,95,.12)}
 .docs-book.drop-over{border-color:#c8470f;background:#fff3e8;box-shadow:0 0 0 2px rgba(200,71,15,.2)}
@@ -1750,7 +1759,8 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .docs-pick-foot{flex:none;display:flex;align-items:center;justify-content:flex-end;gap:6px;padding:8px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--slate-100)}
 #docsColDelModal{z-index:145}
 @media (max-width:400px){
-  .docs-tree{padding:6px 10px 6px 12px}
+  .docs-tree{padding:5px 10px 6px 12px}
+  .docs-scope-btn{height:30px;padding:0 8px;font-size:11px}
   .docs-tray{padding:7px 10px 7px}
   .docs-book-main{max-width:128px;padding:0 7px}
   .docs-book-name{max-width:98px}
@@ -2120,7 +2130,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V2.6.1 · 제작자 : 이준규</span>
+    <span id="appVer">V2.6.2 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -2293,16 +2303,25 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
       <div class="docs-empty" id="docsEmpty" hidden>올라온 자료가 없습니다. `+ 파일 올리기`로 첫 자료를 올려 보세요.</div>
       <div class="docs-list" id="docsList"></div>
     </div>
-    <!-- V2.6.1: 모아보기 독(Dock) — 창 아래(파일 목록 아래 · 푸터 위) 고정: 책 트리 + 드래그앤드랍 트레이 + 저장/크게 보기 -->
+    <!-- V2.6.2: 모아보기 독(Dock) — 창 아래(파일 목록 아래 · 푸터 위) 고정: 📚 공용 모음집 | 🔒 내 모음집 토글 + 책 트리 + 드래그앤드랍 트레이 + 저장/크게 보기 -->
     <div class="docs-dock" id="docsDock">
-      <!-- V2.6: 자료실 트리 — 부천공장 폴더 아래 📚 모아보기 책 목록 (+ 새 모아보기 · 이름 바꾸기 · 삭제) -->
-      <div class="docs-tree" id="docsTree" aria-label="자료실 트리 — 부천공장과 모아보기">
-        <div class="docs-tree-col">
-          <span class="docs-tree-root" id="docsTreeRoot">📁 부천공장</span>
-          <span class="docs-tree-branch" aria-hidden="true">└</span>
+      <!-- V2.6.2: 자료실 트리 — 0행: 공용 모음집 | 내 모음집 토글 + 새 모아보기 · 1행: 부천공장 폴더 아래 모음집 책 목록 -->
+      <div class="docs-tree" id="docsTree" aria-label="자료실 트리 — 부천공장과 모음집">
+        <div class="docs-scope-row">
+          <div class="docs-scope" id="docsScope" role="tablist" aria-label="모음집 구분 — 공용 모음집과 내 모음집">
+            <button type="button" class="docs-scope-btn active" id="docsScopeShared" data-docs-scope="shared" role="tab" aria-selected="true" aria-controls="docsTreeBooks">📚 공용 모음집</button>
+            <button type="button" class="docs-scope-btn" id="docsScopePrivate" data-docs-scope="private" role="tab" aria-selected="false" aria-controls="docsTreeBooks">🔒 내 모음집</button>
+          </div>
+          <span class="docs-scope-sp" aria-hidden="true"></span>
+          <button type="button" class="docs-book-add" id="docsBookAdd">+ 새 모아보기</button>
         </div>
-        <div class="docs-tree-books" id="docsTreeBooks"></div>
-        <button type="button" class="docs-book-add" id="docsBookAdd">+ 새 모아보기</button>
+        <div class="docs-tree-row">
+          <div class="docs-tree-col">
+            <span class="docs-tree-root" id="docsTreeRoot">📁 부천공장</span>
+            <span class="docs-tree-branch" aria-hidden="true">└</span>
+          </div>
+          <div class="docs-tree-books" id="docsTreeBooks" role="tabpanel" aria-label="모음집 책 목록"></div>
+        </div>
       </div>
       <!-- V2.6: 모아보기 트레이 — 파일 카드를 끌어다 놓는 드롭 영역 + 담긴 파일 칩 + 저장 / 크게 보기 -->
       <div class="docs-tray" id="docsTray" aria-label="모아보기 트레이">
@@ -2543,7 +2562,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V2.6.1';                         /* V2.6.1: 자료실 화면 문구 정리 + 모아보기 독을 창 아래로 이동(권한 로직 무변경) — V2.6 모아보기·V2.5.7 모바일 키보드 대응 유지 */
+var APP_VER = 'V2.6.2';                         /* V2.6.2: 자료실 모음집 공용(📚 공용 모음집) vs 개인(🔒 내 모음집) 분리 — scope(shared|private)·ownerId 서버 필터, V2.6.1 독·2×2·필름스트립 유지 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -8479,8 +8498,9 @@ var DOCS_UI = { docs: [], loadedAt: 0, loading: false, openToken: 0, q: '', path
   replaceId: '', replaceBusy: false, replaceFromViewer: false, viewerUrl: '', viewerName: '' };
 var DOCS_BLOB_CACHE = {};    /* id -> { url, mime, fileName } */
 var DOCS_THUMB_PENDING = {}; /* id -> true (썸네일 getDocBlob 요청 중) */
-/* V2.6: 자료실 모아보기 — 서버 `자료실모아보기` 탭(권한자 전용) · 트레이 · 슬라이드 뷰어 상태 */
-var DOCS_COL = { list: [], loadedAt: 0, loading: false, activeId: '', items: [], seq: 0, dirty: false,
+/* V2.6: 자료실 모아보기 — 서버 `자료실모아보기` 탭(권한자 전용) · 트레이 · 슬라이드 뷰어 상태
+   V2.6.2: scope = 'shared'(📚 공용 모음집 — 권한자 모두) | 'private'(🔒 내 모음집 — 나만). 서버가 private 는 ownerId 가 본인 것만 내려준다. */
+var DOCS_COL = { list: [], loadedAt: 0, loading: false, scope: 'shared', activeId: '', items: [], seq: 0, dirty: false,
   busy: false, saving: false, saveTimer: 0, renamingId: '', delId: '', delBusy: false, dragId: '',
   pickSel: {}, pickerOpen: false, pendingOpenId: '', openTimer: 0 };
 var DOCS_SLIDE = { open: false, index: 0, token: 0, zoomable: false };
@@ -9540,6 +9560,16 @@ function docsColFind(id){
   for (var i = 0; i < list.length; i++) if (list[i] && list[i].id === id) return list[i];
   return null;
 }
+/** V2.6.2: 모음집 scope — 'private' 만 내 모음집, 나머지(빈칸 포함)는 공용(shared). */
+function docsColScopeOf(c){ return (c && c.scope === 'private') ? 'private' : 'shared'; }
+function docsColIconOf(c){ return docsColScopeOf(c) === 'private' ? '🔒' : '📚'; }
+/** V2.6.2: 현재 탭(scope)의 모음집만. 공용은 모두, 내 모음집은 서버가 이미 본인 것만 내려준다. */
+function docsColScopeList(scope){
+  var sc = (scope === 'private') ? 'private' : 'shared';
+  var out = [];
+  (DOCS_COL.list || []).forEach(function(c){ if (docsColScopeOf(c) === sc) out.push(c); });
+  return out;
+}
 function docsColActive(){ return DOCS_COL.activeId ? docsColFind(DOCS_COL.activeId) : null; }
 function docsColItemsDocs(){
   var out = [], items = DOCS_COL.items || [];
@@ -9560,14 +9590,20 @@ function docsShortName(name){
   var base = ext ? t.slice(0, t.length - ext.length - 1) : t;
   return base.slice(0, 11) + '…' + (ext ? '.' + ext : '');
 }
-function docsColNextDefaultName(){
+function docsColNextDefaultName(scope){
+  var sc = (scope === 'private') ? 'private' : 'shared';
+  var prefix = sc === 'private' ? '내 모아보기' : '모아보기';
   var used = {};
   (DOCS_COL.list || []).forEach(function(c){
-    var m = /^모아보기\s*(\d+)$/.exec(String((c && c.title) || '').trim());
-    if (m) used[Number(m[1])] = true;
+    if (docsColScopeOf(c) !== sc) return;
+    var t = String((c && c.title) || '').trim();
+    if (t.indexOf(prefix) !== 0) return;
+    var rest = t.slice(prefix.length).trim();
+    if (!/^\d+$/.test(rest)) return;
+    used[Number(rest)] = true;
   });
   var n = 1; while (used[n]) n++;
-  return '모아보기 ' + n;
+  return prefix + ' ' + n;
 }
 function docsColErrText(e){
   var m = (e && e.message) ? e.message : String(e || '');
@@ -9578,29 +9614,43 @@ function docsColErrText(e){
   return '모아보기를 저장하지 못했습니다. 잠시 뒤 다시 시도해 주세요.';
 }
 
-/* ---- V2.6: 트리(📁 부천공장 └ 📚 모아보기 1 · 모아보기 2 · ＋ 새 모아보기) ---- */
+/* ---- V2.6: 트리(0행 📚 공용 모음집 | 🔒 내 모음집 + ＋ 새 모아보기 · 1행 📁 부천공장 └ 현재 탭의 책 목록) ---- */
 function docsTreeRender(){
   var box = $('docsTreeBooks'); if (!box) return;
-  var list = DOCS_COL.list || [];
+  var sc = DOCS_COL.scope === 'private' ? 'private' : 'shared';
+  var scopeEls = document.querySelectorAll('#docsScope .docs-scope-btn');
+  for (var sb = 0; sb < scopeEls.length; sb++) {
+    var on = (scopeEls[sb].getAttribute('data-docs-scope') === sc);
+    scopeEls[sb].classList.toggle('active', on);
+    scopeEls[sb].setAttribute('aria-selected', on ? 'true' : 'false');
+  }
+  var list = docsColScopeList(sc);
   var html = '';
   for (var i = 0; i < list.length; i++) {
     var c = list[i];
+    var ico = docsColIconOf(c);
     if (DOCS_COL.renamingId === c.id) {
       html += '<span class="docs-book editing" data-col-id="' + esc(c.id) + '">' +
-        '<span class="docs-book-ico" aria-hidden="true">📚</span>' +
+        '<span class="docs-book-ico" aria-hidden="true">' + ico + '</span>' +
         '<input class="docs-book-input" id="docsBookRename" type="text" maxlength="40" value="' + esc(c.title) + '" aria-label="모아보기 이름 바꾸기" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done">' +
         '<button type="button" class="docs-book-ok" id="docsBookRenameOk" aria-label="이름 저장">확인</button>' +
         '</span>';
     } else {
       var n = (c.itemIds || []).length;
       var active = (DOCS_COL.activeId === c.id);
+      var bookLabel = ico + ' ' + c.title;
       html += '<span class="docs-book' + (active ? ' active' : '') + '" data-col-book="' + esc(c.id) + '" data-col-id="' + esc(c.id) + '">' +
-        '<button type="button" class="docs-book-main" data-col-open="' + esc(c.id) + '" title="' + esc(c.title + ' 불러와 크게 보기 (' + n + '개)') + '" aria-label="' + esc('📚 ' + c.title + ' 불러와 크게 보기 (' + n + '개)') + '">' +
-        '<span class="docs-book-name">📚 ' + esc(c.title) + '</span><span class="docs-book-n">' + n + '</span></button>' +
+        '<button type="button" class="docs-book-main" data-col-open="' + esc(c.id) + '" title="' + esc(c.title + ' 불러와 크게 보기 (' + n + '개)') + '" aria-label="' + esc(bookLabel + ' 불러와 크게 보기 (' + n + '개)') + '">' +
+        '<span class="docs-book-name">' + esc(bookLabel) + '</span><span class="docs-book-n">' + n + '</span></button>' +
         '<button type="button" class="docs-book-edit" data-col-rename="' + esc(c.id) + '" aria-label="' + esc(c.title + ' 이름 바꾸기') + '" title="이름 바꾸기">✏️</button>' +
         '<button type="button" class="docs-book-del" data-col-del="' + esc(c.id) + '" aria-label="' + esc(c.title + ' 삭제') + '" title="모아보기 삭제">🗑️</button>' +
         '</span>';
     }
+  }
+  if (!list.length) {
+    html = '<span class="docs-tree-empty">' + (sc === 'private'
+      ? '아직 내 모음집이 없습니다 — + 새 모아보기로 만들어 보세요.'
+      : '아직 공용 모음집이 없습니다 — + 새 모아보기로 만들어 보세요.') + '</span>';
   }
   box.innerHTML = html;
   if (DOCS_COL.renamingId) { try { var inp = $('docsBookRename'); if (inp) { inp.focus(); inp.select(); } } catch (e) {} }
@@ -9623,16 +9673,23 @@ function renderDocsTray(){
   if (!chips) return;
   var col = docsColActive();
   var docs = docsColItemsDocs();
-  if (titleEl) titleEl.textContent = col ? ('📚 ' + col.title) : '📚 모아보기 없음';
+  var sc = DOCS_COL.scope === 'private' ? 'private' : 'shared';
+  if (titleEl) titleEl.textContent = col ? ((sc === 'private' ? '🔒 ' : '📚 ') + col.title) : (sc === 'private' ? '🔒 내 모음집 없음' : '📚 공용 모음집 없음');
   if (cntEl) cntEl.textContent = docs.length + '개';
   chips.innerHTML = docs.map(docsChipHtml).join('');
   chips.classList.toggle('empty', !docs.length);
   if (hint) {
     if (!docs.length) {
       hint.hidden = false;
-      hint.innerHTML = col
-        ? '자료 카드를 여기로 끌어다 놓거나 카드의 <b>+ 담기</b>를 누르면 담깁니다.'
-        : '<b>+ 새 모아보기</b>를 만들거나 자료 카드를 이곳으로 끌어다 놓으세요.';
+      if (sc === 'private') {
+        hint.innerHTML = col
+          ? '🔒 내 모음집은 나만 봅니다. 자료 카드를 여기로 끌어다 놓거나 카드의 <b>+ 담기</b>를 누르면 담깁니다.'
+          : '🔒 내 모음집은 나만 봅니다. <b>+ 새 모아보기</b>로 만들거나 자료 카드를 이곳으로 끌어다 놓으세요.';
+      } else {
+        hint.innerHTML = col
+          ? '📚 공용 모음집은 자료실 권한자 모두 봅니다. 자료 카드를 여기로 끌어다 놓거나 카드의 <b>+ 담기</b>를 누르면 담깁니다.'
+          : '📚 <b>+ 새 모아보기</b>를 만들거나 자료 카드를 이곳으로 끌어다 놓으세요.';
+      }
     } else hint.hidden = true;
   }
   var saveBtn = $('docsTraySave'); if (saveBtn) saveBtn.disabled = !col;
@@ -9660,7 +9717,11 @@ function loadDocsCols(){
     DOCS_COL.loading = false;
     DOCS_COL.list = (res && Array.isArray(res.collections)) ? res.collections : [];
     DOCS_COL.loadedAt = Date.now();
-    var act = docsColFind(DOCS_COL.activeId) || DOCS_COL.list[0] || null;
+    var sc = DOCS_COL.scope === 'private' ? 'private' : 'shared';
+    var scoped = docsColScopeList(sc);
+    var act = null;
+    for (var i = 0; i < scoped.length; i++) if (scoped[i].id === DOCS_COL.activeId) { act = scoped[i]; break; }
+    if (!act) act = scoped[0] || null;
     if (act) { DOCS_COL.activeId = act.id; DOCS_COL.items = (act.itemIds || []).slice(); }
     else { DOCS_COL.activeId = ''; DOCS_COL.items = []; }
     DOCS_COL.seq++; DOCS_COL.dirty = false;
@@ -9689,11 +9750,12 @@ function docsColSave(auto, cb){
   var col = docsColFind(DOCS_COL.activeId);
   if (!col) return Promise.resolve(null);
   var title = col.title || '모아보기';
+  var scope = docsColScopeOf(col);
   var ids = (DOCS_COL.items || []).slice();
   var mySeq = DOCS_COL.seq;
   DOCS_COL.saving = true;
   var saveBtn = $('docsTraySave'); if (saveBtn) saveBtn.disabled = true;
-  return dataApi('saveDocCollection', [TOK, deviceName(), DOCS_COL.activeId, title, JSON.stringify(ids)]).then(function(res){
+  return dataApi('saveDocCollection', [TOK, deviceName(), DOCS_COL.activeId, title, JSON.stringify(ids), scope]).then(function(res){
     DOCS_COL.saving = false;
     if (saveBtn) saveBtn.disabled = false;
     if (res && Array.isArray(res.collections)) DOCS_COL.list = res.collections;
@@ -9702,9 +9764,9 @@ function docsColSave(auto, cb){
       if (cc && DOCS_COL.seq === mySeq) cc.itemIds = (res.collection.itemIds || []).slice();
     }
     if (DOCS_COL.seq === mySeq) DOCS_COL.dirty = false;
-    else docsColQueueSave();   /* 저장 중에 또 바뀌었으면 한 번 더 */
+    else if (DOCS_COL.dirty) docsColQueueSave();   /* 저장 중에 또 바뀌었으면 한 번 더 */
     docsTreeRender();
-    if (!auto) toast('📚 ‘' + title + '’ 모아보기를 저장했습니다.', 2200);
+    if (!auto) toast((scope === 'private' ? '🔒' : '📚') + ' ‘' + title + '’ 모아보기를 저장했습니다.', 2200);
     if (typeof cb === 'function') cb(res);
     return res;
   }).catch(function(e){
@@ -9719,17 +9781,19 @@ function docsColSave(auto, cb){
 function docsColCreate(cb){
   if (DOCS_COL.busy || !canUseDocs()) return;
   DOCS_COL.busy = true;
-  var name = docsColNextDefaultName();
-  dataApi('saveDocCollection', [TOK, deviceName(), '', name, '[]']).then(function(res){
+  var sc = DOCS_COL.scope === 'private' ? 'private' : 'shared';
+  var name = docsColNextDefaultName(sc);
+  dataApi('saveDocCollection', [TOK, deviceName(), '', name, '[]', sc]).then(function(res){
     DOCS_COL.busy = false;
     if (res && Array.isArray(res.collections)) DOCS_COL.list = res.collections;
     var c = (res && res.collection) ? res.collection : null;
     if (c && c.id) {
+      DOCS_COL.scope = docsColScopeOf(c);
       DOCS_COL.activeId = c.id; DOCS_COL.items = []; DOCS_COL.seq++; DOCS_COL.dirty = false;
       DOCS_COL.renamingId = '';
     }
     renderDocsCol();
-    toast('📚 새 모아보기 ‘' + name + '’을(를) 만들었습니다. ✏️로 이름을 바꿀 수 있어요.', 3200);
+    toast((sc === 'private' ? '🔒' : '📚') + ' 새 모아보기 ‘' + name + '’을(를) 만들었습니다. ✏️로 이름을 바꿀 수 있어요.', 3200);
     if (typeof cb === 'function') cb(c);
   }).catch(function(e){
     DOCS_COL.busy = false;
@@ -9738,9 +9802,28 @@ function docsColCreate(cb){
     toast(docsColErrText(e), 3400);
   });
 }
+/** V2.6.2: 📚 공용 모음집 | 🔒 내 모음집 토글 — 현재 탭(scope)만 바꾸고 그 탭의 첫 모음집을 고른다. */
+function docsColSetScope(scope){
+  var sc = (scope === 'private') ? 'private' : 'shared';
+  if (DOCS_COL.scope === sc) return;
+  if (DOCS_COL.activeId && DOCS_COL.dirty) docsColSave(true);
+  DOCS_COL.scope = sc;
+  DOCS_COL.renamingId = '';
+  var scoped = docsColScopeList(sc);
+  var act = scoped[0] || null;
+  DOCS_COL.activeId = act ? act.id : '';
+  var raw = act ? (act.itemIds || []).slice() : [];
+  var kept = raw.filter(function(x){ return !!docsFind(x); });
+  DOCS_COL.items = kept;
+  DOCS_COL.seq++; DOCS_COL.dirty = !!(act && kept.length !== raw.length);
+  renderDocsCol();
+  if (act && kept.length !== raw.length) docsColQueueSave();
+  toast(sc === 'private' ? '🔒 내 모음집 — 나만 볼 수 있습니다.' : '📚 공용 모음집 — 자료실 권한자 모두가 봅니다.', 2000);
+}
 function docsColSelect(id, opts){
   var c = docsColFind(id); if (!c) return;
   if (DOCS_COL.activeId && DOCS_COL.activeId !== id && DOCS_COL.dirty) docsColSave(true);
+  DOCS_COL.scope = docsColScopeOf(c);
   DOCS_COL.activeId = id;
   var raw = (c.itemIds || []).slice();
   var kept = raw.filter(function(x){ return !!docsFind(x); });
@@ -9759,6 +9842,7 @@ function docsColAdd(id, targetColId){
   if (targetColId && targetColId !== DOCS_COL.activeId) {
     var tc = docsColFind(targetColId);
     if (!tc) return;
+    DOCS_COL.scope = docsColScopeOf(tc);
     DOCS_COL.activeId = targetColId;
     DOCS_COL.items = (tc.itemIds || []).slice().filter(function(x){ return !!docsFind(x); });
     DOCS_COL.seq++;
@@ -9868,7 +9952,11 @@ function docsColCommitRename(soft){
 function docsColOpenDelete(id){
   var c = docsColFind(id); if (!c) return;
   DOCS_COL.delId = id;
-  $('docsColDelMsg').textContent = '‘📚 ' + c.title + '’ 모아보기를 삭제할까요?';
+  $('docsColDelMsg').textContent = '‘' + docsColIconOf(c) + ' ' + c.title + '’ 모아보기를 삭제할까요?';
+  var dsub = document.querySelector('#docsColDelModal .dsub2');
+  if (dsub) dsub.textContent = docsColScopeOf(c) === 'private'
+    ? '내 모음집 목록만 지워집니다. 자료실 파일은 그대로 남습니다.'
+    : '공용 모음집 목록만 지워집니다. 자료실 파일은 그대로 남습니다.';
   var er = $('docsColDelErr'); if (er) { er.hidden = true; er.textContent = ''; }
   $('docsColDelModal').hidden = false;
   try { $('docsColDelCancel').focus({ preventScroll: true }); } catch (e) {}
@@ -9889,7 +9977,7 @@ function docsColConfirmDelete(){
     if (res && Array.isArray(res.collections)) DOCS_COL.list = res.collections;
     else DOCS_COL.list = (DOCS_COL.list || []).filter(function(c){ return c.id !== id; });
     if (DOCS_COL.activeId === id) {
-      var first = (DOCS_COL.list || [])[0] || null;
+      var first = docsColScopeList(DOCS_COL.scope)[0] || null;
       DOCS_COL.activeId = first ? first.id : '';
       DOCS_COL.items = first ? (first.itemIds || []).slice() : [];
       DOCS_COL.seq++; DOCS_COL.dirty = false;
@@ -9913,7 +10001,7 @@ function docsColPickerRender(){
   var docs = DOCS_UI.docs || [];
   var col = docsColActive();
   var sub = $('docsPickSub');
-  if (sub) sub.textContent = '자료실 파일 ' + docs.length + '개 · ‘' + ((col && col.title) || '모아보기') + '’에 담을 파일을 체크하세요.';
+  if (sub) sub.textContent = '자료실 파일 ' + docs.length + '개 · ‘' + (col ? docsColIconOf(col) + ' ' + col.title : '모아보기') + '’에 담을 파일을 체크하세요.';
   if (!docs.length) { listEl.innerHTML = '<div class="docs-empty">자료실에 올라온 파일이 없습니다.</div>'; return; }
   var html = '';
   for (var i = 0; i < docs.length; i++) {
@@ -9979,7 +10067,8 @@ function docsSlideCurDoc(){
 }
 function docsSlideTitleText(){
   var col = docsColActive();
-  return '📚 ' + ((col && col.title) || '모아보기');
+  if (!col) return (DOCS_COL.scope === 'private' ? '🔒' : '📚') + ' 모아보기';
+  return docsColIconOf(col) + ' ' + col.title;
 }
 function docsSlideCounter(){
   var n = (DOCS_COL.items || []).length;
@@ -10272,6 +10361,7 @@ if ($('docsTray')) {
 if ($('docsModal')) $('docsModal').addEventListener('click', function(ev){
   var t = ev.target;
   if (!t || !t.closest) return;
+  var cScope = t.closest('#docsScope [data-docs-scope]'); if (cScope) { docsColSetScope(cScope.getAttribute('data-docs-scope')); return; }
   var cbAdd = t.closest('#docsBookAdd'); if (cbAdd) { docsColCreate(); return; }
   var cbOk = t.closest('#docsBookRenameOk'); if (cbOk) { docsColCommitRename(false); return; }
   var cOpen = t.closest('[data-col-open]'); if (cOpen) {
