@@ -1045,7 +1045,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .bsech .bsum{margin-left:auto;font-size:10.5px;font-weight:900;color:var(--navy);letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .bsech .bsum i{font-style:normal;font-size:7.5px;font-weight:700;color:#6b7d94;margin-left:1px}
 .brows{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;min-width:0}
-.brow{display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;column-gap:4px;flex:1 1 auto;width:100%;min-width:0;min-height:38px;padding:4px 5px 4px 6px;border:none;border-top:1px solid var(--line);background:#fff;text-align:left;font-family:inherit;color:var(--slate-900);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.brow{position:relative;display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;column-gap:4px;flex:1 1 auto;width:100%;min-width:0;min-height:38px;padding:4px 5px 4px 6px;border:none;border-top:1px solid var(--line);background:#fff;text-align:left;font-family:inherit;color:var(--slate-900);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .brows .brow:first-child{border-top:none}
 .brow:active{background:#f2f7fd}
 .brow:focus-visible{outline:2px solid var(--navy);outline-offset:-2px}
@@ -1193,14 +1193,12 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    · 행 배경색은 바꾸지 않는다 — 변동 없는 행은 아무 표시도 없다(기존 폭 그대로).
    · 수정된 행은 별명 앞에 빨간 색연필 V 체크, 신규 행은 V + 작은 NEW 배지.
    · 표시는 ERP 복사 스냅샷이 있는 날짜(영업팀·관리자)에만 렌더된다. */
-.bmark{display:inline-flex;align-items:center;justify-content:center;min-width:0;margin-right:2px}
+/* V2.8 (사용자 지시): ERP 비교 표시(빨간 V 체크 · NEW/변경 배지)가 다른 글씨(거래처명·규격·수량)를 오른쪽으로
+   밀지 않도록 절대 위치 오버레이(행 모서리 위)로만 표시한다 — 체크가 있는 행과 없는 행의 그리드 열·패딩이 똑같다. */
+.bmark{position:absolute;left:1px;top:0;z-index:2;pointer-events:none;display:inline-flex;align-items:center;justify-content:center;min-width:0;margin:0}
 .bmark svg{display:block;width:11.5px;height:12px;overflow:visible}
-.brow.hasmark{grid-template-columns:14px 54px minmax(0,1fr) auto;column-gap:2px;padding:4px 4px 4px 2px}
-.brow.hasmark.olwide{grid-template-columns:14px 60px minmax(0,1fr) auto}
-.erplist .brow.hasmark{padding:6px 8px 6px 7px;column-gap:3px}
-.erplist .brow.hasmark.olwide{grid-template-columns:14px 60px minmax(0,1fr) auto}
 .bqtywrap{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:1px;min-width:0}
-.bnew{display:inline-flex;align-items:center;justify-content:center;height:10px;padding:0 3px;border-radius:3px;background:#1d4ed8;color:#fff;font-size:7.5px;font-weight:900;line-height:1;letter-spacing:.02em;white-space:nowrap}
+.bnew{position:absolute;right:2px;top:1px;z-index:2;pointer-events:none;display:inline-flex;align-items:center;justify-content:center;height:10px;padding:0 3px;border-radius:3px;background:#1d4ed8;color:#fff;font-size:7.5px;font-weight:900;line-height:1;letter-spacing:.02em;white-space:nowrap}
 .erpdiff{position:sticky;top:0;z-index:4;flex:none;display:flex;align-items:center;justify-content:space-between;gap:5px 8px;flex-wrap:wrap;padding:4px 5px 4px 10px;border:1px solid #cfdcec;border-radius:11px;background:linear-gradient(180deg,#f7fbff,#eef4fb);box-shadow:0 1px 2px rgba(15,23,42,.04);min-width:0}
 .erpdiff .edmain{flex:1 1 auto;min-width:0;font-size:11px;font-weight:800;line-height:1.45;color:#475569;letter-spacing:-.02em;word-break:keep-all}
 .erpdiff .edbase b{color:#17304f;font-weight:900;font-variant-numeric:tabular-nums}
@@ -1423,10 +1421,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .ecmarkv{flex-direction:column;gap:0;line-height:1;align-items:center;justify-content:center}
 .ecmarkv svg{width:11.5px;height:12px}
 .ecmarkv i{font-style:normal;font-size:6.5px;font-weight:800;line-height:1.05;letter-spacing:-.04em;color:#b91c1c;white-space:nowrap}
-.brow.ecmark{grid-template-columns:34px 54px minmax(0,1fr) auto;column-gap:2px}
-.brow.ecmark.olwide{grid-template-columns:34px 60px minmax(0,1fr) auto}
-.erplist .brow.ecmark{grid-template-columns:34px 54px minmax(0,1fr) auto}
-.erplist .brow.ecmark.olwide{grid-template-columns:34px 60px minmax(0,1fr) auto}
+/* V2.8: ERP 데이터 불일치 V(ecmark)도 칸을 늘리지 않는다 — .bmark 절대 오버레이(글씨 위)만 */
 #sheet.fit-d2 .ecmarkv svg{width:10px;height:10.5px}
 #sheet.fit-d2 .ecmarkv i{font-size:6px}
 /* V2.5.1: 날짜 상세 — 다른 항목(수량·규격·혼화제)에 주황 강조 배경·밑줄 */
@@ -1849,6 +1844,8 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .docs-lockmark{flex:none;font-size:11px;line-height:1}
 .docs-more{flex:none;width:26px;height:26px;padding:0;border:none;border-radius:8px;background:transparent;color:var(--slate-600);font-family:inherit;font-size:17px;font-weight:900;line-height:1;opacity:.45;display:inline-flex;align-items:center;justify-content:center}
 .docs-more:active{background:var(--slate-100);opacity:.9}
+.docs-origbtn{flex:none;height:22px;padding:0 7px;border:1px solid var(--slate-200);border-radius:7px;background:#f8fafc;color:var(--navy-strong);font-family:inherit;font-size:10.5px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.docs-origbtn:active{background:var(--navy-soft)}
 .docs-folder[draggable="true"]{cursor:grab;-webkit-user-drag:element;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .docs-folder.dragging{opacity:.45}
 .docs-folder.drag-over{background:#fff3e8;border-color:#c8470f;box-shadow:0 0 0 2px rgba(200,71,15,.2)}
@@ -1884,6 +1881,17 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .pdfv-dl{flex:none;height:34px;padding:0 10px;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:rgba(255,255,255,.1);color:#fff;font-family:inherit;font-size:12px;font-weight:800;line-height:1;white-space:nowrap}
 .pdfv-stage{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
 #pdfvCanvas{display:block;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.45);max-width:100%;max-height:100%}
+/* V2.8 (사용자 지시): PDF 확대/축소(− | 100% | +) — 상단 바 배율 · 확대 상태에선 안쪽 스크롤 래퍼가 드래그/핀치/스크롤을 맡는다 */
+.pdfv-zoom{flex:none;display:inline-flex;align-items:center;height:34px;border:1px solid rgba(255,255,255,.28);border-radius:10px;background:rgba(255,255,255,.08);overflow:hidden}
+.pdfv-zbtn{width:28px;height:100%;padding:0;border:none;background:transparent;color:#fff;font-family:inherit;font-size:16px;font-weight:800;line-height:1}
+.pdfv-zbtn:active{background:rgba(255,255,255,.2)}
+.pdfv-zbtn:disabled{opacity:.32}
+.pdfv-zpct{width:auto;min-width:44px;padding:0 5px;border-left:1px solid rgba(255,255,255,.2);border-right:1px solid rgba(255,255,255,.2);font-size:11.5px;font-variant-numeric:tabular-nums}
+.pdfv-scroll{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:7px 50px;box-sizing:border-box;overflow:hidden;touch-action:none}
+.pdfv-scroll.zoomed{overflow:auto;align-items:flex-start;justify-content:flex-start;padding:0;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+.pdfv-scroll.zoomed.panning{cursor:grabbing}
+.pdfv-scroll.zoomed #pdfvCanvas{flex:none;margin:auto;max-width:none;max-height:none}
+.dsl-pdfzoom[hidden]{display:none!important}
 .pdfv-loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;color:#e2e8f0;font-size:12px;font-weight:700;pointer-events:none}
 .pdfv-loading[hidden],.pdfv-err[hidden]{display:none!important}
 .pdfv-err{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:min(86%,420px);padding:14px 16px;border-radius:14px;background:rgba(15,23,42,.92);color:#fecaca;font-size:12.5px;font-weight:700;line-height:1.5;text-align:center}
@@ -1922,6 +1930,10 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .dsl-pdfstage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px 54px 34px;touch-action:none}
 .dsl-pdfstage[hidden]{display:none!important}
 #dslPdfCanvas{display:block;background:#fff;box-shadow:0 16px 40px rgba(0,0,0,.5);max-width:100%;max-height:100%}
+.dsl-pdfscroll{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px 54px 34px;box-sizing:border-box;overflow:hidden;touch-action:none}
+.dsl-pdfscroll.zoomed{overflow:auto;align-items:flex-start;justify-content:flex-start;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+.dsl-pdfscroll.zoomed.panning{cursor:grabbing}
+.dsl-pdfscroll.zoomed #dslPdfCanvas{flex:none;margin:auto;max-width:none;max-height:none}
 .dsl-pdflabel{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);max-width:86%;padding:5px 12px;border-radius:999px;background:rgba(11,18,32,.78);color:#e2e8f0;font-size:11.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 .dsl-film-pg{display:flex;align-items:center;justify-content:center;width:38px;height:34px;border-radius:5px;background:#0f172a;overflow:hidden}
 .dsl-film-pg img{width:100%;height:100%;object-fit:contain;background:#fff;display:block}
@@ -1934,6 +1946,10 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   .pdfv-name{display:none}
   .pdfv-add{padding:0 8px;font-size:11px}
   .pdfv-dl{padding:0 8px;font-size:11px}
+  .pdfv-top{gap:5px;padding-left:8px;padding-right:8px}
+  .pdfv-zoom{height:30px}
+  .pdfv-zbtn{width:24px;font-size:14px}
+  .pdfv-zpct{min-width:36px;font-size:10.5px;padding:0 3px}
   .pdfv-film-item{width:62px;height:48px}
   .docs-row{padding:0 4px 0 10px;gap:6px}
   .docs-row .docs-name{font-size:13px}
@@ -1968,7 +1984,6 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 #sheet.fit-d1 .bsech .bct{font-size:8px}
 #sheet.fit-d1 .bsech .bsum{font-size:10px}
 #sheet.fit-d1 .brow{min-height:32px;padding:3px 4px 3px 5px}
-#sheet.fit-d1 .brow.hasmark{padding:3px 4px 3px 2px}
 #sheet.fit-d1 .balias .ba1,#sheet.fit-d1 .balias .ba2{font-size:11.5px;line-height:1.1}
 #sheet.fit-d1 .bmeta span{font-size:7.6px;line-height:1.1}
 #sheet.fit-d1 .bmeta .bspec{font-size:7.3px}
@@ -1979,7 +1994,6 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 #sheet.fit-d1 .bhint{min-height:20px;padding-top:2px;font-size:9.5px}
 #sheet.fit-d1 .sheet-tools .addopen,#sheet.fit-d1 .sheet-tools .erpcopy{height:34px;font-size:12.5px}
 #sheet.fit-d1 .erplist .brow{min-height:36px;padding:4px 7px 4px 8px}
-#sheet.fit-d1 .erplist .brow.hasmark{padding:4px 7px 4px 6px}
 #sheet.fit-d1 .erpdiff{padding:3px 4px 3px 8px}
 #sheet.fit-d1 .erpdiff .edcopy{height:28px;padding:0 9px;font-size:11px}
 /* d2 — 컴팩트 2단계: 행 29px · 별명 11px · 헤더 더 낮게 */
@@ -2001,7 +2015,6 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 #sheet.fit-d2 .bsech .bct{font-size:8px}
 #sheet.fit-d2 .bsech .bsum{font-size:9.5px}
 #sheet.fit-d2 .brow{min-height:29px;padding:2px 4px 2px 4px}
-#sheet.fit-d2 .brow.hasmark{padding:2px 3px 2px 1px}
 #sheet.fit-d2 .balias .ba1,#sheet.fit-d2 .balias .ba2{font-size:11px;line-height:1.08}
 #sheet.fit-d2 .bmeta span{font-size:7.2px;line-height:1.05;padding:0 1px}
 #sheet.fit-d2 .bmeta .bspec{font-size:7px}
@@ -2015,7 +2028,6 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 #sheet.fit-d2 .bhint{min-height:18px;padding-top:1px;font-size:9px}
 #sheet.fit-d2 .sheet-tools .addopen,#sheet.fit-d2 .sheet-tools .erpcopy{height:32px;font-size:12px}
 #sheet.fit-d2 .erplist .brow{min-height:32px;padding:3px 6px 3px 7px}
-#sheet.fit-d2 .erplist .brow.hasmark{padding:3px 6px 3px 5px}
 #sheet.fit-d2 .erpdiff{padding:2px 4px 2px 7px}
 /* d3 — 컴팩트 3단계(고밀도): 행 26px · 별명 10.5px */
 #sheet.fit-d3 .sheet-head{padding:8px 11px 6px 12px}
@@ -2030,7 +2042,6 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 #sheet.fit-d3 .bsech .bnm{font-size:9px}
 #sheet.fit-d3 .bsech .bsum{font-size:9px}
 #sheet.fit-d3 .brow{min-height:26px;padding:1px 3px 1px 3px}
-#sheet.fit-d3 .brow.hasmark{padding:1px 3px 1px 1px}
 #sheet.fit-d3 .balias .ba1,#sheet.fit-d3 .balias .ba2{font-size:10.5px;line-height:1.04}
 #sheet.fit-d3 .bmeta span{font-size:6.8px;line-height:1.02;padding:0 1px}
 #sheet.fit-d3 .bmeta .bspec{font-size:6.6px}
@@ -2042,7 +2053,6 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 #sheet.fit-d3 .bhint svg{width:9px;height:9px}
 #sheet.fit-d3 .sheet-tools .addopen,#sheet.fit-d3 .sheet-tools .erpcopy{height:30px;font-size:11.5px}
 #sheet.fit-d3 .erplist .brow{min-height:28px;padding:2px 5px 2px 6px}
-#sheet.fit-d3 .erplist .brow.hasmark{padding:2px 5px 2px 4px}
 #sheet.fit-d3 .repcard{padding:4px 8px}
 
 /* ---------- V2.6.4: 한 화면 맞춤 — 상단 압축(fit-tight) · 다열(fitcols 2~4열) ----------
@@ -2319,7 +2329,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V2.7 · 제작자 : 이준규</span>
+    <span id="appVer">V2.8 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -2489,8 +2499,8 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
     <div class="docs-upload" id="docsUploadBox" hidden>
       <div class="docs-urow">
         <button type="button" class="docs-filebtn" id="docsFileBtn">파일 선택</button>
-        <span class="docs-filename" id="docsFileName">PDF · 엑셀 · 사진 · PPT · 최대 20MB</span>
-        <input id="docsFile" type="file" accept=".pdf,.xlsx,.xls,.csv,.ppt,.pptx,.jpg,.jpeg,.png,.webp,.heic,application/pdf,image/*" hidden>
+        <span class="docs-filename" id="docsFileName">PDF · 엑셀 · 사진 · PPT · DOCX · 최대 20MB</span>
+        <input id="docsFile" type="file" accept=".pdf,.xlsx,.xls,.csv,.ppt,.pptx,.doc,.docx,.jpg,.jpeg,.png,.webp,.heic,application/pdf,image/*" hidden>
       </div>
       <div class="docs-urow">
         <span class="docs-flab">올릴 위치</span>
@@ -2531,7 +2541,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   </div>
 </div>
 <!-- V2.5.3: 자료실 교체(업데이트)용 파일 선택 — 숨김 input -->
-<input id="docsReplaceFile" type="file" accept=".pdf,.xlsx,.xls,.csv,.ppt,.pptx,.jpg,.jpeg,.png,.webp,.heic,application/pdf,image/*" hidden>
+<input id="docsReplaceFile" type="file" accept=".pdf,.xlsx,.xls,.csv,.ppt,.pptx,.doc,.docx,.jpg,.jpeg,.png,.webp,.heic,application/pdf,image/*" hidden>
 
 <!-- V2.5.3: 자료실 사진 확대 뷰어 (핀치 · 더블탭 2배 · + − 1:1 · 드래그 · 원본 저장 · 교체 · 삭제) -->
 <div id="docsViewer" hidden>
@@ -2564,6 +2574,11 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
       <span class="dsl-counter" id="dslCounter">0 / 0</span>
       <button type="button" class="dsl-edit" id="dslEdit" aria-label="모음집 편집 메뉴 열기">✏️ 편집</button>
     </div>
+    <div class="pdfv-zoom dsl-pdfzoom" id="dslPdfZoom" role="group" aria-label="PDF 확대 축소" hidden>
+      <button type="button" class="pdfv-zbtn" id="dslPdfZoomOut" aria-label="축소">−</button>
+      <button type="button" class="pdfv-zbtn pdfv-zpct" id="dslPdfZoomPct" title="눌러서 100%로 원복" aria-label="확대 배율 100%로 원복">100%</button>
+      <button type="button" class="pdfv-zbtn" id="dslPdfZoomIn" aria-label="확대">+</button>
+    </div>
   </div>
   <div class="dsl-film" id="dslFilm" role="listbox" aria-label="모아보기 미리보기 필름스트립"></div>
   <div class="dsl-body" id="dslBody">
@@ -2572,7 +2587,9 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
       <div class="dsl-loading" id="dslLoading" hidden><span class="sp" aria-hidden="true"></span>불러오는 중…</div>
     </div>
     <div class="dsl-pdfstage" id="dslPdfStage" hidden>
-      <canvas id="dslPdfCanvas" aria-label="모음집 PDF 페이지"></canvas>
+      <div class="dsl-pdfscroll" id="dslPdfScroll">
+        <canvas id="dslPdfCanvas" aria-label="모음집 PDF 페이지"></canvas>
+      </div>
       <div class="dsl-loading" id="dslPdfLoading" hidden><span class="sp" aria-hidden="true"></span>불러오는 중…</div>
       <div class="dsl-pdflabel" id="dslPdfLabel"></div>
     </div>
@@ -2611,11 +2628,18 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
       <span class="pdfv-name" id="pdfvName"></span>
       <span class="pdfv-counter" id="pdfvCounter">1 / 1</span>
     </div>
+    <div class="pdfv-zoom" id="pdfvZoom" role="group" aria-label="PDF 확대 축소">
+      <button type="button" class="pdfv-zbtn" id="pdfvZoomOut" aria-label="축소">−</button>
+      <button type="button" class="pdfv-zbtn pdfv-zpct" id="pdfvZoomPct" title="눌러서 100%로 원복" aria-label="확대 배율 100%로 원복">100%</button>
+      <button type="button" class="pdfv-zbtn" id="pdfvZoomIn" aria-label="확대">+</button>
+    </div>
     <button type="button" class="pdfv-add" id="pdfvAdd" aria-pressed="false">+ 이 페이지 담기</button>
     <button type="button" class="pdfv-dl" id="pdfvDl">받기</button>
   </div>
   <div class="pdfv-stage" id="pdfvStage">
-    <canvas id="pdfvCanvas" aria-label="PDF 페이지"></canvas>
+    <div class="pdfv-scroll" id="pdfvScroll">
+      <canvas id="pdfvCanvas" aria-label="PDF 페이지"></canvas>
+    </div>
     <div class="pdfv-loading" id="pdfvLoading" hidden><span class="sp" aria-hidden="true"></span>불러오는 중…</div>
     <div class="pdfv-err" id="pdfvErr" hidden></div>
     <button type="button" class="pdfv-nav prev" id="pdfvPrev" aria-label="이전 페이지">◀</button>
@@ -2644,6 +2668,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <div class="docs-colmenu-back" id="docsRowMenuBack"></div>
   <div class="docs-colmenu" id="docsRowMenu" role="menu" aria-label="파일 명령">
     <button type="button" class="docs-colmenu-item" id="docsRowMenuOpen" role="menuitem">📖 보기</button>
+    <button type="button" class="docs-colmenu-item" id="docsRowMenuPdf" role="menuitem" hidden>📄 PDF 미리보기 생성</button>
     <button type="button" class="docs-colmenu-item" id="docsRowMenuCol" role="menuitem">📚 모음집에 담기</button>
     <button type="button" class="docs-colmenu-item" id="docsRowMenuMove" role="menuitem">📁 이동</button>
     <button type="button" class="docs-colmenu-item" id="docsRowMenuDl" role="menuitem">⬇ 받기</button>
@@ -2838,7 +2863,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V2.7';                         /* V2.6.6: `공장장 전용` 서버 잠금(🔒 성하윤 공장장·이준규 관리자 2명만) + `#docsDock` 초슬림 1줄 내 모음집 전용 독(📚 아이콘 위·아주 작은 이름 아래 · ＋ 모음집 작성 · 탭=열기 · 꾸욱/우클릭=편집·이름 바꾸기·삭제) · 공용 모음집 제거 · V2.6.5 ERP 데이터 확인 8열 팝업 유지 */
+var APP_VER = 'V2.8';                         /* V2.8: 자료실 Office 파일 자동 PDF 미리보기 — 업로드 시 (미리보기).pdf 자동 생성 · 원본 Office 행 탭 시 짝 PDF 인앱 뷰어(받기=원본) · 업로드 토스트 · 📄 PDF 미리보기 생성 메뉴 · 오늘 실적 없으면 예정_ERP 표시 · V2.7 기능 전부 유지 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -2888,14 +2913,16 @@ function fmt(n){
 function fmtVol(n){ var v = Number(n) || 0; return v < 0 ? '−' + fmt(Math.abs(v)) : fmt(v); }
 function detailRowShown(x){ return (Number(x && x.shipped) || 0) !== 0 || (Number(x && x.trucks) || 0) > 0; }
 function detailRowsShown(ds){ return dayDetails(ds).filter(detailRowShown); }
-/* ---------- V2.2: 예정_ERP(다음 출하일 자동 예상) — 오늘 이후 날짜에 항목이 있으면 원본 시트 대신 이 데이터를 표시 ----------
+/* ---------- V2.2 → V2.8: 예정_ERP(다음 출하일 자동 예상) — 오늘 이후(오늘 포함) 날짜에 항목이 있으면 원본 시트 대신 이 데이터를 표시 ----------
    서버 응답 DATA.erpPlans: { 'YYYY-MM-DD': { total, updatedAt, items: [{ seq, client, site, spec, adm, planned, trucks, clientCode }] } }
-   · 오늘 이후(미래 출하일)이고 items.length > 0 인 날짜에만 적용 — 없거나 항목 0이면 기존 시트/실적 표시 그대로 */
+   · V2.8 (사용자 확정): 과거 날짜(ds < today)만 제외한다 — 오늘(ds === today)은 마감 실적(shipped > 0)이 없으면 예정_ERP 를 보여 주고,
+     실적이 이미 들어온 날은 기존 우선순위대로 실적(actual)이 먼저 표시된다(dayShowsActual · todayAct 가 먼저 처리).
+   · items.length > 0 인 날짜에만 적용 — 없거나 항목 0이면 기존 시트/실적 표시 그대로 */
 function erpPlansMap(){ return (DATA && DATA.erpPlans && typeof DATA.erpPlans === 'object') ? DATA.erpPlans : {}; }
 function erpPlanFor(ds){
   if (!ds) return null;
   var t = getTodayStr();
-  if (t && ds <= t) return null;               /* 오늘 이후(미래 출하일)만 — 오늘은 실적/시트 그대로 */
+  if (t && ds < t) return null;                /* V2.8: 과거 날짜만 제외 — 오늘은 실적(>0)이 없으면 예정_ERP 표시 */
   var m = erpPlansMap();
   var p = m ? m[ds] : null;
   return (p && Array.isArray(p.items) && p.items.length > 0) ? p : null;
@@ -9152,14 +9179,15 @@ var DOCS_EXT_MIME = {
   pdf: 'application/pdf',
   xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', xls: 'application/vnd.ms-excel', csv: 'text/csv',
   pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', ppt: 'application/vnd.ms-powerpoint',
+  docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', doc: 'application/msword',
   jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', heic: 'image/heic'
 };
-var DOCS_EXT_KIND = { pdf: 'pdf', xlsx: 'xlsx', xls: 'xlsx', csv: 'xlsx', pptx: 'ppt', ppt: 'ppt', jpg: 'img', jpeg: 'img', png: 'img', webp: 'img', heic: 'img' };
+var DOCS_EXT_KIND = { pdf: 'pdf', xlsx: 'xlsx', xls: 'xlsx', csv: 'xlsx', pptx: 'ppt', ppt: 'ppt', docx: 'doc', doc: 'doc', jpg: 'img', jpeg: 'img', png: 'img', webp: 'img', heic: 'img' };
 var DOCS_CAT_CLASS = { '공통': 'common', '영업': 'sales', '품질': 'quality', '관리': 'admin', '회의': 'meeting' };
 var DOCS_UI = { docs: [], loadedAt: 0, loading: false, openToken: 0, q: '', path: [], uploadOpen: false, uploading: false,
   uploadFolder: '', newFolderOpen: false, chosenFile: null, uploadErr: '', delId: '', delBusy: false, openBusyId: '',
   replaceId: '', replaceBusy: false, replaceFromViewer: false, viewerUrl: '', viewerName: '',
-  treeOpen: null, treeClosed: {}, menuId: '', menuFresh: false, rowSuppressClick: 0, folderMenuPath: '', moveBusy: false };
+  treeOpen: null, treeClosed: {}, menuId: '', menuFresh: false, rowSuppressClick: 0, folderMenuPath: '', moveBusy: false, pdfBusyId: '' };
 var DOCS_BLOB_CACHE = {};    /* id -> { url, mime, fileName } */
 var DOCS_THUMB_PENDING = {}; /* id -> true (썸네일 getDocBlob 요청 중) */
 /* V2.6.6: 모음집 — 공용 없음. 작성한 사람(ownerId === 본인)만 보고 쓰는 내 모음집만 남긴다. 서버가 본인 것만 내려준다.
@@ -9167,10 +9195,10 @@ var DOCS_THUMB_PENDING = {}; /* id -> true (썸네일 getDocBlob 요청 중) */
 var DOCS_COL = { list: [], loadedAt: 0, loading: false, activeId: '', items: [], seq: 0, dirty: false,
   busy: false, saving: false, saveTimer: 0, renamingId: '', delId: '', delBusy: false, dragId: '',
   pickSel: {}, pickerOpen: false, menuId: '', menuFresh: false, pressTimer: 0, pressId: '', pressX: 0, pressY: 0, suppressClick: 0 };
-var DOCS_SLIDE = { open: false, index: 0, token: 0, zoomable: false, pdfToken: 0 };
+var DOCS_SLIDE = { open: false, index: 0, token: 0, zoomable: false, pdfToken: 0, pdfSlide: false, pdfZoom: 1, pdfCx: 0.5, pdfCy: 0.5, pdfBusy: 0, pdfPending: 0 };
 var DOCS_MOVE = { mode: '', id: '', src: '' };
 var DOCS_PDF = { libPromise: null, libIdx: -1, docs: {}, thumbs: {} };   /* V2.7: PDF 문서·썸네일 캐시(바이트는 PDF 당 1번만) */
-var DOCS_PDFV = { open: false, id: '', page: 1, pages: 0, token: 0 };
+var DOCS_PDFV = { open: false, id: '', dlId: '', page: 1, pages: 0, token: 0, zoom: 1, zoomCx: 0.5, zoomCy: 0.5, busy: 0, pending: 0 };
 
 function canUseDocs(){ return !!(PERMS && PERMS.canUseDocs); }
 function docsExtOf(name){ var m = /\.([a-z0-9]+)\s*$/i.exec(String(name || '')); return m ? m[1].toLowerCase() : ''; }
@@ -9181,6 +9209,7 @@ function docsKindOf(d){
   if (mt.indexOf('image/') === 0) return 'img';
   if (mt === 'application/pdf') return 'pdf';
   if (mt.indexOf('presentation') >= 0 || mt.indexOf('powerpoint') >= 0) return 'ppt';
+  if (mt.indexOf('wordprocessingml') >= 0 || mt.indexOf('msword') >= 0) return 'doc';
   return 'xlsx';
 }
 function docsBadgeText(d){
@@ -9188,6 +9217,7 @@ function docsBadgeText(d){
   if (k === 'img') return 'IMG';
   if (k === 'ppt') return 'PPT';
   if (k === 'pdf') return 'PDF';
+  if (k === 'doc') return 'DOC';
   return 'XLSX';
 }
 function docsSizeText(b){
@@ -9207,7 +9237,7 @@ function docsErrMsg(e){
   var m = (e && e.message) ? e.message : String(e || '');
   if (m === 'FORBIDDEN') return '자료실을 쓸 수 있는 권한이 없습니다.';
   if (m === 'FILE_TOO_LARGE') return '파일은 최대 20MB까지 올릴 수 있습니다.';
-  if (m === 'BAD_FILE_TYPE' || m === 'BAD_MIME') return 'PDF · 엑셀(xlsx/xls/csv) · 사진(jpg/png/webp/heic) · PPT(pptx/ppt)만 올릴 수 있습니다.';
+  if (m === 'BAD_FILE_TYPE' || m === 'BAD_MIME') return 'PDF · 엑셀(xlsx/xls/csv) · 사진(jpg/png/webp/heic) · PPT(pptx/ppt) · DOCX(docx/doc)만 올릴 수 있습니다.';
   if (m === 'BAD_FOLDER') return '폴더 이름을 다시 확인해 주세요.';
   if (m === 'FILE_REQUIRED' || m === 'FILE_INVALID') return '파일을 읽지 못했습니다. 다른 파일을 선택해 주세요.';
   if (m === 'CHUNK_TOO_LARGE' || m === 'SIZE_MISMATCH' || m === 'INCOMPLETE') return '업로드가 중간에 끊겼습니다. 같은 파일로 다시 시도해 주세요.';
@@ -9283,7 +9313,7 @@ function docsTreeBuild(docs){
   Object.keys(nodes).forEach(function(p){ nodes[p].children.sort(docsFolderCmp); });
   function count(p){
     var n = nodes[p]; if (!n) return 0;
-    var c = n.files.length;
+    var c = docsViewFiles(n.files).length;   /* V2.8: 짝(원본+미리보기)은 목록에서 1줄이므로 1개로 센다 */
     for (var i = 0; i < n.children.length; i++) c += count(n.children[i]);
     n.count = c;
     return c;
@@ -9333,7 +9363,7 @@ function syncDocsUploadBox(){
       fn.textContent = DOCS_UI.chosenFile.name + ' (' + docsSizeText(DOCS_UI.chosenFile.size) + ')';
       fn.classList.add('has');
     } else {
-      fn.textContent = 'PDF · 엑셀 · 사진 · PPT · 최대 20MB';
+      fn.textContent = 'PDF · 엑셀 · 사진 · PPT · DOCX · 최대 20MB';
       fn.classList.remove('has');
     }
   }
@@ -9369,11 +9399,20 @@ function docsFolderCardHtml(n){
 function docsRowHtml(d){
   var kind = docsKindOf(d);
   var inCol = (DOCS_COL.items || []).indexOf(d.id) >= 0;
-  var actLabel = (kind === 'img') ? '크게 보기' : (kind === 'pdf' ? 'PDF 보기' : '받기');
-  var html = '<div class="docs-row' + (inCol ? ' in-col' : '') + '" data-doc-id="' + esc(d.id) + '" draggable="true" role="listitem" aria-label="' + esc((d.fileName || '') + ' · ' + actLabel) + '">';
+  /* V2.8 (사용자 지시): (미리보기).pdf 행에 짝 원본 Office 가 있으면 1줄로 합쳐 보여 준다
+     — 기본 파일명 · 탭=PDF 뷰어 · 오른쪽 끝 원본 다운로드 칩 + ⋮ */
+  var orig = docsIsPreviewPdf(d) ? docsFind(docsPairOrigIdOfPreview(d.id)) : null;
+  var merged = !!orig;
+  var dispName = merged ? docsPreviewBaseOf(d.fileName) : (d.fileName || '');
+  var actLabel = merged ? 'PDF 미리보기 보기' : ((kind === 'img') ? '크게 보기' : (kind === 'pdf' ? 'PDF 보기' : (docsIsOffice(d) ? 'PDF 미리보기' : '받기')));
+  var aria = merged ? (dispName + ' · ' + actLabel + ' · 원본 ' + orig.fileName) : ((d.fileName || '') + ' · ' + actLabel);
+  var html = '<div class="docs-row' + (inCol ? ' in-col' : '') + '" data-doc-id="' + esc(d.id) + '"' + (merged ? ' data-docs-pair="1"' : '') + ' draggable="true" role="listitem" aria-label="' + esc(aria) + '">';
   html += '<span class="docs-badge ' + kind + '">' + esc(docsBadgeText(d)) + '</span>';
-  html += '<button type="button" class="docs-name-btn docs-name" data-docs-open="' + esc(d.id) + '" aria-label="' + esc((d.fileName || '') + ' ' + actLabel) + '">' + esc(d.fileName || '') + '</button>';
-  html += '<button type="button" class="docs-more" data-docs-more="' + esc(d.id) + '" aria-label="' + esc((d.fileName || '') + ' 명령 메뉴') + '" title="꾸욱 누르거나 우클릭">⋮</button>';
+  html += '<button type="button" class="docs-name-btn docs-name" data-docs-open="' + esc(d.id) + '" aria-label="' + esc(dispName + ' ' + actLabel) + '">' + esc(dispName) + '</button>';
+  if (merged) {
+    html += '<button type="button" class="docs-origbtn" data-docs-orig="' + esc(orig.id) + '" aria-label="' + esc(orig.fileName + ' 원본 받기') + '" title="' + esc('원본 다운로드 · ' + orig.fileName) + '">원본</button>';
+  }
+  html += '<button type="button" class="docs-more" data-docs-more="' + esc(d.id) + '" aria-label="' + esc((dispName || '') + ' 명령 메뉴') + '" title="꾸욱 누르거나 우클릭">⋮</button>';
   html += '</div>';
   return html;
 }
@@ -9433,6 +9472,7 @@ function renderDocsModal(){
     folders = (node.children || []).map(function(p){ return tree[p]; }).filter(function(x){ return !!x; });
     files = (node.files || []).slice();
   }
+  files = docsViewFiles(files);   /* V2.8: 짝(원본 Office + (미리보기).pdf)은 1줄로 합쳐 보여 준다 */
   if (foldersEl) {
     foldersEl.innerHTML = folders.map(docsFolderCardHtml).join('');
     foldersEl.hidden = !folders.length;
@@ -9448,7 +9488,7 @@ function renderDocsModal(){
     }
   }
   var sub = $('docsSub');
-  if (sub) sub.textContent = DOCS_ROOT_LABEL + (cur ? (' › ' + DOCS_UI.path.join(' › ')) : '') + ' · 총 ' + all.length + '개' + (q ? (' · 검색 ' + files.length + '개') : '');
+  if (sub) sub.textContent = DOCS_ROOT_LABEL + (cur ? (' › ' + DOCS_UI.path.join(' › ')) : '') + ' · 총 ' + docsViewFiles(all).length + '개' + (q ? (' · 검색 ' + files.length + '개') : '');
   var foot = $('docsFoot');
   if (foot) foot.textContent = '권한이 부여된 계정만 열람 가능 · 파일은 비공개 Google Drive에 저장됩니다';
   syncDocsUploadLocation();
@@ -9591,6 +9631,104 @@ function docsPageInAnyCollection(key){
   return false;
 }
 
+/* ================= V2.8: 자료실 Office 파일 자동 PDF 미리보기 연결 =================
+   · 짝 규칙: 같은 폴더에 원본 Office 파일과 같은 기본 이름의 `<기본> (미리보기).pdf`
+   · 원본 Office 행을 탭하면 짝 PDF 를 인앱 PDF 뷰어로 열고, 뷰어 우측 상단 `받기` 는 원본 Office 파일을 받는다.
+   · 짝이 없는 Office 행은 메뉴에 `📄 PDF 미리보기 생성`(convertDocToPdf) 을 보여 준다. */
+var DOCS_OFFICE_EXTS = ['xlsx', 'xls', 'pptx', 'ppt', 'docx', 'doc'];
+function docsIsOfficeName(name){ return DOCS_OFFICE_EXTS.indexOf(docsExtOf(name)) >= 0; }
+function docsIsOffice(d){ return !!d && docsIsOfficeName(d.fileName); }
+function docsPreviewBaseOf(name){ return String(name || '').replace(/\s*\(미리보기\)\.pdf\s*$/i, ''); }
+function docsIsPreviewPdf(d){ return !!d && docsExtOf(d.fileName) === 'pdf' && /\s*\(미리보기\)\.pdf\s*$/i.test(String(d.fileName || '')); }
+/** Office 행 id → 같은 폴더의 짝 (미리보기).pdf 행 id */
+function docsPairMap(){
+  var docs = DOCS_UI.docs || [], byKey = {}, pairs = {};
+  docs.forEach(function(d){
+    if (!docsIsPreviewPdf(d)) return;
+    byKey[docsNormPath(d.folder) + '|' + docsPreviewBaseOf(d.fileName)] = d.id;
+  });
+  docs.forEach(function(d){
+    if (!docsIsOffice(d)) return;
+    var n = String(d.fileName || ''), ext = docsExtOf(n);
+    var base = ext ? n.slice(0, n.length - ext.length - 1).trim() : n;
+    var pid = byKey[docsNormPath(d.folder) + '|' + base];
+    if (pid) pairs[d.id] = pid;
+  });
+  return pairs;
+}
+function docsPairIdOf(id){ var m = docsPairMap(); return (m && m[id]) ? m[id] : ''; }
+function docsPairDocOf(d){ if (!docsIsOffice(d)) return null; var pid = docsPairIdOf(d.id); return pid ? (docsFind(pid) || null) : null; }
+/** V2.8 (사용자 지시): 목록 1줄 합치기 — (미리보기).pdf 행의 짝 원본 Office 행 id */
+function docsPairOrigIdOfPreview(pid){
+  var pm = docsPairMap(), ids = Object.keys(pm);
+  for (var i = 0; i < ids.length; i++) if (pm[ids[i]] === pid) return ids[i];
+  return '';
+}
+/** V2.8: 짝 문서 id (Office 원본 ↔ (미리보기).pdf) — 이동·삭제 때 두 파일을 함께 처리한다 */
+function docsPairPartnerId(id){
+  var d = docsFind(id); if (!d) return '';
+  if (docsIsOffice(d)) return docsPairIdOf(id) || '';
+  if (docsIsPreviewPdf(d)) return docsPairOrigIdOfPreview(id);
+  return '';
+}
+/** V2.8: 목록에 보여 줄 행 — 짝이 있는 원본 Office 행은 숨기고 미리보기 PDF 행 1줄로 합친다 */
+function docsViewFiles(files){
+  var pm = docsPairMap(), out = [], seen = {};
+  (files || []).forEach(function(d){
+    if (pm[d.id]) {
+      var prev = docsFind(pm[d.id]) || null;
+      if (!prev) { if (!seen[d.id]) { seen[d.id] = 1; out.push(d); } return; }
+      if (seen[prev.id]) return;
+      seen[prev.id] = 1; out.push(prev); return;
+    }
+    if (seen[d.id]) return;
+    seen[d.id] = 1; out.push(d);
+  });
+  return out;
+}
+function docsPdfWarnShort(w){
+  var t = String(w == null ? '' : w).trim();
+  if (!t) return '알 수 없음';
+  if (t.indexOf('DRIVE_SERVICE_MISSING') === 0) return 'Drive 서비스 미설정';
+  if (t.indexOf('DRIVE_COPY_FAILED') === 0) return 'Drive 변환 오류';
+  if (t.indexOf('PDF_CONVERT_FAILED') === 0) return 'PDF 변환 오류';
+  if (t.indexOf('PDF_SAVE_FAILED') === 0) return 'PDF 저장 오류';
+  if (t === 'NOT_CONVERTIBLE') return '지원하지 않는 형식';
+  if (t === 'BUSY') return '잠시 뒤 다시 시도';
+  return t.length > 36 ? t.slice(0, 36) + '…' : t;
+}
+function docsPdfErrText(e){
+  var m = (e && e.message) ? e.message : String(e || '');
+  if (m === 'FORBIDDEN') return '자료실을 쓸 수 있는 권한이 없습니다.';
+  if (m === 'NOT_FOUND') return '자료를 찾을 수 없습니다. 새로고침해 주세요.';
+  if (m === 'NOT_CONVERTIBLE') return '이 파일 형식은 PDF 미리보기를 만들 수 없습니다.';
+  if (m === 'BUSY') return '잠시 뒤 다시 시도해 주세요.';
+  return 'PDF 미리보기를 만들지 못했습니다. 잠시 뒤 다시 시도해 주세요.';
+}
+/** V2.8: Office 문서 1개의 PDF 미리보기를 지금 만든다(convertDocToPdf). */
+function docsConvertPdfRun(id){
+  var d = docsFind(id); if (!d) return;
+  if (DOCS_UI.pdfBusyId) return;
+  DOCS_UI.pdfBusyId = id;
+  docsSetRowActionsDisabled(id, true);
+  toast('PDF 미리보기를 만드는 중…', 1800);
+  dataApi('convertDocToPdf', [TOK, deviceName(), id, false]).then(function(res){
+    DOCS_UI.pdfBusyId = '';
+    docsSetRowActionsDisabled(id, false);
+    if (res && Array.isArray(res.docs)) { DOCS_UI.docs = res.docs; DOCS_UI.loadedAt = Date.now(); }
+    renderDocsModal();
+    if (res && res.converted && res.preview) toast('📄 PDF 미리보기를 만들었습니다.', 2600);
+    else if (res && res.skipped && res.preview) toast('이미 PDF 미리보기가 있습니다.', 2600);
+    else toast('PDF 변환 실패: ' + docsPdfWarnShort(res && res.pdfWarning), 4000);
+  }).catch(function(e){
+    DOCS_UI.pdfBusyId = '';
+    docsSetRowActionsDisabled(id, false);
+    var m = (e && e.message) ? e.message : String(e || '');
+    if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return; }
+    toast(docsPdfErrText(e), 3600);
+  });
+}
+
 /* ---- V2.7: 좌측 폴더 트리 (Windows 탐색기 스타일 · 밀어내기 토글) ---- */
 function docsTreeExpandFor(path){
   var segs = String(path || '').split('/').filter(function(x){ return !!x; });
@@ -9717,16 +9855,25 @@ function docsMoveDocRun(id, target){
   var d = docsFind(id); if (!d || DOCS_UI.moveBusy) return;
   var from = docsNormPath(d.folder), to = docsNormPath(target);
   if (!to || from === to) return;
+  /* V2.8 (사용자 지시): 1줄로 합친 짝(원본 Office + (미리보기).pdf)은 두 파일 모두 같은 폴더로 함께 옮긴다 */
+  var partnerId = docsPairPartnerId(id);
+  var partner = partnerId ? docsFind(partnerId) : null;
+  var ids = partner ? [id, partnerId] : [id];
   DOCS_UI.moveBusy = true;
-  dataApi('moveDoc', [TOK, deviceName(), id, to]).then(function(res){
+  var lastRes = null, chain = Promise.resolve();
+  ids.forEach(function(x){
+    chain = chain.then(function(){ return dataApi('moveDoc', [TOK, deviceName(), x, to]).then(function(res){ lastRes = res || null; }); });
+  });
+  chain.then(function(){
     DOCS_UI.moveBusy = false;
-    if (res && Array.isArray(res.docs)) { DOCS_UI.docs = res.docs; DOCS_UI.loadedAt = Date.now(); }
+    if (lastRes && Array.isArray(lastRes.docs)) { DOCS_UI.docs = lastRes.docs; DOCS_UI.loadedAt = Date.now(); }
     renderDocsModal();
-    toast('‘' + (d.fileName || '자료') + '’을(를) ‘' + to.split('/').join(' › ') + '’(으)로 옮겼습니다.', 2600);
+    toast('‘' + (d.fileName || '자료') + (partner ? '’ (원본·미리보기 2개)' : '’') + '을(를) ‘' + to.split('/').join(' › ') + '’(으)로 옮겼습니다.', 2800);
   }).catch(function(e){
     DOCS_UI.moveBusy = false;
     var m = (e && e.message) ? e.message : String(e || '');
     if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return; }
+    loadDocsList(true).then(function(){ renderDocsModal(); });   /* 한쪽만 옮겨졌을 수 있어 서버 기준으로 다시 맞춘다 */
     toast(docsMoveErrText(e), 3200);
   });
 }
@@ -9778,13 +9925,20 @@ function docsRowMenuOpen(id, anchorEl, fresh){
   if (fresh) setTimeout(function(){ DOCS_UI.menuFresh = false; }, 420);
   var kind = docsKindOf(d);
   var inCol = (DOCS_COL.items || []).indexOf(id) >= 0;
+  var pairId = docsIsOffice(d) ? docsPairIdOf(id) : '';   /* V2.8: 같은 폴더 짝 (미리보기).pdf */
   var openBtn = $('docsRowMenuOpen');
   if (openBtn) {
-    var canOpen = (kind === 'pdf' || kind === 'img');
+    var canOpen = (kind === 'pdf' || kind === 'img' || (docsIsOffice(d) && !!pairId));
     openBtn.hidden = !canOpen;
-    openBtn.textContent = kind === 'pdf' ? '📖 PDF 보기' : '🔍 크게 보기';
+    openBtn.textContent = kind === 'img' ? '🔍 크게 보기' : '📖 PDF 보기';
   }
+  var pdfBtn = $('docsRowMenuPdf');
+  if (pdfBtn) pdfBtn.hidden = !(docsIsOffice(d) && !pairId);   /* V2.8: 짝 PDF 가 없는 Office 파일에만 */
   var colBtn = $('docsRowMenuCol'); if (colBtn) colBtn.textContent = inCol ? '📚 모음집에서 빼기' : '📚 모음집에 담기';
+  /* V2.8: 1줄로 합친 짝(원본 Office + 미리보기 PDF) 행이면 `받기` 는 원본 Office 파일을 받는다 */
+  var dlBtn = $('docsRowMenuDl');
+  var origOfRow = (kind === 'pdf' && docsIsPreviewPdf(d)) ? docsPairOrigIdOfPreview(d.id) : '';
+  if (dlBtn) dlBtn.textContent = origOfRow ? '⬇ 원본 받기' : '⬇ 받기';
   wrap.hidden = false;
   var r = anchorEl && anchorEl.getBoundingClientRect ? anchorEl.getBoundingClientRect() : null;
   var mw = menu.offsetWidth || 176, mh = menu.offsetHeight || 220;
@@ -9818,9 +9972,13 @@ function docsRowMenuAction(act){
   docsRowMenuClose(false);
   var d = docsFind(id); if (!d) return;
   if (act === 'open') { docsOpenItem(id); return; }
+  if (act === 'pdf') { docsConvertPdfRun(id); return; }
   if (act === 'col') { docsColToggle(id); return; }
   if (act === 'move') { openDocsMoveDoc(id); return; }
-  if (act === 'dl') { docsDownloadDoc(id); return; }
+  if (act === 'dl') {
+    var dlOrig = (docsKindOf(d) === 'pdf' && docsIsPreviewPdf(d)) ? docsPairOrigIdOfPreview(d.id) : '';
+    docsDownloadDoc(dlOrig || id); return;
+  }
   if (act === 'replace') { docsTriggerReplace(id); return; }
   if (act === 'del') { openDocsDelete(id); return; }
 }
@@ -9871,7 +10029,7 @@ function docsBindLongPress(box, sel, fn){
     if (ev.button && ev.button !== 0) return;
     var el = ev.target && ev.target.closest ? ev.target.closest(sel) : null;
     if (!el) return;
-    if (ev.target.closest && ev.target.closest('.docs-more, [data-folder-more]')) return;
+    if (ev.target.closest && ev.target.closest('.docs-more, [data-folder-more], [data-docs-orig]')) return;
     cancel();
     st.el = el; st.x = ev.clientX; st.y = ev.clientY;
     st.timer = setTimeout(function(){
@@ -10050,6 +10208,32 @@ function docsPdfThumb(docId, pageNum){
     });
   });
 }
+/* ---- V2.8 (사용자 지시): PDF 확대/축소 — − | 100% | + · 100→300% (25~50% 단위) · 100% 탭 원복 · 페이지 이동 시 100% 초기화 ---- */
+var PDFV_ZOOM_STEPS = [1, 1.25, 1.5, 1.75, 2, 2.5, 3];
+function pdfvZoomStepIdx(z){ var best = 0; for (var i = 1; i < PDFV_ZOOM_STEPS.length; i++) if (Math.abs(PDFV_ZOOM_STEPS[i] - z) < Math.abs(PDFV_ZOOM_STEPS[best] - z)) best = i; return best; }
+function docsPdfvZoomUi(){
+  var z = DOCS_PDFV.zoom || 1;
+  var pct = $('pdfvZoomPct'); if (pct) pct.textContent = Math.round(z * 100) + '%';
+  var zo = $('pdfvZoomOut'), zi = $('pdfvZoomIn');
+  if (zo) zo.disabled = z <= 1;
+  if (zi) zi.disabled = z >= 3;
+  var sc = $('pdfvScroll'); if (sc) sc.classList.toggle('zoomed', z > 1);
+}
+function docsPdfvZoomSet(z){
+  if (!DOCS_PDFV.open) return;
+  z = Math.max(1, Math.min(3, Number(z) || 1));
+  var sc = $('pdfvScroll');
+  if (sc && (DOCS_PDFV.zoom || 1) > 1 && sc.scrollWidth > sc.clientWidth + 1) {
+    DOCS_PDFV.zoomCx = (sc.scrollLeft + sc.clientWidth / 2) / sc.scrollWidth;
+    DOCS_PDFV.zoomCy = (sc.scrollTop + sc.clientHeight / 2) / Math.max(1, sc.scrollHeight);
+  } else { DOCS_PDFV.zoomCx = 0.5; DOCS_PDFV.zoomCy = 0.5; }
+  DOCS_PDFV.zoom = z;
+  if (z <= 1 && sc) { sc.scrollLeft = 0; sc.scrollTop = 0; }
+  docsPdfvZoomUi();
+  docsPdfvRender();
+}
+function docsPdfvZoomStep(dir){ var i = pdfvZoomStepIdx(DOCS_PDFV.zoom || 1); i = Math.max(0, Math.min(PDFV_ZOOM_STEPS.length - 1, i + (dir > 0 ? 1 : -1))); docsPdfvZoomSet(PDFV_ZOOM_STEPS[i]); }
+function docsPdfvZoomReset(){ docsPdfvZoomSet(1); }
 function docsPdfvSetCounter(){
   var c = $('pdfvCounter');
   if (c) c.textContent = DOCS_PDFV.open ? (DOCS_PDFV.page + ' / ' + (DOCS_PDFV.pages || '…')) : '0 / 0';
@@ -10110,36 +10294,54 @@ function docsPdfvScrollActive(){
 }
 function docsPdfvRender(){
   if (!DOCS_PDFV.open) return;
+  /* V2.8: 캔버스 렌더는 한 번에 하나만 — 줌 연타·페이지 이동이 겹쳐도 마지막 상태로 정확히 다시 그린다 */
+  if (DOCS_PDFV.busy) { DOCS_PDFV.pending = 1; return; }
+  DOCS_PDFV.busy = 1; DOCS_PDFV.pending = 0;
   var token = ++DOCS_PDFV.token;
   var id = DOCS_PDFV.id, page = DOCS_PDFV.page;
-  var d = docsFind(id); if (!d) { closePdfViewer(); return; }
+  function done(){
+    DOCS_PDFV.busy = 0;
+    if (DOCS_PDFV.pending && DOCS_PDFV.open) { DOCS_PDFV.pending = 0; docsPdfvRender(); }
+  }
+  var d = docsFind(id); if (!d) { done(); closePdfViewer(); return; }
   var nm = $('pdfvName'); if (nm) nm.textContent = d.fileName || '';
+  var dlbtn = $('pdfvDl');
+  if (dlbtn) {
+    var dlDoc0 = docsFind(DOCS_PDFV.dlId || id);
+    dlbtn.title = (dlDoc0 && dlDoc0.id !== id) ? ('원본 받기 · ' + (dlDoc0.fileName || '')) : '이 PDF 받기';
+  }
   var ld = $('pdfvLoading'); if (ld) ld.hidden = false;
   var er = $('pdfvErr'); if (er) er.hidden = true;
   docsPdfvSetCounter();
   docsPdfvAddLabelUpdate();
   docsPdfGetDoc(id).then(function(rec){
-    if (token !== DOCS_PDFV.token || !DOCS_PDFV.open) return;
+    if (token !== DOCS_PDFV.token || !DOCS_PDFV.open) { done(); return; }
     if (DOCS_PDFV.pages !== rec.numPages) {
       DOCS_PDFV.pages = rec.numPages;
       if (DOCS_PDFV.page > rec.numPages) DOCS_PDFV.page = Math.max(1, rec.numPages);
       docsPdfvFilm();
     }
     var stage = $('pdfvStage'), canvas = $('pdfvCanvas');
-    if (!stage || !canvas) return;
-    var sw = Math.max(120, stage.clientWidth - 100), sh = Math.max(120, stage.clientHeight - 14);
+    if (!stage || !canvas) { done(); return; }
+    var z = DOCS_PDFV.zoom || 1;
+    var sw = Math.max(120, stage.clientWidth - 100) * z, sh = Math.max(120, stage.clientHeight - 14) * z;
     var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
     return docsPdfRenderToCanvas(rec.pdf, DOCS_PDFV.page, canvas, sw, sh, dpr).then(function(){
-      if (token !== DOCS_PDFV.token) return;
+      if (token !== DOCS_PDFV.token) { done(); return; }
       if (ld) ld.hidden = true;
+      docsPdfvZoomUi();
+      var sc = $('pdfvScroll');
+      if (sc && z > 1) { try { sc.scrollLeft = Math.max(0, DOCS_PDFV.zoomCx * sc.scrollWidth - sc.clientWidth / 2); sc.scrollTop = Math.max(0, DOCS_PDFV.zoomCy * sc.scrollHeight - sc.clientHeight / 2); } catch (eSp) {} }
       docsPdfvSetCounter();
       docsPdfvAddLabelUpdate();
       docsPdfvScrollActive();
+      done();
     });
   }).catch(function(e){
-    if (token !== DOCS_PDFV.token) return;
+    if (token !== DOCS_PDFV.token) { done(); return; }
     var l = $('pdfvLoading'); if (l) l.hidden = true;
     var m = (e && e.message) ? e.message : String(e || '');
+    done();
     if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return; }
     var ex = $('pdfvErr');
     if (ex) {
@@ -10150,17 +10352,21 @@ function docsPdfvRender(){
     }
   });
 }
-function openPdfViewer(docId, page){
+function openPdfViewer(docId, page, dlDocId){
   if (!canUseDocs()) return;
   var d = docsFind(docId); if (!d) return;
   if (docsKindOf(d) !== 'pdf') { return; }
   DOCS_PDFV.open = true;
   DOCS_PDFV.id = docId;
+  DOCS_PDFV.dlId = dlDocId || docId;   /* V2.8: 받기 대상 — Office 원본에서 연결했으면 원본 파일 */
   DOCS_PDFV.page = Math.max(1, Number(page) || 1);
   DOCS_PDFV.pages = 0;
+  DOCS_PDFV.zoom = 1; DOCS_PDFV.zoomCx = 0.5; DOCS_PDFV.zoomCy = 0.5;
+  var scOpen = $('pdfvScroll'); if (scOpen) { scOpen.scrollLeft = 0; scOpen.scrollTop = 0; }
   var v = $('pdfViewer'); if (v) v.hidden = false;
   var nm = $('pdfvName'); if (nm) nm.textContent = d.fileName || '';
   var film = $('pdfvFilm'); if (film) film.innerHTML = '';
+  docsPdfvZoomUi();
   docsPdfvSetCounter();
   docsPdfvAddLabelUpdate();
   docsPdfvRender();
@@ -10169,7 +10375,9 @@ function openPdfViewer(docId, page){
 function closePdfViewer(refocus){
   var v = $('pdfViewer'); if (!v || v.hidden) return;
   v.hidden = true;
-  DOCS_PDFV.open = false; DOCS_PDFV.token++;
+  DOCS_PDFV.open = false; DOCS_PDFV.dlId = ''; DOCS_PDFV.token++;
+  DOCS_PDFV.zoom = 1; DOCS_PDFV.zoomCx = 0.5; DOCS_PDFV.zoomCy = 0.5; DOCS_PDFV.busy = 0; DOCS_PDFV.pending = 0;
+  var scClose = $('pdfvScroll'); if (scClose) { scClose.scrollLeft = 0; scClose.scrollTop = 0; scClose.classList.remove('zoomed'); }
   try { var c = $('pdfvCanvas'); if (c) { var ctx = c.getContext('2d'); if (ctx) ctx.clearRect(0, 0, c.width, c.height); c.width = 0; c.height = 0; } } catch (e) {}
   var film = $('pdfvFilm'); if (film) film.innerHTML = '';
   var er = $('pdfvErr'); if (er) er.hidden = true;
@@ -10180,6 +10388,9 @@ function docsPdfvGo(delta){
   var next = DOCS_PDFV.page + delta;
   if (next < 1 || next > DOCS_PDFV.pages) return;
   DOCS_PDFV.page = next;
+  DOCS_PDFV.zoom = 1; DOCS_PDFV.zoomCx = 0.5; DOCS_PDFV.zoomCy = 0.5;   /* V2.8: 페이지 이동 시 100% 초기화 */
+  var scGo = $('pdfvScroll'); if (scGo) { scGo.scrollLeft = 0; scGo.scrollTop = 0; }
+  docsPdfvZoomUi();
   docsPdfvRender();
 }
 function docsPdfvGoTo(pg){
@@ -10187,6 +10398,9 @@ function docsPdfvGoTo(pg){
   pg = Number(pg) || 0;
   if (pg < 1 || pg > DOCS_PDFV.pages || pg === DOCS_PDFV.page) return;
   DOCS_PDFV.page = pg;
+  DOCS_PDFV.zoom = 1; DOCS_PDFV.zoomCx = 0.5; DOCS_PDFV.zoomCy = 0.5;   /* V2.8: 페이지 이동 시 100% 초기화 */
+  var scGo2 = $('pdfvScroll'); if (scGo2) { scGo2.scrollLeft = 0; scGo2.scrollTop = 0; }
+  docsPdfvZoomUi();
   docsPdfvRender();
 }
 
@@ -10297,7 +10511,17 @@ function docsPageAddNew(){
 function docsOpenItem(id){
   var d = docsFind(id);
   if (!d || DOCS_UI.openBusyId) return;
-  if (docsKindOf(d) === 'pdf') { openPdfViewer(id, 1); return; }   /* V2.7: PDF 는 외부 탭 대신 앱 안 페이지별 뷰어 */
+  if (docsKindOf(d) === 'pdf') {
+    /* V2.7: PDF 는 외부 탭 대신 앱 안 페이지별 뷰어 · V2.8: (미리보기).pdf 행이면 받기=짝 원본 Office */
+    var origPid = docsIsPreviewPdf(d) ? docsPairOrigIdOfPreview(d.id) : '';
+    openPdfViewer(id, 1, origPid || undefined);
+    return;
+  }
+  /* V2.8: 원본 Office 파일(.xlsx/.pptx/.docx) — 같은 폴더에 짝 (미리보기).pdf 가 있으면 바로 인앱 PDF 뷰어로 연다(받기=원본) */
+  if (docsIsOffice(d)) {
+    var pair = docsPairDocOf(d);
+    if (pair) { openPdfViewer(pair.id, 1, d.id); return; }
+  }
   DOCS_UI.openBusyId = id;
   docsSetRowActionsDisabled(id, true);
   var cached = DOCS_BLOB_CACHE[id];
@@ -10573,7 +10797,7 @@ function onDocsReplaceChosen(ev){
   var d = docsFind(id);
   if (!d) return;
   var ext = docsExtOf(file.name);
-  if (!DOCS_EXT_KIND[ext]) { toast('PDF · 엑셀 · 사진 · PPT 파일만 올릴 수 있습니다.', 3400); try { input.value = ''; } catch (e) {} return; }
+  if (!DOCS_EXT_KIND[ext]) { toast('PDF · 엑셀 · 사진 · PPT · DOCX 파일만 올릴 수 있습니다.', 3400); try { input.value = ''; } catch (e) {} return; }
   if (!(file.size > 0)) { toast('빈 파일은 올릴 수 없습니다.', 3200); return; }
   if (file.size > DOCS_MAX_BYTES) { toast('파일은 최대 20MB까지 올릴 수 있습니다. (이 파일 ' + docsSizeText(file.size) + ')', 3600); return; }
   docsDoReplace(id, file);
@@ -10592,6 +10816,7 @@ function docsDoReplace(id, file){
   docsSetRowActionsDisabled(id, true);
   toast('새 파일로 교체하는 중…', 1600);
   var newDocId = '';
+  var upRes = null;
   var chain;
   if (file.size <= DOCS_CHUNK_BYTES) {
     chain = docsReadBase64(file).then(function(b64){
@@ -10620,6 +10845,7 @@ function docsDoReplace(id, file){
     });
   }
   chain.then(function(res){
+    upRes = res || null;
     var newDoc = (res && res.doc) ? res.doc : null;
     if (!newDoc || !newDoc.id) throw new Error('UPLOAD_FAILED');
     newDocId = newDoc.id;
@@ -10642,7 +10868,10 @@ function docsDoReplace(id, file){
       var wasViewer = (fromViewer && DOCS_VIEW.id === id);
       if (wasViewer) { closeDocsViewer(); renderDocsModal(); docsOpenItem(newDocId); }
       else { renderDocsModal(); }
-      toast('새 파일로 교체했습니다. 이전 파일은 삭제됐습니다.', 3200);
+      /* V2.8: 자동 PDF 변환 결과를 교체 안내에 함께 표시 */
+      var rWarn = (upRes && upRes.pdfWarning) ? (' (PDF 변환 실패: ' + docsPdfWarnShort(upRes.pdfWarning) + ')') : '';
+      var rPrev = (upRes && upRes.preview && !upRes.pdfWarning) ? ' + PDF 미리보기 생성 완료' : '';
+      toast('새 파일로 교체했습니다' + rPrev + '.' + (rWarn ? rWarn : ' 이전 파일은 삭제됐습니다.'), 3600);
     });
   }).catch(function(e){
     DOCS_UI.replaceBusy = false;
@@ -10668,7 +10897,10 @@ function openDocsDelete(id){
   var d = docsFind(id);
   if (!d) return;
   DOCS_UI.delId = id;
-  $('docsDelMsg').textContent = '‘' + (d.fileName || '') + '’ 자료를 삭제할까요?';
+  var delPartner = docsPairPartnerId(id) ? docsFind(docsPairPartnerId(id)) : null;
+  $('docsDelMsg').textContent = delPartner
+    ? ('‘' + (d.fileName || '') + '’ 자료(원본 + PDF 미리보기 2개)를 함께 삭제할까요?')
+    : ('‘' + (d.fileName || '') + '’ 자료를 삭제할까요?');
   var er = $('docsDelErr'); if (er) { er.hidden = true; er.textContent = ''; }
   $('docsDelModal').hidden = false;
   try { $('docsDelCancel').focus({ preventScroll: true }); } catch (e) {}
@@ -10684,23 +10916,33 @@ function confirmDocsDelete(){
   if (!id || DOCS_UI.delBusy) return;
   DOCS_UI.delBusy = true;
   var okBtn = $('docsDelOk'); if (okBtn) okBtn.disabled = true;
-  dataApi('deleteDoc', [TOK, deviceName(), id]).then(function(res){
+  /* V2.8 (사용자 지시): 1줄로 합친 짝(원본 Office + (미리보기).pdf)은 두 파일 모두 함께 삭제한다 — 고아 파일 방지 */
+  var delPartnerId = docsPairPartnerId(id);
+  var ids = delPartnerId ? [id, delPartnerId] : [id];
+  var lastRes = null, chain = Promise.resolve();
+  ids.forEach(function(x){
+    chain = chain.then(function(){ return dataApi('deleteDoc', [TOK, deviceName(), x]).then(function(res){ lastRes = res || null; }); });
+  });
+  chain.then(function(res){
     DOCS_UI.delBusy = false; if (okBtn) okBtn.disabled = false;
-    var docs = (res && Array.isArray(res.docs)) ? res.docs : null;
+    var docs = (lastRes && Array.isArray(lastRes.docs)) ? lastRes.docs : null;
     if (docs) DOCS_UI.docs = docs;
-    else DOCS_UI.docs = (DOCS_UI.docs || []).filter(function(x){ return x.id !== id; });
-    var c = DOCS_BLOB_CACHE[id];
-    if (c && c.url && String(c.url).indexOf('blob:') === 0) { try { URL.revokeObjectURL(c.url); } catch (e) {} }
-    delete DOCS_BLOB_CACHE[id];
+    else DOCS_UI.docs = (DOCS_UI.docs || []).filter(function(x){ return ids.indexOf(x.id) < 0; });
+    ids.forEach(function(x){
+      var c = DOCS_BLOB_CACHE[x];
+      if (c && c.url && String(c.url).indexOf('blob:') === 0) { try { URL.revokeObjectURL(c.url); } catch (e) {} }
+      delete DOCS_BLOB_CACHE[x];
+      if (DOCS_VIEW.open && DOCS_VIEW.id === x) closeDocsViewer();
+      docsColDropRef(x);   /* V2.6: 삭제된 파일은 모아보기에서도 뺀다 */
+    });
     closeDocsDelete(false);
-    if (DOCS_VIEW.open && DOCS_VIEW.id === id) closeDocsViewer();
-    docsColDropRef(id);   /* V2.6: 삭제된 파일은 모아보기에서도 뺀다 */
     renderDocsModal();
-    toast('자료를 삭제했습니다.');
+    toast(delPartnerId ? '원본과 PDF 미리보기를 함께 삭제했습니다.' : '자료를 삭제했습니다.');
   }).catch(function(e){
     DOCS_UI.delBusy = false; if (okBtn) okBtn.disabled = false;
     var m = (e && e.message) ? e.message : String(e || '');
     if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return; }
+    loadDocsList(true).then(function(){ renderDocsModal(); });   /* 한쪽만 지워졌을 수 있어 서버 기준으로 다시 맞춘다 */
     var msg = (m === 'FORBIDDEN') ? '삭제할 권한이 없습니다.' : (m === 'NOT_FOUND' ? '이미 삭제된 자료입니다.' : '삭제하지 못했습니다. 잠시 뒤 다시 시도해 주세요.');
     var er = $('docsDelErr'); if (er) { er.hidden = false; er.textContent = msg; }
     toast(msg, 3200);
@@ -10728,7 +10970,7 @@ function onDocsFileChosen(ev){
   var ext = docsExtOf(file.name);
   if (!DOCS_EXT_KIND[ext]) {
     DOCS_UI.chosenFile = null;
-    DOCS_UI.uploadErr = 'PDF · 엑셀(xlsx/xls/csv) · 사진(jpg/png/webp/heic) · PPT(pptx/ppt)만 올릴 수 있습니다.';
+    DOCS_UI.uploadErr = 'PDF · 엑셀(xlsx/xls/csv) · 사진(jpg/png/webp/heic) · PPT(pptx/ppt) · DOCX(docx/doc)만 올릴 수 있습니다.';
     try { input.value = ''; } catch (e2) {}
     syncDocsUploadBox();
     return;
@@ -10785,7 +11027,7 @@ function docsDoUpload(){
   var file = DOCS_UI.chosenFile;
   if (!file) { DOCS_UI.uploadErr = '파일을 먼저 선택해 주세요.'; setDocsUploadErr(DOCS_UI.uploadErr); return; }
   var ext = docsExtOf(file.name);
-  if (!DOCS_EXT_KIND[ext]) { DOCS_UI.uploadErr = 'PDF · 엑셀 · 사진 · PPT 파일만 올릴 수 있습니다.'; setDocsUploadErr(DOCS_UI.uploadErr); return; }
+  if (!DOCS_EXT_KIND[ext]) { DOCS_UI.uploadErr = 'PDF · 엑셀 · 사진 · PPT · DOCX 파일만 올릴 수 있습니다.'; setDocsUploadErr(DOCS_UI.uploadErr); return; }
   if (file.size > DOCS_MAX_BYTES) { DOCS_UI.uploadErr = '파일은 최대 20MB까지 올릴 수 있습니다.'; setDocsUploadErr(DOCS_UI.uploadErr); return; }
   var folder = docsNormPath(DOCS_UI.uploadFolder || docsCurPath());
   if (!folder) {
@@ -10845,7 +11087,11 @@ function docsDoUpload(){
     try { $('docsFile').value = ''; $('docsMemo').value = ''; } catch (e) {}
     syncDocsUploadBox();
     renderDocsModal();
-    toast('자료를 올렸습니다.');
+    /* V2.8: 자동 PDF 변환 결과 안내 — 성공/실패 모두 원본 업로드는 성공 상태 */
+    var pdfWarn = (res && res.pdfWarning) ? String(res.pdfWarning) : '';
+    if (pdfWarn) toast('업로드 완료 (PDF 변환 실패: ' + docsPdfWarnShort(pdfWarn) + ')', 4200);
+    else if (res && res.preview) toast('업로드 + PDF 미리보기 생성 완료', 3000);
+    else toast('자료를 올렸습니다.');
   }).catch(function(e){
     DOCS_UI.uploading = false;
     setDocsUploadBusy(false); setDocsProgress(false, 0, '');
@@ -10867,6 +11113,12 @@ if ($('docsModal')) $('docsModal').addEventListener('click', function(ev){
   if (fb) { docsSetPath(String(fb.getAttribute('data-docs-folder') || '').split('/')); return; }
   var cr = t && t.closest ? t.closest('[data-docs-crumb]') : null;
   if (cr) { var n = Number(cr.getAttribute('data-docs-crumb')); docsSetPath((DOCS_UI.path || []).slice(0, n)); return; }
+  var ob = t && t.closest ? t.closest('[data-docs-orig]') : null;
+  if (ob) {
+    ev.preventDefault(); ev.stopPropagation();
+    if (DOCS_UI.rowSuppressClick) { DOCS_UI.rowSuppressClick = 0; return; }
+    docsDownloadDoc(ob.getAttribute('data-docs-orig')); return;   /* V2.8: 1줄로 합친 행의 원본 Office 다운로드 */
+  }
   var op = t && t.closest ? t.closest('[data-docs-open]') : null;
   if (op) {
     if (DOCS_UI.rowSuppressClick) { DOCS_UI.rowSuppressClick = 0; return; }   /* 꾸욱 누르기 뒤의 클릭은 무시 */
@@ -11023,6 +11275,7 @@ if ($('docsDelOk')) $('docsDelOk').addEventListener('click', confirmDocsDelete);
   }
   if ($('docsRowMenuBack')) $('docsRowMenuBack').addEventListener('click', function(){ if (DOCS_UI.menuFresh) return; docsRowMenuClose(false); });
   if ($('docsRowMenuOpen')) $('docsRowMenuOpen').addEventListener('click', function(){ docsRowMenuAction('open'); });
+  if ($('docsRowMenuPdf')) $('docsRowMenuPdf').addEventListener('click', function(){ docsRowMenuAction('pdf'); });
   if ($('docsRowMenuCol')) $('docsRowMenuCol').addEventListener('click', function(){ docsRowMenuAction('col'); });
   if ($('docsRowMenuMove')) $('docsRowMenuMove').addEventListener('click', function(){ docsRowMenuAction('move'); });
   if ($('docsRowMenuDl')) $('docsRowMenuDl').addEventListener('click', function(){ docsRowMenuAction('dl'); });
@@ -11045,9 +11298,16 @@ if ($('docsDelOk')) $('docsDelOk').addEventListener('click', confirmDocsDelete);
   if ($('pdfvBack')) $('pdfvBack').addEventListener('click', function(){ closePdfViewer(true); });
   if ($('pdfvPrev')) $('pdfvPrev').addEventListener('click', function(){ docsPdfvGo(-1); });
   if ($('pdfvNext')) $('pdfvNext').addEventListener('click', function(){ docsPdfvGo(1); });
+  if ($('pdfvZoomOut')) $('pdfvZoomOut').addEventListener('click', function(){ docsPdfvZoomStep(-1); });
+  if ($('pdfvZoomIn')) $('pdfvZoomIn').addEventListener('click', function(){ docsPdfvZoomStep(1); });
+  if ($('pdfvZoomPct')) $('pdfvZoomPct').addEventListener('click', docsPdfvZoomReset);
+  if ($('dslPdfZoomOut')) $('dslPdfZoomOut').addEventListener('click', function(){ dslPdfZoomStep(-1); });
+  if ($('dslPdfZoomIn')) $('dslPdfZoomIn').addEventListener('click', function(){ dslPdfZoomStep(1); });
+  if ($('dslPdfZoomPct')) $('dslPdfZoomPct').addEventListener('click', function(){ dslPdfZoomSet(1); });
   if ($('pdfvAdd')) $('pdfvAdd').addEventListener('click', function(){ openDocsPageAdd(); });
   if ($('pdfvDl')) $('pdfvDl').addEventListener('click', function(){
-    var d = docsFind(DOCS_PDFV.id); if (!d) return;
+    /* V2.8: Office 원본 행에서 연결해 연 경우 `받기` 는 원본 Office 파일(.xlsx/.pptx)을 받는다 */
+    var d = docsFind(DOCS_PDFV.dlId || DOCS_PDFV.id); if (!d) return;
     docsSlideGetEntry(d).then(function(entry){ docsSaveAs(entry.url, entry.fileName); toast('파일을 받았습니다.'); }).catch(function(e){
       var m = (e && e.message) ? e.message : String(e || '');
       if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return; }
@@ -11058,16 +11318,51 @@ if ($('docsDelOk')) $('docsDelOk').addEventListener('click', confirmDocsDelete);
     var it = ev.target && ev.target.closest ? ev.target.closest('[data-pdf-page]') : null;
     if (it) docsPdfvGoTo(it.getAttribute('data-pdf-page'));
   });
+  /* V2.8: 확대 상태 — 마우스 드래그 이동(팬) · 두 손가락 핀치 확대/축소 · 확대 중엔 스와이프 페이지 넘김 안 함 */
   (function(){
     var st = $('pdfvStage'); if (!st) return;
-    var sx = 0, sy = 0, sid = null;
-    st.addEventListener('pointerdown', function(ev){ if (ev.pointerType === 'mouse' && ev.button !== 0) return; sid = ev.pointerId; sx = ev.clientX; sy = ev.clientY; });
-    st.addEventListener('pointerup', function(ev){
+    var ptrs = {}, sx = 0, sy = 0, sid = null, pan = null, pinchD = 0;
+    function ptrCount(){ return Object.keys(ptrs).length; }
+    function scEl(){ return $('pdfvScroll'); }
+    st.addEventListener('pointerdown', function(ev){
+      if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+      ptrs[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+      if (ptrCount() === 1) {
+        if ((DOCS_PDFV.zoom || 1) > 1 && ev.pointerType === 'mouse') {
+          var sc = scEl();
+          if (sc) { pan = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, sl: sc.scrollLeft, st: sc.scrollTop }; sc.classList.add('panning'); try { ev.preventDefault(); } catch (e) {} }
+        }
+        sid = ev.pointerId; sx = ev.clientX; sy = ev.clientY;
+      } else if (ptrCount() === 2) {
+        sid = null; pan = null;
+        var ks = Object.keys(ptrs); var a = ptrs[ks[0]], b = ptrs[ks[1]];
+        pinchD = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+      }
+    });
+    st.addEventListener('pointermove', function(ev){
+      if (ptrs[ev.pointerId]) { ptrs[ev.pointerId].x = ev.clientX; ptrs[ev.pointerId].y = ev.clientY; }
+      if (ptrCount() >= 2) {
+        var ks = Object.keys(ptrs); var a = ptrs[ks[0]], b = ptrs[ks[1]];
+        var d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+        if (pinchD && (d / pinchD >= 1.22 || d / pinchD <= 0.82)) { docsPdfvZoomStep(d > pinchD ? 1 : -1); pinchD = d; }
+        return;
+      }
+      if (pan && pan.id === ev.pointerId) {
+        var sc = scEl(); if (sc) { sc.scrollLeft = pan.sl - (ev.clientX - pan.x); sc.scrollTop = pan.st - (ev.clientY - pan.y); }
+      }
+    });
+    function upPdf(ev, cancel){
+      delete ptrs[ev.pointerId];
+      if (pan && pan.id === ev.pointerId) { var sp = scEl(); if (sp) sp.classList.remove('panning'); pan = null; sid = null; return; }
+      if (cancel) { sid = null; return; }
       if (sid !== ev.pointerId) return; sid = null;
+      if ((DOCS_PDFV.zoom || 1) > 1) return;   /* 확대 상태에선 드래그가 이동(팬) */
+      if (ptrCount() > 0) return;
       var dx = ev.clientX - sx, dy = ev.clientY - sy;
       if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.2) docsPdfvGo(dx < 0 ? 1 : -1);
-    });
-    st.addEventListener('pointercancel', function(){ sid = null; });
+    }
+    st.addEventListener('pointerup', function(ev){ upPdf(ev, false); });
+    st.addEventListener('pointercancel', function(ev){ upPdf(ev, true); });
   })();
   /* 페이지 담기 시트 */
   if ($('pdfAddBackdrop')) $('pdfAddBackdrop').addEventListener('click', function(){ closeDocsPageAdd(true); });
@@ -11081,20 +11376,59 @@ if ($('docsDelOk')) $('docsDelOk').addEventListener('click', confirmDocsDelete);
   /* 슬라이드 뷰어 PDF 페이지 — 좌우 스와이프로 이전/다음 슬라이드 */
   (function(){
     var st = $('dslPdfStage'); if (!st) return;
-    var sx = 0, sy = 0, sid = null;
-    st.addEventListener('pointerdown', function(ev){ if (ev.pointerType === 'mouse' && ev.button !== 0) return; sid = ev.pointerId; sx = ev.clientX; sy = ev.clientY; });
-    st.addEventListener('pointerup', function(ev){
+    var ptrs = {}, sx = 0, sy = 0, sid = null, pan = null, pinchD = 0;
+    function ptrCount(){ return Object.keys(ptrs).length; }
+    function scEl(){ return $('dslPdfScroll'); }
+    st.addEventListener('pointerdown', function(ev){
+      if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+      ptrs[ev.pointerId] = { x: ev.clientX, y: ev.clientY };
+      if (ptrCount() === 1) {
+        if (DOCS_SLIDE.pdfSlide && (DOCS_SLIDE.pdfZoom || 1) > 1 && ev.pointerType === 'mouse') {
+          var sc = scEl();
+          if (sc) { pan = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, sl: sc.scrollLeft, st: sc.scrollTop }; sc.classList.add('panning'); try { ev.preventDefault(); } catch (e) {} }
+        }
+        sid = ev.pointerId; sx = ev.clientX; sy = ev.clientY;
+      } else if (ptrCount() === 2) {
+        sid = null; pan = null;
+        var ks = Object.keys(ptrs); var a = ptrs[ks[0]], b = ptrs[ks[1]];
+        pinchD = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+      }
+    });
+    st.addEventListener('pointermove', function(ev){
+      if (ptrs[ev.pointerId]) { ptrs[ev.pointerId].x = ev.clientX; ptrs[ev.pointerId].y = ev.clientY; }
+      if (ptrCount() >= 2) {
+        if (DOCS_SLIDE.pdfSlide) {
+          var ks = Object.keys(ptrs); var a = ptrs[ks[0]], b = ptrs[ks[1]];
+          var d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+          if (pinchD && (d / pinchD >= 1.22 || d / pinchD <= 0.82)) { dslPdfZoomStep(d > pinchD ? 1 : -1); pinchD = d; }
+        }
+        return;
+      }
+      if (pan && pan.id === ev.pointerId) {
+        var sc = scEl(); if (sc) { sc.scrollLeft = pan.sl - (ev.clientX - pan.x); sc.scrollTop = pan.st - (ev.clientY - pan.y); }
+      }
+    });
+    function upDsl(ev, cancel){
+      delete ptrs[ev.pointerId];
+      if (pan && pan.id === ev.pointerId) { var sp = scEl(); if (sp) sp.classList.remove('panning'); pan = null; sid = null; return; }
+      if (cancel) { sid = null; return; }
       if (sid !== ev.pointerId) return; sid = null;
+      if (DOCS_SLIDE.pdfSlide && (DOCS_SLIDE.pdfZoom || 1) > 1) return;
+      if (ptrCount() > 0) return;
       var dx = ev.clientX - sx, dy = ev.clientY - sy;
       if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.2) docsSlideGo(dx < 0 ? 1 : -1);
-    });
-    st.addEventListener('pointercancel', function(){ sid = null; });
+    }
+    st.addEventListener('pointerup', function(ev){ upDsl(ev, false); });
+    st.addEventListener('pointercancel', function(ev){ upDsl(ev, true); });
   })();
   /* PDF 뷰어 키보드 ←/→/Esc (캡처 단계 — 다른 모달 키 처리보다 먼저) */
   document.addEventListener('keydown', function(ev){
     if (!DOCS_PDFV.open) return;
     if (ev.key === 'ArrowLeft') { ev.preventDefault(); ev.stopPropagation(); docsPdfvGo(-1); }
     else if (ev.key === 'ArrowRight') { ev.preventDefault(); ev.stopPropagation(); docsPdfvGo(1); }
+    else if (ev.key === '+' || ev.key === '=') { ev.preventDefault(); ev.stopPropagation(); docsPdfvZoomStep(1); }
+    else if (ev.key === '-' || ev.key === '_') { ev.preventDefault(); ev.stopPropagation(); docsPdfvZoomStep(-1); }
+    else if (ev.key === '0') { ev.preventDefault(); ev.stopPropagation(); docsPdfvZoomReset(); }
     else if (ev.key === 'Escape' || ev.key === 'Esc') { ev.preventDefault(); ev.stopPropagation(); closePdfViewer(true); }
   }, true);
 })();
@@ -11127,6 +11461,7 @@ function docsColEmoji(kind){
   if (kind === 'pdf') return '📕';
   if (kind === 'xlsx') return '📗';
   if (kind === 'ppt') return '📙';
+  if (kind === 'doc') return '📄';
   if (kind === 'img') return '🖼️';
   return '📄';
 }
@@ -11674,6 +12009,72 @@ function docsSlideGetEntry(d){
     return entry;
   });
 }
+/* ---- V2.8 (사용자 지시): 모음집 슬라이드 PDF 확대/축소 — 상단 바 − | 100% | + · 핀치/드래그 · 슬라이드 이동 시 100% 초기화 ---- */
+function docsSlidePdfZoomUi(){
+  var z = DOCS_SLIDE.pdfZoom || 1;
+  var pct = $('dslPdfZoomPct'); if (pct) pct.textContent = Math.round(z * 100) + '%';
+  var zo = $('dslPdfZoomOut'), zi = $('dslPdfZoomIn');
+  if (zo) zo.disabled = z <= 1;
+  if (zi) zi.disabled = z >= 3;
+  var sc = $('dslPdfScroll'); if (sc) sc.classList.toggle('zoomed', z > 1);
+  var g = $('dslPdfZoom'); if (g) g.hidden = !(DOCS_SLIDE.open && DOCS_SLIDE.pdfSlide);
+}
+function dslPdfZoomSet(z){
+  if (!DOCS_SLIDE.open) return;
+  z = Math.max(1, Math.min(3, Number(z) || 1));
+  var sc = $('dslPdfScroll');
+  if (sc && (DOCS_SLIDE.pdfZoom || 1) > 1 && sc.scrollWidth > sc.clientWidth + 1) {
+    DOCS_SLIDE.pdfCx = (sc.scrollLeft + sc.clientWidth / 2) / sc.scrollWidth;
+    DOCS_SLIDE.pdfCy = (sc.scrollTop + sc.clientHeight / 2) / Math.max(1, sc.scrollHeight);
+  } else { DOCS_SLIDE.pdfCx = 0.5; DOCS_SLIDE.pdfCy = 0.5; }
+  DOCS_SLIDE.pdfZoom = z;
+  if (z <= 1 && sc) { sc.scrollLeft = 0; sc.scrollTop = 0; }
+  docsSlidePdfZoomUi();
+  docsSlidePdfRender();
+}
+function dslPdfZoomStep(dir){ var i = pdfvZoomStepIdx(DOCS_SLIDE.pdfZoom || 1); i = Math.max(0, Math.min(PDFV_ZOOM_STEPS.length - 1, i + (dir > 0 ? 1 : -1))); dslPdfZoomSet(PDFV_ZOOM_STEPS[i]); }
+function docsSlidePdfRender(){
+  if (!DOCS_SLIDE.open) return;
+  var partsSlide = docsItemParse(docsSlideCurRaw());
+  var d = docsFind(partsSlide.docId);
+  if (!d || docsKindOf(d) !== 'pdf' || !partsSlide.page) return;
+  /* V2.8: 슬라이드 PDF 캔버스도 한 번에 하나만 — 줌 연타·슬라이드 이동이 겹쳐도 마지막 상태로 다시 그린다 */
+  if (DOCS_SLIDE.pdfBusy) { DOCS_SLIDE.pdfPending = 1; return; }
+  DOCS_SLIDE.pdfBusy = 1; DOCS_SLIDE.pdfPending = 0;
+  var pdfLabel = $('dslPdfLabel'), pdfLoad = $('dslPdfLoading'), pdfCanvas = $('dslPdfCanvas');
+  DOCS_SLIDE.pdfToken = (DOCS_SLIDE.pdfToken || 0) + 1;
+  var pToken = DOCS_SLIDE.pdfToken;
+  function done(){
+    DOCS_SLIDE.pdfBusy = 0;
+    if (DOCS_SLIDE.pdfPending && DOCS_SLIDE.open) { DOCS_SLIDE.pdfPending = 0; docsSlidePdfRender(); }
+  }
+  if (pdfLabel) pdfLabel.textContent = docsPdfShortLabel(d) + ' · ' + partsSlide.page + ' / …';
+  if (pdfLoad) pdfLoad.hidden = false;
+  var z = DOCS_SLIDE.pdfZoom || 1;
+  docsPdfGetDoc(d.id).then(function(rec){
+    if (pToken !== DOCS_SLIDE.pdfToken || !DOCS_SLIDE.open) { done(); return; }
+    if (pdfLabel) pdfLabel.textContent = docsPdfShortLabel(d) + ' · ' + partsSlide.page + ' / ' + rec.numPages;
+    if (pdfLoad) pdfLoad.hidden = true;
+    var ps = $('dslPdfStage');
+    var sw = Math.max(120, (ps ? ps.clientWidth : 600) - 112) * z, sh = Math.max(120, (ps ? ps.clientHeight : 400) - 46) * z;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    if (!pdfCanvas) { done(); return; }
+    return docsPdfRenderToCanvas(rec.pdf, Math.min(partsSlide.page, rec.numPages || partsSlide.page), pdfCanvas, sw, sh, dpr).then(function(){
+      if (pToken !== DOCS_SLIDE.pdfToken) { done(); return; }
+      var sc = $('dslPdfScroll');
+      if (sc && z > 1) { try { sc.scrollLeft = Math.max(0, DOCS_SLIDE.pdfCx * sc.scrollWidth - sc.clientWidth / 2); sc.scrollTop = Math.max(0, DOCS_SLIDE.pdfCy * sc.scrollHeight - sc.clientHeight / 2); } catch (eSp) {} }
+      done();
+    });
+  }).catch(function(e){
+    if (pToken !== DOCS_SLIDE.pdfToken) { done(); return; }
+    if (pdfLoad) pdfLoad.hidden = true;
+    var m = (e && e.message) ? e.message : String(e || '');
+    done();
+    if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return; }
+    if (pdfLabel) pdfLabel.textContent = 'PDF 페이지를 불러오지 못했습니다.';
+    toast('PDF 페이지를 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.', 3000);
+  });
+}
 function renderDocsSlide(){
   if (!DOCS_SLIDE.open) return;
   var items = DOCS_COL.items || [];
@@ -11692,36 +12093,23 @@ function renderDocsSlide(){
   DOCS_SLIDE.token++;
   var token = DOCS_SLIDE.token;
   DOCS_VIEW.open = false; DOCS_VIEW.imgLoaded = false; DOCS_VIEW.scale = 1; DOCS_VIEW.tx = 0; DOCS_VIEW.ty = 0;
-  /* V2.7: `docId#p=N` — 그 PDF 의 정확한 N쪽만 Canvas 로 렌더 */
+  /* V2.7: `docId#p=N` — 그 PDF 의 정확한 N쪽만 Canvas 로 렌더 · V2.8: 슬라이드 이동 시 100% 초기화 */
   if (kind === 'pdf' && partsSlide.page) {
     DOCS_SLIDE.zoomable = false;
+    DOCS_SLIDE.pdfSlide = true;
     if (stage) stage.hidden = true;
     if (cardWrap) cardWrap.hidden = true;
     if (zoom) zoom.hidden = true;
     if (pdfStage) pdfStage.hidden = false;
-    DOCS_SLIDE.pdfToken = (DOCS_SLIDE.pdfToken || 0) + 1;
-    var pToken = DOCS_SLIDE.pdfToken;
-    if (pdfLabel) pdfLabel.textContent = docsPdfShortLabel(d) + ' · ' + partsSlide.page + ' / …';
-    if (pdfLoad) pdfLoad.hidden = false;
-    docsPdfGetDoc(d.id).then(function(rec){
-      if (pToken !== DOCS_SLIDE.pdfToken || !DOCS_SLIDE.open) return;
-      if (pdfLabel) pdfLabel.textContent = docsPdfShortLabel(d) + ' · ' + partsSlide.page + ' / ' + rec.numPages;
-      if (pdfLoad) pdfLoad.hidden = true;
-      var ps = $('dslPdfStage');
-      var sw = Math.max(120, (ps ? ps.clientWidth : 600) - 112), sh = Math.max(120, (ps ? ps.clientHeight : 400) - 46);
-      var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-      if (!pdfCanvas) return;
-      return docsPdfRenderToCanvas(rec.pdf, Math.min(partsSlide.page, rec.numPages || partsSlide.page), pdfCanvas, sw, sh, dpr);
-    }).catch(function(e){
-      if (pToken !== DOCS_SLIDE.pdfToken) return;
-      if (pdfLoad) pdfLoad.hidden = true;
-      var m = (e && e.message) ? e.message : String(e || '');
-      if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return; }
-      if (pdfLabel) pdfLabel.textContent = 'PDF 페이지를 불러오지 못했습니다.';
-      toast('PDF 페이지를 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.', 3000);
-    });
+    DOCS_SLIDE.pdfZoom = 1; DOCS_SLIDE.pdfCx = 0.5; DOCS_SLIDE.pdfCy = 0.5;
+    var scReset = $('dslPdfScroll'); if (scReset) { scReset.scrollLeft = 0; scReset.scrollTop = 0; }
+    docsSlidePdfZoomUi();
+    docsSlidePdfRender();
     return;
   }
+  DOCS_SLIDE.pdfSlide = false;
+  DOCS_SLIDE.pdfZoom = 1; DOCS_SLIDE.pdfBusy = 0; DOCS_SLIDE.pdfPending = 0;
+  docsSlidePdfZoomUi();
   if (pdfStage) pdfStage.hidden = true;
   DOCS_SLIDE.pdfToken = (DOCS_SLIDE.pdfToken || 0) + 1;
   if (kind === 'img') {
@@ -11776,6 +12164,9 @@ function closeDocsSlide(refocus){
   var v = $('docsSlide'); if (!v || v.hidden) return;
   v.hidden = true;
   DOCS_SLIDE.open = false; DOCS_SLIDE.token++; DOCS_SLIDE.zoomable = false;
+  DOCS_SLIDE.pdfSlide = false; DOCS_SLIDE.pdfZoom = 1; DOCS_SLIDE.pdfCx = 0.5; DOCS_SLIDE.pdfCy = 0.5; DOCS_SLIDE.pdfBusy = 0; DOCS_SLIDE.pdfPending = 0;
+  try { var zsc = $('dslPdfScroll'); if (zsc) { zsc.scrollLeft = 0; zsc.scrollTop = 0; zsc.classList.remove('zoomed'); } } catch (eZ) {}
+  try { var zg = $('dslPdfZoom'); if (zg) zg.hidden = true; } catch (eZ2) {}
   DOCS_VIEW.open = false; DOCS_VIEW.imgLoaded = false; DOCS_VIEW.scale = 1; DOCS_VIEW.tx = 0; DOCS_VIEW.ty = 0;
   try { var im = $('dslImg'); if (im) { im.removeAttribute('src'); im.onload = null; im.onerror = null; im.style.transform = 'none'; im.style.width = ''; im.style.height = ''; } } catch (e) {}
   if (DOCS_COL.dirty && DOCS_COL.activeId) docsColSave(true);
@@ -12041,12 +12432,14 @@ if ($('dslFilm')) $('dslFilm').addEventListener('click', function(ev){
     if (!DOCS_SLIDE.open) { sw = null; return; }
     if (ev.target && ev.target.closest && ev.target.closest('button')) { sw = null; return; }
     if (ev.target && ev.target.closest && ev.target.closest('#dslStage')) { sw = null; return; }   /* 사진 슬라이드 스와이프는 #dslStage 핸들러가 처리 */
+    if (ev.target && ev.target.closest && ev.target.closest('#dslPdfStage')) { sw = null; return; }   /* V2.8: PDF 슬라이드 스와이프/팬은 #dslPdfStage 핸들러가 처리 */
     sw = { x: ev.clientX, y: ev.clientY };
   });
   body.addEventListener('pointerup', function(ev){
     if (!sw || !DOCS_SLIDE.open) return;
     var dx = ev.clientX - sw.x, dy = ev.clientY - sw.y; sw = null;
     if (DOCS_SLIDE.zoomable) return;   /* 사진 슬라이드는 #dslStage 포인터 핸들러가 처리 */
+    if (DOCS_SLIDE.pdfSlide) return;   /* V2.8: PDF 슬라이드는 #dslPdfStage 핸들러가 처리(확대 중엔 드래그=이동) */
     if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.2) docsSlideGo(dx < 0 ? 1 : -1);
   });
 })();
