@@ -3193,7 +3193,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
       <button class="closebtn" id="dailyCloseBtn" type="button" aria-label="닫기">✕</button>
     </div>
     <div class="daily-body">
-      <section class="dsec today">
+      <section class="dsec today" id="dailyTodaySec">
         <div class="dsec-t"><span class="dchip actual">실적</span><span id="dailyTodayTitle">오늘 출하 실적</span></div>
         <div class="dval"><strong id="dailyTodayShipped">0</strong><span class="du">㎥</span><em id="dailyTodayRate"></em></div>
         <div class="dstats">
@@ -16543,6 +16543,11 @@ function fillDailyModal(){
   var planned = (act && act.planned) ? act.planned : planInfo.total;
   var shipped = (act && typeof act.shipped === 'number') ? act.shipped : 0;
   var remaining = (act && act.planned && typeof act.remaining === 'number') ? act.remaining : Math.max(planned - shipped, 0);
+  /* V2.9.5: 오늘이 주말·휴일이거나 오늘 출하 실적이 없으면(0 또는 미기록) `오늘 출하 실적` 카드를 숨기고
+     제목을 `다음 영업일 출하 안내`로 바꿔 다음 영업일 예정·가동차량·비고만 보여 준다. */
+  var showToday = !!(isDispatchDay(todayStr) && shipped > 0);
+  var todaySec = $('dailyTodaySec'); if (todaySec) todaySec.hidden = !showToday;
+  var dTitleEl = $('dailyTitle'); if (dTitleEl) dTitleEl.textContent = showToday ? '📋 오늘 출하 요약' : '📋 다음 영업일 출하 안내';
   var tTitle = $('dailyTodayTitle');
   if (tTitle) tTitle.textContent = '오늘 (' + dailyMmdd(todayStr) + ') 출하 실적';
   var shEl = $('dailyTodayShipped'); if (shEl) shEl.textContent = fmtVol(shipped);
