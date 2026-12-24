@@ -228,7 +228,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
 
 .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
   margin:14px 4px 0;font-size:11.5px;color:var(--slate-500);font-weight:600}
-.foot #syncInfo{font-weight:500;color:var(--slate-400)}
+.foot #syncInfo{display:none}
 
 /* ---------- 날짜 상세 팝업 ---------- */
 .overlay{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center}
@@ -2505,6 +2505,12 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 /* V2.9.6: fitHomeToViewport()가 한 화면에 들어가는 달에서 남는 세로 공간을 달력 칸에 고르게 나눠 줄 때
    (한 줄 높이를 --hd-row-h 로 지정 — 빈 공백을 아래에 남기지 않고 달력이 화면을 채운다) */
 #app.home-grow #grid{grid-auto-rows:var(--hd-row-h)}
+/* V2.9.6: footer 한 줄 고정 — 왼쪽 버전 텍스트는 남는 폭 안에서만 줄바꿈(flex:1 1 auto;min-width:0),
+   오른쪽 📋 요약·🔔 알림은 flex:none 으로 같은 줄 오른쪽 끝에 항상 붙어 있다(좁은 커버 화면에서 알림이 아랫줄로 밀리지 않게) */
+#app .foot{flex-wrap:nowrap;gap:6px;align-items:center}
+#app .foot #appVer{flex:1 1 auto;min-width:0;line-height:1.3;overflow-wrap:anywhere}
+#app .foot .dailybtn{margin-left:auto;flex:none}
+#app .foot .notifybtn{margin-left:0;flex:none}
 </style>
 </head>
 <body>
@@ -2691,8 +2697,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 
   <footer class="foot">
     <span id="appVer">V2.9.6 · 제작자 : 이준규</span>
-    <span id="syncInfo"></span>
-    <!-- V2.9.5: footer 우측 끝 — `📋 요약` · `🔔 알림` 작은 버튼 (요약 팝업·OneSignal 동작은 그대로) -->
+    <!-- V2.9.6: `시트 확인 …` 문구 제거 — footer 는 버전 한 줄 + 오른쪽 끝 📋 요약 · 🔔 알림만 (한 줄 고정) -->
     <button class="dailybtn" id="dailyBtn" type="button" title="오늘 출하 요약 팝업">📋 요약</button>
     <button class="notifybtn" id="notifyBtn" type="button" aria-pressed="false" aria-label="알림 받기" title="알림 받기 — 오후 5시 출하 마감 알림">🔔 알림</button>
   </footer>
@@ -4552,7 +4557,6 @@ function loadData(force){
   rb.classList.add('spin'); rb.disabled = true;
   if (!DATA) {
     $('grid').innerHTML = '<div class="gridstate"><div class="spin"></div><div>출하 접수 일보를 불러오는 중…</div></div>';
-    $('syncInfo').textContent = '';
   }
   ensureViewYM();
   var reqYM = viewYM.y + '-' + pad2(viewYM.m);
@@ -4572,7 +4576,6 @@ function loadData(force){
     DETAIL_MONTHS = {}; DETAIL_FETCHING = {}; DETAIL_FETCH_FAILED = {};
     markLoadedDetailMonths(DATA.actualDetails);
     DETAIL_MONTHS[reqYM] = true;   /* 요청한 달은 이 응답이 기준(상세가 비어 있어도 다시 요청하지 않는다) */
-    $('syncInfo').textContent = DATA.generatedAt ? ('시트 확인 ' + DATA.generatedAt + ' · ' + (DATA.dayCount || 0) + '일치') : '';
     saveCalCache(DATA);
     renderMonth();
     try { maybeOpenDailyFromUrl(); } catch (e) {}   /* V2.9.4: ?popup=daily — 로그인·데이터 준비 후 임원 요약 자동 표시 */
@@ -6245,7 +6248,6 @@ function adoptCalendar(cal){
   REPORTS = DATA.reports || {};
   DAYS = {};
   (DATA.days || []).forEach(function(d){ DAYS[d.date] = d; });
-  $('syncInfo').textContent = DATA.generatedAt ? ('시트 확인 ' + DATA.generatedAt + ' · ' + (DATA.dayCount || 0) + '일치') : '';
   saveCalCache(DATA);                          /* V1.6.1: 쓰기 응답으로 받은 최신 달력도 캐시에 반영 */
 }
 function editErrMsg(e){
@@ -16929,7 +16931,6 @@ function boot(){
     } else {
       DATA = null; DAYS = {}; PERMS = null; REPORTS = {};
       $('userName').textContent = '';
-      $('syncInfo').textContent = '';
       $('grid').innerHTML = '<div class="gridstate"><div class="spin"></div><div>출하 접수 일보를 불러오는 중…</div></div>';
     }
     trySession(0);
