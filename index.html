@@ -557,11 +557,14 @@ html.kb-form-compact #sheet .sheet-tools{display:none}
 .sum-target #sumRate{color:var(--navy-strong)}
 .sum-target #sumYearRate{color:var(--navy-strong)}
 .sum-target #sumPace{color:#047857}
-/* V2.9: 월목표 옆 연목표(460,000 대비) — 좁은 화면에서도 넘침 없이 자연스럽게 줄바꿈 */
+/* V2.9: 월목표·연누계/연목표 — PC 는 한 줄(`·` 구분), 모바일(<720px)은 시원한 초간결 2줄
+   1줄: 월목표 40,000 ㎥ · 92.6%   2줄: 연누계 440,670 / 460,000 ㎥ · 95.8% */
 #sumTargetSeg{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 2px;min-width:0;line-height:1.5;max-width:100%}
 #sumTargetSeg[hidden]{display:none!important}
 #sumTargetSeg .tgt-month,#sumTargetSeg .tgt-year{white-space:nowrap}
-#sumTargetSeg .tgt-sep{color:var(--slate-300);font-weight:700}
+#sumTargetSeg .tgt-sep{display:none;color:var(--slate-300);font-weight:700}
+@media (min-width:720px){ #sumTargetSeg{flex-wrap:nowrap} #sumTargetSeg .tgt-sep{display:inline} }
+@media (max-width:719px){ #sumTargetSeg .tgt-month,#sumTargetSeg .tgt-year{flex:0 0 100%} }
 .sum-target .sep{color:var(--slate-300);font-weight:600}
 /* V1.8.2: 페이스 예상 — 연초록 타원 배지(오른쪽 끝) 안에 ? 버튼까지 함께 */
 .pacepill{display:inline-flex;align-items:center;gap:2px;margin-left:auto;padding:3px 10px;border-radius:999px;background:#ecfdf5;border:1px solid #a7f3d0;color:#047857;font-size:12px;font-weight:800;line-height:1.4;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -2306,7 +2309,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
       <strong id="sumAll">0</strong><span class="unit">㎥</span>
     </div>
     <div class="sum-target" id="sumTargetRow" hidden>
-      <span id="sumTargetSeg"><span class="tgt-month">월목표 <b id="sumTarget">0</b> ㎥ 대비 <b id="sumRate">0%</b></span><span class="tgt-sep" aria-hidden="true"> · </span><span class="tgt-year" id="sumYearSeg">연목표 <b id="sumYearTarget">460,000</b> ㎥ 대비 <b id="sumYearRate">0%</b></span></span>
+      <span id="sumTargetSeg"><span class="tgt-month">월목표 <b id="sumTarget">0</b> ㎥ · <b id="sumRate">0%</b></span><span class="tgt-sep" aria-hidden="true"> · </span><span class="tgt-year" id="sumYearSeg">연누계 <b id="sumYearActual">0</b> / <b id="sumYearTarget">460,000</b> ㎥ · <b id="sumYearRate">0%</b></span></span>
       <span id="sumPaceSeg" class="pacepill">페이스 예상 <b id="sumPace">0</b> ㎥<button type="button" class="paceinfo" id="paceInfoBtn" aria-label="페이스 예상 설명" aria-expanded="false" aria-controls="paceTip" hidden>?</button></span>
       <div class="pacetip" id="paceTip" role="tooltip" hidden>
         <p class="pt-head" id="paceTipHead">2026년 날씨별 출하 통계와 날씨 예보를 고려해 AI가 보수적으로 추정한 예상치입니다.</p>
@@ -3244,6 +3247,16 @@ function yearTargetFor(y){
   });
   if (n >= 12 && sum > 0) return sum;   /* 월목표 탭에 그 해 12개월이 모두 있으면 합계 우선 */
   return Number(YEAR_TARGETS[y]) || 0;
+}
+/* V2.9: 연누계 실적 — 그 해 1월 1일부터 오늘까지 실제 출하 합계(실적 탭 기준) */
+function yearActualFor(y, todayStr){
+  var yp = String(y) + '-', sum = 0, amap = actualsMap();
+  Object.keys(amap).forEach(function(k){
+    if (k.indexOf(yp) !== 0) return;
+    if (todayStr && k > todayStr) return;
+    sum += Number(amap[k] && amap[k].shipped) || 0;
+  });
+  return sum;
 }
 /* V2.9: 연간 출하 예상 — 월 달성률(월 출하 예상 = 실적 + 남은 예정/예정_ERP)과 같은 기준으로 1~12월 전체를 합산 */
 function yearForecastFor(y, todayStr){
@@ -4747,14 +4760,15 @@ function renderMonth(){
       $('sumTarget').textContent = fmt(target);
       var rate = Math.round(forecast / target * 1000) / 10;
       $('sumRate').textContent = rate.toFixed(1).replace(/\.0$/, '') + '%';
-      /* V2.9: 월목표 옆에 연목표(460,000 ㎥) 대비 달성률 — 월과 같은 기준(실적 + 예정 합산)의 1~12월 합계 */
+      /* V2.9: 월목표 옆에 연누계 실적 / 연목표(460,000 ㎥ · 2027년 480,000) · 연누계 달성률 */
       var yTarget = yearTargetFor(y);
       var ySeg = $('sumYearSeg');
       if (ySeg) ySeg.hidden = !(yTarget > 0);
       if (yTarget > 0) {
+        var yActual = yearActualFor(y, todayStr);
+        $('sumYearActual').textContent = fmt(yActual);
         $('sumYearTarget').textContent = fmt(yTarget);
-        var yForecast = yearForecastFor(y, todayStr);
-        var yRate = Math.round(yForecast / yTarget * 1000) / 10;
+        var yRate = Math.round(yActual / yTarget * 1000) / 10;
         $('sumYearRate').textContent = yRate.toFixed(1).replace(/\.0$/, '') + '%';
       }
     }
