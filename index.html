@@ -2441,10 +2441,6 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .dval strong{font-size:29px;font-weight:800;letter-spacing:-.03em;color:var(--slate-900);font-variant-numeric:tabular-nums;line-height:1.1}
 .dval .du{font-size:13px;font-weight:700;color:var(--slate-500)}
 .dval em{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:800;color:#047857}
-.dstats{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px}
-.dstats>div{background:var(--slate-100);border:1px solid var(--slate-200);border-radius:9px;padding:6px 8px;display:flex;flex-direction:column;gap:1px;min-width:0}
-.dstats span{font-size:10.5px;font-weight:700;color:var(--slate-500)}
-.dstats b{font-size:13px;font-weight:800;color:var(--slate-800);font-variant-numeric:tabular-nums;white-space:nowrap}
 .dfleet{font-size:14.5px;font-weight:800;color:var(--navy-deep);margin-top:5px;line-height:1.35;word-break:keep-all}
 .dnote{margin-top:4px;font-size:12px;font-weight:700;color:var(--slate-600);line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
 .dnote.dim{color:var(--slate-400);font-weight:600}
@@ -2456,24 +2452,31 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .dupmodal .fld{margin-top:4px}
 .dupmodal .fld input{height:42px}
 /* ================= V2.9.5 ================= */
-/* ① 팀 탭 바(영업팀 | 품질팀 | 관리팀) — 하나의 트랙 안에서 활성 표시(.teamthumb)가 좌우로 부드럽게 이동하는 슬라이드 세그먼트 */
+/* ① 공장 탭 바(부천 | 서인천) — 하나의 트랙 안에서 활성 표시(.teamthumb)가 좌우로 부드럽게 이동하는 슬라이드 세그먼트 */
 .teamtabs{position:relative;display:flex;gap:0;margin:2px 0 7px;padding:3px;background:#e8eef6;border:1px solid #d3dfee;border-radius:12px}
-.teamthumb{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px) / 3);border-radius:9px;background:var(--navy-strong);box-shadow:0 3px 8px rgba(23,48,79,.22);transition:transform .22s ease;transform:translateX(0);pointer-events:none;z-index:0}
+.teamthumb{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px) / 2);border-radius:9px;background:var(--navy-strong);box-shadow:0 3px 8px rgba(23,48,79,.22);transition:transform .22s ease;transform:translateX(0);pointer-events:none;z-index:0}
 .ttab{position:relative;z-index:1;flex:1 1 0;min-width:0;height:30px;border:none;border-radius:9px;background:transparent;color:var(--navy-strong);font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.01em;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:0 4px;-webkit-tap-highlight-color:transparent;transition:color .18s ease}
 .ttab.active{color:#fff}
 .teamtabs.nocal .teamthumb{opacity:0}
+/* V3.0: 서인천 탭 — 준비 중 한 줄만 담백하게(과한 카드·장식 없음). 부천 화면은 숨겨 데이터 노출 0 */
+.seoview{display:flex;align-items:center;justify-content:center;padding:56px 16px 96px;min-height:260px}
+.seomsg{margin:0;font-size:14px;font-weight:700;color:var(--slate-500);letter-spacing:-.01em;text-align:center;word-break:keep-all;line-height:1.5}
+#app.factory-empty{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+#app.factory-empty .controls{justify-content:center}
+#app.factory-empty .controls .actions{display:none}
+#app.factory-empty .seoview{flex:1 1 auto;padding:24px 16px 96px}
 /* 팀 탭 아래 기능 버튼 줄은 별도 줄 — `↩ 회차내역` · `📁 자료실` 서로 분리된 독립 버튼 유지 */
 .viewtabs{margin:0 0 10px}
 /* 홈 한 화면 수납(home-c1~c4)에서 팀 탭도 같은 단계로 압축 */
 #app.home-c1 .teamtabs{margin:0 0 6px}
 #app.home-c2 .teamtabs{margin:0 0 5px;padding:2px}
-#app.home-c2 .teamthumb{top:2px;bottom:2px;left:2px;width:calc((100% - 4px) / 3)}
+#app.home-c2 .teamthumb{top:2px;bottom:2px;left:2px;width:calc((100% - 4px) / 2)}
 #app.home-c2 .ttab{height:28px;font-size:12.5px}
 #app.home-c3 .teamtabs{margin:0 0 4px;padding:2px}
-#app.home-c3 .teamthumb{top:2px;bottom:2px;left:2px;width:calc((100% - 4px) / 3)}
+#app.home-c3 .teamthumb{top:2px;bottom:2px;left:2px;width:calc((100% - 4px) / 2)}
 #app.home-c3 .ttab{height:26px;font-size:12px}
 #app.home-c4 .teamtabs{margin:0 0 3px;padding:2px}
-#app.home-c4 .teamthumb{top:2px;bottom:2px;left:2px;width:calc((100% - 4px) / 3)}
+#app.home-c4 .teamthumb{top:2px;bottom:2px;left:2px;width:calc((100% - 4px) / 2)}
 #app.home-c4 .ttab{height:24px;font-size:11.5px}
 /* ①-c 달력 칸 최소 높이 하한 — 월을 바꿔도(5주·6주 달, KPI 줄 수 차이) 과도하게 눌리지 않게 44px 아래로 내리지 않는다 */
 #app.home-c3 .day{min-height:44px}
@@ -2504,7 +2507,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 }
 @media (max-width:379px){
   .teamtabs{padding:2px}
-  .teamthumb{top:2px;bottom:2px;left:2px;width:calc((100% - 4px) / 3)}
+  .teamthumb{top:2px;bottom:2px;left:2px;width:calc((100% - 4px) / 2)}
   .ttab{font-size:11.5px;padding:0 3px}
   .actions{gap:3px}
   .actions > .ghost.small,.actions > .searchbtn{padding:0 4px}
@@ -2657,7 +2660,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
         <img src="icon-192.png?v=14b" alt="" width="192" height="192">
       </div>
       <div class="brand-txt">
-        <p class="sub">한일시멘트 부천공장</p>
+        <p class="sub" id="brandSub">한일시멘트 부천공장</p>
         <h1>레미콘 업무보드</h1>
       </div>
     </div>
@@ -2691,13 +2694,16 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
     </div>
   </section>
 
-  <!-- V2.9.5: 팀 탭 바 — 영업팀 | 품질팀 | 관리팀 슬라이드 세그먼트. 지금은 셋 다 같은 달력 화면(VIEW='calendar')을 연다 -->
-  <nav class="teamtabs" id="teamTabs" hidden aria-label="팀 탭">
+  <!-- V3.0: 공장 탭 바 — 부천 | 서인천 슬라이드 세그먼트. 서인천 탭은 준비 중(본문 비움), 부천 탭은 기존 화면 그대로 -->
+  <nav class="teamtabs" id="teamTabs" hidden aria-label="공장 탭">
     <span class="teamthumb" id="teamThumb" aria-hidden="true"></span>
-    <button type="button" class="ttab active" id="tabTeamSales" data-team="sales" data-view="calendar" aria-pressed="true">영업팀</button>
-    <button type="button" class="ttab" id="tabTeamQuality" data-team="quality" data-view="calendar" aria-pressed="false">품질팀</button>
-    <button type="button" class="ttab" id="tabTeamAdmin" data-team="admin" data-view="calendar" aria-pressed="false">관리팀</button>
+    <button type="button" class="ttab active" id="tabFactoryBucheon" data-team="bucheon" data-view="calendar" aria-pressed="true">부천</button>
+    <button type="button" class="ttab" id="tabFactorySeoincheon" data-team="seoincheon" data-view="calendar" aria-pressed="false">서인천</button>
   </nav>
+  <!-- V3.0: 서인천 탭 — 깔끔하게 비워 둔 본문(한 줄 안내만). 부천 데이터 절대 노출 금지 -->
+  <section id="seoincheonView" class="seoview" hidden aria-label="서인천공장 업무보드">
+    <p class="seomsg">서인천공장 업무보드 준비 중입니다.</p>
+  </section>
   <!-- V2.9.7: 기능 버튼 줄(#viewTabs — ↩ 회차내역 | 📁 자료실) 제거 — 📁 자료실은 상단 액션 줄, ↩ 회차는 footer 오른쪽(📋 요약 왼쪽)으로 이동 -->
 
   <section class="summary" aria-label="이번 달 요약">
@@ -2771,7 +2777,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   </section>
 
   <footer class="foot">
-    <span id="appVer">V2.9.9 · 제작자 : 이준규</span>
+    <span id="appVer">V3.0 · 제작자 : 이준규</span>
     <!-- V2.9.6: `시트 확인 …` 문구 제거 — footer 는 버전 한 줄 + 오른쪽 끝 버튼만 (한 줄 고정)
          V2.9.7: 📋 요약 바로 왼쪽에 ↩ 회차 버튼(회차내역 화면 토글) -->
     <button class="retbtn" id="tabReturns" type="button" title="회차내역" aria-pressed="false">↩ 회차</button>
@@ -3371,10 +3377,6 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
       <section class="dsec today" id="dailyTodaySec">
         <div class="dsec-t"><span class="dchip actual">실적</span><span id="dailyTodayTitle">오늘 출하 실적</span></div>
         <div class="dval"><strong id="dailyTodayShipped">0</strong><span class="du">㎥</span></div>
-        <div class="dstats">
-          <div><span>잔량</span><b id="dailyTodayLeft">0 ㎥</b></div>
-          <div><span>월누계</span><b id="dailyMonthTotal">0 ㎥</b></div>
-        </div>
       </section>
       <section class="dsec next">
         <div class="dsec-t"><span class="dchip plan">예정</span><span id="dailyNextTitle">다음 영업일 예정</span></div>
@@ -3535,7 +3537,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V2.9.9';                       /* V2.9.9: 오더 복제 카드 — 규격을 바꾸면 그 거래처·규격 최근 혼화제 자동 입력(카드별·수동 수정 보호) */
+var APP_VER = 'V3.0';                         /* V3.0: 상단 공장 탭 바 — 부천 | 서인천 2칸 슬라이드(서인천은 준비 중 빈 화면) */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -3892,7 +3894,7 @@ function apiErrMsg(e){
 
 /* ---------- 상태 ---------- */
 var VIEW = 'calendar';                        /* V2.9.5: 'calendar' | 'returns' (주간회의 화면 제거) */
-var TEAM_TAB = 'sales';                       /* V2.9.5: 'sales' | 'quality' | 'admin' — 지금은 셋 다 같은 달력 화면 */
+var TEAM_TAB = 'bucheon';                     /* V3.0: 'bucheon' | 'seoincheon' — 공장 탭(서인천은 준비 중 빈 화면) */
 var DIR_EDITING = false;                      /* V1.8: 공장장 지시사항 입력 중 여부 */
 var MEET_OPEN = null;
 var MEET_DATE = '';                            /* V1.8.1: 선택된 주간회의 날짜(비면 최신) */
@@ -4623,7 +4625,7 @@ function loadCalCache(){
 function clearCalCache(){ try { localStorage.removeItem(CAL_CACHE_KEY); } catch (e) {} }
 function lockScreen(msg){
   DATA = null; DAYS = {}; PERMS = null; REPORTS = {};
-  DIR_EDITING = false; MEET_OPEN = null; MEET_DATE = ''; MEET_EDIT = null; MEET_BUSY = false; VIEW = 'calendar'; TEAM_TAB = 'sales';
+  DIR_EDITING = false; MEET_OPEN = null; MEET_DATE = ''; MEET_EDIT = null; MEET_BUSY = false; VIEW = 'calendar'; TEAM_TAB = 'bucheon';
   try { applyView('calendar'); } catch (e) {}
   clearCalCache();
   hideNetWarn();
@@ -4803,7 +4805,7 @@ $('logoutBtn').addEventListener('click', function(){
   try { osLogoutUser(); resetFleetState(); } catch (e0) {}   /* V2.9.4: 푸시 로그아웃 · 가동차량 상태 초기화 */
   localLogout();
   USER = null; DATA = null; DAYS = {}; viewYM = null; PERMS = null; REPORTS = {};
-  DIR_EDITING = false; MEET_OPEN = null; MEET_DATE = ''; MEET_EDIT = null; MEET_BUSY = false; VIEW = 'calendar'; TEAM_TAB = 'sales';
+  DIR_EDITING = false; MEET_OPEN = null; MEET_DATE = ''; MEET_EDIT = null; MEET_BUSY = false; VIEW = 'calendar'; TEAM_TAB = 'bucheon';
   DETAIL_MONTHS = {}; DETAIL_FETCHING = {}; DETAIL_FETCH_FAILED = {}; CLIENT_HISTORY_CACHE = {}; CLIENT_CTX = null;
   try { applyView('calendar'); } catch (e) {}
   clearCalCache();
@@ -6187,9 +6189,14 @@ function renderMeetingView(){
   var mnx = $('meetNext');
   if (mnx) mnx.addEventListener('click', function(){ var i = dates.indexOf(MEET_DATE); if (i >= 0 && i < dates.length - 1) { MEET_DATE = dates[i + 1]; renderMeetingView(); } });
 }
-/* V2.9.5: 팀 탭 활성 표시 — 달력 화면일 때만 선택한 팀을 강조한다 */
-function teamTabIndex(t){ return t === 'quality' ? 1 : (t === 'admin' ? 2 : 0); }
+/* V3.0: 공장 탭 활성 표시 — 부천 | 서인천 2칸. 서인천 탭에서는 본문(요약·달력·회차·footer)을 숨기고 준비 중 한 줄만 보여 준다 */
+var FACTORY_TAB_META = {
+  bucheon: { sub: '한일시멘트 부천공장', title: '한일시멘트 부천공장 레미콘 업무보드' },
+  seoincheon: { sub: '한일시멘트 서인천공장', title: '한일시멘트 서인천공장 레미콘 업무보드' }
+};
+function teamTabIndex(t){ return t === 'seoincheon' ? 1 : 0; }
 function syncTeamTabs(){
+  var seo = (TEAM_TAB === 'seoincheon');
   var tabs = document.querySelectorAll('#teamTabs .ttab');
   var cal = (VIEW === 'calendar');
   for (var i = 0; i < tabs.length; i++) {
@@ -6197,17 +6204,29 @@ function syncTeamTabs(){
     b.classList.toggle('active', cal && sel);
     b.setAttribute('aria-pressed', sel ? 'true' : 'false');
   }
-  /* V2.9.5: 슬라이드 인디케이터 — 선택한 팀 위치로 부드럽게 이동 */
+  /* V3.0: 슬라이드 인디케이터 — 선택한 공장 위치로 부드럽게 이동 */
   var nav = $('teamTabs'); if (nav) nav.classList.toggle('nocal', !cal);
   var th = $('teamThumb'); if (th) th.style.transform = 'translateX(' + (teamTabIndex(TEAM_TAB) * 100) + '%)';
-  try { document.documentElement.setAttribute('data-team-tab', TEAM_TAB); } catch (e) {}
+  try { document.documentElement.setAttribute('data-team-tab', TEAM_TAB); document.documentElement.setAttribute('data-factory-tab', TEAM_TAB); } catch (e) {}
+  /* V3.0: 서인천 탭 — 준비 중 빈 화면. 부천 데이터(요약·달력·회차·자료실·거래처 찾기·footer)는 노출하지 않는다 */
+  var app = $('app'); if (app) app.classList.toggle('factory-empty', seo);
+  var seoView = $('seoincheonView'); if (seoView) seoView.hidden = !seo;
+  var sumEl = document.querySelector('.summary'); if (sumEl) sumEl.hidden = (seo || VIEW !== 'calendar');
+  var calEl = document.querySelector('.calwrap'); if (calEl) calEl.hidden = (seo || VIEW !== 'calendar');
+  var footEl = document.querySelector('.foot'); if (footEl) footEl.hidden = seo;
+  var actEl = document.querySelector('.controls .actions'); if (actEl) actEl.hidden = seo;
+  var meta = FACTORY_TAB_META[TEAM_TAB] || FACTORY_TAB_META.bucheon;
+  var bs = $('brandSub'); if (bs) bs.textContent = meta.sub;
+  try { document.title = meta.title; } catch (eT) {}
 }
 function applyTeamTab(t){
-  TEAM_TAB = (t === 'quality' || t === 'admin') ? t : 'sales';
+  TEAM_TAB = (t === 'seoincheon') ? 'seoincheon' : 'bucheon';
+  if (TEAM_TAB === 'seoincheon') VIEW = 'calendar';
   applyView('calendar');
 }
 function applyView(v){
   if (v === 'meeting') v = 'calendar';   /* V2.9.5: 주간회의 화면 제거 — 요청이 와도 달력으로 */
+  if (TEAM_TAB === 'seoincheon') v = 'calendar';   /* V3.0: 서인천 탭은 빈 화면 — 회차내역 등 부천 화면을 열지 않는다 */
   if (v === 'returns' && !(USER || PERMS)) v = 'calendar';
   VIEW = v;
   /* V1.8.4: 월 이동 바(.controls)는 주간회의 탭에서도 그대로 보인다 — 달력 본문만 숨긴다
@@ -6220,7 +6239,7 @@ function applyView(v){
   var rv = $('returnsView'); if (rv) rv.hidden = (v !== 'returns');
   var tr = $('tabReturns');
   if (tr) { tr.classList.toggle('on', v === 'returns'); tr.setAttribute('aria-pressed', v === 'returns' ? 'true' : 'false'); }
-  if (v === 'calendar' && TEAM_TAB !== 'sales' && TEAM_TAB !== 'quality' && TEAM_TAB !== 'admin') TEAM_TAB = 'sales';
+  if (v === 'calendar' && TEAM_TAB !== 'bucheon' && TEAM_TAB !== 'seoincheon') TEAM_TAB = 'bucheon';
   syncTeamTabs();
   if (v === 'returns') { renderReturnsView(); loadReturns(false); }
   try { window.scrollTo(0, 0); } catch (e) {}
@@ -6232,11 +6251,11 @@ if ($('tabReturns')) $('tabReturns').addEventListener('click', function(){
   if (!(USER || PERMS)) return;
   applyView(VIEW === 'returns' ? 'calendar' : 'returns');
 });
-/* V2.9.5: 팀 탭 바 — 영업팀|품질팀|관리팀. 지금은 셋 다 달력 화면을 열고 선택 상태만 TEAM_TAB 으로 나눠 둔다 */
+/* V3.0: 공장 탭 바 — 부천 | 서인천. 서인천은 준비 중 빈 화면, 부천은 기존 달력 화면 그대로 */
 if ($('teamTabs')) $('teamTabs').addEventListener('click', function(ev){
   var b = ev.target.closest ? ev.target.closest('.ttab') : null;
   if (!b) return;
-  applyTeamTab(b.getAttribute('data-team') || 'sales');
+  applyTeamTab(b.getAttribute('data-team') || 'bucheon');
 });
 
 /* ---------- V1.9.6: 달력 좌우 스와이프 월 이동 (감도 밸런스 조정) ----------
@@ -9998,6 +10017,9 @@ function homeOverlayOpen(){
 function fitHomeToViewport(){
   var app = $('app');
   if (!app || app.hidden) return;
+  /* V3.0: 서인천 탭은 준비 중 빈 화면 — 달력 수납·압축·가운데 정렬을 모두 해제하고 빈 화면 레이아웃만 쓴다 */
+  if (TEAM_TAB === 'seoincheon') { app.classList.add('factory-empty'); homeFitClear(app); return; }
+  app.classList.remove('factory-empty');
   var mv = $('meetingView');
   var rv = $('returnsView');
   if ((mv && !mv.hidden) || (rv && !rv.hidden)) {   /* 주간회의·회차내역 탭: 달력 탭 전용 단계·맞춤은 모두 해제 */
@@ -16589,7 +16611,15 @@ function openReturnModal(item){
   $('retSaveBtn').disabled = false; $('retSaveBtn').textContent = '저장';
   RET_STATE.busy = false;
   m.hidden = false;
-  try { (item ? $('retCustomer') : $('retCustomer')).focus({ preventScroll: true }); } catch (e) {}
+  /* V3.0: 회차 등록·수정 열 때 깊은 입력칸 자동 focus 제거(모바일에서 아래로 스크롤되어 제목·날짜 줄이 잘리는 문제)
+     + 모달·스크롤 컨테이너를 맨 위(scrollTop = 0)로 즉시 초기화하고 rAF에서도 한 번 더 보장한다 */
+  var retResetScroll = function(){
+    var f = $('retForm'); if (f) f.scrollTop = 0;
+    var md = m.querySelector('.modal'); if (md) md.scrollTop = 0;
+    m.scrollTop = 0;
+  };
+  retResetScroll();
+  try { requestAnimationFrame(retResetScroll); } catch (eR) { setTimeout(retResetScroll, 16); }
 }
 function closeReturnModal(){
   retPickClose();
@@ -17160,17 +17190,6 @@ function dailyNextBizDate(fromDs){
   }
   return '';
 }
-function dailyMonthTotal(todayStr){
-  var ym = String(todayStr || '').slice(0, 7), sum = 0, amap = actualsMap();
-  if (!ym) return 0;
-  Object.keys(amap).forEach(function(k){
-    if (k.indexOf(ym) !== 0 || k > todayStr) return;
-    var sh = Number(amap[k] && amap[k].shipped) || 0;
-    if (sh === 0) return;
-    sum += sh;
-  });
-  return Math.round(sum * 10) / 10;
-}
 function dailyPlanInfo(ds){
   if (!ds) return { total: 0, kind: '' };
   var epp = erpPlanFor(ds);
@@ -17210,10 +17229,7 @@ function fillDailyModal(){
     else dEl.textContent = '오늘 기준 · 오후 5시 마감 요약';
   }
   var act = dayActual(todayStr);
-  var planInfo = dailyPlanInfo(todayStr);
-  var planned = (act && act.planned) ? act.planned : planInfo.total;
   var shipped = (act && typeof act.shipped === 'number') ? act.shipped : 0;
-  var remaining = (act && act.planned && typeof act.remaining === 'number') ? act.remaining : Math.max(planned - shipped, 0);
   /* V2.9.5: 오늘이 주말·휴일이거나 오늘 출하 실적이 없으면(0 또는 미기록) `오늘 출하 실적` 카드를 숨기고
      제목을 `다음 영업일 출하 안내`로 바꿔 다음 영업일 예정·가동차량·비고만 보여 준다. */
   var showToday = !!(isDispatchDay(todayStr) && shipped > 0);
@@ -17221,10 +17237,8 @@ function fillDailyModal(){
   var dTitleEl = $('dailyTitle'); if (dTitleEl) dTitleEl.textContent = showToday ? '📋 오늘 출하 요약' : '📋 다음 영업일 출하 안내';
   var tTitle = $('dailyTodayTitle');
   if (tTitle) tTitle.textContent = '오늘 (' + dailyMmdd(todayStr) + ') 출하 실적';
+  /* V3.0: 초담백화 — 오늘 카드는 큰 숫자만(잔량·월누계 통계 박스 통째로 삭제) */
   var shEl = $('dailyTodayShipped'); if (shEl) shEl.textContent = fmtVol(shipped);
-  /* V2.9.9: 담백한 요약 — `예정 대비 %`·아래 `예정` 칸·다음 영업일 `예정` 중복 라벨 제거 */
-  var rmEl = $('dailyTodayLeft'); if (rmEl) rmEl.textContent = fmtVol(remaining) + ' ㎥';
-  var mtEl = $('dailyMonthTotal'); if (mtEl) mtEl.textContent = fmt(dailyMonthTotal(todayStr)) + ' ㎥';
 
   var nextDs = dailyNextBizDate(todayStr);
   var nextPlan = dailyPlanInfo(nextDs);
