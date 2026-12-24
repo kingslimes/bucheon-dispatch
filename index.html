@@ -1217,7 +1217,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .idiff .itag{flex:none;display:inline-flex;align-items:center;height:17px;padding:0 6px;border-radius:999px;background:var(--navy);color:#fff;font-size:9.5px;font-weight:900;letter-spacing:-.01em;line-height:1;white-space:nowrap}
 .idiff.new .itag{background:#1d4ed8}
 .idiff .itxt{flex:1 1 auto;min-width:0;font-size:12px;font-weight:800;line-height:1.4;color:#17304f;letter-spacing:-.01em;overflow-wrap:anywhere}
-/* ---------- V2.5.1: ERP 데이터 — 버튼 배지 · 모달(대조 요약 | 깔끔 표 · 드래그&드랍 · 엑셀 받기) ---------- */
+/* ---------- V2.5.1 → V2.6.5: ERP 데이터 — 버튼 배지 · 모달(대조 요약 · 드래그&드랍 · 엑셀 받기) · V2.6.5에서 6열 표 보기는 `ERP 데이터 확인` 팝업으로 이동 ---------- */
 .sheet-head-btns{display:flex;align-items:center;gap:6px;flex:none}
 .sumbtn{height:34px;padding:0 11px;border:1.5px solid var(--navy);background:var(--white);color:var(--navy);border-radius:999px;font-family:inherit;font-size:12.5px;font-weight:800;line-height:1;letter-spacing:-.01em;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}
 .sumbtn:active{background:var(--navy-soft)}
@@ -1230,11 +1230,9 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 /* V2.5.6: 오후 5시 이후 ERP 비교 숨김 안내 한 줄 */
 .ec-cutnote{margin:10px 14px 0;padding:6px 10px;border-radius:8px;background:var(--slate-100);color:var(--slate-500);font-size:11px;font-weight:700;line-height:1.4;letter-spacing:-.01em;text-align:center}
 .ec-cutnote[hidden]{display:none!important}
-.ec-toolbar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px 0}
+/* V2.6.5: 보기 탭(대조 요약 | 6열 표) 제거 — 6열 표는 `ERP 데이터 확인` 팝업으로 옮겼다. 툴바에는 `📥 엑셀 받기`만 오른쪽 정렬로 남는다 */
+.ec-toolbar{flex:none;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:9px 14px 0}
 .ec-toolbar[hidden]{display:none!important}
-.ec-vtabs{display:flex;align-items:center;gap:5px;padding:3px;border-radius:999px;background:var(--slate-100);border:1px solid var(--slate-200);min-width:0}
-.ec-vtab{height:30px;padding:0 12px;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--slate-600);font-family:inherit;font-size:12px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap}
-.ec-vtab.on{background:var(--white);border-color:var(--slate-200);color:var(--navy);box-shadow:0 2px 6px rgba(15,23,42,.12)}
 .ec-dlbtn{flex:none;height:30px;padding:0 10px;border:1.5px solid var(--navy);border-radius:999px;background:var(--white);color:var(--navy);font-family:inherit;font-size:11.5px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:3px}
 .ec-dlbtn:active{background:var(--navy-soft)}
 .ec-dlbtn:disabled{opacity:.55;cursor:default}
@@ -1333,58 +1331,93 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .ec-btn.go{border-color:var(--navy);background:var(--navy-strong);color:#fff}
 .ec-btn.danger{border-color:#dc2626;background:#dc2626;color:#fff}
 .ec-foot{font-size:11px;padding-top:0}
-/* V2.5.1: 깔끔 표 — 핵심 6열(상태 | 거래처명 | 규격 | 혼화제 | 수량(㎥) | 구분) + 총 합계 행, 가로 스크롤 없음 */
-.ectwrap{flex:none;border:1px solid var(--slate-200);border-radius:12px;overflow:clip;background:var(--white)}
-/* V2.5.2: border-collapse:separate — collapse 상태에서는 Chrome 이 sticky thead 의 배경을 칠하지 못해 스크롤 시 아래 행 글자가 머리글과 겹쳐 보였다 */
-.ect{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed}
-.ect col.ect-c-st{width:44px}
-.ect col.ect-c-spec{width:62px}
-.ect col.ect-c-adm{width:30px}
-.ect col.ect-c-qty{width:46px}
-.ect col.ect-c-sec{width:40px}
-/* V2.5.2: 머리글 불투명 단색(#f8fafc) + 얇은 하단선 · z-index:3 · top:-8px 는 .ec-body 의 padding-top:8px 만큼 위로 올려 머리글 위 틈으로 아래 행이 비치지 않게 한다 */
-.ect th{position:sticky;top:-8px;z-index:3;font-size:9px;font-weight:800;color:var(--slate-500);background:#f8fafc;padding:6px 2px;border-bottom:1px solid var(--slate-200);text-align:center;white-space:nowrap;letter-spacing:-.04em;line-height:1.2}
-.ect th.ect-h-name{text-align:left;padding-left:4px}
-.ect td{padding:6px 2px;border-top:1px solid var(--slate-100);font-size:10px;font-weight:700;color:var(--slate-700);vertical-align:top;line-height:1.28;word-break:keep-all;overflow-wrap:anywhere}
-.ect tbody tr:first-child td{border-top:none}
-.ect tbody tr.ect-unconf{background:#fff7f7}
-.ect tbody tr.ect-diff{background:#fffaf4}
-.ect tbody tr.ect-extra{background:#f6f9ff}
-.ect td.ect-st{text-align:center;padding-left:2px;padding-right:2px}
-.ect-badge{display:inline-flex;align-items:center;justify-content:center;padding:2px 3px;border-radius:6px;border:1px solid transparent;font-size:8px;font-weight:800;line-height:1.15;letter-spacing:-.05em;white-space:nowrap}
-.ect-match .ect-badge{background:#ecfdf5;border-color:#a7f3d0;color:#047857}
-.ect-unconf .ect-badge{background:#fef2f2;border-color:#fca5a5;color:#b91c1c}
-.ect-diff .ect-badge{background:#fff7ed;border-color:#fed7aa;color:#c2410c}
-.ect-extra .ect-badge{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
-.ect td.ect-name{text-align:left;padding-left:4px;padding-right:3px}
-.ect-nm{font-size:10.5px;font-weight:800;color:var(--slate-900);line-height:1.3;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere}
-.ect tr.ect-match .ect-nm{font-weight:700;color:var(--slate-700)}
-.ect-sub{font-size:8.5px;font-weight:700;color:var(--slate-500);margin-top:1px;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ect-note{font-size:8.5px;font-weight:600;color:var(--slate-400);margin-top:1px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ect td.ect-spec{text-align:center;font-weight:800;color:var(--navy);font-size:9px;padding-left:1px;padding-right:1px;white-space:nowrap;word-break:normal}
-.ect td.ect-adm{text-align:center;font-weight:800;color:#1d4ed8;font-size:9.5px;font-variant-numeric:tabular-nums;padding-left:1px;padding-right:1px}
-.ect td.ect-qty{text-align:right;font-weight:800;color:var(--slate-900);font-size:10.5px;font-variant-numeric:tabular-nums;white-space:nowrap;padding-right:4px}
-.ect tr.ect-match td.ect-qty{color:var(--slate-600);font-weight:700}
-.ect td.ect-sec{text-align:center;font-size:8.5px;font-weight:700;color:var(--slate-600);letter-spacing:-.04em;padding-left:1px;padding-right:2px;white-space:nowrap}
-/* V2.5.1: 까끔 표 — 다른 항목 셀 주황 하이라이트 */
-.ect td.ect-chg{background:#fff7ed;color:#c2410c;box-shadow:inset 0 0 0 1px #fed7aa}
-.ect td.ect-spec.ect-chg,.ect td.ect-adm.ect-chg,.ect td.ect-sec.ect-chg{color:#c2410c!important}
-.ect tfoot td{border-top:1.5px solid var(--slate-200);background:#f8fafc;padding:7px 2px;font-weight:800;color:var(--slate-900);vertical-align:middle}
-.ect tfoot td.ect-totl{text-align:right;padding-right:5px;font-size:10px;font-weight:800;color:var(--slate-600);letter-spacing:-.03em}
-.ect tfoot td.ect-qty{font-size:11.5px;font-weight:800;color:var(--slate-900)}
-.ect tfoot td.ect-unit{text-align:center;font-size:9px;font-weight:700;color:var(--slate-500)}
+/* ---------- V2.6.5: ERP 데이터 확인 — `ERP 데이터` 옆 버튼 + 올린 엑셀을 앱(`한눈에 현황판`)과 같은 순서로 보는 8열 팝업 ----------
+   · 열(8): 주문처 | 주문처명 | 품목 | 혼화제종류(3자리) | 요청수량 | 단가유형 | 비고 | 확정여부(미확정 빨강 배지)
+   · PC 는 8열 한눈에(모달 최대 980px), 모바일 390 은 가로 스크롤 허용 + 첫 열(주문처)·머리글 sticky(불투명 배경).
+   · 모달 z-index 136 — V2.6.3 토스트(z-index 20000)보다 낮게 두어 토스트가 가려지지 않는다. */
+.sheet-head-btns .erpcheckbtn{border-color:#c7d7ea;padding:0 9px}
+.sheet-head-btns .erpcheckbtn[hidden]{display:none!important}
+#erpCheckModal{z-index:136}
+.ecxmodal{max-width:980px}
+.ecx-sub{font-size:12px;font-weight:700;color:var(--slate-500);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ecx-sumline{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px;font-size:12.5px;font-weight:700;color:var(--slate-600);line-height:1.3}
+.ecx-sumline b{font-size:15px;font-weight:800;color:var(--slate-900);font-variant-numeric:tabular-nums}
+.ecx-sumline .ecx-uncchip{display:inline-flex;align-items:center;gap:3px;height:20px;padding:0 7px;border-radius:999px;border:1px solid #fca5a5;background:#fef2f2;color:#b91c1c;font-size:11px;font-weight:800;line-height:1;white-space:nowrap}
+.ecx-body{overflow:hidden;padding:0;gap:0;min-height:140px}
+.ecxwrap{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--white)}
+.ecxtable{width:100%;min-width:820px;border-collapse:separate;border-spacing:0;table-layout:fixed}
+.ecxtable col.c-code{width:78px}
+.ecxtable col.c-spec{width:88px}
+.ecxtable col.c-adm{width:74px}
+.ecxtable col.c-qty{width:82px}
+.ecxtable col.c-type{width:66px}
+.ecxtable col.c-note{width:150px}
+.ecxtable col.c-conf{width:76px}
+.ecxtable th{position:sticky;top:0;z-index:3;background:#f8fafc;padding:8px 6px;border-bottom:1px solid var(--slate-200);font-size:10.5px;font-weight:800;color:var(--slate-500);text-align:center;white-space:nowrap;letter-spacing:-.03em;line-height:1.2}
+.ecxtable th.h-l{text-align:left;padding-left:10px}
+.ecxtable th.h-code{left:0;z-index:5;box-shadow:2px 0 0 var(--slate-100)}
+.ecxtable td{padding:7px 6px;border-top:1px solid var(--slate-100);font-size:11.5px;font-weight:700;color:var(--slate-700);vertical-align:middle;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}
+.ecxtable tbody tr:first-child td{border-top:none}
+.ecxtable tbody tr.ecx-unconf{background:#fef2f2}
+.ecxtable td.c-code{position:sticky;left:0;z-index:2;background:var(--white);text-align:left;padding-left:10px;font-weight:800;color:var(--slate-800);font-variant-numeric:tabular-nums;letter-spacing:.01em;white-space:nowrap;box-shadow:2px 0 0 var(--slate-100)}
+.ecxtable tbody tr.ecx-unconf td.c-code{background:#fef2f2}
+.ecxtable td.c-name{text-align:left;font-weight:800;color:var(--slate-900)}
+.ecxtable td.c-spec{text-align:center;font-weight:800;color:var(--navy);white-space:nowrap;font-size:11px}
+.ecxtable td.c-adm{text-align:center;font-weight:800;color:#1d4ed8;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ecxtable td.c-qty{text-align:right;font-weight:800;color:var(--slate-900);font-variant-numeric:tabular-nums;white-space:nowrap;padding-right:10px}
+.ecxtable td.c-type{text-align:center;font-weight:700;color:var(--slate-600);white-space:nowrap}
+.ecxtable td.c-note{text-align:left;font-weight:600;color:var(--slate-600);font-size:11px}
+.ecxtable td.c-conf{text-align:center;white-space:nowrap}
+.ecx-ck{display:inline-flex;align-items:center;justify-content:center;height:20px;padding:0 7px;border-radius:999px;border:1px solid var(--slate-200);background:var(--slate-50);color:var(--slate-500);font-size:10.5px;font-weight:800;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.ecx-ck.ok{border-color:#a7f3d0;background:#ecfdf5;color:#047857}
+.ecx-ck.no{border-color:#dc2626;background:#dc2626;color:#fff;box-shadow:0 2px 6px rgba(220,38,38,.24)}
+.ecxtable tfoot td{position:sticky;bottom:0;z-index:3;border-top:1.5px solid var(--slate-300);background:#f8fafc;padding:8px 6px;font-weight:800;color:var(--slate-900);vertical-align:middle}
+.ecxtable tfoot td.c-totl{text-align:right;padding-right:10px;font-size:11.5px;color:var(--slate-600);letter-spacing:-.02em;white-space:nowrap}
+.ecxtable tfoot td.c-qty{font-size:13px;color:var(--slate-900)}
+.ecxtable tfoot td.c-unit{text-align:center;font-size:10.5px;font-weight:700;color:var(--slate-500)}
+.ecxtable tfoot td.c-totextra{text-align:right;padding-right:10px;font-size:10.5px;font-weight:800;color:#b91c1c;white-space:nowrap}
+.ecx-empty{padding:34px 14px;text-align:center;font-size:13.5px;font-weight:600;color:var(--slate-500);line-height:1.5}
+.ecx-empty .ec-emptysub{display:block;margin-top:4px;font-size:11.5px;font-weight:600;color:var(--slate-400)}
+/* V2.6.5: 17시 이후 `ERP 데이터` 모달 본문 — 비교 요약 대신 저장된 ERP 데이터 요약 카드 + `ERP 데이터 확인` 열기 버튼 */
+.ec-cutcard{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 12px;border:1px solid var(--slate-200);border-radius:13px;background:linear-gradient(180deg,#f8fbff,#fff);text-align:center}
+.ec-cutcard-ttl{font-size:13px;font-weight:800;color:var(--slate-800);line-height:1.35}
+.ec-cutcard-sub{font-size:11.5px;font-weight:700;color:var(--slate-500);line-height:1.45;word-break:break-all}
+.ec-cutcard-sub b{color:var(--slate-800);font-weight:800;font-variant-numeric:tabular-nums}
+.ec-cutopen{margin-top:2px;height:34px;padding:0 14px;border:1.5px solid var(--navy);border-radius:999px;background:var(--navy-strong);color:#fff;font-family:inherit;font-size:12.5px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.ec-cutopen:active{background:var(--navy)}
+@media (max-width:519px){
+  .ecxmodal{max-width:100%}
+  .ecxtable{min-width:790px}
+  .ecxtable col.c-code{width:72px}
+  .ecxtable col.c-spec{width:84px}
+  .ecxtable col.c-adm{width:70px}
+  .ecxtable col.c-qty{width:74px}
+  .ecxtable col.c-type{width:60px}
+  .ecxtable col.c-note{width:132px}
+  .ecxtable col.c-conf{width:70px}
+}
 @media (min-width:520px){
-  .ect col.ect-c-st{width:60px}.ect col.ect-c-spec{width:74px}.ect col.ect-c-adm{width:40px}.ect col.ect-c-qty{width:64px}.ect col.ect-c-sec{width:52px}
-  .ect th{font-size:10.5px;padding:7px 3px}
-  .ect td{font-size:11.5px;padding:7px 3px}
-  .ect-badge{font-size:9.5px;padding:2px 5px}
-  .ect-nm{font-size:12.5px}
-  .ect-sub,.ect-note{font-size:10px}
-  .ect td.ect-spec,.ect td.ect-adm{font-size:11px}
-  .ect td.ect-qty{font-size:12px}
-  .ect td.ect-sec{font-size:10.5px}
-  .ect tfoot td.ect-totl{font-size:11.5px}
-  .ect tfoot td.ect-qty{font-size:13px}
+  .ecxtable th{font-size:11.5px;padding:9px 8px}
+  .ecxtable td{font-size:12.5px;padding:8px 8px}
+  .ecxtable td.c-name{font-size:12.5px}
+  .ecxtable td.c-spec{font-size:12px}
+  .ecxtable td.c-note{font-size:12px}
+  .ecxtable tfoot td.c-totl{font-size:12.5px}
+  .ecxtable tfoot td.c-qty{font-size:14.5px}
+}
+/* V2.6.5: 좁은 화면(≤519px)에서 헤더 두 버튼(`ERP 데이터` · `ERP 데이터 확인`)이 제목을 밀지 않도록 글자·여백 축소
+   — `fit-d1~tight` 규칙보다 선택자가 구체적이라(아이디 1 + 클래스 3) 어디서든 이 값이 이긴다 */
+#sheet .sheet-head h2{word-break:keep-all}
+@media (max-width:519px){
+  #sheet .sheet-head{column-gap:8px}
+  #sheet .sheet-head .sheet-head-btns{gap:3px}
+  #sheet .sheet-head .sheet-head-btns .sumbtn{height:30px;padding:0 6px;font-size:11px;letter-spacing:-.03em}
+  #sheet .sheet-head .sheet-head-btns .closebtn{width:30px;height:30px}
+  #sheet .sheet-head h2{font-size:14px}
+}
+@media (max-width:379px){
+  #sheet .sheet-head .sheet-head-btns .sumbtn{font-size:10.5px;padding:0 6px}
+  #sheet .sheet-head h2{font-size:12.5px}
 }
 /* V2.5.1: 날짜 상세 업무보드 행 앞 ERP 데이터 불일치 표시 — 빨간 색연필 V + 짧은 라벨(미확정/누락/차이) */
 .ecmarkv{flex-direction:column;gap:0;line-height:1;align-items:center;justify-content:center}
@@ -2198,7 +2231,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V2.6.4 · 제작자 : 이준규</span>
+    <span id="appVer">V2.6.5 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -2220,6 +2253,8 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
         <div class="sheet-head-btns">
           <!-- V2.5.1: ERP 데이터 — 미확정·차이 있으면 빨간 숫자 배지 / 전부 일치면 초록 ✓ -->
           <button class="sumbtn erpbtn" id="erpCompareBtn" type="button" title="이 날짜 ERP 데이터 보기" aria-label="ERP 데이터 보기"><span>ERP 데이터</span><span class="ecb" id="erpCompareBadge" hidden></span></button>
+          <!-- V2.6.5: ERP 데이터 확인 — 이 날짜에 올린 출하요청및출하현황(S).xlsx 를 앱과 같은 순서 8열 팝업으로 (올린 데이터가 있을 때만 표시 · 17시 이후에도 유지) -->
+          <button class="sumbtn erpcheckbtn" id="erpCheckBtn" type="button" title="올린 ERP 엑셀을 앱과 같은 순서로 보기" aria-label="ERP 데이터 확인" hidden><span>ERP 데이터 확인</span></button>
           <button class="closebtn" id="closeSheet" type="button" aria-label="닫기">✕</button>
         </div>
         <!-- V2.5.4: 한눈에 현황판 줌 — − | 100% | + (100% = 자동 맞춤 기본 크기, 0.60x ~ 2.20x) -->
@@ -2275,7 +2310,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   </div>
 </div>
 
-<!-- ============ V2.5.1: ERP 데이터 — 출하요청및출하현황(S).xlsx 드래그&드랍 · 대조 요약 | 깔끔 표 · 엑셀 받기 모달 ============ -->
+<!-- ============ V2.5.1 → V2.6.5: ERP 데이터 — 출하요청및출하현황(S).xlsx 드래그&드랍 · 대조 요약 · 엑셀 받기 모달 (6열 표 보기는 `ERP 데이터 확인` 팝업으로 이동) ============ -->
 <div id="erpCompareModal" class="overlay overlay-top" hidden>
   <div class="backdrop" id="erpCompareBackdrop"></div>
   <div class="modal ecmodal" role="dialog" aria-modal="true" aria-labelledby="erpCompareTitle">
@@ -2286,13 +2321,9 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
       </div>
       <button class="closebtn" id="closeErpCompare" type="button" aria-label="닫기">✕</button>
     </div>
-    <!-- V2.5.6: 오후 5시 이후 ERP 비교(누락·변경·미확정) 표시 숨김 안내 한 줄 -->
-    <div class="ec-cutnote" id="erpCutNote" hidden>오후 5시 이후에는 ERP 비교(누락·변경·미확정) 표시가 숨겨집니다.</div>
+    <!-- V2.5.6 → V2.6.5: 오후 5시 이후 ERP 비교(누락·변경·미확정) 표시 숨김 안내 한 줄 — 엑셀 내용은 `ERP 데이터 확인`에서 -->
+    <div class="ec-cutnote" id="erpCutNote" hidden>오후 5시 이후에는 ERP 비교(누락·변경·미확정) 표시가 숨겨집니다. 업로드한 엑셀 내용은 [ERP 데이터 확인]에서 보실 수 있습니다.</div>
     <div class="ec-toolbar" id="erpToolbar" hidden>
-      <div class="ec-vtabs" role="tablist" aria-label="ERP 데이터 보기">
-        <button type="button" class="ec-vtab on" id="erpViewSummary" data-ec-view="summary" role="tab" aria-selected="true">대조 요약</button>
-        <button type="button" class="ec-vtab" id="erpViewTable" data-ec-view="table" role="tab" aria-selected="false">깔끔 표</button>
-      </div>
       <button type="button" class="ec-dlbtn" id="erpDownloadBtn" title="현재 ERP 데이터를 엑셀 파일로 내려받기">📥 엑셀 받기</button>
     </div>
     <div class="sheet-body ec-body" id="erpCompareBody"></div>
@@ -2317,6 +2348,23 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
       <p class="formerr ec-uploaderr" id="erpCompareErr" hidden></p>
     </div>
     <div class="sheet-foot ec-foot" id="erpCompareFoot"></div>
+  </div>
+</div>
+
+<!-- ============ V2.6.5: ERP 데이터 확인 — 올린 출하요청및출하현황(S).xlsx 를 앱(`한눈에 현황판`)과 같은 순서로 보는 8열 표 팝업 ============ -->
+<div id="erpCheckModal" class="overlay overlay-top" hidden>
+  <div class="backdrop" id="erpCheckBackdrop"></div>
+  <div class="modal ecxmodal" role="dialog" aria-modal="true" aria-labelledby="erpCheckTitle">
+    <div class="sheet-head">
+      <div>
+        <h2 id="erpCheckTitle">ERP 데이터 확인</h2>
+        <div class="ecx-sumline" id="erpCheckSum"></div>
+        <div class="ecx-sub" id="erpCheckSub"></div>
+      </div>
+      <button class="closebtn" id="closeErpCheck" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body ecx-body" id="erpCheckBody"></div>
+    <div class="sheet-foot ec-foot" id="erpCheckFoot"></div>
   </div>
 </div>
 
@@ -2633,7 +2681,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V2.6.4';                         /* V2.6.4: 한눈에 현황판 `한 화면 맞춤`(맞춤) 버튼 추가 — 3,000㎥+ 대량 건수도 가로·세로 스크롤 없이 한 화면에 수납(최소 35%·최대 100%, 창 크기·회전 시 자동 재계산) · V2.6.3 토스트 최상위(z-index 20000) 유지 */
+var APP_VER = 'V2.6.5';                         /* V2.6.5: `ERP 데이터` 옆 `ERP 데이터 확인` 버튼 + 올린 엑셀을 앱과 같은 순서로 보는 8열 팝업(확정여부 포함) 추가 · `ERP 데이터` 모달의 6열 표 보기 제거(대조 요약·업로드 유지, 17시 이후 안내·저장 카드) · V2.6.3 토스트(z-index 20000) 유지 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -7814,22 +7862,22 @@ function closeClientModal(){
   lastClientFocus = null;
 }
 
-/* ---------- V2.5.1: ERP 데이터 — 출하요청및출하현황(S).xlsx 드래그&드랍 · 대조 요약 | 깔끔 표 · 엑셀 받기 ----------
+/* ---------- V2.5.1 → V2.6.5: ERP 데이터 — 출하요청및출하현황(S).xlsx 드래그&드랍 · 대조 요약 · 엑셀 받기 ----------
    · 서버: getErpCompare(조회 — 인증된 팀원 누구나) · saveErpCompare/deleteErpCompare(영업팀·관리자)
      → `부천공장_팀장보고` 시트 `ERP대조` 탭(date|uploadedBy|uploadedAt|fileName|totalCount|totalQty|unconfirmedCount|rowsJson)
    · 파싱: SheetJS(CDN xlsx.full.min.js — 없으면 동적 로드)로 첫 시트를 읽고 `오더번호`가 있는 행만 데이터 행으로 추출(합계행 제외).
      주문처 7자리 코드는 앞자리 0 보존 · 혼화제종류는 끝 3자리 숫자 · 출고예정일이 선택 날짜와 다르면 확인 경고.
    · 대조: 현재 업무보드(DAYS[date] 또는 예정_ERP) 오더와 저장된 ERP 행을 `7자리 코드 + 규격(R형) + 수량` 1:1 매칭.
      분류 우선순위: 미확정(확정여부 N) → 업무보드 누락 → 수량·혼화제·단가유형 차이 → ERP에만 있음 → 일치.
-   · 표시: ① 날짜 상세 헤더 `ERP 데이터` 버튼 빨간 숫자 배지(전부 일치면 초록 ✓) ② 모달(`대조 요약` | `깔끔 표` · 드래그&드랍 · `📥 엑셀 받기`)
-     ③ 날짜 상세 업무보드 행 앞 빨간 색연필 V + 짧은 라벨(미확정/누락/차이) ④ 상세 시트 배너. */
+   · 표시: ① 날짜 상세 헤더 `ERP 데이터` 버튼 빨간 숫자 배지(전부 일치면 초록 ✓) ② 모달(대조 요약 · 드래그&드랍 · `📥 엑셀 받기`)
+     ③ 날짜 상세 업무보드 행 앞 빨간 색연필 V + 짧은 라벨(미확정/누락/차이) ④ 상세 시트 배너.
+   · V2.6.5: 6열 표 보기 탭 제거 — 올린 엑셀은 `ERP 데이터 확인`(#erpCheckBtn) 팝업에서 앱과 같은 순서 8열(확정여부 포함)로 본다. */
 var ERP_CACHE = {};        /* date -> { compare:null|{...}, loadedAt, loading, promise } */
 var ERP_MARK_CACHE = {};   /* date -> erpCompareMarksFor_ 결과 (renderSheet 때 초기화) */
 var ERP_XLSX_URL = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
 var ERP_XLSX_PROMISE = null;
 var ERP_UI = { date:'', compare:null, loadedAt:0, loading:false, uploading:false, deleting:false, downloading:false, filter:'problems',
-               view:'summary', dragOver:false,
-               openToken:0, err:'', pending:null, dateWarn:'', delConfirm:false };
+               openToken:0, err:'', pending:null, dateWarn:'', delConfirm:false, dragOver:false };
 
 function erpDateLabel(ds){
   var p = String(ds || '').split('-');
@@ -8226,49 +8274,7 @@ function erpSectionHtml(key, label, items){
   items.forEach(function(en){ h += erpItemHtml(key, en); });
   return h + '</div></div>';
 }
-function erpCleanTableHtml(res){
-  var erpRows = res.erpRows || [];
-  var stByI = {};
-  function mark(list, kind){ (list || []).forEach(function(en){ if (en && en.e && en.e.i != null) stByI[en.e.i] = kind; }); }
-  mark(res.groups.unconf, 'unconf');
-  mark(res.groups.diff, 'diff');
-  mark(res.groups.extra, 'extra');
-  mark(res.groups.match, 'match');
-  var diffByI = {};
-  function markDiffs(list){ (list || []).forEach(function(en){ if (en && en.e && en.e.i != null && en.diffs && en.diffs.length) diffByI[en.e.i] = en.diffs; }); }
-  markDiffs(res.groups.unconf); markDiffs(res.groups.diff); markDiffs(res.groups.match);
-  var totalQty = 0;
-  var rowsHtml = '';
-  erpRows.forEach(function(e){
-    var st = stByI[e.i] || (e.confirmed === 'N' ? 'unconf' : 'match');
-    var label = st === 'unconf' ? '미확정 N' : (st === 'diff' ? '차이' : (st === 'extra' ? '추가' : '확정'));
-    var qty = Number(e.qty) || 0;
-    totalQty += qty;
-    var dfs = diffByI[e.i] || [];
-    var chg = {};
-    dfs.forEach(function(d){ if (d.k === '수량') chg.qty = 1; else if (d.k === '규격') chg.spec = 1; else if (d.k === '혼화제') chg.adm = 1; else if (d.k === '단가유형') chg.sec = 1; });
-    var chgTitle = dfs.length ? (' title="' + esc(erpDiffText(dfs)) + '"') : '';
-    var sub = [e.orderNo, e.code].filter(function(x){ return !!x; }).join(' · ');
-    rowsHtml += '<tr class="ect-r ect-' + st + '" data-ec-st="' + st + '" data-ec-i="' + e.i + '">' +
-      '<td class="ect-st"><span class="ect-badge">' + esc(label) + '</span></td>' +
-      '<td class="ect-name"><div class="ect-nm">' + esc(e.name || '(현장명 없음)') + '</div>' +
-        (sub ? '<div class="ect-sub">' + esc(sub) + '</div>' : '') +
-        (e.note ? '<div class="ect-note" title="' + esc(e.note) + '">' + esc(e.note) + '</div>' : '') +
-      '</td>' +
-      '<td class="ect-spec' + (chg.spec ? ' ect-chg' : '') + '"' + (chg.spec ? chgTitle : '') + '>' + esc(e.spec || '') + '</td>' +
-      '<td class="ect-adm' + (chg.adm ? ' ect-chg' : '') + '"' + (chg.adm ? chgTitle : '') + '>' + esc(e.admix || '') + '</td>' +
-      '<td class="ect-qty' + (chg.qty ? ' ect-chg' : '') + '"' + (chg.qty ? chgTitle : '') + '>' + fmtVol(qty) + '</td>' +
-      '<td class="ect-sec' + (chg.sec ? ' ect-chg' : '') + '"' + (chg.sec ? chgTitle : '') + '>' + esc(e.priceType || '-') + '</td>' +
-    '</tr>';
-  });
-  totalQty = Math.round(totalQty * 10) / 10;
-  return '<div class="ectwrap"><table class="ect" id="erpCleanTable" aria-label="ERP 데이터 깔끔 표">' +
-    '<colgroup><col class="ect-c-st"><col class="ect-c-nm"><col class="ect-c-spec"><col class="ect-c-adm"><col class="ect-c-qty"><col class="ect-c-sec"></colgroup>' +
-    '<thead><tr><th>상태</th><th class="ect-h-name">거래처명</th><th>규격</th><th>혼화제</th><th>수량(㎥)</th><th>구분</th></tr></thead>' +
-    '<tbody>' + rowsHtml + '</tbody>' +
-    '<tfoot><tr class="ect-total"><td class="ect-totl" colspan="4">총 합계</td><td class="ect-qty" id="erpCleanTotal">' + fmtVol(totalQty) + '</td><td class="ect-unit">㎥</td></tr></tfoot>' +
-  '</table></div>';
-}
+/* V2.6.5: 6열 표 보기는 `ERP 데이터 확인` 팝업(앱과 같은 순서 8열)으로 옮기고 `ERP 데이터` 모달에서는 제거했다. */
 function renderErpCompareModal(){
   var ds = ERP_UI.date || SHEET_DATE || '';
   var sub = $('erpCompareSub'); if (sub) sub.textContent = ds ? erpDateLabel(ds) : '';
@@ -8276,22 +8282,13 @@ function renderErpCompareModal(){
   var uploadBox = $('erpCompareUploadBox');
   if (uploadBox) uploadBox.hidden = !canDeleteDispatch();
   var cmp = ERP_UI.compare;
-  /* V2.5.6: 17시 이후 — `대조 요약` 탭 숨김 · 기본 `깔끔 표` · 상단 회색 안내 한 줄 */
+  /* V2.5.6 → V2.6.5: 17시 이후 — 대조 요약 숨김 · 상단 회색 안내 한 줄 · 본문엔 저장된 ERP 데이터 요약 카드(+ `ERP 데이터 확인` 열기) */
   var cut = isAfterErpCutoff();
   var cutNote = $('erpCutNote');
   if (cutNote) cutNote.hidden = !cut;
-  var sumTab = $('erpViewSummary');
-  if (sumTab) sumTab.hidden = cut;
-  var viewEff = (cut || ERP_UI.view === 'table') ? 'table' : ERP_UI.view;
   var toolbar = $('erpToolbar');
   if (toolbar) {
     toolbar.hidden = !cmp;
-    var vts = toolbar.querySelectorAll('.ec-vtab');
-    for (var vi = 0; vi < vts.length; vi++) {
-      var von = vts[vi].getAttribute('data-ec-view') === viewEff;
-      vts[vi].classList.toggle('on', von);
-      vts[vi].setAttribute('aria-selected', von ? 'true' : 'false');
-    }
     var dlb = $('erpDownloadBtn');
     if (dlb) dlb.disabled = !!ERP_UI.downloading || !!ERP_UI.uploading || !!ERP_UI.deleting;
   }
@@ -8319,13 +8316,22 @@ function renderErpCompareModal(){
     if (foot) foot.textContent = '';
     return;
   }
-  var res = erpCompareBuild_(cmp, ds);
-  var c = res.counts;
-  if (viewEff === 'table') {
-    body.innerHTML = erpCleanTableHtml(res);
-    if (foot) foot.textContent = '핵심 6열만 표시합니다 · 📥 엑셀 받기로 ERP 데이터를 내려받을 수 있습니다';
+  if (cut) {
+    /* V2.6.5: 17시 이후엔 비교 대신 저장된 ERP 데이터 요약 카드 + `ERP 데이터 확인` 열기 버튼 */
+    var cRows = Array.isArray(cmp.rows) ? cmp.rows : [];
+    var cQty = 0;
+    cRows.forEach(function(r){ cQty += Number(r && r.qty) || 0; });
+    cQty = Math.round(cQty * 10) / 10;
+    body.innerHTML = '<div class="ec-cutcard" id="erpCutCard">' +
+      '<div class="ec-cutcard-ttl">저장된 ERP 데이터</div>' +
+      '<div class="ec-cutcard-sub">총 <b>' + fmt(cRows.length) + '</b>건 · 합계 <b>' + fmt(cQty) + '</b> ㎥<br>올린 사람 <b>' + esc(cmp.uploadedBy || '-') + '</b> · ' + esc(cmp.uploadedAt || '-') + '</div>' +
+      '<button type="button" class="ec-cutopen" id="erpCutOpenCheck">ERP 데이터 확인 열기</button>' +
+    '</div>';
+    if (foot) foot.textContent = '오후 5시 이후에는 비교 대신 저장된 ERP 데이터만 보여 줍니다.';
     return;
   }
+  var res = erpCompareBuild_(cmp, ds);
+  var c = res.counts;
   var probs = c.unconfirmed + c.missing + c.diff + c.extra;
   var html = '<div class="ec-sum" id="erpSummary">' +
     '<div class="ec-sumtop"><div class="ec-total">총 <b>' + fmt(c.total) + '</b>건 · 합계 <b>' + fmt(c.totalQty) + '</b> ㎥</div>' +
@@ -8348,6 +8354,7 @@ function renderErpCompareModal(){
     : ('문제 ' + probs + '건만 표시 중 · 전체 보기에서 일치 ' + c.match + '건까지 볼 수 있습니다');
 }
 function updateErpCompareBadge(){
+  updateErpCheckBtn();
   var b = $('erpCompareBtn'), n = $('erpCompareBadge');
   if (!b || !n) return;
   if (isAfterErpCutoff()) { n.hidden = true; n.textContent = ''; n.className = 'ecb'; b.setAttribute('aria-label', 'ERP 데이터 보기'); return; }   /* V2.5.6: 17시 이후 숫자 배지 숨김 */
@@ -8413,7 +8420,7 @@ function openErpCompareModal(){
   ERP_UI.loading = !(c && c.loadedAt);
   ERP_UI.err = ''; ERP_UI.pending = null; ERP_UI.dateWarn = ''; ERP_UI.delConfirm = false;
   ERP_UI.deleting = false; ERP_UI.uploading = false; ERP_UI.downloading = false; ERP_UI.filter = 'problems';
-  ERP_UI.view = isAfterErpCutoff() ? 'table' : 'summary'; ERP_UI.dragOver = false;   /* V2.5.6: 17시 이후 깔끔 표 기본 */
+  ERP_UI.dragOver = false;
   $('erpCompareModal').hidden = false;
   renderErpCompareModal();
   try { $('closeErpCompare').focus({ preventScroll: true }); } catch (e) {}
@@ -8430,8 +8437,210 @@ function closeErpCompareModal(refocus){
   m.hidden = true;
   ERP_UI.date = ''; ERP_UI.compare = null; ERP_UI.loading = false; ERP_UI.uploading = false; ERP_UI.deleting = false; ERP_UI.downloading = false;
   ERP_UI.err = ''; ERP_UI.pending = null; ERP_UI.dateWarn = ''; ERP_UI.delConfirm = false; ERP_UI.openToken++;
-  ERP_UI.view = 'summary'; ERP_UI.dragOver = false;
+  ERP_UI.dragOver = false;
   if (refocus && SHEET_DATE && !$('sheet').hidden) { try { $('erpCompareBtn').focus({ preventScroll: true }); } catch (e) {} }
+}
+/* ---------- V2.6.5: ERP 데이터 확인 — 올린 출하요청및출하현황(S).xlsx 를 앱(`한눈에 현황판`)과 같은 순서로 보는 8열 팝업 ----------
+   · 버튼: `#sheet` 헤더 `ERP 데이터` 바로 옆 `ERP 데이터 확인`(#erpCheckBtn) — 이 날짜에 저장된 ERP 데이터가 있을 때만 보이고 17시 이후에도 숨기지 않는다.
+     (17시 이후 비교 배지·V 표시를 숨기는 V2.5.6 규칙은 그대로)
+   · 순서: `한눈에 현황판` 화면 순서 그대로 — 날짜 탭은 본사분 → 관수분 → 공장·딜러(각 구역 안 sortBoardEntries: 현장 묶음 합계↓ → 물량↓),
+     예정_ERP 날짜는 sortErpItems 순서. 대조(erpCompareBuild_)로 업무보드 행과 짝지어진 ERP 행을 그 순서대로 놓고,
+     앱에 없는 ERP 행(추가·미확정 단독)은 같은 규칙(구분 → 현장 묶음 → 물량)으로 뒤에 붙인다.
+   · 표: 8열만 — 주문처 · 주문처명 · 품목 · 혼화제종류(3자리) · 요청수량(우측 정렬·총 합계) · 단가유형 · 비고 · 확정여부(미확정 빨간 배지).
+   · 모달 z-index 136 (토스트 20000 보다 낮음) · 도구 버튼 없이 ✕ + 상단 총 건수/총 물량만. */
+var ERP_CHECK_UI = { date:'', compare:null, loading:false, openToken:0 };
+function erpCheckAdmix3(v){
+  var s = String(v == null ? '' : v).trim();
+  if (!s) return '';
+  var m = /(?:^|[^0-9])([0-9]{3})(?![0-9])/.exec(s);   /* 3자리 번호 토막만 (예: `혼화 692` · `692 일반` → 692) */
+  if (m) return m[1];
+  var dg = s.replace(/[^0-9]/g, '');
+  return dg ? dg.slice(-3) : '';
+}
+function updateErpCheckBtn(){
+  var b = $('erpCheckBtn'); if (!b) return;
+  var ds = SHEET_DATE || '';
+  var c = ds ? ERP_CACHE[ds] : null;
+  var cmp = (c && c.compare) ? c.compare : null;
+  b.hidden = !cmp;                                    /* 저장된 ERP 데이터가 있을 때만 — 17시 이후에도 유지 */
+  if (cmp) {
+    var n = Array.isArray(cmp.rows) ? cmp.rows.length : 0;
+    b.setAttribute('aria-label', 'ERP 데이터 확인 · 올린 엑셀 ' + n + '건 보기');
+  } else {
+    b.setAttribute('aria-label', 'ERP 데이터 확인');
+  }
+}
+/* 8열 표에 놓을 ERP 행 순서 — 앱(`한눈에 현황판`) 화면 순서와 1:1 */
+function erpCheckAppKeys_(dateStr){
+  var keys = [];
+  var ep = erpPlanFor(dateStr);
+  if (ep) {
+    sortErpItems(ep.items || []).forEach(function(x){
+      var q = Number(x.r && x.r.planned) || 0;
+      if (!(q > 0)) return;
+      keys.push('e|' + x.idx);
+    });
+    return keys;
+  }
+  var d = DAYS[dateStr];
+  if (!d) return keys;
+  var saved = SHEET_SORT;
+  SHEET_SORT = { key: 'qty', dir: 'desc' };   /* 앱 기본 정렬(현장 묶음 합계↓ → 물량↓) — 열 머리글 정렬 상태와 무관하게 보여 준다 */
+  try {
+    var secByKey = {};
+    (d.sections || []).forEach(function(s){ secByKey[String(s.key == null ? '' : s.key)] = s; });
+    [['본사분'], ['관수분'], ['공장분', '딜러분']].forEach(function(names){
+      var entries = [];
+      names.forEach(function(k){
+        var sec = secByKey[k];
+        if (!sec) return;
+        (sec.items || []).forEach(function(it){
+          if (!((Number(it && it.qty) || 0) > 0)) return;   /* 앱과 같은 수량>0 필터 */
+          entries.push({ secKey: k, it: it });
+        });
+      });
+      sortBoardEntries(entries).forEach(function(en){
+        keys.push('s|' + en.secKey + '|' + (Number(en.it && en.it.row) || 0));
+      });
+    });
+  } finally { SHEET_SORT = saved; }
+  return keys;
+}
+function erpCheckOrderRows_(res, dateStr){
+  var erpRows = (res && res.erpRows) || [];
+  var byBoard = {}, out = [], used = {};
+  ['unconf', 'diff', 'match'].forEach(function(g){
+    var list = (res && res.groups && res.groups[g]) || [];
+    list.forEach(function(en){
+      if (en && en.b && en.b.key && en.e && en.e.i != null) byBoard[en.b.key] = en.e;
+    });
+  });
+  erpCheckAppKeys_(dateStr).forEach(function(k){
+    var e = byBoard[k];
+    if (e && !used[e.i]) { used[e.i] = 1; out.push(e); }
+  });
+  var rest = [];
+  erpRows.forEach(function(e){ if (!used[e.i]) rest.push(e); });
+  function rank(t){ var ix = SEC_ORDER.indexOf(erpSecNorm(t)); return ix < 0 ? 99 : ix; }
+  var secRanks = {}, order = [];
+  rest.forEach(function(e){
+    var r = rank(e.priceType);
+    if (!secRanks[r]) { secRanks[r] = []; order.push(r); }
+    secRanks[r].push(e);
+  });
+  order.sort(function(a, b){ return a - b; });
+  order.forEach(function(r){
+    var groups = [], gk = {};
+    secRanks[r].forEach(function(e){
+      var key = e.code ? ('c:' + e.code) : ('n:' + normName(e.name || ''));
+      var g = gk[key];
+      if (!g) { g = gk[key] = { name: e.name || '', rows: [], sum: 0, ord: e.i }; groups.push(g); }
+      g.rows.push(e); g.sum += Number(e.qty) || 0;
+    });
+    groups.sort(function(a, b){
+      if (a.sum !== b.sum) return b.sum - a.sum;
+      var c = a.name.localeCompare(b.name, 'ko');
+      if (c !== 0) return c;
+      return a.ord - b.ord;
+    });
+    groups.forEach(function(g){
+      g.rows.sort(function(a, b){
+        var qa = Number(a.qty) || 0, qb = Number(b.qty) || 0;
+        if (qa !== qb) return qb - qa;
+        var cs = String(a.spec || '').localeCompare(String(b.spec || ''), 'ko');
+        if (cs !== 0) return cs;
+        return a.i - b.i;
+      });
+      g.rows.forEach(function(e){ out.push(e); });
+    });
+  });
+  return out;
+}
+function erpCheckTableHtml(rows){
+  var totalQty = 0, unconf = 0;
+  var bodyHtml = '';
+  (rows || []).forEach(function(e){
+    var q = Number(e.qty) || 0;
+    totalQty += q;
+    var cf = String(e.confirmed == null ? '' : e.confirmed).trim().toUpperCase();
+    if (cf === 'N') unconf++;
+    var adm = erpCheckAdmix3(e.admix);
+    var cfCls = cf === 'N' ? ' no' : (cf === 'Y' ? ' ok' : ' na');
+    var cfTxt = cf === 'N' ? '미확정' : (cf === 'Y' ? '확정' : (cf || '-'));
+    bodyHtml += '<tr class="ecx-r' + (cf === 'N' ? ' ecx-unconf' : '') + '" data-ecx-i="' + esc(e.i) + '" data-ecx-conf="' + esc(cf) + '">' +
+      '<td class="c-code">' + esc(e.code || '') + '</td>' +
+      '<td class="c-name">' + esc(e.name || '') + '</td>' +
+      '<td class="c-spec">' + esc(e.spec || '') + '</td>' +
+      '<td class="c-adm">' + esc(adm) + '</td>' +
+      '<td class="c-qty">' + fmtVol(q) + '</td>' +
+      '<td class="c-type">' + esc(e.priceType || '') + '</td>' +
+      '<td class="c-note">' + esc(e.note || '') + '</td>' +
+      '<td class="c-conf"><span class="ecx-ck' + cfCls + '" title="확정여부 ' + esc(cf || '-') + '">' + esc(cfTxt) + '</span></td>' +
+    '</tr>';
+  });
+  totalQty = Math.round(totalQty * 10) / 10;
+  var n = (rows || []).length;
+  return '<div class="ecxwrap"><table class="ecxtable" id="erpCheckTable" aria-label="ERP 데이터 확인 8열 표">' +
+    '<colgroup><col class="c-code"><col class="c-name"><col class="c-spec"><col class="c-adm"><col class="c-qty"><col class="c-type"><col class="c-note"><col class="c-conf"></colgroup>' +
+    '<thead><tr><th class="h-code h-l">주문처</th><th class="h-l">주문처명</th><th>품목</th><th>혼화제종류</th><th>요청수량</th><th>단가유형</th><th class="h-l">비고</th><th>확정여부</th></tr></thead>' +
+    '<tbody>' + bodyHtml + '</tbody>' +
+    '<tfoot><tr class="ecx-total"><td class="c-totl" colspan="4">총 ' + fmt(n) + '건</td><td class="c-qty" id="erpCheckTotal">' + fmtVol(totalQty) + '</td><td class="c-unit">㎥</td><td class="c-totextra" colspan="2">' + (unconf ? ('미확정 ' + fmt(unconf) + '건') : '') + '</td></tr></tfoot>' +
+  '</table></div>';
+}
+function renderErpCheckModal(){
+  var ds = ERP_CHECK_UI.date || SHEET_DATE || '';
+  var body = $('erpCheckBody'); if (!body) return;
+  var foot = $('erpCheckFoot'), sum = $('erpCheckSum'), sub = $('erpCheckSub');
+  var cmp = ERP_CHECK_UI.compare;
+  if (ERP_CHECK_UI.loading && !cmp) {
+    if (sum) sum.innerHTML = '';
+    if (sub) sub.textContent = ds ? erpDateLabel(ds) : '';
+    body.innerHTML = '<div class="ecx-empty"><span class="sp" aria-hidden="true"></span>불러오는 중…</div>';
+    if (foot) foot.textContent = '';
+    return;
+  }
+  if (!cmp) {
+    if (sum) sum.innerHTML = '';
+    if (sub) sub.textContent = ds ? erpDateLabel(ds) : '';
+    body.innerHTML = '<div class="ecx-empty">아직 올라온 ERP 데이터가 없습니다<span class="ec-emptysub">출하요청및출하현황(S).xlsx 파일을 올리면 여기에서 앱과 같은 순서로 볼 수 있습니다.</span></div>';
+    if (foot) foot.textContent = '';
+    return;
+  }
+  var res = erpCompareBuild_(cmp, ds);
+  var rows = erpCheckOrderRows_(res, ds);
+  var totalQty = 0, unconf = 0;
+  rows.forEach(function(e){ totalQty += Number(e.qty) || 0; if (String(e.confirmed || '').toUpperCase() === 'N') unconf++; });
+  totalQty = Math.round(totalQty * 10) / 10;
+  if (sum) sum.innerHTML = '총 <b>' + fmt(rows.length) + '</b>건 · 합계 <b>' + fmt(totalQty) + '</b> ㎥' +
+    (unconf ? '<span class="ecx-uncchip">미확정 <b>' + fmt(unconf) + '</b>건</span>' : '');
+  if (sub) sub.textContent = (ds ? erpDateLabel(ds) : '') + (cmp.fileName ? ' · ' + cmp.fileName : '');
+  body.innerHTML = erpCheckTableHtml(rows);
+  if (foot) foot.textContent = '앱(한눈에 현황판)과 같은 순서 · 올린 사람 ' + (cmp.uploadedBy || '-') + ' · ' + (cmp.uploadedAt || '-');
+}
+function openErpCheckModal(){
+  var ds = SHEET_DATE;
+  if (!ds) return;
+  var c = ERP_CACHE[ds];
+  var token = ++ERP_CHECK_UI.openToken;
+  ERP_CHECK_UI.date = ds;
+  ERP_CHECK_UI.compare = c ? (c.compare || null) : null;
+  ERP_CHECK_UI.loading = !(c && c.loadedAt);
+  $('erpCheckModal').hidden = false;
+  renderErpCheckModal();
+  try { $('closeErpCheck').focus({ preventScroll: true }); } catch (e) {}
+  loadErpCompare(ds, true).then(function(cmp){
+    if (token !== ERP_CHECK_UI.openToken || ERP_CHECK_UI.date !== ds || $('erpCheckModal').hidden) return;
+    ERP_CHECK_UI.compare = cmp || null;
+    ERP_CHECK_UI.loading = false;
+    renderErpCheckModal();
+  });
+}
+function closeErpCheckModal(refocus){
+  var m = $('erpCheckModal');
+  if (!m || m.hidden) return;
+  m.hidden = true;
+  ERP_CHECK_UI.date = ''; ERP_CHECK_UI.compare = null; ERP_CHECK_UI.loading = false; ERP_CHECK_UI.openToken++;
+  if (refocus && SHEET_DATE && !$('sheet').hidden) { try { $('erpCheckBtn').focus({ preventScroll: true }); } catch (e) {} }
 }
 function submitErpPayload(payload){
   var ds = ERP_UI.date || SHEET_DATE;
@@ -8574,9 +8783,14 @@ function confirmErpDelete(){
 }
 
 if ($('erpCompareBtn')) $('erpCompareBtn').addEventListener('click', openErpCompareModal);
+if ($('erpCheckBtn')) $('erpCheckBtn').addEventListener('click', openErpCheckModal);
+if ($('closeErpCheck')) $('closeErpCheck').addEventListener('click', function(){ closeErpCheckModal(true); });
+if ($('erpCheckBackdrop')) $('erpCheckBackdrop').addEventListener('click', function(){ closeErpCheckModal(true); });
 if ($('closeErpCompare')) $('closeErpCompare').addEventListener('click', function(){ closeErpCompareModal(true); });
 if ($('erpCompareBackdrop')) $('erpCompareBackdrop').addEventListener('click', function(){ closeErpCompareModal(true); });
 if ($('erpCompareBody')) $('erpCompareBody').addEventListener('click', function(ev){
+  var oc = ev.target && ev.target.closest ? ev.target.closest('#erpCutOpenCheck') : null;
+  if (oc) { openErpCheckModal(); return; }
   var f = ev.target && ev.target.closest ? ev.target.closest('.ec-fbtn') : null;
   if (!f) return;
   var v = f.getAttribute('data-ec-filter');
@@ -8596,15 +8810,6 @@ if ($('erpDateOk')) $('erpDateOk').addEventListener('click', function(){ var p =
 if ($('erpDeleteBtn')) $('erpDeleteBtn').addEventListener('click', function(){ if (!ERP_UI.compare || ERP_UI.deleting || !canDeleteDispatch()) return; ERP_UI.delConfirm = true; renderErpCompareModal(); });
 if ($('erpDelCancel')) $('erpDelCancel').addEventListener('click', function(){ ERP_UI.delConfirm = false; renderErpCompareModal(); });
 if ($('erpDelOk')) $('erpDelOk').addEventListener('click', confirmErpDelete);
-if ($('erpToolbar')) $('erpToolbar').addEventListener('click', function(ev){
-  var t = ev.target && ev.target.closest ? ev.target.closest('.ec-vtab') : null;
-  if (!t) return;
-  var v = t.getAttribute('data-ec-view');
-  if (v !== 'summary' && v !== 'table') return;
-  if (ERP_UI.view === v) return;
-  ERP_UI.view = v;
-  renderErpCompareModal();
-});
 if ($('erpDownloadBtn')) $('erpDownloadBtn').addEventListener('click', downloadErpCompareExcel);
 /* V2.5.1: 엑셀 드래그&드랍 — 점선 드롭 존(영업팀·관리자만 보임) + 모달 열림 중 브라우저 기본 열기 방지 */
 (function(){
@@ -11706,6 +11911,7 @@ window.addEventListener('popstate', function(){
 });
 function closeSheet(){
   if ($('sheet').hidden) return;
+  closeErpCheckModal(false);
   closeErpCompareModal(false);
   closeItemSheet(false);
   $('clientSheet').hidden = true; CLIENT_CTX = null;
@@ -11753,6 +11959,7 @@ document.addEventListener('keydown', function(ev){
   if ($('docsDelModal') && !$('docsDelModal').hidden) { closeDocsDelete(true); return; }
   if ($('docsViewer') && !$('docsViewer').hidden) { closeDocsViewer(); return; }
   if ($('docsModal') && !$('docsModal').hidden) { closeDocsModal(true); return; }
+  if ($('erpCheckModal') && !$('erpCheckModal').hidden) { closeErpCheckModal(true); return; }
   if ($('erpCompareModal') && !$('erpCompareModal').hidden) { closeErpCompareModal(true); return; }
   if (!$('admResetModal').hidden) { closeAdmReset(); return; }
   if (!$('adminModal').hidden) { closeAdminModal(false); return; }
@@ -11783,7 +11990,7 @@ var KB = { open: false, lastFocus: null, timer: 0, timer2: 0, blurTimer: 0, kb: 
 var KB_MIN = 80;
 var KB_BASE_MIN = 120;
 var KB_MOBILE_MAX = 768;
-var KB_MODAL_IDS = ['codeRegModal', 'delConfirm', 'clientSheet', 'searchSheet', 'itemSheet', 'sheet', 'adminModal', 'admResetModal', 'erpCompareModal', 'docsModal', 'docsDelModal'];
+var KB_MODAL_IDS = ['codeRegModal', 'delConfirm', 'clientSheet', 'searchSheet', 'itemSheet', 'sheet', 'adminModal', 'admResetModal', 'erpCompareModal', 'erpCheckModal', 'docsModal', 'docsDelModal'];
 function kbMetrics(){
   var vv = window.visualViewport;
   var ih = Math.round(window.innerHeight || 0);
