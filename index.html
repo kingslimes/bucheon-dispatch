@@ -557,8 +557,9 @@ html.kb-form-compact #sheet .sheet-tools{display:none}
 .sum-target #sumRate{color:var(--navy-strong)}
 .sum-target #sumYearRate{color:var(--navy-strong)}
 .sum-target #sumPace{color:#047857}
-/* V2.9: 월목표·연누계/연목표 — PC 는 한 줄(`·` 구분), 모바일(<720px)은 시원한 초간결 2줄
-   1줄: 월목표 40,000 ㎥ · 92.6%   2줄: 연누계 440,670 / 460,000 ㎥ · 95.8% */
+/* V2.9: 월목표·연예상/연목표 — PC 는 한 줄(`·` 구분), 모바일(<720px)은 시원한 초간결 2줄
+   V2.9.1: 연누계(확정 실적만) → 연예상(월목표 % 와 같은 기준: 실적 + 남은 예상)
+   1줄: 월목표 40,000 ㎥ · 92.6%   2줄: 연예상 448,200 / 460,000 ㎥ · 97.4% */
 #sumTargetSeg{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 2px;min-width:0;line-height:1.5;max-width:100%}
 #sumTargetSeg[hidden]{display:none!important}
 #sumTargetSeg .tgt-month,#sumTargetSeg .tgt-year{white-space:nowrap}
@@ -2309,7 +2310,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
       <strong id="sumAll">0</strong><span class="unit">㎥</span>
     </div>
     <div class="sum-target" id="sumTargetRow" hidden>
-      <span id="sumTargetSeg"><span class="tgt-month">월목표 <b id="sumTarget">0</b> ㎥ · <b id="sumRate">0%</b></span><span class="tgt-sep" aria-hidden="true"> · </span><span class="tgt-year" id="sumYearSeg">연누계 <b id="sumYearActual">0</b> / <b id="sumYearTarget">460,000</b> ㎥ · <b id="sumYearRate">0%</b></span></span>
+      <span id="sumTargetSeg"><span class="tgt-month">월목표 <b id="sumTarget">0</b> ㎥ · <b id="sumRate">0%</b></span><span class="tgt-sep" aria-hidden="true"> · </span><span class="tgt-year" id="sumYearSeg">연예상 <b id="sumYearActual">0</b> / <b id="sumYearTarget">460,000</b> ㎥ · <b id="sumYearRate">0%</b></span></span>
       <span id="sumPaceSeg" class="pacepill">페이스 예상 <b id="sumPace">0</b> ㎥<button type="button" class="paceinfo" id="paceInfoBtn" aria-label="페이스 예상 설명" aria-expanded="false" aria-controls="paceTip" hidden>?</button></span>
       <div class="pacetip" id="paceTip" role="tooltip" hidden>
         <p class="pt-head" id="paceTipHead">2026년 날씨별 출하 통계와 날씨 예보를 고려해 AI가 보수적으로 추정한 예상치입니다.</p>
@@ -2345,7 +2346,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V2.9 · 제작자 : 이준규</span>
+    <span id="appVer">V2.9.1 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -2879,7 +2880,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V2.9';                         /* V2.9: 공장장 평면 미러링 뷰 · 파일명 숫자 오름차순 정렬 · 안 열어 본 새 파일 NEW 배지 · 교체 시 (미리보기).pdf 자동 재생성 · 엑셀 PDF 재변환(fitw·가로·여백 0.25) · 모음집 파일 경계 없는 연속 슬라이드 · 월목표 옆 연목표 460,000 대비 달성률 · V2.8 기능 전부 유지 */
+var APP_VER = 'V2.9.1';                       /* V2.9.1: 연예상(연간 출하 예상 = 1~직전월 확정 실적 + 이번 달 실적+남은 예상) 기준을 월목표 % 와 통일 · V2.9 기능 전부 유지 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -3248,7 +3249,7 @@ function yearTargetFor(y){
   if (n >= 12 && sum > 0) return sum;   /* 월목표 탭에 그 해 12개월이 모두 있으면 합계 우선 */
   return Number(YEAR_TARGETS[y]) || 0;
 }
-/* V2.9: 연누계 실적 — 그 해 1월 1일부터 오늘까지 실제 출하 합계(실적 탭 기준) */
+/* V2.9: 연누계 실적 — 그 해 1월 1일부터 오늘까지 실제 출하 합계(실적 탭 기준). V2.9.1부터 화면 표시는 yearForecastFor(연예상) 기준 */
 function yearActualFor(y, todayStr){
   var yp = String(y) + '-', sum = 0, amap = actualsMap();
   Object.keys(amap).forEach(function(k){
@@ -4760,15 +4761,17 @@ function renderMonth(){
       $('sumTarget').textContent = fmt(target);
       var rate = Math.round(forecast / target * 1000) / 10;
       $('sumRate').textContent = rate.toFixed(1).replace(/\.0$/, '') + '%';
-      /* V2.9: 월목표 옆에 연누계 실적 / 연목표(460,000 ㎥ · 2027년 480,000) · 연누계 달성률 */
+      /* V2.9.1: 월목표 옆에 연예상 / 연목표(460,000 ㎥ · 2027년 480,000) · 연예상 달성률
+         — 연예상 = 1~직전월 확정 실적 + 이번 달(실적 + 남은 예상 = 월목표 % 에 쓰는 바로 그 값) + 미래 월 예상(있으면)
+         → yearForecastFor() 가 월 출하 예상과 같은 기준으로 그 해 1~12월을 합산한다. */
       var yTarget = yearTargetFor(y);
       var ySeg = $('sumYearSeg');
       if (ySeg) ySeg.hidden = !(yTarget > 0);
       if (yTarget > 0) {
-        var yActual = yearActualFor(y, todayStr);
-        $('sumYearActual').textContent = fmt(yActual);
+        var yForecast = yearForecastFor(y, todayStr);
+        $('sumYearActual').textContent = fmt(yForecast);
         $('sumYearTarget').textContent = fmt(yTarget);
-        var yRate = Math.round(yActual / yTarget * 1000) / 10;
+        var yRate = Math.round(yForecast / yTarget * 1000) / 10;
         $('sumYearRate').textContent = yRate.toFixed(1).replace(/\.0$/, '') + '%';
       }
     }
@@ -6676,11 +6679,9 @@ function erpPlanListHtml(plan, dateStr, dstate){
     var bstat = boardChkStatus_(dstate, 'e|' + idx);   /* V2.3.4: 직전 복사 기준 변동 없음 / 수정(V) / 신규(V NEW) */
     var em = erpMarkFor_(dateStr, 'e|' + idx);   /* V2.5.1: ERP 데이터 불일치 V 체크 */
     var hl = erpFieldHl_(em);
-    var bmarked = (bstat === 'changed' || bstat === 'new' || !!em);
     var aria = al.join(' ') + ' ' + (spec ? spec + ' ' : '') + fmtVol(planned) + ' 세제곱미터' + boardDiffAria(bstat) + (em ? ' ERP 데이터 ' + erpMarkTitle(em) : '') + ' 상세 보기';
     rowHtml.push('<li class="item erpitem" data-seq="' + esc(r && r.seq != null ? r.seq : '') + '">' +
-      '<button type="button" class="brow erp' + (bmarked ? ' hasmark' : '') + (em ? ' ecmark' : '') + ' ' + (aliasIsWideOne(al) ? 'olwide ' : '') + boardQtyClass(planned) + '" data-b-kind="erp" data-b-seq="' + esc(r && r.seq != null ? r.seq : '') + '" data-b-idx="' + idx + '" aria-label="' + esc(aria) + '">' +
-        (em ? erpMarkHtml(em) : boardMarkHtml(bstat)) +
+      '<button type="button" class="brow erp ' + (aliasIsWideOne(al) ? 'olwide ' : '') + boardQtyClass(planned) + '" data-b-kind="erp" data-b-seq="' + esc(r && r.seq != null ? r.seq : '') + '" data-b-idx="' + idx + '" aria-label="' + esc(aria) + '">' +
         aliasHtml(fullName || client || site, code) +
         boardMetaHtml({ spec: spec, adm: adm, trucks: trucks, hlSpec: hl.spec, hlAdm: hl.adm }) +
         boardQtyColHtml(planned, trucks, bstat, hl.qty) +
@@ -6715,10 +6716,8 @@ function boardRowSheetHtml(secKey, it, dateStr, dstate){
   var bstat = boardChkStatus_(dstate, 's|' + secKey + '|' + (Number(it && it.row) || 0));   /* V2.3.4 */
   var em = erpMarkFor_(dateStr, 's|' + secKey + '|' + (Number(it && it.row) || 0));   /* V2.5.1: ERP 데이터 불일치 V 체크 */
   var hl = erpFieldHl_(em);
-  var bmarked = (bstat === 'changed' || bstat === 'new' || !!em);
   var aria = al.join(' ') + ' ' + (specR ? specR + ' ' : '') + fmtVol(q) + ' 세제곱미터' + boardDiffAria(bstat) + (em ? ' ERP 데이터 ' + erpMarkTitle(em) : '') + ' 상세 보기';
-  return '<button type="button" class="brow' + (bmarked ? ' hasmark' : '') + (em ? ' ecmark' : '') + ' ' + (aliasIsWideOne(al) ? 'olwide ' : '') + boardQtyClass(q) + '" data-b-kind="sheet" data-b-row="' + esc(it && it.row != null ? it.row : '') + '" data-b-sec="' + esc(secKey) + '" aria-label="' + esc(aria) + '">' +
-    (em ? erpMarkHtml(em) : boardMarkHtml(bstat)) +
+  return '<button type="button" class="brow ' + (aliasIsWideOne(al) ? 'olwide ' : '') + boardQtyClass(q) + '" data-b-kind="sheet" data-b-row="' + esc(it && it.row != null ? it.row : '') + '" data-b-sec="' + esc(secKey) + '" aria-label="' + esc(aria) + '">' +
     aliasHtml(rawAlias, code) +
     boardMetaHtml({ spec: it && it.spec, adm: admInfo ? admInfo.adm : '', note: note, refNote: refNote, hlSpec: hl.spec, hlAdm: hl.adm }) +
     boardQtyColHtml(q, 0, bstat, hl.qty) +
@@ -8487,13 +8486,10 @@ function erpMarkTitle(em){
   if (diffs.length) return 'ERP 데이터: ' + erpDiffText(diffs);
   return 'ERP 데이터: 차이';
 }
-/* 날짜 상세 업무보드 행 앞 빨간 색연필 V + 짧은 라벨(미확정/누락/차이) — V2.3.4 ERP 복사 기준선 V 와 같은 톤 */
+/* 날짜 상세 업무보드 행 앞 빨간 색연필 V + 짧은 라벨(미확정/누락/차이) — V2.9.1 (사용자 지시): 예상 화면의 체크 표시를
+   영구 제거한다(글씨 위를 가려 지저분). 불일치 내용은 `ERP 데이터` 버튼 배지 · 모달 · 항목 강조로 계속 확인한다. */
 function erpMarkHtml(em){
-  if (!em) return '';
-  var ttl = erpMarkTitle(em);
-  return '<span class="bmark ecmarkv" title="' + esc(ttl) + '" role="img" aria-label="' + esc(ttl) + '">' +
-    '<svg viewBox="0 0 13 12" aria-hidden="true"><path d="M1.8 6.8 C2.6 8.0 3.7 9.6 4.5 10.6 C6.5 7.4 9.0 4.0 11.4 1.6" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-    '<i>' + esc(erpMarkShort(em)) + '</i></span>';
+  return '';
 }
 function erpCompareBannerFor_(dateStr, key){
   var em = erpMarkFor_(dateStr, key);
@@ -9255,7 +9251,8 @@ function initHomeFit(){
    · 이미지 업로드: 재압축하지 않고 원본 바이트 그대로 올린다 — 조직도 같은 고해상도 자료의 글씨가 뭉개지지 않게
      (긴 변 2400px·q0.90 같은 축소/압축도 하지 않음). */
 var DOCS_FOLDERS = ['부천공장', '부천공장/조직도', '회의자료', '품질·공정', '인사·행정'];
-var DOCS_FOLDER_ORDER = ['공장장', '부천공장', '서인천공장', '공용', '조직도', '공장 현황서철 2026.12', '영업팀', '품질팀', '관리팀', '회의자료', '품질·공정', '인사·행정'];
+var DOCS_FOLDER_ORDER = ['공장장', '공장장 전용', '부천공장', '서인천공장', '공용', '조직도', '공장 현황서철 2026.12', '영업팀', '품질팀', '관리팀', '회의자료', '품질·공정', '인사·행정'];
+var DOCS_LOCK_FOLDER = '공장장 전용';
 var DOCS_ROOT_LABEL = '자료';
 /* V2.9: 좌측 트리 맨 위 `공장장` 가상 미러링 뷰 — 실제 폴더가 아니라 부천공장 + 서인천공장 전체 파일을 평면으로 보여 준다. */
 var DOCS_MIRROR_PATH = '공장장';
@@ -9367,6 +9364,9 @@ var DOCS_PDF = { libPromise: null, libIdx: -1, docs: {}, thumbs: {} };   /* V2.7
 var DOCS_PDFV = { open: false, id: '', dlId: '', page: 1, pages: 0, token: 0, zoom: 1, zoomCx: 0.5, zoomCy: 0.5, busy: 0, pending: 0 };
 
 function canUseDocs(){ return !!(PERMS && PERMS.canUseDocs); }
+/* V2.9.1 (사용자 확정): `공장장 전용` 서버 잠금 복원 — 성하윤 공장장(hysung)·이준규 관리자(hn2008) 2명에게만 그 폴더가 보인다.
+   서버 buildPerms_.canUseExecDocs 가 기준이며, 잠긴 자료는 서버가 아예 내려주지 않는다(FORBIDDEN). */
+function docsExecFolderAllowed(){ return !!(PERMS && PERMS.canUseExecDocs === true); }
 function docsExtOf(name){ var m = /\.([a-z0-9]+)\s*$/i.exec(String(name || '')); return m ? m[1].toLowerCase() : ''; }
 function docsKindOf(d){
   var ext = docsExtOf(d && d.fileName), k = DOCS_EXT_KIND[ext];
@@ -9464,9 +9464,10 @@ function docsTreeBuild(docs){
     var p = docsNormPath(d && d.folder);
     ensure(p).files.push(d);
   });
-  /* V2.6.6: 자료실 기본 폴더 트리 — 자료가 없어도 항상 보인다.
+  /* V2.6.6 → V2.9.1: 자료실 기본 폴더 트리 — 자료가 없어도 항상 보인다.
      부천공장 · 서인천공장 아래 `공용 · 영업팀 · 품질팀 · 관리팀` 4개씩.
-     `공장장 전용` 잠금 폴더는 서버가 잠긴 자료를 내려준 공장장·관리자 2명에게만(자료가 생기면 그때 나타난다). */
+     V2.9.1 (사용자 확정): 최상위 `🔒 공장장 전용` 폴더 복원 — 서버 잠금 2명(성하윤 공장장·이준규 관리자)에게만 노출. */
+  if (docsExecFolderAllowed()) ensure(DOCS_LOCK_FOLDER);
   ['부천공장', '서인천공장'].forEach(function(top){ ensure(top); });
   ['부천공장', '서인천공장'].forEach(function(top){
     ['공용', '영업팀', '품질팀', '관리팀'].forEach(function(sub){ ensure(top + '/' + sub); });
@@ -9548,18 +9549,27 @@ function docsSearchMatches(q){
     return hay.indexOf(s) >= 0;
   });
 }
-/** V2.7 (사용자 확정): `공장장 전용` 2인 전용 잠금 해제 — 자료실 허용 5명 전원이 열람하므로 잠금 표시(🔒·배지)를 쓰지 않는다. */
+/** V2.9.1 (사용자 확정): `공장장 전용` 서버 잠금 복원 — 폴더 경로의 첫 단계가 `공장장 전용` 이면 잠긴 폴더
+    (하위 `공장장 전용/...` 포함). 성하윤 공장장·이준규 관리자 2명에게만 서버가 내려준다. */
 function docsFolderLockedPath(p){
+  var parts = String(p == null ? '' : p).replace(/[\r\n\t]+/g, ' ').split('/');
+  for (var i = 0; i < parts.length; i++) {
+    var one = parts[i].replace(/\s+/g, ' ').trim();
+    if (!one) continue;
+    return one === DOCS_LOCK_FOLDER;
+  }
   return false;
 }
 function docsFolderCardHtml(n){
   var childN = (n.children || []).length;
+  var locked = docsFolderLockedPath(n.path);
   var meta = '항목 ' + (Number(n.count) || 0) + '개';
   if (childN) meta += ' · 폴더 ' + childN + '개';
-  /* V2.7: 폴더 카드도 드래그 앤 드랍(다른 폴더로 이동) + 꾸욱/우클릭/⋮ 메뉴(폴더 이동). 잠금 해제 → 모든 폴더가 일반 폴더 표시 */
-  return '<div class="docs-folder" role="button" tabindex="0" draggable="true" data-docs-folder="' + esc(n.path) + '" aria-label="' + esc(n.name + ' 폴더 열기, ' + meta) + '">' +
-    '<span class="docs-folder-ico" aria-hidden="true">📁</span>' +
+  /* V2.7: 폴더 카드도 드래그 앤 드랍(다른 폴더로 이동) + 꾸욱/우클릭/⋮ 메뉴(폴더 이동). V2.9.1: `공장장 전용` 은 🔒 잠금 표시 */
+  return '<div class="docs-folder' + (locked ? ' locked' : '') + '" role="button" tabindex="0" draggable="true" data-docs-folder="' + esc(n.path) + '" aria-label="' + esc((locked ? '🔒 ' : '') + n.name + ' 폴더 열기, ' + meta + (locked ? ', 공장장·관리자 전용' : '')) + '">' +
+    '<span class="docs-folder-ico" aria-hidden="true">' + (locked ? '🔒' : '📁') + '</span>' +
     '<span class="docs-folder-main"><span class="docs-folder-name">' + esc(n.name) + '</span>' +
+    (locked ? '<span class="docs-folder-lock">🔒 공장장·관리자 전용</span>' : '') +
     '<span class="docs-folder-meta">' + esc(meta) + '</span></span>' +
     '<button type="button" class="docs-folder-more" data-folder-more="' + esc(n.path) + '" aria-label="' + esc(n.name + ' 폴더 메뉴') + '" tabindex="-1">⋮</button>' +
     '<span class="docs-folder-arrow" aria-hidden="true">›</span></div>';
@@ -10028,7 +10038,7 @@ function docsTreePaneRender(){
     html += '<div class="docs-tnode' + (active ? ' active' : '') + (locked ? ' locked' : '') + (virt ? ' virtual' : '') + '" data-tree-node="' + esc(path) + '" role="treeitem" aria-expanded="' + (kids.length ? (open ? 'true' : 'false') : 'false') + '" aria-selected="' + (active ? 'true' : 'false') + '" draggable="' + (virt ? 'false' : 'true') + '" style="padding-left:' + (4 + depth * 12) + 'px">' +
       '<button type="button" class="docs-tcaret' + (kids.length ? '' : ' leaf') + '" data-tree-toggle="' + esc(path) + '" aria-label="' + esc(n.name + (open ? ' 접기' : ' 펼치기')) + '" tabindex="-1">' + (kids.length ? (open ? '▾' : '▸') : '') + '</button>' +
       '<button type="button" class="docs-topen" data-tree-open="' + esc(path) + '" aria-label="' + esc(n.name + (virt ? ' 전체 보기' : ' 폴더') + ', 항목 ' + (Number(n.count) || 0) + '개') + '">' +
-      '<span class="docs-tico" aria-hidden="true">' + (virt ? '🏭' : '📁') + '</span>' +
+      '<span class="docs-tico" aria-hidden="true">' + (virt ? '🏭' : (locked ? '🔒' : '📁')) + '</span>' +
       '<span class="docs-tname">' + esc(n.name) + '</span>' +
       '<span class="docs-tcount">' + (Number(n.count) || 0) + '</span></button></div>';
     if (kids.length && open) kids.forEach(function(c){ walk(c, depth + 1); });
@@ -14643,9 +14653,10 @@ function boardChkStatus_(dstate, key){
   var x = dstate.byKey[key];
   return x ? x.status : 'same';
 }
+/* V2.9.1 (사용자 지시): 예상 화면(한눈에 현황판·시트 상세)의 빨간 색연필 V 체크 표시 영구 제거 — 앞으로도 표시하지 않는다.
+   변경·신규 여부는 NEW 배지 · 변경 요약 바 · ERP 데이터 모달에서 계속 확인한다. */
 function boardMarkHtml(status){
-  if (status !== 'changed' && status !== 'new') return '';   /* 변동 없는 행은 앞에 아무것도 두지 않는다 */
-  return '<span class="bmark" aria-hidden="true"><svg viewBox="0 0 13 12" aria-hidden="true"><path d="M1.8 6.8 C2.6 8.0 3.7 9.6 4.5 10.6 C6.5 7.4 9.0 4.0 11.4 1.6" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+  return '';
 }
 function boardQtyColHtml(q, trucks, status, hlQty){
   var qh = boardQtyHtml(q, trucks);
