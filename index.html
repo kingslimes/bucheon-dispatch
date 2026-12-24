@@ -555,7 +555,13 @@ html.kb-form-compact #sheet .sheet-tools{display:none}
 .sum-target{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:5px 0 0;padding-left:4px;font-size:12px;font-weight:700;color:var(--slate-600);font-variant-numeric:tabular-nums}
 .sum-target b{font-weight:800;color:var(--slate-800)}
 .sum-target #sumRate{color:var(--navy-strong)}
+.sum-target #sumYearRate{color:var(--navy-strong)}
 .sum-target #sumPace{color:#047857}
+/* V2.9: 월목표 옆 연목표(460,000 대비) — 좁은 화면에서도 넘침 없이 자연스럽게 줄바꿈 */
+#sumTargetSeg{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 2px;min-width:0;line-height:1.5;max-width:100%}
+#sumTargetSeg[hidden]{display:none!important}
+#sumTargetSeg .tgt-month,#sumTargetSeg .tgt-year{white-space:nowrap}
+#sumTargetSeg .tgt-sep{color:var(--slate-300);font-weight:700}
 .sum-target .sep{color:var(--slate-300);font-weight:600}
 /* V1.8.2: 페이스 예상 — 연초록 타원 배지(오른쪽 끝) 안에 ? 버튼까지 함께 */
 .pacepill{display:inline-flex;align-items:center;gap:2px;margin-left:auto;padding:3px 10px;border-radius:999px;background:#ecfdf5;border:1px solid #a7f3d0;color:#047857;font-size:12px;font-weight:800;line-height:1.4;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -1939,6 +1945,13 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .dsl-film-pg img{width:100%;height:100%;object-fit:contain;background:#fff;display:block}
 .dsl-film-pg img[hidden]{display:none!important}
 .dsl-film-pg .docs-thumb-ph{font-size:7px;color:#94a3b8}
+/* V2.9: 안 열어 본 새 파일 NEW 배지 · 공장장 미러링 뷰 부천/서인천 태그 */
+.docs-new{flex:none;display:inline-flex;align-items:center;justify-content:center;height:15px;padding:0 5px;margin-left:4px;border-radius:4px;background:#1d4ed8;color:#fff;font-family:inherit;font-size:8.5px;font-weight:900;line-height:1;letter-spacing:.03em;white-space:nowrap}
+.docs-ftag{flex:none;display:inline-flex;align-items:center;justify-content:center;height:16px;padding:0 5px;margin-left:6px;border-radius:5px;font-family:inherit;font-size:9px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap;border:1px solid transparent}
+.docs-ftag.b{background:#eef4fc;color:#1e3a5f;border-color:#c7d9f0}
+.docs-ftag.s{background:#fff3e8;color:#9a3412;border-color:#fed7aa}
+.docs-tnode.virtual .docs-tname{font-weight:900}
+.docs-tnode.virtual .docs-tico{filter:saturate(1.1)}
 @media (max-width:640px){
   .docsmodal{max-width:600px}
   .docs-split.tree-open .docs-tree{width:156px}
@@ -2293,7 +2306,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
       <strong id="sumAll">0</strong><span class="unit">㎥</span>
     </div>
     <div class="sum-target" id="sumTargetRow" hidden>
-      <span id="sumTargetSeg">목표 <b id="sumTarget">0</b> ㎥ 대비 <b id="sumRate">0%</b></span>
+      <span id="sumTargetSeg"><span class="tgt-month">월목표 <b id="sumTarget">0</b> ㎥ 대비 <b id="sumRate">0%</b></span><span class="tgt-sep" aria-hidden="true"> · </span><span class="tgt-year" id="sumYearSeg">연목표 <b id="sumYearTarget">460,000</b> ㎥ 대비 <b id="sumYearRate">0%</b></span></span>
       <span id="sumPaceSeg" class="pacepill">페이스 예상 <b id="sumPace">0</b> ㎥<button type="button" class="paceinfo" id="paceInfoBtn" aria-label="페이스 예상 설명" aria-expanded="false" aria-controls="paceTip" hidden>?</button></span>
       <div class="pacetip" id="paceTip" role="tooltip" hidden>
         <p class="pt-head" id="paceTipHead">2026년 날씨별 출하 통계와 날씨 예보를 고려해 AI가 보수적으로 추정한 예상치입니다.</p>
@@ -2329,7 +2342,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V2.8 · 제작자 : 이준규</span>
+    <span id="appVer">V2.9 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -2863,7 +2876,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V2.8';                         /* V2.8: 자료실 Office 파일 자동 PDF 미리보기 — 업로드 시 (미리보기).pdf 자동 생성 · 원본 Office 행 탭 시 짝 PDF 인앱 뷰어(받기=원본) · 업로드 토스트 · 📄 PDF 미리보기 생성 메뉴 · 오늘 실적 없으면 예정_ERP 표시 · V2.7 기능 전부 유지 */
+var APP_VER = 'V2.9';                         /* V2.9: 공장장 평면 미러링 뷰 · 파일명 숫자 오름차순 정렬 · 안 열어 본 새 파일 NEW 배지 · 교체 시 (미리보기).pdf 자동 재생성 · 엑셀 PDF 재변환(fitw·가로·여백 0.25) · 모음집 파일 경계 없는 연속 슬라이드 · 월목표 옆 연목표 460,000 대비 달성률 · V2.8 기능 전부 유지 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -3219,6 +3232,49 @@ function dayReports(ds){ return (REPORTS && REPORTS[ds]) || null; }
 /* V1.8: 월 목표(월목표 탭)·공장장 지시사항(설정 탭)·주간회의(주간회의 탭) */
 function monthTargetsMap(){ return (DATA && DATA.monthTargets && typeof DATA.monthTargets === 'object') ? DATA.monthTargets : {}; }
 function monthTarget(ym){ var t = monthTargetsMap()[ym]; return (t && Number(t.target) > 0) ? Number(t.target) : 0; }
+/* V2.9: 연간 목표 — 월목표 탭 해당 연도 1~12월 목표 합계를 우선(예: 2027년 1~6월 231,000 + 7~12월 249,000 = 480,000)하고,
+   그 해 12개월이 다 차지 않았거나 없으면 연도별 기본값(2026년 460,000 — 월목표 탭 note `연간 목표 460,000 / 전년 367,000`)을 쓴다. */
+var YEAR_TARGETS = { 2026: 460000, 2027: 480000 };
+function yearTargetFor(y){
+  var map = monthTargetsMap(), sum = 0, n = 0, yp = String(y) + '-';
+  Object.keys(map).forEach(function(k){
+    if (k.indexOf(yp) !== 0) return;
+    var t = Number(map[k] && map[k].target) || 0;
+    if (t > 0) { sum += t; n++; }
+  });
+  if (n >= 12 && sum > 0) return sum;   /* 월목표 탭에 그 해 12개월이 모두 있으면 합계 우선 */
+  return Number(YEAR_TARGETS[y]) || 0;
+}
+/* V2.9: 연간 출하 예상 — 월 달성률(월 출하 예상 = 실적 + 남은 예정/예정_ERP)과 같은 기준으로 1~12월 전체를 합산 */
+function yearForecastFor(y, todayStr){
+  var yp = String(y) + '-', yEnd = String(y) + '-12-31';
+  var amap = actualsMap(), sum = 0;
+  Object.keys(amap).forEach(function(k){
+    if (k.indexOf(yp) !== 0) return;
+    var sh = Number(amap[k] && amap[k].shipped) || 0;
+    if (sh === 0) return;
+    sum += sh;
+  });
+  if (todayStr && todayStr > yEnd) return sum;   /* 이미 지난 해 — 실적만 */
+  var seen = {};
+  Object.keys(DAYS).forEach(function(k){
+    if (k.indexOf(yp) !== 0) return;
+    if (todayStr && k < todayStr) return;
+    if (k > yEnd || dayShowsActual(k)) return;
+    var epp = erpPlanFor(k);
+    if (epp) { sum += erpPlanTotal(epp); seen[k] = 1; return; }
+    sum += dTotal(DAYS[k]);
+    seen[k] = 1;
+  });
+  Object.keys(erpPlansMap()).forEach(function(k){
+    if (k.indexOf(yp) !== 0 || seen[k]) return;
+    if (todayStr && k < todayStr) return;
+    if (k > yEnd || dayShowsActual(k)) return;
+    var eppU = erpPlanFor(k);
+    if (eppU) sum += erpPlanTotal(eppU);
+  });
+  return sum;
+}
 function directorNote(){ var d = DATA && DATA.directorNote; return (d && typeof d === 'object') ? d : { text: '', updatedBy: '', updatedAt: '' }; }
 function weeklyMeetingsMap(){ return (DATA && DATA.weeklyMeetings && typeof DATA.weeklyMeetings === 'object') ? DATA.weeklyMeetings : {}; }
 /* V1.6: 실제 출하 실적(actuals) — 서버가 인증된 사용자 모두에게 내려준다. */
@@ -3836,6 +3892,9 @@ function localLogout(){
     }
   } catch (e) {}
   setToken('');
+  /* V2.9: 로그아웃 시 자료 바이트 IndexedDB 캐시 정리 */
+  try { docsIdbClear(); } catch (eClear) {}
+  DOCS_BLOB_CACHE = {}; DOCS_PDF.docs = {}; DOCS_PDF.thumbs = {};
 }
 /* 특정 키(bcd_tok_v1 / hanilTok)를 localStorage·IndexedDB 양쪽에서 지운다 */
 function clearStoredToken(key){
@@ -3878,6 +3937,7 @@ function lockScreen(msg){
   if ($('docsModal')) closeDocsModal(true, true);
   closeDocsViewer(); closeDocsDelete(false);
   DOCS_UI.docs = []; DOCS_UI.loadedAt = 0; DOCS_BLOB_CACHE = {};
+  try { docsIdbClear(); } catch (eClear2) {}
   document.body.style.overflow = '';
   lockMsg(msg || '', msg ? '' : '');
   showLock(1);
@@ -4687,6 +4747,16 @@ function renderMonth(){
       $('sumTarget').textContent = fmt(target);
       var rate = Math.round(forecast / target * 1000) / 10;
       $('sumRate').textContent = rate.toFixed(1).replace(/\.0$/, '') + '%';
+      /* V2.9: 월목표 옆에 연목표(460,000 ㎥) 대비 달성률 — 월과 같은 기준(실적 + 예정 합산)의 1~12월 합계 */
+      var yTarget = yearTargetFor(y);
+      var ySeg = $('sumYearSeg');
+      if (ySeg) ySeg.hidden = !(yTarget > 0);
+      if (yTarget > 0) {
+        $('sumYearTarget').textContent = fmt(yTarget);
+        var yForecast = yearForecastFor(y, todayStr);
+        var yRate = Math.round(yForecast / yTarget * 1000) / 10;
+        $('sumYearRate').textContent = yRate.toFixed(1).replace(/\.0$/, '') + '%';
+      }
     }
     if (hasP) $('sumPace').textContent = fmt(pace);
     /* V1.8.1: 페이스 예상 ? 설명 말풍선 — 이번 달 실제 계산식 */
@@ -9171,8 +9241,10 @@ function initHomeFit(){
    · 이미지 업로드: 재압축하지 않고 원본 바이트 그대로 올린다 — 조직도 같은 고해상도 자료의 글씨가 뭉개지지 않게
      (긴 변 2400px·q0.90 같은 축소/압축도 하지 않음). */
 var DOCS_FOLDERS = ['부천공장', '부천공장/조직도', '회의자료', '품질·공정', '인사·행정'];
-var DOCS_FOLDER_ORDER = ['공장장 전용', '부천공장', '서인천공장', '공용', '조직도', '공장 현황서철 2026.12', '영업팀', '품질팀', '관리팀', '회의자료', '품질·공정', '인사·행정'];
+var DOCS_FOLDER_ORDER = ['공장장', '부천공장', '서인천공장', '공용', '조직도', '공장 현황서철 2026.12', '영업팀', '품질팀', '관리팀', '회의자료', '품질·공정', '인사·행정'];
 var DOCS_ROOT_LABEL = '자료';
+/* V2.9: 좌측 트리 맨 위 `공장장` 가상 미러링 뷰 — 실제 폴더가 아니라 부천공장 + 서인천공장 전체 파일을 평면으로 보여 준다. */
+var DOCS_MIRROR_PATH = '공장장';
 var DOCS_MAX_BYTES = 20 * 1024 * 1024;
 var DOCS_CHUNK_BYTES = 3 * 1024 * 1024;
 var DOCS_EXT_MIME = {
@@ -9189,13 +9261,93 @@ var DOCS_UI = { docs: [], loadedAt: 0, loading: false, openToken: 0, q: '', path
   replaceId: '', replaceBusy: false, replaceFromViewer: false, viewerUrl: '', viewerName: '',
   treeOpen: null, treeClosed: {}, menuId: '', menuFresh: false, rowSuppressClick: 0, folderMenuPath: '', moveBusy: false, pdfBusyId: '' };
 var DOCS_BLOB_CACHE = {};    /* id -> { url, mime, fileName } */
+/* ================= V2.9 성능: 자료 바이트 IndexedDB 영구 캐시 =================
+   · 한 번 받은 PDF/이미지 dataURL 을 브라우저 IndexedDB(`bcd_docs_v1` > `docs`)에 docId 키로 저장한다.
+   · 레코드에 updatedAt(업로드/교체 시각)·sizeBytes 를 함께 두고, 지금 자료의 값과 다르면 자동 무효화(삭제 후 다시 받기).
+   · 미지원·용량 초과·오류는 조용히 넘어가 기존 메모리(DOCS_BLOB_CACHE)·네트워크 경로로 안전하게 동작한다.
+   · 로그아웃(localLogout) 시 캐시를 정리한다. (비공개 Drive · 서버 getDocBlob 경로는 그대로) */
+var DOCS_IDB = { name: 'bcd_docs_v1', store: 'docs', dbPromise: null, supported: null };
+var DOCS_PREFETCH = { timer: 0, docId: '' };
+var PDFV_THUMB_OBS = null, DSL_THUMB_OBS = null;
+function docsIdbSupported(){ if (DOCS_IDB.supported !== null) return DOCS_IDB.supported; try { DOCS_IDB.supported = !!window.indexedDB; } catch (e) { DOCS_IDB.supported = false; } return DOCS_IDB.supported; }
+function docsIdbOpen(){
+  if (!docsIdbSupported()) return Promise.resolve(null);
+  if (DOCS_IDB.dbPromise) return DOCS_IDB.dbPromise;
+  DOCS_IDB.dbPromise = new Promise(function(resolve){
+    var done = false; function once(db){ if (done) return; done = true; resolve(db || null); }
+    try {
+      var rq = indexedDB.open(DOCS_IDB.name, 1);
+      rq.onupgradeneeded = function(e){ var db = e.target.result; try { if (!db.objectStoreNames.contains(DOCS_IDB.store)) db.createObjectStore(DOCS_IDB.store); } catch (x) {} };
+      rq.onsuccess = function(e){ once(e.target.result); };
+      rq.onerror = function(){ once(null); };
+      rq.onblocked = function(){ once(null); };
+      setTimeout(function(){ once(null); }, 1500);
+    } catch (e) { once(null); }
+  });
+  return DOCS_IDB.dbPromise;
+}
+function docsIdbGet(id){
+  return docsIdbOpen().then(function(db){
+    if (!db) return null;
+    return new Promise(function(resolve){
+      try {
+        var g = db.transaction(DOCS_IDB.store, 'readonly').objectStore(DOCS_IDB.store).get(String(id));
+        g.onsuccess = function(){ resolve(g.result || null); };
+        g.onerror = function(){ resolve(null); };
+      } catch (e) { resolve(null); }
+    });
+  }).catch(function(){ return null; });
+}
+function docsIdbPut(id, rec){
+  return docsIdbOpen().then(function(db){
+    if (!db) return false;
+    return new Promise(function(resolve){
+      try {
+        var tx = db.transaction(DOCS_IDB.store, 'readwrite');
+        tx.objectStore(DOCS_IDB.store).put(rec, String(id));
+        tx.oncomplete = function(){ resolve(true); };
+        tx.onerror = function(){ resolve(false); };
+        tx.onabort = function(){ resolve(false); };
+      } catch (e) { resolve(false); }
+    });
+  }).catch(function(){ return false; });
+}
+function docsIdbDelete(id){
+  if (!id) return Promise.resolve(false);
+  return docsIdbOpen().then(function(db){
+    if (!db) return false;
+    return new Promise(function(resolve){
+      try {
+        var tx = db.transaction(DOCS_IDB.store, 'readwrite');
+        tx.objectStore(DOCS_IDB.store).delete(String(id));
+        tx.oncomplete = function(){ resolve(true); };
+        tx.onerror = function(){ resolve(false); };
+        tx.onabort = function(){ resolve(false); };
+      } catch (e) { resolve(false); }
+    });
+  }).catch(function(){ return false; });
+}
+function docsIdbClear(){
+  return docsIdbOpen().then(function(db){
+    if (!db) return false;
+    return new Promise(function(resolve){
+      try {
+        var tx = db.transaction(DOCS_IDB.store, 'readwrite');
+        tx.objectStore(DOCS_IDB.store).clear();
+        tx.oncomplete = function(){ resolve(true); };
+        tx.onerror = function(){ resolve(false); };
+        tx.onabort = function(){ resolve(false); };
+      } catch (e) { resolve(false); }
+    });
+  }).catch(function(){ return false; });
+}
 var DOCS_THUMB_PENDING = {}; /* id -> true (썸네일 getDocBlob 요청 중) */
 /* V2.6.6: 모음집 — 공용 없음. 작성한 사람(ownerId === 본인)만 보고 쓰는 내 모음집만 남긴다. 서버가 본인 것만 내려준다.
    독(Dock)은 초슬림 1줄: 📚 책 아이콘 위 · 아주 작은 이름 아래 · ＋ 모음집 작성. 꾸욱(~500ms)/우클릭 = 메뉴(편집·이름 바꾸기·삭제). */
 var DOCS_COL = { list: [], loadedAt: 0, loading: false, activeId: '', items: [], seq: 0, dirty: false,
   busy: false, saving: false, saveTimer: 0, renamingId: '', delId: '', delBusy: false, dragId: '',
   pickSel: {}, pickerOpen: false, menuId: '', menuFresh: false, pressTimer: 0, pressId: '', pressX: 0, pressY: 0, suppressClick: 0 };
-var DOCS_SLIDE = { open: false, index: 0, token: 0, zoomable: false, pdfToken: 0, pdfSlide: false, pdfZoom: 1, pdfCx: 0.5, pdfCy: 0.5, pdfBusy: 0, pdfPending: 0 };
+var DOCS_SLIDE = { open: false, index: 0, token: 0, zoomable: false, pdfToken: 0, pdfSlide: false, pdfZoom: 1, pdfCx: 0.5, pdfCy: 0.5, pdfBusy: 0, pdfPending: 0, seq: [], seqBuilt: false, itemIdx: 0, buildToken: 0 };   /* V2.9: seq = 모음집 항목을 페이지별로 펼친 연속 슬라이드 시퀀스 */
 var DOCS_MOVE = { mode: '', id: '', src: '' };
 var DOCS_PDF = { libPromise: null, libIdx: -1, docs: {}, thumbs: {} };   /* V2.7: PDF 문서·썸네일 캐시(바이트는 PDF 당 1번만) */
 var DOCS_PDFV = { open: false, id: '', dlId: '', page: 1, pages: 0, token: 0, zoom: 1, zoomCx: 0.5, zoomCy: 0.5, busy: 0, pending: 0 };
@@ -9305,6 +9457,9 @@ function docsTreeBuild(docs){
   ['부천공장', '서인천공장'].forEach(function(top){
     ['공용', '영업팀', '품질팀', '관리팀'].forEach(function(sub){ ensure(top + '/' + sub); });
   });
+  /* V2.9: 좌측 트리 맨 위 `공장장` 가상 미러링 뷰 — 실제 폴더가 아니라 부천공장 + 서인천공장 전체 파일을 평면으로 보여 준다. */
+  var mir = ensure(DOCS_MIRROR_PATH);
+  mir.virtual = true;
   Object.keys(nodes).forEach(function(p){
     if (!p) return;
     var n = nodes[p], par = nodes[n.parent || ''];
@@ -9319,6 +9474,7 @@ function docsTreeBuild(docs){
     return c;
   }
   count('');
+  if (nodes[DOCS_MIRROR_PATH]) nodes[DOCS_MIRROR_PATH].count = docsViewFiles(docs || []).length;   /* V2.9: 합친 짝은 1개로 센 전체 파일 수 */
   return nodes;
 }
 
@@ -9394,6 +9550,88 @@ function docsFolderCardHtml(n){
     '<button type="button" class="docs-folder-more" data-folder-more="' + esc(n.path) + '" aria-label="' + esc(n.name + ' 폴더 메뉴') + '" tabindex="-1">⋮</button>' +
     '<span class="docs-folder-arrow" aria-hidden="true">›</span></div>';
 }
+/* ================= V2.9: 공장장 평면 미러링 뷰 · 숫자 오름차순 정렬 · NEW 배지 ================= */
+function docsIsMirrorPath(p){ return docsNormPath(p) === DOCS_MIRROR_PATH; }
+function docsFactoryOf(doc){
+  var f = docsNormPath(doc && doc.folder);
+  if (f === '부천공장' || f.indexOf('부천공장/') === 0) return '부천공장';
+  if (f === '서인천공장' || f.indexOf('서인천공장/') === 0) return '서인천공장';
+  return '';
+}
+function docsFactoryTag(doc){ var f = docsFactoryOf(doc); return f === '부천공장' ? '부천' : (f === '서인천공장' ? '서인천' : ''); }
+/** 행에 보이는 이름 — 1줄로 합친 행은 `(미리보기).pdf` 꼬리를 뺀 기본 이름 */
+function docsDisplayName(d){
+  if (!d) return '';
+  var orig = docsIsPreviewPdf(d) ? docsPairOrigIdOfPreview(d.id) : '';
+  return orig ? docsPreviewBaseOf(d.fileName) : String(d.fileName || '');
+}
+/** V2.9 (사용자 지시): 파일명 숫자 인식 오름차순 — 00 → 01 → 02 → … → 06 → 10 */
+function docsNameCmp(a, b){
+  var an = docsDisplayName(a), bn = docsDisplayName(b), c = 0;
+  try { c = an.localeCompare(bn, 'ko', { numeric: true, sensitivity: 'base' }); }
+  catch (e) { c = an < bn ? -1 : (an > bn ? 1 : 0); }
+  if (c) return c;
+  var af = docsFactoryOf(a), bf = docsFactoryOf(b);
+  if (af !== bf) return af === '부천공장' ? -1 : (bf === '부천공장' ? 1 : 0);
+  var ap = String(a && a.folder || ''), bp = String(b && b.folder || '');
+  if (ap !== bp) { try { return ap.localeCompare(bp, 'ko', { numeric: true }); } catch (e2) { return ap < bp ? -1 : 1; } }
+  var ai = String(a && a.id || ''), bi = String(b && b.id || '');
+  return ai < bi ? -1 : (ai > bi ? 1 : 0);
+}
+/* V2.9: 안 열어 본 새 파일 NEW 배지 — 사용자별 localStorage `docsSeen:<userId>` 에 열어 본 docId 를 남긴다.
+   처음 이 기능을 켠 사람은 그 시점에 이미 있던 자료를 기준선(baselineDone)으로 기록해 오래된 파일이 NEW 로 도배되지 않게 한다.
+   새로 올리거나 교체한 파일은 아직 기록에 없으므로 NEW 가 붙고, 한 번 열면 즉시 기록되어 사라진다. */
+var DOCS_SEEN = { key: '', loaded: false, ids: null, baselineDone: false };
+function docsSeenUserId(){
+  var e = (USER && USER.email) ? String(USER.email).toLowerCase() : '';
+  if (e) return e;
+  try { return String(localStorage.getItem(ID_KEY) || 'anon').toLowerCase(); } catch (err) { return 'anon'; }
+}
+function docsSeenLoad(){
+  var key = 'docsSeen:' + docsSeenUserId();
+  if (DOCS_SEEN.loaded && DOCS_SEEN.key === key) return DOCS_SEEN;
+  var obj = null;
+  try { obj = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { obj = null; }
+  DOCS_SEEN = { key: key, loaded: true,
+    ids: (obj && obj.ids && typeof obj.ids === 'object') ? obj.ids : null,
+    baselineDone: !!(obj && obj.baselineDone && obj.ids && typeof obj.ids === 'object') };
+  return DOCS_SEEN;
+}
+function docsSeenSave(){
+  try { localStorage.setItem(DOCS_SEEN.key, JSON.stringify({ v: 1, baselineDone: true, ids: DOCS_SEEN.ids || {} })); } catch (e) {}
+}
+/** 자료 목록을 처음 받았을 때 — 이 사용자의 기록이 아직 없으면 지금 있는 자료를 모두 '본 것'으로 기준선을 잡는다. */
+function docsSeenEnsureBaseline(docs){
+  var st = docsSeenLoad();
+  if (st.baselineDone && st.ids) return;
+  st.ids = st.ids || {};
+  (docs || []).forEach(function(d){ if (d && d.id) st.ids[d.id] = 1; });
+  st.baselineDone = true;
+  docsSeenSave();
+}
+function docsSeenHas(id){ var st = docsSeenLoad(); return !!(id && st.ids && st.ids[id]); }
+function docsIsNewDoc(d, orig){
+  if (!d || !d.id) return false;
+  var st = docsSeenLoad();
+  if (!st.baselineDone || !st.ids) return false;
+  if (!st.ids[d.id]) return true;
+  if (orig && orig.id && !st.ids[orig.id]) return true;
+  return false;
+}
+/** 열어 본 기록에 더하거나(forget=true 면 빼서 다시 NEW 로) 기록한다. */
+function docsSeenMark(ids, forget){
+  var st = docsSeenLoad();
+  if (!st.ids) st.ids = {};
+  var changed = false;
+  (ids || []).forEach(function(id){
+    if (!id) return;
+    if (forget) { if (st.ids[id]) { delete st.ids[id]; changed = true; } }
+    else if (!st.ids[id]) { st.ids[id] = 1; changed = true; }
+  });
+  if (changed) docsSeenSave();
+  return changed;
+}
+
 /** V2.7: 파일 행 — Windows 탐색기처럼 아이콘 + 파일명 딱 1줄(+ 잠긴 파일 🔒) + 오른쪽 끝 아주 작은 ⋮.
     (용량·날짜·업로더·폴더 경로·메모 같은 아래 정보는 모두 숨긴다 · 꾸욱 500ms/우클릭 = 명령 메뉴) */
 function docsRowHtml(d){
@@ -9409,6 +9647,13 @@ function docsRowHtml(d){
   var html = '<div class="docs-row' + (inCol ? ' in-col' : '') + '" data-doc-id="' + esc(d.id) + '"' + (merged ? ' data-docs-pair="1"' : '') + ' draggable="true" role="listitem" aria-label="' + esc(aria) + '">';
   html += '<span class="docs-badge ' + kind + '">' + esc(docsBadgeText(d)) + '</span>';
   html += '<button type="button" class="docs-name-btn docs-name" data-docs-open="' + esc(d.id) + '" aria-label="' + esc(dispName + ' ' + actLabel) + '">' + esc(dispName) + '</button>';
+  /* V2.9: 공장장 미러링 뷰 — 행 옆에 아주 작은 부천/서인천 태그 */
+  if (docsIsMirrorPath(docsCurPath())) {
+    var ftag = docsFactoryTag(d);
+    if (ftag) html += '<span class="docs-ftag' + (ftag === '부천' ? ' b' : ' s') + '" title="' + esc(docsFactoryOf(d) + ' › ' + docsFolderText(d.folder)) + '">' + esc(ftag) + '</span>';
+  }
+  /* V2.9: 안 열어 본 새 파일 NEW 배지 — 탭해서 열면 즉시 사라진다 */
+  if (docsIsNewDoc(d, orig)) html += '<span class="docs-new" data-docs-new="1" title="새 파일 · 탭해서 열면 사라집니다" aria-label="새 파일">NEW</span>';
   if (merged) {
     html += '<button type="button" class="docs-origbtn" data-docs-orig="' + esc(orig.id) + '" aria-label="' + esc(orig.fileName + ' 원본 받기') + '" title="' + esc('원본 다운로드 · ' + orig.fileName) + '">원본</button>';
   }
@@ -9444,13 +9689,9 @@ function docsLoadThumbs(files){
     if (c && c.url) { docsThumbApply(d.id, c.url); return; }
     if (DOCS_THUMB_PENDING[d.id]) return;
     DOCS_THUMB_PENDING[d.id] = true;
-    dataApi('getDocBlob', [TOK, deviceName(), d.id]).then(function(res){
+    docsSlideGetEntry(d).then(function(entry){   /* V2.9: 메모리 + IndexedDB 캐시(있으면 즉시) */
       DOCS_THUMB_PENDING[d.id] = false;
-      var url = (res && res.dataUrl) || '';
-      if (!url || url.indexOf('data:') !== 0) return;
-      var entry = { url: docsDataUrlToBlobUrl(url) || url, mime: (res && res.mime) || d.mimeType || '', fileName: (res && res.fileName) || d.fileName || 'download' };
-      DOCS_BLOB_CACHE[d.id] = entry;
-      docsThumbApply(d.id, entry.url);
+      if (entry && entry.url) docsThumbApply(d.id, entry.url);
     }).catch(function(){ DOCS_THUMB_PENDING[d.id] = false; });
   });
 }
@@ -9464,15 +9705,20 @@ function renderDocsModal(){
   if (cur && !tree[cur]) { DOCS_UI.path = []; cur = ''; DOCS_UI.uploadFolder = ''; }
   renderDocsCrumb();
   var q = String(DOCS_UI.q || '').trim();
+  var mirror = docsIsMirrorPath(cur);   /* V2.9: 공장장 평면 미러링 뷰 */
   var folders = [], files = [];
   if (q) {
     files = docsSearchMatches(q);
+  } else if (mirror) {
+    folders = [];
+    files = all.slice();   /* 부천공장 + 서인천공장 전체 파일을 폴더 구분 없이 */
   } else {
     var node = tree[cur] || tree[''];
     folders = (node.children || []).map(function(p){ return tree[p]; }).filter(function(x){ return !!x; });
     files = (node.files || []).slice();
   }
   files = docsViewFiles(files);   /* V2.8: 짝(원본 Office + (미리보기).pdf)은 1줄로 합쳐 보여 준다 */
+  files = files.slice().sort(docsNameCmp);   /* V2.9: 파일명 숫자 인식 오름차순(00 → 01 → 02 …) — 폴더·미러링·검색 공통 */
   if (foldersEl) {
     foldersEl.innerHTML = folders.map(docsFolderCardHtml).join('');
     foldersEl.hidden = !folders.length;
@@ -9488,7 +9734,9 @@ function renderDocsModal(){
     }
   }
   var sub = $('docsSub');
-  if (sub) sub.textContent = DOCS_ROOT_LABEL + (cur ? (' › ' + DOCS_UI.path.join(' › ')) : '') + ' · 총 ' + docsViewFiles(all).length + '개' + (q ? (' · 검색 ' + files.length + '개') : '');
+  if (sub) sub.textContent = mirror
+    ? ('🏭 ' + DOCS_MIRROR_PATH + ' · 전체 ' + docsViewFiles(all).length + '개' + (q ? (' · 검색 ' + files.length + '개') : ''))
+    : (DOCS_ROOT_LABEL + (cur ? (' › ' + DOCS_UI.path.join(' › ')) : '') + ' · 총 ' + docsViewFiles(all).length + '개' + (q ? (' · 검색 ' + files.length + '개') : ''));
   var foot = $('docsFoot');
   if (foot) foot.textContent = '권한이 부여된 계정만 열람 가능 · 파일은 비공개 Google Drive에 저장됩니다';
   syncDocsUploadLocation();
@@ -9506,6 +9754,7 @@ function loadDocsList(force){
     if (res && Number(res.maxBytes) > 0) DOCS_MAX_BYTES = Number(res.maxBytes);
     if (res && Number(res.chunkBytes) > 0) DOCS_CHUNK_BYTES = Number(res.chunkBytes);
     DOCS_UI.docs = docs; DOCS_UI.loadedAt = Date.now(); DOCS_UI.loading = false;
+    docsSeenEnsureBaseline(docs || []);   /* V2.9: 처음 받은 목록은 기준선으로 — 오래된 파일이 NEW 로 도배되지 않게 */
     docsColPruneMissing();   /* V2.6: 자료실에서 사라진 파일은 모아보기에서도 뺀다 */
     return docs;
   }).catch(function(e){
@@ -9546,6 +9795,7 @@ function openDocsModal(){
     if (token !== DOCS_UI.openToken || $('docsModal').hidden) return;
     DOCS_UI.docs = docs || [];
     DOCS_UI.loading = false;
+    if ((docs || []).length) docsSeenEnsureBaseline(docs);
     renderDocsModal();
   });
   loadDocsCols(true);   /* V2.6: 모아보기 목록도 함께 불러온다 */
@@ -9567,9 +9817,9 @@ function closeDocsModal(refocus, force){
 function docsSetPath(pathArr){
   DOCS_UI.path = (pathArr || []).slice();
   DOCS_UI.q = ''; if ($('docsSearch')) $('docsSearch').value = '';
-  DOCS_UI.uploadFolder = docsCurPath();
+  DOCS_UI.uploadFolder = docsIsMirrorPath(docsCurPath()) ? '' : docsCurPath();   /* V2.9: 공장장 가상 뷰는 실제 폴더가 아니다 */
   DOCS_UI.newFolderOpen = false;
-  docsTreeExpandFor(docsCurPath());   /* V2.7: 선택 폴더까지 트리 펼침 */
+  if (!docsIsMirrorPath(docsCurPath())) docsTreeExpandFor(docsCurPath());   /* V2.7: 선택 폴더까지 트리 펼침 */
   renderDocsModal();
 }
 function docsDataUrlToBlobUrl(dataUrl){
@@ -9760,10 +10010,11 @@ function docsTreePaneRender(){
     var open = !DOCS_UI.treeClosed[path];
     var locked = docsFolderLockedPath(path);
     var active = (path === cur);
-    html += '<div class="docs-tnode' + (active ? ' active' : '') + (locked ? ' locked' : '') + '" data-tree-node="' + esc(path) + '" role="treeitem" aria-expanded="' + (kids.length ? (open ? 'true' : 'false') : 'false') + '" aria-selected="' + (active ? 'true' : 'false') + '" draggable="true" style="padding-left:' + (4 + depth * 12) + 'px">' +
+    var virt = !!n.virtual;
+    html += '<div class="docs-tnode' + (active ? ' active' : '') + (locked ? ' locked' : '') + (virt ? ' virtual' : '') + '" data-tree-node="' + esc(path) + '" role="treeitem" aria-expanded="' + (kids.length ? (open ? 'true' : 'false') : 'false') + '" aria-selected="' + (active ? 'true' : 'false') + '" draggable="' + (virt ? 'false' : 'true') + '" style="padding-left:' + (4 + depth * 12) + 'px">' +
       '<button type="button" class="docs-tcaret' + (kids.length ? '' : ' leaf') + '" data-tree-toggle="' + esc(path) + '" aria-label="' + esc(n.name + (open ? ' 접기' : ' 펼치기')) + '" tabindex="-1">' + (kids.length ? (open ? '▾' : '▸') : '') + '</button>' +
-      '<button type="button" class="docs-topen" data-tree-open="' + esc(path) + '" aria-label="' + esc(n.name + ' 폴더, 항목 ' + (Number(n.count) || 0) + '개') + '">' +
-      '<span class="docs-tico" aria-hidden="true">' + '📁' + '</span>' +
+      '<button type="button" class="docs-topen" data-tree-open="' + esc(path) + '" aria-label="' + esc(n.name + (virt ? ' 전체 보기' : ' 폴더') + ', 항목 ' + (Number(n.count) || 0) + '개') + '">' +
+      '<span class="docs-tico" aria-hidden="true">' + (virt ? '🏭' : '📁') + '</span>' +
       '<span class="docs-tname">' + esc(n.name) + '</span>' +
       '<span class="docs-tcount">' + (Number(n.count) || 0) + '</span></button></div>';
     if (kids.length && open) kids.forEach(function(c){ walk(c, depth + 1); });
@@ -9777,7 +10028,7 @@ function docsTreeFlatList(docs){
   var tree = docsTreeBuild(docs || []);
   var out = [];
   function walk(p, depth){
-    var n = tree[p]; if (!n) return;
+    var n = tree[p]; if (!n || n.virtual) return;   /* V2.9: 가상 미러링 뷰(공장장)는 이동 대상이 아니다 */
     out.push({ path: p, name: n.name, depth: depth, count: Number(n.count) || 0, locked: docsFolderLockedPath(p) });
     (n.children || []).forEach(function(c){ walk(c, depth + 1); });
   }
@@ -9786,7 +10037,7 @@ function docsTreeFlatList(docs){
 }
 function docsFolderProtectedClient(p){
   var f = docsNormPath(p);
-  if (f === '공장장 전용' || f === '부천공장' || f === '서인천공장') return true;
+  if (f === DOCS_MIRROR_PATH || f === '공장장 전용' || f === '부천공장' || f === '서인천공장') return true;
   var parts = f.split('/');
   if (parts.length === 2 && (parts[0] === '부천공장' || parts[0] === '서인천공장') && ['공용', '영업팀', '품질팀', '관리팀'].indexOf(parts[1]) >= 0) return true;
   return false;
@@ -10069,7 +10320,12 @@ function docsDragPayload(ev){
 function docsDropTargetNode(ev){
   var t = ev.target;
   if (!t || !t.closest) return null;
-  var tn = t.closest('[data-tree-node]'); if (tn) return tn;
+  var tn = t.closest('[data-tree-node]');
+  if (tn) {
+    /* V2.9: 공장장 가상 미러링 뷰에는 파일을 떨어뜨려 옮길 수 없다(실제 폴더로만 moveDoc). */
+    if (tn.getAttribute('data-tree-node') === DOCS_MIRROR_PATH) return null;
+    return tn;
+  }
   var fc = t.closest('[data-docs-folder]'); if (fc) return fc;
   return null;
 }
@@ -10273,19 +10529,32 @@ function docsPdfvThumbs(){
   var film = $('pdfvFilm'); if (!film) return;
   var id = DOCS_PDFV.id;
   var items = Array.prototype.slice.call(film.querySelectorAll('.pdfv-film-item'));
-  var chain = Promise.resolve();
-  items.forEach(function(it){
-    var pg = Number(it.getAttribute('data-pdf-page'));
-    chain = chain.then(function(){
-      if (!DOCS_PDFV.open || DOCS_PDFV.id !== id || !it.isConnected) return null;
-      return docsPdfThumb(id, pg).then(function(url){
-        if (!url || !DOCS_PDFV.open || DOCS_PDFV.id !== id || !it.isConnected) return;
-        var img = it.querySelector('img'), ph = it.querySelector('.pdfv-film-ph');
-        if (img) { img.src = url; img.hidden = false; }
-        if (ph) ph.hidden = true;
-      }).catch(function(){});
-    });
-  });
+  function load(it){
+    if (!it || !it.isConnected || !DOCS_PDFV.open || DOCS_PDFV.id !== id) return;
+    if (it.getAttribute('data-thumb-busy') === '1' || it.getAttribute('data-thumb-done') === '1') return;
+    it.setAttribute('data-thumb-busy', '1');
+    docsPdfThumb(id, Number(it.getAttribute('data-pdf-page'))).then(function(url){
+      it.removeAttribute('data-thumb-busy');
+      if (!url || !DOCS_PDFV.open || DOCS_PDFV.id !== id || !it.isConnected) return;
+      var img = it.querySelector('img'), ph = it.querySelector('.pdfv-film-ph');
+      if (img) { img.src = url; img.hidden = false; }
+      if (ph) ph.hidden = true;
+      it.setAttribute('data-thumb-done', '1');
+    }).catch(function(){ it.removeAttribute('data-thumb-busy'); });
+  }
+  /* V2.9: 메인 페이지가 먼저 — 현재 페이지 주변 ±3장만 바로, 나머지는 필름스트립에 보일 때(IntersectionObserver) 순차 렌더 */
+  var cur = DOCS_PDFV.page || 1, near = [];
+  items.forEach(function(it){ if (Math.abs(Number(it.getAttribute('data-pdf-page')) - cur) <= 3) near.push(it); });
+  setTimeout(function(){ near.forEach(load); }, 40);
+  if (PDFV_THUMB_OBS) { try { PDFV_THUMB_OBS.disconnect(); } catch (e) {} PDFV_THUMB_OBS = null; }
+  if (typeof IntersectionObserver === 'function') {
+    PDFV_THUMB_OBS = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting) load(en.target); });
+    }, { root: film, rootMargin: '60px' });
+    items.forEach(function(it){ PDFV_THUMB_OBS.observe(it); });
+  } else {
+    setTimeout(function(){ items.forEach(load); }, 120);
+  }
 }
 function docsPdfvScrollActive(){
   var film = $('pdfvFilm'); if (!film) return;
@@ -10511,6 +10780,11 @@ function docsPageAddNew(){
 function docsOpenItem(id){
   var d = docsFind(id);
   if (!d || DOCS_UI.openBusyId) return;
+  /* V2.9: 한 번 탭해서 열면 NEW 배지 즉시 제거 — 이 자료(와 짝 파일) id 를 열어 본 기록에 남긴다 */
+  var seenIds = [d.id];
+  var seenPartner = docsPairPartnerId(d.id);
+  if (seenPartner) seenIds.push(seenPartner);
+  if (docsSeenMark(seenIds, false) && $('docsModal') && !$('docsModal').hidden) { try { renderDocsModal(); } catch (eSeen) {} }
   if (docsKindOf(d) === 'pdf') {
     /* V2.7: PDF 는 외부 탭 대신 앱 안 페이지별 뷰어 · V2.8: (미리보기).pdf 행이면 받기=짝 원본 Office */
     var origPid = docsIsPreviewPdf(d) ? docsPairOrigIdOfPreview(d.id) : '';
@@ -10524,15 +10798,7 @@ function docsOpenItem(id){
   }
   DOCS_UI.openBusyId = id;
   docsSetRowActionsDisabled(id, true);
-  var cached = DOCS_BLOB_CACHE[id];
-  var P = cached ? Promise.resolve(cached) : dataApi('getDocBlob', [TOK, deviceName(), id]).then(function(res){
-    var url = (res && res.dataUrl) || '';
-    if (!url || url.indexOf('data:') !== 0) throw new Error('FILE_INVALID');
-    var blobUrl = docsDataUrlToBlobUrl(url);
-    var entry = { url: blobUrl || url, mime: (res && res.mime) || d.mimeType || '', fileName: (res && res.fileName) || d.fileName || 'download' };
-    DOCS_BLOB_CACHE[id] = entry;
-    return entry;
-  });
+  var P = docsSlideGetEntry(d);   /* V2.9: 메모리 + IndexedDB 영구 캐시 경유 */
   P.then(function(entry){
     DOCS_UI.openBusyId = '';
     docsSetRowActionsDisabled(id, false);
@@ -10806,11 +11072,22 @@ function docsDoReplace(id, file){
   var d = docsFind(id);
   if (!d || DOCS_UI.replaceBusy) return;
   DOCS_UI.replaceBusy = true;
-  var folder = docsNormPath(d.folder);
+  /* V2.9: 1줄로 합친 미리보기 행을 교체하면 원본 Office 파일을 교체 대상으로 삼는다 — 새 (미리보기).pdf 가 서버에서 자동으로 다시 만들어진다. */
+  var pairOrig = (docsIsPreviewPdf(d) && docsPairOrigIdOfPreview(d.id)) ? docsFind(docsPairOrigIdOfPreview(d.id)) : null;
+  var target = pairOrig || d;
+  var folder = docsNormPath(target.folder);
   var ext = docsExtOf(file.name);
-  var newName = docsReplaceNameFor(d, file);
+  var newName = docsReplaceNameFor(target, file);
+  if (pairOrig && ext === 'pdf') { newName = docsPreviewBaseOf(d.fileName) + ' (미리보기).pdf'; }   /* 합친 행에서 PDF 를 고르면 미리보기 이름으로 */
   var mime = DOCS_EXT_MIME[ext] || file.type || '';
-  var memo = d.memo || '';
+  var memo = target.memo || '';
+  /* V2.9: 서버 replaceId/replacePairId — 새 파일과 새 미리보기 저장이 끝난 뒤에만 서버가 옛 행·Drive 파일을 정리한다. */
+  var oldIds = [target.id];
+  if (id !== target.id) oldIds.push(id);
+  var oldPartner = docsPairPartnerId(id);
+  if (oldPartner && oldIds.indexOf(oldPartner) < 0) oldIds.push(oldPartner);
+  var replaceId = target.id;
+  var replacePairId = oldIds.filter(function(x){ return x !== replaceId; })[0] || '';
   var fromViewer = DOCS_UI.replaceFromViewer;
   if (fromViewer) { var sw = $('docsViewerSwap'); if (sw) sw.disabled = true; var dl = $('docsViewerDel'); if (dl) dl.disabled = true; }
   docsSetRowActionsDisabled(id, true);
@@ -10820,11 +11097,11 @@ function docsDoReplace(id, file){
   var chain;
   if (file.size <= DOCS_CHUNK_BYTES) {
     chain = docsReadBase64(file).then(function(b64){
-      return dataApi('uploadDoc', [TOK, deviceName(), folder, newName, mime, b64, memo]);
+      return dataApi('uploadDoc', [TOK, deviceName(), folder, newName, mime, b64, memo, replaceId, replacePairId]);
     });
   } else {
     var total = Math.ceil(file.size / DOCS_CHUNK_BYTES), uploadId = '';
-    chain = dataApi('beginDocUpload', [TOK, deviceName(), folder, newName, mime, file.size, memo]).then(function(res){
+    chain = dataApi('beginDocUpload', [TOK, deviceName(), folder, newName, mime, file.size, memo, replaceId, replacePairId]).then(function(res){
       uploadId = (res && res.uploadId) ? String(res.uploadId) : '';
       if (!uploadId) throw new Error('UPLOAD_FAILED');
       var c = Promise.resolve();
@@ -10850,25 +11127,38 @@ function docsDoReplace(id, file){
     if (!newDoc || !newDoc.id) throw new Error('UPLOAD_FAILED');
     newDocId = newDoc.id;
     if (res && Array.isArray(res.docs)) { DOCS_UI.docs = res.docs; DOCS_UI.loadedAt = Date.now(); }
-    /* 새 파일이 Drive에 저장된 뒤에만 기존 파일을 삭제한다 — 삭제가 실패해도 유실 없음 */
-    return dataApi('deleteDoc', [TOK, deviceName(), id]).then(function(delRes){
-      var list = (delRes && Array.isArray(delRes.docs)) ? delRes.docs : null;
+    /* V2.9: 새 서버(replaceId)는 새 파일·새 미리보기 저장 뒤 옛 행을 이미 정리해 docs 를 돌려준다(res.replacedIds 배열). */
+    var serverCleaned = !!(res && Array.isArray(res.replacedIds));
+    var cleanup = serverCleaned
+      ? Promise.resolve(res.docs)
+      : dataApi('deleteDoc', [TOK, deviceName(), target.id]).then(function(delRes){ return (delRes && Array.isArray(delRes.docs)) ? delRes.docs : null; });
+    return cleanup.then(function(list){
       if (list) DOCS_UI.docs = list;
-      else DOCS_UI.docs = (DOCS_UI.docs || []).filter(function(x){ return x.id !== id; });
+      else DOCS_UI.docs = (DOCS_UI.docs || []).filter(function(x){ return oldIds.indexOf(x.id) < 0; });
       if (!docsFind(newDocId)) DOCS_UI.docs = [newDoc].concat(DOCS_UI.docs || []);
       DOCS_UI.loadedAt = Date.now();
       DOCS_UI.replaceBusy = false;
-      var c = DOCS_BLOB_CACHE[id];
-      if (c && c.url && String(c.url).indexOf('blob:') === 0) { try { URL.revokeObjectURL(c.url); } catch (e) {} }
-      delete DOCS_BLOB_CACHE[id];
-      var sw = $('docsViewerSwap'); if (sw) sw.disabled = false;
-      var db = $('docsViewerDel'); if (db) db.disabled = false;
+      oldIds.forEach(function(x){
+        var c = DOCS_BLOB_CACHE[x];
+        if (c && c.url && String(c.url).indexOf('blob:') === 0) { try { URL.revokeObjectURL(c.url); } catch (eR) {} }
+        delete DOCS_BLOB_CACHE[x];
+        delete DOCS_PDF.docs[x];
+        docsIdbDelete(x);   /* V2.9: 교체된 파일의 IndexedDB 캐시도 무효화 */
+      });
+      var sw2 = $('docsViewerSwap'); if (sw2) sw2.disabled = false;
+      var db2 = $('docsViewerDel'); if (db2) db2.disabled = false;
       docsSetRowActionsDisabled(id, false);
-      docsColReplaceRef(id, newDocId);   /* V2.6: 모아보기에 담긴 옛 파일 id 를 새 파일 id 로 이어 준다 */
+      /* V2.9: 교체된 파일은 다시 NEW — 열어 본 기록에서 옛·새 id(새 미리보기 포함)를 빼서 새 파일 표시가 붙게 한다 */
+      var forget = oldIds.concat([newDocId]);
+      if (upRes && Array.isArray(upRes.replacedIds)) forget = forget.concat(upRes.replacedIds);
+      if (upRes && upRes.preview && upRes.preview.id) forget.push(upRes.preview.id);
+      docsSeenMark(forget, true);
+      forget.forEach(function(x){ docsIdbDelete(x); });
+      oldIds.forEach(function(x){ docsColReplaceRef(x, newDocId); });   /* V2.6: 모아보기에 담긴 옛 파일 id 를 새 파일 id 로 이어 준다 */
       var wasViewer = (fromViewer && DOCS_VIEW.id === id);
       if (wasViewer) { closeDocsViewer(); renderDocsModal(); docsOpenItem(newDocId); }
       else { renderDocsModal(); }
-      /* V2.8: 자동 PDF 변환 결과를 교체 안내에 함께 표시 */
+      /* V2.8/V2.9: 자동 PDF 변환 결과를 교체 안내에 함께 표시 */
       var rWarn = (upRes && upRes.pdfWarning) ? (' (PDF 변환 실패: ' + docsPdfWarnShort(upRes.pdfWarning) + ')') : '';
       var rPrev = (upRes && upRes.preview && !upRes.pdfWarning) ? ' + PDF 미리보기 생성 완료' : '';
       toast('새 파일로 교체했습니다' + rPrev + '.' + (rWarn ? rWarn : ' 이전 파일은 삭제됐습니다.'), 3600);
@@ -10881,18 +11171,16 @@ function docsDoReplace(id, file){
     var m = (e && e.message) ? e.message : String(e || '');
     if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return; }
     if (newDocId) {
-      /* 새 파일은 올라갔는데 기존 파일 삭제만 실패 — 목록을 새 상태로 맞추고 안내 */
+      /* 새 파일은 올라갔는데 기존 파일 정리만 실패 — 목록을 새 상태로 맞추고 안내 */
       DOCS_UI.loadedAt = 0;
-      DOCS_UI.docs = (DOCS_UI.docs || []).filter(function(x){ return x.id !== id; });
       renderDocsModal();
       loadDocsList(true).then(function(){ renderDocsModal(); });
-      toast('새 파일은 올라갔지만 기존 파일을 삭제하지 못했습니다. 목록에서 기존 파일을 삭제해 주세요.', 4600);
+      toast('새 파일은 올라갔지만 기존 파일을 정리하지 못했습니다. 목록에서 기존 파일을 삭제해 주세요.', 4600);
       return;
     }
     toast(docsErrMsg(e), 3600);
   });
 }
-
 function openDocsDelete(id){
   var d = docsFind(id);
   if (!d) return;
@@ -10932,6 +11220,8 @@ function confirmDocsDelete(){
       var c = DOCS_BLOB_CACHE[x];
       if (c && c.url && String(c.url).indexOf('blob:') === 0) { try { URL.revokeObjectURL(c.url); } catch (e) {} }
       delete DOCS_BLOB_CACHE[x];
+      delete DOCS_PDF.docs[x];
+      docsIdbDelete(x);   /* V2.9: 삭제된 파일의 IndexedDB 캐시 정리 */
       if (DOCS_VIEW.open && DOCS_VIEW.id === x) closeDocsViewer();
       docsColDropRef(x);   /* V2.6: 삭제된 파일은 모아보기에서도 뺀다 */
     });
@@ -10996,7 +11286,7 @@ function docsOpenNewFolder(){
   if (DOCS_UI.uploading || DOCS_UI.replaceBusy) return;
   DOCS_UI.uploadOpen = true;
   DOCS_UI.uploadErr = '';
-  DOCS_UI.uploadFolder = docsCurPath();
+  DOCS_UI.uploadFolder = docsIsMirrorPath(docsCurPath()) ? '' : docsCurPath();
   DOCS_UI.newFolderOpen = true;
   syncDocsUploadBox();
   try { $('docsNewFolderName').focus({ preventScroll: true }); } catch (e) {}
@@ -11029,9 +11319,11 @@ function docsDoUpload(){
   var ext = docsExtOf(file.name);
   if (!DOCS_EXT_KIND[ext]) { DOCS_UI.uploadErr = 'PDF · 엑셀 · 사진 · PPT · DOCX 파일만 올릴 수 있습니다.'; setDocsUploadErr(DOCS_UI.uploadErr); return; }
   if (file.size > DOCS_MAX_BYTES) { DOCS_UI.uploadErr = '파일은 최대 20MB까지 올릴 수 있습니다.'; setDocsUploadErr(DOCS_UI.uploadErr); return; }
-  var folder = docsNormPath(DOCS_UI.uploadFolder || docsCurPath());
-  if (!folder) {
-    DOCS_UI.uploadErr = '폴더를 먼저 정해 주세요. + 새 폴더로 폴더 이름을 만들면 그 폴더에 올라갑니다.';
+  var folder = docsNormPath(DOCS_UI.uploadFolder || (docsIsMirrorPath(docsCurPath()) ? '' : docsCurPath()));
+  if (!folder || docsIsMirrorPath(folder)) {
+    DOCS_UI.uploadErr = docsIsMirrorPath(docsCurPath())
+      ? '공장장 보기에서는 바로 올릴 수 없습니다. 왼쪽 폴더를 고르거나 + 새 폴더로 올릴 폴더(예: 부천공장/공용)를 정해 주세요.'
+      : '폴더를 먼저 정해 주세요. + 새 폴더로 폴더 이름을 만들면 그 폴더에 올라갑니다.';
     DOCS_UI.newFolderOpen = true;
     setDocsUploadErr(DOCS_UI.uploadErr);
     syncDocsUploadLocation();
@@ -11140,8 +11432,8 @@ if ($('docsAddBtn')) $('docsAddBtn').addEventListener('click', function(){
   DOCS_UI.newFolderOpen = false;
   if (DOCS_UI.uploadOpen) {
     DOCS_UI.chosenFile = null;
-    DOCS_UI.uploadFolder = docsCurPath();
-    if (!DOCS_UI.uploadFolder) DOCS_UI.newFolderOpen = true;   /* 루트에서 바로 올리면 새 폴더 이름부터 */
+    DOCS_UI.uploadFolder = docsIsMirrorPath(docsCurPath()) ? '' : docsCurPath();
+    if (!DOCS_UI.uploadFolder) DOCS_UI.newFolderOpen = true;   /* 루트·공장장 뷰에서 바로 올리면 새 폴더 이름부터 */
   }
   syncDocsUploadBox();
   if (DOCS_UI.uploadOpen) { try { (DOCS_UI.newFolderOpen ? $('docsNewFolderName') : $('docsFileBtn')).focus({ preventScroll: true }); } catch (e) {} }
@@ -11164,7 +11456,7 @@ if ($('docsFile')) $('docsFile').addEventListener('change', onDocsFileChosen);
 if ($('docsUploadCancel')) $('docsUploadCancel').addEventListener('click', function(){
   if (DOCS_UI.uploading) return;
   DOCS_UI.uploadOpen = false; DOCS_UI.uploadErr = ''; DOCS_UI.chosenFile = null; DOCS_UI.newFolderOpen = false;
-  DOCS_UI.uploadFolder = docsCurPath();
+  DOCS_UI.uploadFolder = docsIsMirrorPath(docsCurPath()) ? '' : docsCurPath();
   try { $('docsFile').value = ''; } catch (e) {}
   syncDocsUploadBox();
 });
@@ -11223,6 +11515,7 @@ if ($('docsDelOk')) $('docsDelOk').addEventListener('click', confirmDocsDelete);
     treeBox.addEventListener('dragstart', function(ev){
       var n = ev.target && ev.target.closest ? ev.target.closest('[data-tree-node]') : null;
       if (!n) return;
+      if (n.getAttribute('data-tree-node') === DOCS_MIRROR_PATH) { try { ev.preventDefault(); } catch (e0) {} return; }   /* V2.9: 공장장 가상 뷰는 드래그 대상 아님 */
       DOCS_COL.dragId = '';
       try { ev.dataTransfer.effectAllowed = 'move'; ev.dataTransfer.setData('application/x-bcd-folder', n.getAttribute('data-tree-node') || ''); ev.dataTransfer.setData('text/plain', ''); } catch (e) {}
     });
@@ -11758,6 +12051,7 @@ function docsColReplaceRef(oldId, newId){
     hitAny = true;
   }
   if (hitAny) renderDocsCol();
+  if (hitAny && DOCS_SLIDE.open) docsSlideRebuildAtItem(DOCS_SLIDE.itemIdx || 0, 0);
 }
 /** V2.6: 자료실 파일 삭제 — 모아보기들에서도 그 id 를 빼고 저장한다. */
 function docsColDropRef(id){
@@ -11777,6 +12071,7 @@ function docsColDropRef(id){
     dataApi('saveDocCollection', [TOK, deviceName(), c.id, c.title, JSON.stringify(items)]).catch(function(){});
   });
   if (hitAny || changed.length) renderDocsCol();
+  if ((hitAny || changed.length) && DOCS_SLIDE.open) docsSlideRebuildAtItem(DOCS_SLIDE.itemIdx || 0, 0);
 }
 /** V2.6: 모아보기 이름 바꾸기 — ✏️ / 이름 더블클릭 → Enter·확인·포커스 아웃이면 즉시 저장 */
 function docsColStartRename(id){
@@ -11927,48 +12222,117 @@ function docsColPickerConfirm(){
   DOCS_COL.seq++; DOCS_COL.dirty = true;
   renderDocsCol();
   docsColQueueSave();
-  if (DOCS_SLIDE.open) { docsSlideCounter(); docsSlideRenderFilm(); }
+  if (DOCS_SLIDE.open) docsSlideRebuildAtItem(DOCS_SLIDE.itemIdx || 0, 0);   /* V2.9: 펼친 시퀀스도 다시 만든다 */
   toast(added + '개를 모음집에 담았습니다.', 2200);
 }
 
-/* ---- V2.6: 전체화면 슬라이드 뷰어(크게 보기) — 1/N · ◀ ▶ · 좌우 스와이프 · ←/→ 키 · 상단 필름스트립 ---- */
-function docsSlideCurDoc(){
-  var items = DOCS_COL.items || [];
-  var raw = items[DOCS_SLIDE.index];
-  if (!raw) return null;
-  return docsFind(docsItemParse(raw).docId);   /* V2.7: `docId#p=N` 도 기본 docId 로 찾는다 */
+/* ---- V2.6 → V2.9: 전체화면 슬라이드 뷰어(크게 보기) — 전체 PDF 는 모든 페이지(1..M)로 펼쳐 파일 경계 없이 연속 재생
+   · `▶`/◀/좌우 스와이프/←→ 키 = 펼쳐진 시퀀스의 다음·이전(다음 파일 첫 페이지로 자동 이동)
+   · 상단 필름스트립 = 펼쳐진 전체 시퀀스(각 페이지 썸네일) · 현재 위치 강조 · 누르면 점프
+   · 하단 라벨 = `파일명 · p / total` · 사진은 기존 핀치/더블탭 확대, Office 카드는 그대로 ---- */
+function docsSlideCurEntry(){
+  var seq = DOCS_SLIDE.seq || [];
+  return seq[DOCS_SLIDE.index] || null;
 }
-function docsSlideCurRaw(){ return (DOCS_COL.items || [])[DOCS_SLIDE.index] || ''; }
+function docsSlideCurDoc(){
+  var e = docsSlideCurEntry();
+  return e ? docsFind(e.docId) : null;
+}
+function docsSlideCurRaw(){ var e = docsSlideCurEntry(); return e ? e.raw : ''; }
 function docsSlideTitleText(){
   var col = docsColActive();
   if (!col) return '📚 모음집';
   return '📚 ' + col.title;
 }
 function docsSlideCounter(){
-  var n = (DOCS_COL.items || []).length;
+  var seq = DOCS_SLIDE.seq || [];
+  var n = seq.length;
   var i = DOCS_SLIDE.index;
   var c = $('dslCounter'); if (c) c.textContent = n ? ((i + 1) + ' / ' + n) : '0 / 0';
+  var e = seq[i] || null;
   var p = $('dslPrev'), q = $('dslNext'), op = $('dslOrderPrev'), on = $('dslOrderNext');
   if (p) p.disabled = i <= 0;
   if (q) q.disabled = i >= n - 1;
-  if (op) op.disabled = i <= 0;
-  if (on) on.disabled = i >= n - 1;
+  var itemCnt = (DOCS_COL.items || []).length;
+  var ii = e ? e.itemIdx : 0;
+  if (op) op.disabled = ii <= 0;
+  if (on) on.disabled = ii >= itemCnt - 1;
+}
+/** V2.9: 모음집 항목을 펼친 시퀀스 — 전체 PDF 는 1..M 페이지로 펼치고, `docId#p=N` 은 그 페이지 하나, 사진·Office 는 1장. */
+function docsSlideBuildSeq(){
+  var items = (DOCS_COL.items || []).slice();
+  var chain = Promise.resolve();
+  var seenDoc = {};
+  items.forEach(function(raw){
+    var p = docsItemParse(raw);
+    if (p.page) return;
+    var d = docsFind(p.docId);
+    if (!d || docsKindOf(d) !== 'pdf') return;
+    if (seenDoc[p.docId]) return;
+    seenDoc[p.docId] = 1;
+    var rec = DOCS_PDF.docs[p.docId];
+    if (rec && rec.numPages > 0) return;
+    chain = chain.then(function(){ return docsPdfGetDoc(p.docId).catch(function(){}); });
+  });
+  return chain.then(function(){
+    var seq = [];
+    items.forEach(function(raw, itemIdx){
+      var p = docsItemParse(raw);
+      var d = docsFind(p.docId);
+      if (!d) return;
+      var kind = docsKindOf(d);
+      if (kind === 'pdf') {
+        var rec = DOCS_PDF.docs[p.docId];
+        var total = (rec && rec.numPages) || 0;
+        if (p.page) {
+          seq.push({ raw: raw, docId: p.docId, page: p.page, total: total || p.page, itemIdx: itemIdx, pdf: true });
+        } else if (total > 0) {
+          for (var n = 1; n <= total; n++) seq.push({ raw: docsItemKey(p.docId, n), docId: p.docId, page: n, total: total, itemIdx: itemIdx, pdf: true });
+        } else {
+          /* 페이지 수를 못 읽은 PDF — 카드로라도 보여 준다 */
+          seq.push({ raw: raw, docId: p.docId, page: 0, total: 0, itemIdx: itemIdx, pdf: false, failedPdf: true });
+        }
+      } else {
+        seq.push({ raw: raw, docId: p.docId, page: 0, total: 0, itemIdx: itemIdx, pdf: false });
+      }
+    });
+    DOCS_SLIDE.seq = seq;
+    DOCS_SLIDE.seqBuilt = true;
+    return seq;
+  });
+}
+/** V2.9: 시퀀스를 다시 만들고 itemIdx 항목의 첫 페이지(또는 offset 번째 페이지)로 자리를 잡는다. */
+function docsSlideRebuildAtItem(itemIdx, offset){
+  if (!DOCS_SLIDE.open) return Promise.resolve();
+  var bt = ++DOCS_SLIDE.buildToken;
+  return docsSlideBuildSeq().then(function(seq){
+    if (!DOCS_SLIDE.open || bt !== DOCS_SLIDE.buildToken) return;
+    if (!seq.length) { closeDocsSlide(false); return; }
+    var first = -1;
+    for (var i = 0; i < seq.length; i++) {
+      if (seq[i].itemIdx === itemIdx) { first = i; break; }
+      if (seq[i].itemIdx > itemIdx) { first = i; break; }
+    }
+    if (first < 0) first = seq.length - 1;
+    DOCS_SLIDE.index = Math.max(0, Math.min(seq.length - 1, first + (Number(offset) || 0)));
+    renderDocsSlide();
+  }).catch(function(){ if (DOCS_SLIDE.open) renderDocsSlide(); });
 }
 function docsSlideRenderFilm(){
   var film = $('dslFilm'); if (!film) return;
-  var items = DOCS_COL.items || [];
+  var seq = DOCS_SLIDE.seq || [];
   var html = '', docs = [];
-  for (var i = 0; i < items.length; i++) {
-    var raw = items[i], parts = docsItemParse(raw);
-    var d = docsFind(parts.docId); if (!d) continue;
+  for (var i = 0; i < seq.length; i++) {
+    var e = seq[i];
+    var d = docsFind(e.docId); if (!d) continue;
     docs.push(d);
     var kind = docsKindOf(d);
     var ico;
-    if (kind === 'img') ico = '<span class="docs-thumb dsl-film-thumb" data-docs-thumb="' + esc(d.id) + '"><span class="docs-thumb-ph">IMG</span><img alt="" hidden></span>';
-    else if (kind === 'pdf' && parts.page) ico = '<span class="dsl-film-pg" data-dsl-pg="' + esc(parts.docId + '#p=' + parts.page) + '"><span class="docs-thumb-ph">' + parts.page + '</span><img alt="" hidden></span>';
+    if (e.pdf && e.page) ico = '<span class="dsl-film-pg" data-dsl-pg="' + esc(e.docId + '#p=' + e.page) + '"><span class="docs-thumb-ph">' + e.page + '</span><img alt="" hidden></span>';
+    else if (kind === 'img') ico = '<span class="docs-thumb dsl-film-thumb" data-docs-thumb="' + esc(d.id) + '"><span class="docs-thumb-ph">IMG</span><img alt="" hidden></span>';
     else ico = '<span class="dsl-film-emoji" aria-hidden="true">' + docsColEmoji(kind) + '</span>';
     var active = (i === DOCS_SLIDE.index);
-    var label = (kind === 'pdf' && parts.page) ? (docsPdfShortLabel(d) + ' ' + parts.page + '쪽') : (d.fileName || '');
+    var label = (e.pdf && e.page) ? (docsPdfShortLabel(d) + ' ' + e.page + '쪽 · ' + e.page + '/' + (e.total || '?')) : (d.fileName || '');
     html += '<button type="button" class="dsl-film-item' + (active ? ' active' : '') + '" data-dsl-jump="' + i + '" role="option" aria-selected="' + (active ? 'true' : 'false') + '" aria-label="' + esc((i + 1) + '번째 ' + label) + '"' + (active ? ' aria-current="true"' : '') + '>' + ico + '<span class="dsl-film-n">' + (i + 1) + '</span></button>';
   }
   film.innerHTML = html;
@@ -11977,39 +12341,85 @@ function docsSlideRenderFilm(){
   var act = film.querySelector('.dsl-film-item.active');
   if (act && act.scrollIntoView) { try { act.scrollIntoView({ inline: 'center', behavior: 'smooth', block: 'nearest' }); } catch (e) {} }
 }
-/** V2.7: 필름스트립의 PDF 페이지 항목에 작은 썸네일(Canvas → dataURL 캐시)을 채운다 */
+/** V2.7 → V2.9: 필름스트립의 펼쳐진 PDF 페이지 항목에 작은 썸네일(Canvas → dataURL 캐시)을 채운다 */
 function docsSlidePdfFilmThumbs(){
   var film = $('dslFilm'); if (!film) return;
   var els = Array.prototype.slice.call(film.querySelectorAll('[data-dsl-pg]'));
-  var chain = Promise.resolve();
-  els.forEach(function(el){
-    var key = el.getAttribute('data-dsl-pg') || '';
-    var p = docsItemParse(key);
-    chain = chain.then(function(){
-      if (!DOCS_SLIDE.open || !el.isConnected) return null;
-      return docsPdfThumb(p.docId, p.page).then(function(url){
-        if (!url || !DOCS_SLIDE.open || !el.isConnected) return;
-        var img = el.querySelector('img'), ph = el.querySelector('.docs-thumb-ph');
-        if (img) { img.src = url; img.hidden = false; }
-        if (ph) ph.hidden = true;
-      }).catch(function(){});
-    });
-  });
+  function load(el){
+    if (!el || !el.isConnected || !DOCS_SLIDE.open) return;
+    if (el.getAttribute('data-thumb-busy') === '1' || el.getAttribute('data-thumb-done') === '1') return;
+    var p = docsItemParse(el.getAttribute('data-dsl-pg') || '');
+    el.setAttribute('data-thumb-busy', '1');
+    docsPdfThumb(p.docId, p.page || 1).then(function(url){
+      el.removeAttribute('data-thumb-busy');
+      if (!url || !DOCS_SLIDE.open || !el.isConnected) return;
+      var img = el.querySelector('img'), ph = el.querySelector('.docs-thumb-ph');
+      if (img) { img.src = url; img.hidden = false; }
+      if (ph) ph.hidden = true;
+      el.setAttribute('data-thumb-done', '1');
+    }).catch(function(){ el.removeAttribute('data-thumb-busy'); });
+  }
+  /* V2.9: 현재 슬라이드 주변 ±3장만 바로, 나머지는 필름스트립에 보일 때(IntersectionObserver) 순차 렌더 */
+  var cur = DOCS_SLIDE.index || 0, near = [];
+  els.forEach(function(el, idx){ if (Math.abs(idx - cur) <= 3) near.push(el); });
+  setTimeout(function(){ near.forEach(load); }, 40);
+  if (DSL_THUMB_OBS) { try { DSL_THUMB_OBS.disconnect(); } catch (e) {} DSL_THUMB_OBS = null; }
+  if (typeof IntersectionObserver === 'function') {
+    DSL_THUMB_OBS = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting) load(en.target); });
+    }, { root: film, rootMargin: '60px' });
+    els.forEach(function(el){ DSL_THUMB_OBS.observe(el); });
+  } else {
+    setTimeout(function(){ els.forEach(load); }, 120);
+  }
 }
 function docsSlideGetEntry(d){
   var id = d.id;
   var cached = DOCS_BLOB_CACHE[id];
   if (cached && cached.url) return Promise.resolve(cached);
-  return dataApi('getDocBlob', [TOK, deviceName(), id]).then(function(res){
-    var url = (res && res.dataUrl) || '';
-    if (!url || url.indexOf('data:') !== 0) throw new Error('FILE_INVALID');
-    var blobUrl = docsDataUrlToBlobUrl(url);
-    var entry = { url: blobUrl || url, mime: (res && res.mime) || d.mimeType || '', fileName: (res && res.fileName) || d.fileName || 'download' };
-    DOCS_BLOB_CACHE[id] = entry;
-    return entry;
+  var wantAt = String(d.uploadedAt || ''), wantSize = Number(d.sizeBytes) || 0;
+  /* V2.9: IndexedDB 영구 캐시 — 같은 docId · 같은 updatedAt(업로드/교체 시각) · 같은 크기면 네트워크 없이 즉시 */
+  return docsIdbGet(id).then(function(rec){
+    if (rec && rec.dataUrl && String(rec.updatedAt || '') === wantAt && Number(rec.sizeBytes) === wantSize) {
+      var hit = { url: docsDataUrlToBlobUrl(rec.dataUrl) || rec.dataUrl, mime: rec.mime || d.mimeType || '', fileName: rec.fileName || d.fileName || 'download', fromIdb: true };
+      DOCS_BLOB_CACHE[id] = hit;
+      return hit;
+    }
+    if (rec) { try { docsIdbDelete(id); } catch (e) {} }   /* 교체·변경됨 → 자동 무효화 */
+    return null;
+  }).catch(function(){ return null; }).then(function(hit){
+    if (hit) return hit;
+    return dataApi('getDocBlob', [TOK, deviceName(), id]).then(function(res){
+      var url = (res && res.dataUrl) || '';
+      if (!url || url.indexOf('data:') !== 0) throw new Error('FILE_INVALID');
+      var blobUrl = docsDataUrlToBlobUrl(url);
+      var entry = { url: blobUrl || url, mime: (res && res.mime) || d.mimeType || '', fileName: (res && res.fileName) || d.fileName || 'download' };
+      DOCS_BLOB_CACHE[id] = entry;
+      try { docsIdbPut(id, { id: id, updatedAt: wantAt, sizeBytes: wantSize, mime: entry.mime, fileName: entry.fileName, dataUrl: url, savedAt: Date.now() }); } catch (e2) {}
+      return entry;
+    });
   });
 }
 /* ---- V2.8 (사용자 지시): 모음집 슬라이드 PDF 확대/축소 — 상단 바 − | 100% | + · 핀치/드래그 · 슬라이드 이동 시 100% 초기화 ---- */
+/** V2.9 성능: 모음집 슬라이드를 보는 동안 다음 파일(next docId)을 조용히 미리 받아 캐시한다. */
+function docsSlidePrefetchNext(){
+  if (DOCS_PREFETCH.timer) { clearTimeout(DOCS_PREFETCH.timer); DOCS_PREFETCH.timer = 0; }
+  if (!DOCS_SLIDE.open) return;
+  var seq = DOCS_SLIDE.seq || [];
+  var cur = seq[DOCS_SLIDE.index]; if (!cur) return;
+  var nextId = '';
+  for (var i = DOCS_SLIDE.index + 1; i < seq.length; i++) { if (seq[i].docId !== cur.docId) { nextId = seq[i].docId; break; } }
+  if (!nextId) return;
+  var nd = docsFind(nextId); if (!nd) return;
+  DOCS_PREFETCH.timer = setTimeout(function(){
+    DOCS_PREFETCH.timer = 0;
+    if (!DOCS_SLIDE.open) return;
+    try {
+      if (docsKindOf(nd) === 'pdf') docsPdfGetDoc(nextId).catch(function(){});
+      else docsSlideGetEntry(nd).catch(function(){});
+    } catch (e) {}
+  }, 350);
+}
 function docsSlidePdfZoomUi(){
   var z = DOCS_SLIDE.pdfZoom || 1;
   var pct = $('dslPdfZoomPct'); if (pct) pct.textContent = Math.round(z * 100) + '%';
@@ -12035,9 +12445,10 @@ function dslPdfZoomSet(z){
 function dslPdfZoomStep(dir){ var i = pdfvZoomStepIdx(DOCS_SLIDE.pdfZoom || 1); i = Math.max(0, Math.min(PDFV_ZOOM_STEPS.length - 1, i + (dir > 0 ? 1 : -1))); dslPdfZoomSet(PDFV_ZOOM_STEPS[i]); }
 function docsSlidePdfRender(){
   if (!DOCS_SLIDE.open) return;
-  var partsSlide = docsItemParse(docsSlideCurRaw());
-  var d = docsFind(partsSlide.docId);
-  if (!d || docsKindOf(d) !== 'pdf' || !partsSlide.page) return;
+  var e = docsSlideCurEntry();
+  if (!e || !e.pdf || !e.page) return;
+  var d = docsFind(e.docId);
+  if (!d) return;
   /* V2.8: 슬라이드 PDF 캔버스도 한 번에 하나만 — 줌 연타·슬라이드 이동이 겹쳐도 마지막 상태로 다시 그린다 */
   if (DOCS_SLIDE.pdfBusy) { DOCS_SLIDE.pdfPending = 1; return; }
   DOCS_SLIDE.pdfBusy = 1; DOCS_SLIDE.pdfPending = 0;
@@ -12048,27 +12459,30 @@ function docsSlidePdfRender(){
     DOCS_SLIDE.pdfBusy = 0;
     if (DOCS_SLIDE.pdfPending && DOCS_SLIDE.open) { DOCS_SLIDE.pdfPending = 0; docsSlidePdfRender(); }
   }
-  if (pdfLabel) pdfLabel.textContent = docsPdfShortLabel(d) + ' · ' + partsSlide.page + ' / …';
+  /* V2.9: 하단 라벨 — `파일명 · p / total` */
+  if (pdfLabel) pdfLabel.textContent = docsPdfShortLabel(d) + ' · ' + e.page + ' / ' + (e.total || '…');
   if (pdfLoad) pdfLoad.hidden = false;
   var z = DOCS_SLIDE.pdfZoom || 1;
-  docsPdfGetDoc(d.id).then(function(rec){
+  docsPdfGetDoc(e.docId).then(function(rec){
     if (pToken !== DOCS_SLIDE.pdfToken || !DOCS_SLIDE.open) { done(); return; }
-    if (pdfLabel) pdfLabel.textContent = docsPdfShortLabel(d) + ' · ' + partsSlide.page + ' / ' + rec.numPages;
+    var total = rec.numPages || e.total || e.page;
+    e.total = total;
+    if (pdfLabel) pdfLabel.textContent = docsPdfShortLabel(d) + ' · ' + e.page + ' / ' + total;
     if (pdfLoad) pdfLoad.hidden = true;
     var ps = $('dslPdfStage');
     var sw = Math.max(120, (ps ? ps.clientWidth : 600) - 112) * z, sh = Math.max(120, (ps ? ps.clientHeight : 400) - 46) * z;
     var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
     if (!pdfCanvas) { done(); return; }
-    return docsPdfRenderToCanvas(rec.pdf, Math.min(partsSlide.page, rec.numPages || partsSlide.page), pdfCanvas, sw, sh, dpr).then(function(){
+    return docsPdfRenderToCanvas(rec.pdf, Math.min(e.page, total || e.page), pdfCanvas, sw, sh, dpr).then(function(){
       if (pToken !== DOCS_SLIDE.pdfToken) { done(); return; }
       var sc = $('dslPdfScroll');
       if (sc && z > 1) { try { sc.scrollLeft = Math.max(0, DOCS_SLIDE.pdfCx * sc.scrollWidth - sc.clientWidth / 2); sc.scrollTop = Math.max(0, DOCS_SLIDE.pdfCy * sc.scrollHeight - sc.clientHeight / 2); } catch (eSp) {} }
       done();
     });
-  }).catch(function(e){
+  }).catch(function(e2){
     if (pToken !== DOCS_SLIDE.pdfToken) { done(); return; }
     if (pdfLoad) pdfLoad.hidden = true;
-    var m = (e && e.message) ? e.message : String(e || '');
+    var m = (e2 && e2.message) ? e2.message : String(e2 || '');
     done();
     if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return; }
     if (pdfLabel) pdfLabel.textContent = 'PDF 페이지를 불러오지 못했습니다.';
@@ -12077,15 +12491,19 @@ function docsSlidePdfRender(){
 }
 function renderDocsSlide(){
   if (!DOCS_SLIDE.open) return;
-  var items = DOCS_COL.items || [];
-  if (!items.length) { closeDocsSlide(false); return; }
+  var seq = DOCS_SLIDE.seq || [];
+  if (!seq.length) {
+    var c0 = $('dslCounter'); if (c0) c0.textContent = '0 / 0';
+    return;
+  }
   if (DOCS_SLIDE.index < 0) DOCS_SLIDE.index = 0;
-  if (DOCS_SLIDE.index >= items.length) DOCS_SLIDE.index = items.length - 1;
+  if (DOCS_SLIDE.index >= seq.length) DOCS_SLIDE.index = seq.length - 1;
+  var e = seq[DOCS_SLIDE.index];
+  DOCS_SLIDE.itemIdx = e.itemIdx;
   var titleEl = $('dslTitle'); if (titleEl) titleEl.textContent = docsSlideTitleText();
   docsSlideCounter();
   docsSlideRenderFilm();
-  var partsSlide = docsItemParse(docsSlideCurRaw());
-  var d = docsFind(partsSlide.docId);
+  var d = docsFind(e.docId);
   if (!d) return;
   var kind = docsKindOf(d);
   var stage = $('dslStage'), cardWrap = $('dslCardWrap'), zoom = $('dslZoom');
@@ -12093,8 +12511,8 @@ function renderDocsSlide(){
   DOCS_SLIDE.token++;
   var token = DOCS_SLIDE.token;
   DOCS_VIEW.open = false; DOCS_VIEW.imgLoaded = false; DOCS_VIEW.scale = 1; DOCS_VIEW.tx = 0; DOCS_VIEW.ty = 0;
-  /* V2.7: `docId#p=N` — 그 PDF 의 정확한 N쪽만 Canvas 로 렌더 · V2.8: 슬라이드 이동 시 100% 초기화 */
-  if (kind === 'pdf' && partsSlide.page) {
+  /* V2.9: PDF(전체 펼침 페이지 포함)는 모두 Canvas 로 렌더 · 슬라이드 이동 시 100% 초기화 */
+  if (e.pdf && e.page) {
     DOCS_SLIDE.zoomable = false;
     DOCS_SLIDE.pdfSlide = true;
     if (stage) stage.hidden = true;
@@ -12105,6 +12523,7 @@ function renderDocsSlide(){
     var scReset = $('dslPdfScroll'); if (scReset) { scReset.scrollLeft = 0; scReset.scrollTop = 0; }
     docsSlidePdfZoomUi();
     docsSlidePdfRender();
+    docsSlidePrefetchNext();
     return;
   }
   DOCS_SLIDE.pdfSlide = false;
@@ -12132,10 +12551,10 @@ function renderDocsSlide(){
       img.onerror = function(){ var l = $('dslLoading'); if (l) l.hidden = true; };
       img.src = entry.url;
       if (img.complete && img.naturalWidth) { try { docsViewerLayout(); } catch (e2) {} }
-    }).catch(function(e){
+    }).catch(function(e3){
       if (token !== DOCS_SLIDE.token) return;
-      var l = $('dslLoading'); if (l) l.hidden = true;
-      var m = (e && e.message) ? e.message : String(e || '');
+      var l2 = $('dslLoading'); if (l2) l2.hidden = true;
+      var m = (e3 && e3.message) ? e3.message : String(e3 || '');
       if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return; }
       toast('사진을 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.', 3000);
     });
@@ -12149,21 +12568,38 @@ function renderDocsSlide(){
     var meta = $('dslCardMeta');
     if (meta) meta.textContent = docsBadgeText(d) + ' · ' + docsSizeText(d.sizeBytes) + ' · ' + docsFolderText(d.folder) + ' · ' + docsUploaderName(d) + ' · ' + (d.uploadedAt || '');
   }
+  docsSlidePrefetchNext();
 }
+/** idx = 모음집 항목(items) 번호 — 전체 PDF 면 그 파일의 첫 페이지부터 펼쳐 연다. */
 function openDocsSlide(idx){
   if (!canUseDocs()) return;
   var items = DOCS_COL.items || [];
   if (!items.length) { toast('모음집에 담긴 자료가 없습니다. 먼저 파일을 담아 주세요.', 2800); return; }
+  var targetItem = Math.max(0, Math.min(items.length - 1, Number(idx) || 0));
   DOCS_SLIDE.open = true;
-  DOCS_SLIDE.index = Math.max(0, Math.min(items.length - 1, Number(idx) || 0));
+  DOCS_SLIDE.seq = []; DOCS_SLIDE.seqBuilt = false; DOCS_SLIDE.index = 0; DOCS_SLIDE.itemIdx = targetItem;
   var v = $('docsSlide'); if (v) v.hidden = false;
-  renderDocsSlide();
+  var titleEl = $('dslTitle'); if (titleEl) titleEl.textContent = docsSlideTitleText();
+  var c0 = $('dslCounter'); if (c0) c0.textContent = '0 / 0';
+  var film = $('dslFilm'); if (film) film.innerHTML = '';
+  var bt = ++DOCS_SLIDE.buildToken;
+  docsSlideBuildSeq().then(function(seq){
+    if (!DOCS_SLIDE.open || bt !== DOCS_SLIDE.buildToken) return;
+    if (!seq.length) { var cc = $('dslCounter'); if (cc) cc.textContent = '0 / 0'; return; }
+    var pos = seq.length - 1;
+    for (var i = 0; i < seq.length; i++) if (seq[i].itemIdx >= targetItem) { pos = i; break; }
+    DOCS_SLIDE.index = Math.max(0, Math.min(seq.length - 1, pos));
+    renderDocsSlide();
+  }).catch(function(){ if (DOCS_SLIDE.open) renderDocsSlide(); });
   try { if ($('dslBack')) $('dslBack').focus({ preventScroll: true }); } catch (e) {}
 }
 function closeDocsSlide(refocus){
   var v = $('docsSlide'); if (!v || v.hidden) return;
   v.hidden = true;
   DOCS_SLIDE.open = false; DOCS_SLIDE.token++; DOCS_SLIDE.zoomable = false;
+  if (DOCS_PREFETCH.timer) { clearTimeout(DOCS_PREFETCH.timer); DOCS_PREFETCH.timer = 0; }
+  if (DSL_THUMB_OBS) { try { DSL_THUMB_OBS.disconnect(); } catch (eObs) {} DSL_THUMB_OBS = null; }
+  DOCS_SLIDE.seq = []; DOCS_SLIDE.seqBuilt = false; DOCS_SLIDE.buildToken++;
   DOCS_SLIDE.pdfSlide = false; DOCS_SLIDE.pdfZoom = 1; DOCS_SLIDE.pdfCx = 0.5; DOCS_SLIDE.pdfCy = 0.5; DOCS_SLIDE.pdfBusy = 0; DOCS_SLIDE.pdfPending = 0;
   try { var zsc = $('dslPdfScroll'); if (zsc) { zsc.scrollLeft = 0; zsc.scrollTop = 0; zsc.classList.remove('zoomed'); } } catch (eZ) {}
   try { var zg = $('dslPdfZoom'); if (zg) zg.hidden = true; } catch (eZ2) {}
@@ -12176,26 +12612,28 @@ function closeDocsSlide(refocus){
 }
 function docsSlideShow(idx){
   if (!DOCS_SLIDE.open) return;
+  var seq = DOCS_SLIDE.seq || [];
+  if (idx < 0 || idx >= seq.length) return;
   DOCS_SLIDE.index = idx;
   renderDocsSlide();
 }
 function docsSlideGo(delta){
   if (!DOCS_SLIDE.open) return;
-  var n = (DOCS_COL.items || []).length;
+  var n = (DOCS_SLIDE.seq || []).length;
   var next = DOCS_SLIDE.index + delta;
   if (next < 0 || next >= n) return;
-  docsSlideShow(next);
+  docsSlideShow(next);   /* V2.9: 펼친 시퀀스 기준 — 파일 경계 없이 다음 파일 첫 페이지로 넘어간다 */
 }
 function docsSlideMove(delta){
   if (!DOCS_SLIDE.open) return;
+  var e = docsSlideCurEntry(); if (!e) return;
   var arr = DOCS_COL.items || [];
-  var i = DOCS_SLIDE.index, j = i + delta;
+  var i = e.itemIdx, j = i + delta;
   if (j < 0 || j >= arr.length) return;
   var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
-  DOCS_SLIDE.index = j;
   DOCS_COL.seq++; DOCS_COL.dirty = true;
   renderDocsCol();
-  renderDocsSlide();
+  docsSlideRebuildAtItem(j, 0);
   docsColQueueSave();
   toast('순서를 ' + (delta < 0 ? '앞으로' : '뒤로') + ' 옮겼습니다. 저장합니다.', 1600);
 }
@@ -12203,11 +12641,14 @@ function docsSlideRemove(){
   if (!DOCS_SLIDE.open) return;
   var arr = DOCS_COL.items || [];
   if (!arr.length) return;
-  var raw = arr[DOCS_SLIDE.index];
+  var e = docsSlideCurEntry();
+  if (!e) return;
+  var i = e.itemIdx;
+  var raw = arr[i];
   var partsR = docsItemParse(raw);
   var d = docsFind(partsR.docId);
   var itemLabel = (d && partsR.page) ? (docsPdfShortLabel(d) + ' ' + partsR.page + '쪽') : ((d && d.fileName) || '자료');
-  arr.splice(DOCS_SLIDE.index, 1);
+  arr.splice(i, 1);
   DOCS_COL.seq++; DOCS_COL.dirty = true;
   if (!arr.length) {
     docsColQueueSave();
@@ -12215,9 +12656,9 @@ function docsSlideRemove(){
     toast('‘' + itemLabel + '’을(를) 모음집에서 뺐습니다. 담긴 자료가 없습니다.', 2800);
     return;
   }
-  if (DOCS_SLIDE.index >= arr.length) DOCS_SLIDE.index = arr.length - 1;
+  var nextItem = Math.min(i, arr.length - 1);
   renderDocsCol();
-  renderDocsSlide();
+  docsSlideRebuildAtItem(nextItem, 0);
   docsColQueueSave();
   toast('‘' + itemLabel + '’을(를) 모음집에서 뺐습니다.', 2200);
 }
