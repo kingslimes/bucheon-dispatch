@@ -792,8 +792,6 @@ html.kb-form-compact #sheet .sheet-tools{display:none}
 .dlist.erplist{margin-top:8px}
 .erplist .prow.erpitem{grid-template-columns:96px 72px 80px minmax(0,1fr);grid-template-areas:"name name name name" "spec qty adm note"}
 .erplist .prow.erpitem .dtr{font-size:10.5px;font-weight:500;color:#94a3b8}
-.autobadge{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border:1px solid #cbd5e1;background:#f8fafc;color:#475569;border-radius:999px;font-size:10.5px;font-weight:800;line-height:1.5;letter-spacing:-.01em;white-space:nowrap;vertical-align:middle}
-.autobadge .autotime{font-weight:600;color:#64748b}
 @media (min-width:520px){
   .erplist .prow.erpitem{grid-template-columns:minmax(0,1fr) 108px 96px 94px;grid-template-areas:"name spec qty adm";column-gap:10px}
 }
@@ -2310,8 +2308,8 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .vtab{flex:1 1 0;min-width:0;border:1.5px solid #cdd9e8;border-radius:11px;background:var(--white);color:var(--navy-strong);box-shadow:0 1px 2px rgba(15,23,42,.05)}
 .vtab.active{background:var(--navy-strong);color:#fff;border-color:var(--navy-strong);box-shadow:0 3px 8px rgba(23,48,79,.22)}
 .vtab.active .hidebadge{background:#fff;border-color:#fecaca;color:#b91c1c}
-#tabReturns,#tabDocs,#tabMeeting,#tabCalendar{color:var(--navy-strong)}
-#tabReturns.active,#tabDocs.active,#tabMeeting.active,#tabCalendar.active{color:#fff}
+#tabReturns,#tabDocs{color:var(--navy-strong)}
+#tabReturns.active,#tabDocs.active{color:#fff}
 @media (max-width:430px){
   .viewtabs{gap:5px}
   .vtab{font-size:12px;padding:0 4px;border-radius:9px}
@@ -2382,6 +2380,62 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .dupmodal .dmsg{margin:2px 0 0;font-size:12.5px;font-weight:700;color:var(--slate-600);line-height:1.4;word-break:keep-all}
 .dupmodal .fld{margin-top:4px}
 .dupmodal .fld input{height:42px}
+/* ================= V2.9.5 ================= */
+/* ① 팀 탭 바(영업팀 | 품질팀 | 관리팀) — 팀 탭과 기능 버튼 줄을 분리해 각각 독립 버튼으로 */
+.teamtabs{display:flex;gap:7px;margin:2px 0 7px;padding:0;background:transparent;border:none;border-radius:0}
+.ttab{flex:1 1 0;height:34px;min-width:0;border:1.5px solid #cdd9e8;border-radius:11px;background:var(--white);color:var(--navy-strong);font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.01em;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:0 4px;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.ttab.active{background:var(--navy-strong);color:#fff;border-color:var(--navy-strong);box-shadow:0 3px 8px rgba(23,48,79,.22)}
+/* 팀 탭 아래 기능 버튼 줄은 별도 줄 — 위 팀 탭과 여백으로 떼고 각각 독립 버튼 */
+.viewtabs{margin:0 0 10px}
+/* 홈 한 화면 수납(home-c1~c4)에서 팀 탭도 같은 단계로 압축 */
+#app.home-c1 .teamtabs{margin:0 0 6px}
+#app.home-c2 .teamtabs{margin:0 0 5px}
+#app.home-c2 .ttab{height:31px;font-size:12.5px}
+#app.home-c3 .teamtabs{margin:0 0 4px}
+#app.home-c3 .ttab{height:29px;font-size:12px}
+#app.home-c4 .teamtabs{margin:0 0 3px}
+#app.home-c4 .ttab{height:27px;font-size:11.5px}
+/* ①-b 날짜 상세(#sheet) 상단 — 예정_ERP 안내 배지 제거, 그 자리(금액 바로 아래 첫 줄)에 가동차량 칩을 바짝 올린다 */
+#sheet .sheet-head{row-gap:4px}
+#sheet .fleetbar{grid-row:2;margin-top:0}
+#sheet .sheet-split{grid-row:3}
+#sheet .sheet-split[hidden]{display:none!important}
+/* ② footer 줄 우측 끝 알림 버튼 — 아주 작고 은은한 🔔 알림 / 🔔 켜짐(초록 점). 헤더·액션 줄·달력은 전혀 차지하지 않는다 */
+.foot .notifybtn{margin-left:auto;position:relative;flex:none;height:24px;padding:0 7px;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--slate-500);font-family:inherit;font-size:11px;font-weight:700;letter-spacing:-.01em;line-height:1;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;transition:background .12s,border-color .12s,color .12s}
+.foot .notifybtn:hover{background:var(--slate-100);border-color:var(--slate-200)}
+.foot .notifybtn:active{background:var(--slate-200)}
+.foot .notifybtn.on{color:#166534;background:#e9f7ee;border-color:#bbdfc9}
+.foot .notifybtn.on::after{content:"";position:absolute;top:1px;right:1px;width:6px;height:6px;border-radius:50%;background:#22c55e;border:1.5px solid #fff;box-sizing:content-box}
+/* ③ 모바일 액션 줄 4개(오늘·새로고침·거래처 찾기·요약)가 390px·344px에서도 한 줄 무잘림 — 내용 폭 기준으로 줄이고 모자라면 줄바꿈 */
+@media (max-width:519px){
+  .actions{flex-wrap:wrap;row-gap:4px}
+}
+@media (max-width:430px){
+  .teamtabs{gap:5px}
+  .ttab{font-size:12px;padding:0 4px;border-radius:9px}
+  .actions{gap:4px}
+  .actions > .ghost.small,.actions > .searchbtn{flex:1 1 auto;min-width:0;padding:0 6px;font-size:11.5px}
+}
+@media (max-width:379px){
+  .teamtabs{gap:4px}
+  .ttab{font-size:11.5px;padding:0 3px}
+  .actions{gap:3px}
+  .actions > .ghost.small,.actions > .searchbtn{padding:0 4px}
+  .searchbtn{gap:3px}
+}
+@media (max-width:400px){
+  .topbar{gap:4px}
+  .user{gap:4px}
+  .user .adminpill{padding:0 7px}
+  .foot .notifybtn{font-size:10px;height:22px;padding:0 6px}
+}
+@media (max-width:365px){
+  .user{gap:3px}
+  .user .ghost.small{padding:0 6px;font-size:11px}
+  .uname{font-size:10.5px}
+  .brand{gap:6px}
+  .brand h1{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -2479,17 +2533,20 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:3px"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>새로고침
       </button>
       <button class="searchbtn" id="clientSearchBtn" type="button" aria-label="거래처 찾기"><span class="sbico" aria-hidden="true">🔍</span>거래처 찾기</button>
-      <!-- V2.9.4: 웹 푸시 구독(🔔 알림 받기 → 🔔 알림 켜짐) · 오늘 출하 요약 다시 열기 -->
-      <button class="ghost small notifybtn" id="notifyBtn" type="button" aria-pressed="false" title="오후 5시 출하 마감 알림 받기">🔔 알림 받기</button>
+      <!-- V2.9.4: 오늘 출하 요약 다시 열기 (알림 버튼은 V2.9.5부터 헤더 우측 구석 종 아이콘) -->
       <button class="ghost small dailybtn" id="dailyBtn" type="button" title="오늘 출하 요약 팝업">📋 요약</button>
     </div>
   </section>
 
-  <!-- V1.8: 핵심 5명에게만 보이는 달력 | 주간회의 전환 탭 -->
-  <nav class="viewtabs" id="viewTabs" hidden aria-label="화면 전환">
-    <button type="button" class="vtab active" id="tabCalendar" data-view="calendar">달력</button>
+  <!-- V2.9.5: 팀 탭 바 — 영업팀 | 품질팀 | 관리팀. 지금은 셋 다 같은 달력 화면(VIEW='calendar')을 연다. 팀별 기능은 TEAM_TAB(data-team)으로 나눠 둔다 -->
+  <nav class="teamtabs" id="teamTabs" hidden aria-label="팀 탭">
+    <button type="button" class="ttab active" id="tabTeamSales" data-team="sales" data-view="calendar" aria-pressed="true">영업팀</button>
+    <button type="button" class="ttab" id="tabTeamQuality" data-team="quality" data-view="calendar" aria-pressed="false">품질팀</button>
+    <button type="button" class="ttab" id="tabTeamAdmin" data-team="admin" data-view="calendar" aria-pressed="false">관리팀</button>
+  </nav>
+  <!-- V2.9.5: 기능 버튼 줄 — 팀 탭과 분리한 독립 버튼. 회차내역=로그인 전체 직원 · 자료실=권한자(canUseDocs)만 (주간회의 버튼·화면은 제거) -->
+  <nav class="viewtabs" id="viewTabs" hidden aria-label="기능">
     <button type="button" class="vtab" id="tabReturns" data-view="returns" title="회차내역"><span class="vt-emoji" aria-hidden="true">↩</span>회차내역</button>
-    <button type="button" class="vtab" id="tabMeeting" data-view="meeting" title="권한자 전용 비공개">주간회의<span class="hidebadge" title="권한자 전용 비공개" aria-label="권한자 전용 비공개">秘</span></button>
     <button type="button" class="vtab" id="tabDocs" data-view="docs" title="자료실" hidden><span class="vt-emoji" aria-hidden="true">📁</span>자료실</button>
   </nav>
 
@@ -2499,7 +2556,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
       <strong id="sumAll">0</strong><span class="unit">㎥</span>
     </div>
     <div class="sum-target" id="sumTargetRow" hidden>
-      <span id="sumTargetSeg"><span class="tgt-month">월목표 <b id="sumTarget">0</b> ㎥ · <b id="sumRate">0%</b></span><span class="tgt-sep" aria-hidden="true"> · </span><span class="tgt-year" id="sumYearSeg">연예상 <b id="sumYearActual">0</b> / <b id="sumYearTarget">460,000</b> ㎥ · <b id="sumYearRate">0%</b></span></span>
+      <span id="sumTargetSeg"><span class="tgt-month">월목표 <b id="sumTarget">0</b> ㎥ · <b id="sumRate">0%</b></span><span class="tgt-sep" aria-hidden="true"> · </span><!-- V2.9.5: 연예상 — 연목표(분모)는 계산에만 쓰고 화면에는 연예상 금액·달성률만 표시 --><span class="tgt-year" id="sumYearSeg">연예상 <b id="sumYearActual">0</b> ㎥ · <b id="sumYearRate">0%</b></span></span>
       <span id="sumPaceSeg" class="pacepill">페이스 예상 <b id="sumPace">0</b> ㎥<button type="button" class="paceinfo" id="paceInfoBtn" aria-label="페이스 예상 설명" aria-expanded="false" aria-controls="paceTip" hidden>?</button></span>
       <div class="pacetip" id="paceTip" role="tooltip" hidden>
         <p class="pt-head" id="paceTipHead">2026년 날씨별 출하 통계와 날씨 예보를 고려해 AI가 보수적으로 추정한 예상치입니다.</p>
@@ -2508,8 +2565,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
         <p class="pt-note" id="paceTipNote">예정 입력일은 예정값 그대로(기상 악화 시 하향) · 미예정 평일은 당월 평균 90%(연말·명절 전후 65%) · 폭염 35°C↑ 35% · 강한 비 10mm↑ 50% · 한파 -10°C↓ 65%</p>
       </div>
     </div>
-    <!-- V1.8: 공장장 지시사항 1줄 스트립 (수정은 서버 권한을 받은 공장장 계정만) -->
-    <div class="dirnote" id="dirNote" aria-label="공장장 지시사항"></div>
+    <!-- V2.9.5: 공장장 지시사항 칸 제거 (백엔드 설정·renderDirectorNote 함수는 그대로, DOM만 뺀다) -->
     <div class="sum-actual" id="sumActualRow">
       <div><span class="lab">출하 실적<em id="sumActualRange"></em></span><b class="sa-val"><span id="sumActual">0</span><span class="u">㎥</span></b></div>
       <div class="total"><span class="lab">출하 예정</span><b class="sa-val"><span id="sumTotal">0</span><span class="u">㎥</span></b></div>
@@ -2531,9 +2587,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
     </div>
   </section>
 
-  <!-- V1.8: 주간회의 화면 (핵심 5명 전용) -->
-  <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
-
+  <!-- V2.9.5: 주간회의(#meetingView) 화면 제거 · 관련 함수는 요소가 없으면 안전하게 건너뛴다 -->
   <!-- V2.9.3: 회차내역 화면 (로그인한 전체 직원) -->
   <section id="returnsView" class="returns" hidden aria-label="회차내역">
     <div class="rhead">
@@ -2567,8 +2621,10 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   </section>
 
   <footer class="foot">
-    <span id="appVer">V2.9.4 · 제작자 : 이준규</span>
+    <span id="appVer">V2.9.5 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
+    <!-- V2.9.5: 알림 구독 — 화면 맨 아래 footer 줄 우측 끝의 작은 버튼 (동작은 V2.9.4 OneSignal 그대로) -->
+    <button class="notifybtn" id="notifyBtn" type="button" aria-pressed="false" aria-label="알림 받기" title="알림 받기 — 오후 5시 출하 마감 알림">🔔 알림</button>
   </footer>
 </div>
 
@@ -3290,7 +3346,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V2.9.4';                       /* V2.9.3: 회차내역 탭(전체 직원 열람·등록·수정·처리완료 토글·삭제) · V2.9.2 기능 전부 유지 */
+var APP_VER = 'V2.9.5';                       /* V2.9.5: 팀 탭(영업팀|품질팀|관리팀)·기능 버튼 줄 분리·공장장 지시사항 제거·주간회의 제거·알림 종 아이콘 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -3619,7 +3675,8 @@ function apiErrMsg(e){
 }
 
 /* ---------- 상태 ---------- */
-var VIEW = 'calendar';                        /* V1.8: 'calendar' | 'meeting' (주간회의는 핵심 5명만) */
+var VIEW = 'calendar';                        /* V2.9.5: 'calendar' | 'returns' (주간회의 화면 제거) */
+var TEAM_TAB = 'sales';                       /* V2.9.5: 'sales' | 'quality' | 'admin' — 지금은 셋 다 같은 달력 화면 */
 var DIR_EDITING = false;                      /* V1.8: 공장장 지시사항 입력 중 여부 */
 var MEET_OPEN = null;
 var MEET_DATE = '';                            /* V1.8.1: 선택된 주간회의 날짜(비면 최신) */
@@ -4350,7 +4407,7 @@ function loadCalCache(){
 function clearCalCache(){ try { localStorage.removeItem(CAL_CACHE_KEY); } catch (e) {} }
 function lockScreen(msg){
   DATA = null; DAYS = {}; PERMS = null; REPORTS = {};
-  DIR_EDITING = false; MEET_OPEN = null; MEET_DATE = ''; MEET_EDIT = null; MEET_BUSY = false; VIEW = 'calendar';
+  DIR_EDITING = false; MEET_OPEN = null; MEET_DATE = ''; MEET_EDIT = null; MEET_BUSY = false; VIEW = 'calendar'; TEAM_TAB = 'sales';
   try { applyView('calendar'); } catch (e) {}
   clearCalCache();
   hideNetWarn();
@@ -4537,7 +4594,7 @@ $('logoutBtn').addEventListener('click', function(){
   try { osLogoutUser(); resetFleetState(); } catch (e0) {}   /* V2.9.4: 푸시 로그아웃 · 가동차량 상태 초기화 */
   localLogout();
   USER = null; DATA = null; DAYS = {}; viewYM = null; PERMS = null; REPORTS = {};
-  DIR_EDITING = false; MEET_OPEN = null; MEET_DATE = ''; MEET_EDIT = null; MEET_BUSY = false; VIEW = 'calendar';
+  DIR_EDITING = false; MEET_OPEN = null; MEET_DATE = ''; MEET_EDIT = null; MEET_BUSY = false; VIEW = 'calendar'; TEAM_TAB = 'sales';
   DETAIL_MONTHS = {}; DETAIL_FETCHING = {}; DETAIL_FETCH_FAILED = {}; CLIENT_HISTORY_CACHE = {}; CLIENT_CTX = null;
   try { applyView('calendar'); } catch (e) {}
   clearCalCache();
@@ -5185,7 +5242,7 @@ function renderMonth(){
       if (yTarget > 0) {
         var yForecast = yearForecastFor(y, todayStr);
         $('sumYearActual').textContent = fmt(yForecast);
-        $('sumYearTarget').textContent = fmt(yTarget);
+        var ytEl = $('sumYearTarget'); if (ytEl) ytEl.textContent = fmt(yTarget);   /* V2.9.5: 화면 표시는 뺐고 값만 유지 */
         var yRate = Math.round(yForecast / yTarget * 1000) / 10;
         $('sumYearRate').textContent = yRate.toFixed(1).replace(/\.0$/, '') + '%';
       }
@@ -5206,19 +5263,21 @@ function renderMonth(){
       }
     }
   }
-  var vt = $('viewTabs');
-  /* V2.4: 자료실 탭은 권한자(canUseDocs)에게만 — 서버가 perms.canUseDocs=false 로 내려주면 아예 안 보인다
-     V2.9.3: 회차내역 탭은 로그인한 전체 직원에게 보인다(주간회의·자료실 권한 규칙은 그대로) */
+  var vt = $('viewTabs'), tt = $('teamTabs');
+  /* V2.9.5: 팀 탭(영업팀|품질팀|관리팀)은 로그인하면 누구에게나 보인다.
+     기능 버튼 줄은 회차내역(전체 직원)·자료실(canUseDocs 권한자만)으로 유지. 주간회의 버튼·화면은 제거됐다. */
   var retLoggedIn = !!(USER || PERMS);
-  if (vt) vt.hidden = !(retLoggedIn || canViewWeekly() || canUseDocs());
-  var tmTab = $('tabMeeting'); if (tmTab) tmTab.hidden = !canViewWeekly();
+  var tabsShown = !!(retLoggedIn || canViewWeekly() || canUseDocs());
+  if (vt) vt.hidden = !tabsShown;
+  if (tt) tt.hidden = !tabsShown;
   var tdTab = $('tabDocs'); if (tdTab) tdTab.hidden = !canUseDocs();
   var trTab = $('tabReturns'); if (trTab) trTab.hidden = !retLoggedIn;
-  if (VIEW === 'meeting' && !canViewWeekly()) applyView('calendar');
+  if (VIEW === 'meeting') applyView('calendar');
   if (VIEW === 'returns' && !retLoggedIn) applyView('calendar');
   if (VIEW === 'returns') renderReturnsView();
   renderDirectorNote();
   renderMeetingView();
+  syncTeamTabs();
 
   var html = '';
   for (var i = 0; i < rows * 7; i++) {
@@ -5880,8 +5939,23 @@ function renderMeetingView(){
   var mnx = $('meetNext');
   if (mnx) mnx.addEventListener('click', function(){ var i = dates.indexOf(MEET_DATE); if (i >= 0 && i < dates.length - 1) { MEET_DATE = dates[i + 1]; renderMeetingView(); } });
 }
+/* V2.9.5: 팀 탭 활성 표시 — 달력 화면일 때만 선택한 팀을 강조한다 */
+function syncTeamTabs(){
+  var tabs = document.querySelectorAll('#teamTabs .ttab');
+  var cal = (VIEW === 'calendar');
+  for (var i = 0; i < tabs.length; i++) {
+    var b = tabs[i], on = !!(cal && b.getAttribute('data-team') === TEAM_TAB);
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  try { document.documentElement.setAttribute('data-team-tab', TEAM_TAB); } catch (e) {}
+}
+function applyTeamTab(t){
+  TEAM_TAB = (t === 'quality' || t === 'admin') ? t : 'sales';
+  applyView('calendar');
+}
 function applyView(v){
-  if (v === 'meeting' && !canViewWeekly()) v = 'calendar';
+  if (v === 'meeting') v = 'calendar';   /* V2.9.5: 주간회의 화면 제거 — 요청이 와도 달력으로 */
   if (v === 'returns' && !(USER || PERMS)) v = 'calendar';
   VIEW = v;
   /* V1.8.4: 월 이동 바(.controls)는 주간회의 탭에서도 그대로 보인다 — 달력 본문만 숨긴다
@@ -5891,21 +5965,28 @@ function applyView(v){
   var ctrl = document.querySelector('.controls'); if (ctrl) ctrl.hidden = (v === 'returns');
   var mv = $('meetingView'); if (mv) mv.hidden = (v !== 'meeting');
   var rv = $('returnsView'); if (rv) rv.hidden = (v !== 'returns');
-  var tc = $('tabCalendar'), tm = $('tabMeeting'), tr = $('tabReturns');
-  if (tc) tc.classList.toggle('active', v === 'calendar');
-  if (tm) tm.classList.toggle('active', v === 'meeting');
+  var tr = $('tabReturns');
   if (tr) tr.classList.toggle('active', v === 'returns');
-  if (v === 'meeting') renderMeetingView();
+  if (v === 'calendar' && TEAM_TAB !== 'sales' && TEAM_TAB !== 'quality' && TEAM_TAB !== 'admin') TEAM_TAB = 'sales';
+  syncTeamTabs();
   if (v === 'returns') { renderReturnsView(); loadReturns(false); }
   try { window.scrollTo(0, 0); } catch (e) {}
   scheduleHomeFit();   /* V2.4: 달력 탭이면 한 화면 수납 다시 계산, 회의 탭이면 단계 해제 */
 }
-$('viewTabs').addEventListener('click', function(ev){
+/* V2.9.5: 기능 버튼 줄 — 회차내역(화면 전환) · 자료실(모달) */
+if ($('viewTabs')) $('viewTabs').addEventListener('click', function(ev){
   var b = ev.target.closest ? ev.target.closest('.vtab') : null;
   if (!b) return;
   var dv = b.getAttribute('data-view') || 'calendar';
   if (dv === 'docs') { openDocsModal(); return; }   /* V2.4: 자료실 탭 → 모달 */
+  if (dv === 'meeting') return;                     /* V2.9.5: 주간회의 버튼·화면 제거 */
   applyView(dv);
+});
+/* V2.9.5: 팀 탭 바 — 영업팀|품질팀|관리팀. 지금은 셋 다 달력 화면을 열고 선택 상태만 TEAM_TAB 으로 나눠 둔다 */
+if ($('teamTabs')) $('teamTabs').addEventListener('click', function(ev){
+  var b = ev.target.closest ? ev.target.closest('.ttab') : null;
+  if (!b) return;
+  applyTeamTab(b.getAttribute('data-team') || 'sales');
 });
 
 /* ---------- V1.9.6: 달력 좌우 스와이프 월 이동 (감도 밸런스 조정) ----------
@@ -13832,14 +13913,14 @@ function renderSheet(resetScroll){
     if (totalWrap) totalWrap.hidden = false;
     if (actualBox) actualBox.hidden = true;
     $('sheetSplit').hidden = false;
-    var erpHead = erpPlanFor(dateStr);      /* V2.2: 자동 예상(예정_ERP) 날짜 — 시트 합계 대신 예정_ERP 합계 + 중립 배지 */
+    var erpHead = erpPlanFor(dateStr);      /* V2.2: 예정_ERP 날짜 — 시트 합계 대신 예정_ERP 합계 (V2.9.5: 상단 자동 예상 배지·기준 시각은 화면에서 제거) */
     if (erpHead) {
       $('sheetTotal').textContent = fmt(erpPlanTotal(erpHead));
-      var erpHH = erpUpdatedHHMM(erpHead.updatedAt);
-      $('sheetSplit').innerHTML = '<span class="autobadge" id="sheetAutoBadge">자동 예상' +
-        (erpHH ? '<span class="autotime"> · ' + esc(erpHH) + ' 기준</span>' : '') + '</span>';
+      $('sheetSplit').hidden = true;
+      $('sheetSplit').innerHTML = '';
     } else {
       $('sheetTotal').textContent = fmt(dTotal(d));
+      $('sheetSplit').hidden = false;
       $('sheetSplit').innerHTML = '<span class="sgrp">본사·관수 <b>' + fmt(dLeft(d)) + '</b>㎥</span> · <span class="sgrp">공장·딜러 <b>' + fmt(dRight(d)) + '</b>㎥</span>';
     }
   }
@@ -16164,9 +16245,12 @@ function osRefreshUi(){
   var b = $('notifyBtn');
   if (!b) return;
   var on = !!(OS_STATE.inited && OS_STATE.subscribed);
-  b.textContent = on ? '🔔 알림 켜짐' : '🔔 알림 받기';
+  /* V2.9.5: footer 우측 끝의 작은 버튼 — 🔔 알림 / 🔔 켜짐, 상태는 초록 점(.on) · aria-label · title 로 알린다 */
+  b.textContent = on ? '🔔 켜짐' : '🔔 알림';
   b.classList.toggle('on', on);
   b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  b.setAttribute('aria-label', on ? '알림 켜짐' : '알림 받기');
+  b.setAttribute('title', (on ? '알림 켜짐' : '알림 받기') + ' — 오후 5시 출하 마감 알림');
 }
 function osSyncUser(){
   try {
