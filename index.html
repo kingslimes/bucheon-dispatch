@@ -15,6 +15,8 @@
 <meta name="apple-mobile-web-app-title" content="레미콘 업무보드">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.json">
+<!-- V2.9.4: OneSignal 웹 푸시 SDK v16 — 로드 실패·차단 환경에서도 오류 없이 동작하도록 모든 호출을 try/catch 로 가드 -->
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=14b">
 <link rel="apple-touch-icon" href="icon-192.png?v=14b">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -2301,6 +2303,85 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .retmodal .fldhint b{color:var(--navy-strong);font-weight:800}
 @media (max-width:519px){ .retgrid2{grid-template-columns:1fr} }
 @media (max-width:379px){ #tabReturns .vt-emoji{display:none} }
+
+/* ================= V2.9.4 ================= */
+/* ① 상단 탭 바 — 각 탭을 독립된 버튼으로 분리 (명확한 간격 · 개별 테두리/배경/라운드) */
+.viewtabs{gap:7px;padding:0;background:transparent;border:none;border-radius:0}
+.vtab{flex:1 1 0;min-width:0;border:1.5px solid #cdd9e8;border-radius:11px;background:var(--white);color:var(--navy-strong);box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.vtab.active{background:var(--navy-strong);color:#fff;border-color:var(--navy-strong);box-shadow:0 3px 8px rgba(23,48,79,.22)}
+.vtab.active .hidebadge{background:#fff;border-color:#fecaca;color:#b91c1c}
+#tabReturns,#tabDocs,#tabMeeting,#tabCalendar{color:var(--navy-strong)}
+#tabReturns.active,#tabDocs.active,#tabMeeting.active,#tabCalendar.active{color:#fff}
+@media (max-width:430px){
+  .viewtabs{gap:5px}
+  .vtab{font-size:12px;padding:0 4px;border-radius:9px}
+  #tabReturns .vt-emoji{margin-right:2px;font-size:12px}
+  .vtab .hidebadge{margin-left:2px}
+  .actions{gap:4px}
+  .actions > .ghost.small,.actions > .searchbtn{font-size:11.5px;padding:0 4px}
+}
+@media (max-width:379px){
+  .viewtabs{gap:4px}
+  .vtab{font-size:11.5px;padding:0 3px}
+}
+/* ② 헤더 상단 바 알림 버튼 */
+.notifybtn.on{border-color:#a7d3b8;background:#e9f7ee;color:#166534}
+.notifybtn,.dailybtn{white-space:nowrap}
+/* ③ 날짜 상세 상단 가동차량 칩 (물량 바로 아래) */
+#sheet .fleetbar{grid-column:1/-1;grid-row:3;margin-top:6px;min-width:0}
+.fleetchip{display:flex;align-items:center;gap:6px;width:100%;min-width:0;padding:6px 10px;border:1px solid #d3dfee;border-radius:10px;background:var(--navy-soft);color:var(--navy-strong);font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.01em;line-height:1.3;text-align:left;cursor:pointer;overflow:hidden}
+.fleetchip:active{background:#dce7f5}
+.fleetchip .fc-grp{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;flex:none}
+.fleetchip .fc-it b{font-weight:900;color:var(--navy-deep);font-variant-numeric:tabular-nums}
+.fleetchip .fc-sep{color:#9db6d4;font-weight:700}
+.fleetchip .fc-note{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;font-weight:700;color:#3f5d82}
+.fleetchip .fc-note.empty{color:#94a3b8;font-weight:600}
+.fleetchip.unset{border-style:dashed;background:#fff}
+.fleetchip.unset .fc-it b{color:#94a3b8;font-weight:700}
+@media (max-width:400px){
+  .fleetchip{font-size:11.5px;padding:5px 8px;gap:4px}
+  .fleetchip .fc-note{font-size:10.8px}
+}
+/* ④ 가동차량 입력 모달 */
+.fleetover{z-index:130}
+.fleetmodal{max-width:420px}
+.fleetmodal .sheet-head{padding:15px 16px 11px 18px}
+.fleetmodal .fleet-sub{margin-top:3px;font-size:12px;font-weight:700;color:var(--slate-500)}
+.fleetform{display:flex;flex-direction:column;gap:9px;padding:12px 18px calc(14px + env(safe-area-inset-bottom))}
+.fleetnum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+/* ⑤ 임원 요약 팝업 (?popup=daily) */
+.dailymodal{max-width:430px;padding:0;gap:0;overflow:hidden}
+.daily-head{position:relative;padding:16px 48px 12px 18px;border-bottom:1px solid var(--slate-100);background:linear-gradient(180deg,#f2f6fc,#fff)}
+.daily-head h2{margin:0;font-size:16px;font-weight:800;color:var(--slate-900)}
+.daily-date{margin-top:2px;font-size:12px;font-weight:700;color:var(--slate-500)}
+.daily-head .closebtn{position:absolute;right:12px;top:12px}
+.daily-body{display:flex;flex-direction:column;gap:9px;padding:13px 16px 4px}
+.dsec{border:1px solid var(--slate-200);border-radius:13px;padding:11px 12px 10px;background:var(--white)}
+.dsec.today{background:#f8fbff;border-color:#d3dfee}
+.dsec.fleet{background:#fbfdff}
+.dsec-t{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--slate-700)}
+.dchip{display:inline-flex;align-items:center;font-size:10px;font-weight:800;line-height:1.3;padding:2px 6px;border-radius:6px;letter-spacing:-.01em}
+.dchip.actual{background:#334155;color:#fff}
+.dchip.plan{background:#edf2f9;color:#1e3a5f;border:1px solid #d3dfee}
+.dchip.fleet{background:#e9f7ee;color:#166534;border:1px solid #bbdfc9}
+.dval{display:flex;align-items:baseline;gap:4px;margin-top:5px}
+.dval strong{font-size:29px;font-weight:800;letter-spacing:-.03em;color:var(--slate-900);font-variant-numeric:tabular-nums;line-height:1.1}
+.dval .du{font-size:13px;font-weight:700;color:var(--slate-500)}
+.dval em{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:800;color:#047857}
+.dstats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.dstats>div{background:var(--slate-100);border:1px solid var(--slate-200);border-radius:9px;padding:6px 8px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.dstats span{font-size:10.5px;font-weight:700;color:var(--slate-500)}
+.dstats b{font-size:13px;font-weight:800;color:var(--slate-800);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dfleet{font-size:14.5px;font-weight:800;color:var(--navy-deep);margin-top:5px;line-height:1.35;word-break:keep-all}
+.dnote{margin-top:4px;font-size:12px;font-weight:700;color:var(--slate-600);line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.dnote.dim{color:var(--slate-400);font-weight:600}
+.daily-btns{padding:10px 16px calc(14px + env(safe-area-inset-bottom))}
+.daily-btns button{flex:1}
+/* ⑥ 복제 날짜 선택 모달 */
+.dupmodal{max-width:400px}
+.dupmodal .dmsg{margin:2px 0 0;font-size:12.5px;font-weight:700;color:var(--slate-600);line-height:1.4;word-break:keep-all}
+.dupmodal .fld{margin-top:4px}
+.dupmodal .fld input{height:42px}
 </style>
 </head>
 <body>
@@ -2398,6 +2479,9 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:3px"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>새로고침
       </button>
       <button class="searchbtn" id="clientSearchBtn" type="button" aria-label="거래처 찾기"><span class="sbico" aria-hidden="true">🔍</span>거래처 찾기</button>
+      <!-- V2.9.4: 웹 푸시 구독(🔔 알림 받기 → 🔔 알림 켜짐) · 오늘 출하 요약 다시 열기 -->
+      <button class="ghost small notifybtn" id="notifyBtn" type="button" aria-pressed="false" title="오후 5시 출하 마감 알림 받기">🔔 알림 받기</button>
+      <button class="ghost small dailybtn" id="dailyBtn" type="button" title="오늘 출하 요약 팝업">📋 요약</button>
     </div>
   </section>
 
@@ -2483,7 +2567,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   </section>
 
   <footer class="foot">
-    <span id="appVer">V2.9.3 · 제작자 : 이준규</span>
+    <span id="appVer">V2.9.4 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -2520,6 +2604,15 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
       </div>
       <!-- V2.6.4: 요약 줄을 헤더 아래 전체 폭 행으로 — 폰에서 줌 바 옆 좁은 칸에서 단위(㎥)만 다음 줄로 떨어지던 문제 수정 -->
       <div class="sheet-split" id="sheetSplit"></div>
+      <!-- V2.9.4: 일자별 가동차량 칩 — 물량 바로 아래 한 줄 · 누르면 입력 모달 -->
+      <div class="fleetbar" id="fleetBar" hidden>
+        <button type="button" class="fleetchip" id="fleetChip" aria-label="가동차량 입력">
+          <span class="fc-grp">
+            <span class="fc-it">마당 <b id="fleetYardTxt">미정</b></span><span class="fc-sep" aria-hidden="true">·</span><span class="fc-it">용차 <b id="fleetRentalTxt">미정</b></span><span class="fc-sep" aria-hidden="true">·</span><span class="fc-it total">총 <b id="fleetTotalTxt">미정</b></span>
+          </span>
+          <span class="fc-note empty" id="fleetNoteTxt">비고 입력</span>
+        </button>
+      </div>
     </div>
     <div class="sheet-body" id="sheetBody"></div>
     <div class="sheet-foot" id="sheetFoot"></div>
@@ -3010,6 +3103,80 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   </div>
 </div>
 
+<!-- ============ V2.9.4: 가동차량 입력 모달 (날짜 상세 칩 · 임원 요약 팝업에서 열림) ============ -->
+<div id="fleetModal" class="overlay overlay-top fleetover" hidden>
+  <div class="backdrop" id="fleetBackdrop"></div>
+  <div class="modal fleetmodal" role="dialog" aria-modal="true" aria-labelledby="fleetTitle">
+    <div class="sheet-head">
+      <div>
+        <h2 id="fleetTitle">가동차량 입력</h2>
+        <div class="fleet-sub" id="fleetDateLabel"></div>
+      </div>
+      <button class="closebtn" id="closeFleet" type="button" aria-label="닫기">✕</button>
+    </div>
+    <form id="fleetForm" class="fleetform" novalidate>
+      <div class="fleetnum">
+        <div class="fld"><label for="fleetYard">마당차</label><input id="fleetYard" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="예) 12"></div>
+        <div class="fld"><label for="fleetRental">용차</label><input id="fleetRental" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="예) 3"></div>
+        <div class="fld"><label for="fleetTotal">총</label><input id="fleetTotal" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="자동"></div>
+      </div>
+      <div class="fld"><label for="fleetNote">비고</label><input id="fleetNote" type="text" maxlength="200" autocomplete="off" placeholder="한 줄 메모 (선택)"></div>
+      <p class="formerr" id="fleetErr" hidden></p>
+      <div class="dbtns"><button type="button" class="btn-ghost" id="fleetCancelBtn">취소</button><button type="submit" class="btn-navy" id="fleetSaveBtn">저장</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ V2.9.4: 임원 요약 팝업 (?popup=daily 자동 오픈 · 📋 요약 버튼으로 다시 열기) ============ -->
+<div id="dailyModal" class="overlay overlay-top" hidden>
+  <div class="backdrop" id="dailyBackdrop"></div>
+  <div class="modal dailymodal" role="dialog" aria-modal="true" aria-labelledby="dailyTitle">
+    <div class="daily-head">
+      <h2 id="dailyTitle">📋 오늘 출하 요약</h2>
+      <div class="daily-date" id="dailyDateLabel"></div>
+      <button class="closebtn" id="dailyCloseBtn" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="daily-body">
+      <section class="dsec today">
+        <div class="dsec-t"><span class="dchip actual">실적</span><span id="dailyTodayTitle">오늘 출하 실적</span></div>
+        <div class="dval"><strong id="dailyTodayShipped">0</strong><span class="du">㎥</span><em id="dailyTodayRate"></em></div>
+        <div class="dstats">
+          <div><span>예정</span><b id="dailyTodayPlanned">0 ㎥</b></div>
+          <div><span>잔량</span><b id="dailyTodayLeft">0 ㎥</b></div>
+          <div><span>월누계</span><b id="dailyMonthTotal">0 ㎥</b></div>
+        </div>
+      </section>
+      <section class="dsec next">
+        <div class="dsec-t"><span class="dchip plan">예정</span><span id="dailyNextTitle">다음 영업일 예정</span></div>
+        <div class="dval"><strong id="dailyNextPlan">0</strong><span class="du">㎥</span><em id="dailyNextKind"></em></div>
+      </section>
+      <section class="dsec fleet">
+        <div class="dsec-t"><span class="dchip fleet">차량</span><span id="dailyFleetTitle">가동차량 예정</span></div>
+        <div class="dfleet" id="dailyFleetText">마당차 미정 · 용차 미정 · 총 미정 운용 예정</div>
+        <div class="dnote dim" id="dailyFleetNote">비고: -</div>
+      </section>
+    </div>
+    <p class="formerr" id="dailyErr" hidden></p>
+    <div class="dbtns daily-btns">
+      <button type="button" class="btn-ghost" id="dailyEditFleetBtn">가동차량 수정</button>
+      <button type="button" class="btn-navy" id="dailyOkBtn">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ V2.9.4: 오더 복제 — 복제할 날짜 선택 모달 ============ -->
+<div id="dupDateModal" class="overlay overlay-top" hidden>
+  <div class="backdrop" id="dupDateBackdrop"></div>
+  <div class="modal dmodal dupmodal" role="dialog" aria-modal="true" aria-labelledby="dupDateTitle">
+    <h2 id="dupDateTitle">복제할 날짜 선택</h2>
+    <p class="dmsg" id="dupDateSrc"></p>
+    <div class="fld"><label for="dupDateInput">복제 대상 날짜</label><input id="dupDateInput" type="date"></div>
+    <p class="fldhint" id="dupDateHint">선택한 날짜에 같은 오더(현장명·규격·물량·혼화제·비고)를 복제합니다. 기본값은 지금 보고 있는 날짜입니다.</p>
+    <p class="formerr" id="dupDateErr" hidden></p>
+    <div class="dbtns"><button type="button" class="btn-ghost" id="dupCancelBtn">취소</button><button type="button" class="btn-navy" id="dupOkBtn">복제</button></div>
+  </div>
+</div>
+
 <!-- ============ V1.9.2: 예정 항목 삭제 확인 모달 ============ -->
 <div id="delConfirm" class="overlay overlay-top" hidden>
   <div class="backdrop" id="delBackdrop"></div>
@@ -3123,7 +3290,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V2.9.3';                       /* V2.9.3: 회차내역 탭(전체 직원 열람·등록·수정·처리완료 토글·삭제) · V2.9.2 기능 전부 유지 */
+var APP_VER = 'V2.9.4';                       /* V2.9.3: 회차내역 탭(전체 직원 열람·등록·수정·처리완료 토글·삭제) · V2.9.2 기능 전부 유지 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -4249,6 +4416,7 @@ function enterApp(){
   syncAdminBtn();
   NET_AUTO_TRIED = false;
   initWeather();
+  try { osSyncUser(); loadFleet(false); } catch (e) {}   /* V2.9.4: 푸시 사용자 연결 · 가동차량 불러오기 */
   loadData(false);
 }
 
@@ -4280,6 +4448,7 @@ function loadData(force){
     $('syncInfo').textContent = DATA.generatedAt ? ('시트 확인 ' + DATA.generatedAt + ' · ' + (DATA.dayCount || 0) + '일치') : '';
     saveCalCache(DATA);
     renderMonth();
+    try { maybeOpenDailyFromUrl(); } catch (e) {}   /* V2.9.4: ?popup=daily — 로그인·데이터 준비 후 임원 요약 자동 표시 */
     if (force) toast('새로 불러왔습니다.');
   }).catch(function(e){
     rb.classList.remove('spin'); rb.disabled = false;
@@ -4311,7 +4480,7 @@ function handleAuthRequiredInApp(){
   });
 }
 
-$('refreshBtn').addEventListener('click', function(){ NET_AUTO_TRIED = false; loadData(true); });
+$('refreshBtn').addEventListener('click', function(){ NET_AUTO_TRIED = false; loadData(true); try { loadFleet(true); } catch (e) {} });
 /* V1.8.1: 페이스 예상 ? 설명 버튼 → 말풍선 토글 (다시 누르거나 바깥 클릭·Esc로 닫힘) */
 (function(){
   var btn = $('paceInfoBtn'), tip = $('paceTip');
@@ -4365,6 +4534,7 @@ function shiftMonth(delta){
   renderMonth();
 }
 $('logoutBtn').addEventListener('click', function(){
+  try { osLogoutUser(); resetFleetState(); } catch (e0) {}   /* V2.9.4: 푸시 로그아웃 · 가동차량 상태 초기화 */
   localLogout();
   USER = null; DATA = null; DAYS = {}; viewYM = null; PERMS = null; REPORTS = {};
   DIR_EDITING = false; MEET_OPEN = null; MEET_DATE = ''; MEET_EDIT = null; MEET_BUSY = false; VIEW = 'calendar';
@@ -7216,7 +7386,7 @@ $('itemSheet').addEventListener('click', function(ev){
     var found0 = d0 ? findItemByRow(d0, Number(u.row), u.secKey) : null;
     if (!found0) return;
     closeItemSheet(false);
-    startDuplicateItem(found0.it, found0.sec.key);   /* V2.5.5: 복제 → 새 오더 추가 폼 */
+    openDupDateModal(found0.it, found0.sec.key);   /* V2.9.4: 복제 대상 날짜 선택 모달 → 선택한 날짜에 새 오더 추가 폼 */
     return;
   }
   if (t.closest('#itemEditBtn')) {
@@ -13761,6 +13931,7 @@ function renderSheet(resetScroll){
     if (es) es.addEventListener('input', function(){ applyEditAutoMix(); });
     if (em) em.addEventListener('input', function(){ EDIT_MIX_AUTO = ''; setEditMixHint(false); });
   }
+  try { renderFleetBar(); } catch (eFleet) {}   /* V2.9.4: 날짜 상세 상단 가동차량 칩 */
   syncSecSliders();     /* V2.4.3: 구분 슬라이드 알약 위치를 렌더 직후 맞춘다 */
   scheduleFitBoard();   /* V2.3.6: 팝업 본문을 재고 전 기종 1화면에 맞게 자동 조절 */
   kbAfterSheetRender(); /* V2.5.7: 다시 그린 뒤 키보드 상태·상단 컴팩트 정리 */
@@ -13903,7 +14074,8 @@ function startDuplicateFromEdit(){
   var found = findItemByRow(d, Number(EDIT_ROW), EDIT_SEC);
   if (!found) return;
   var val = function(id, fb){ var el = $(id); return el ? String(el.value == null ? '' : el.value).trim() : fb; };
-  startDuplicateItem(found.it, (EDIT_TARGET_SEC || EDIT_SEC), {
+  /* V2.9.4: 바로 복제하지 않고 복제 대상 날짜를 먼저 고르게 한다 */
+  openDupDateModal(found.it, (EDIT_TARGET_SEC || EDIT_SEC), {
     name: val('editName', found.it.name || ''), spec: val('editSpec', found.it.spec || ''),
     qty: val('editQty', ''), mix: val('editMix', ''), note: val('editNote', ''), refNote: val('editRefNote', '')
   });
@@ -14617,6 +14789,10 @@ document.addEventListener('keydown', function(ev){
     }
     return;
   }
+  /* V2.9.4: 가동차량 입력 · 복제 날짜 선택 · 임원 요약 팝업이 열려 있으면 그것만 먼저 닫는다 */
+  if ($('fleetModal') && !$('fleetModal').hidden) { closeFleetModal(true); return; }
+  if ($('dupDateModal') && !$('dupDateModal').hidden) { closeDupDateModal(true); return; }
+  if ($('dailyModal') && !$('dailyModal').hidden) { closeDailyModal(true); return; }
   /* V2.7: 새 팝업(페이지 담기·이동·행 메뉴·폴더 메뉴·책 메뉴)이 열려 있으면 그것만 먼저 닫는다 */
   if ($('pdfAddSheet') && !$('pdfAddSheet').hidden) { closeDocsPageAdd(true); return; }
   if ($('docsMoveModal') && !$('docsMoveModal').hidden) { closeDocsMoveModal(true); return; }
@@ -14660,7 +14836,7 @@ var KB = { open: false, lastFocus: null, timer: 0, timer2: 0, blurTimer: 0, kb: 
 var KB_MIN = 80;
 var KB_BASE_MIN = 120;
 var KB_MOBILE_MAX = 768;
-var KB_MODAL_IDS = ['codeRegModal', 'delConfirm', 'clientSheet', 'searchSheet', 'itemSheet', 'sheet', 'adminModal', 'admResetModal', 'erpCompareModal', 'erpCheckModal', 'docsModal', 'docsDelModal'];
+var KB_MODAL_IDS = ['codeRegModal', 'delConfirm', 'clientSheet', 'searchSheet', 'itemSheet', 'sheet', 'adminModal', 'admResetModal', 'erpCompareModal', 'erpCheckModal', 'docsModal', 'docsDelModal', 'fleetModal', 'dailyModal', 'dupDateModal'];
 function kbMetrics(){
   var vv = window.visualViewport;
   var ih = Math.round(window.innerHeight || 0);
@@ -15907,6 +16083,520 @@ function confirmReturnDelete(){
     if (mm && !mm.hidden) { closeReturnModal(); }
   });
 })();
+
+
+/* ================= V2.9.4: OneSignal 웹 푸시 구독 연결 =================
+   · App ID baa2a6d7-90e4-441a-8f02-0c491cb34927 · 사이트 https://kingslimes.github.io/bucheon-dispatch
+   · 서비스 워커 /bucheon-dispatch/OneSignalSDKWorker.js (scope /bucheon-dispatch/)
+   · 외부 SDK 가 로드되지 않거나 차단돼도 콘솔 오류·화면 크래시 없이 동작하도록 모든 호출을 try/catch 로 감싼다.
+   · 로그인 성공 시 OneSignal.login(사내메일 아이디) — 발송 대상 3명(hn2008·hysung·booo54)이 이 아이디로 구독한다.
+   · 로그아웃 시 OneSignal.logout(). */
+var OS_APP_ID = 'baa2a6d7-90e4-441a-8f02-0c491cb34927';
+var OS_STATE = { ready: false, inited: false, failed: false, subscribed: false, perm: 'default', userId: '' };
+var OS_BOUND = false, OS_REF = null;
+window.OneSignalDeferred = window.OneSignalDeferred || [];
+try {
+  window.OneSignalDeferred.push(function(OneSignal){
+    try {
+      if (!OneSignal || typeof OneSignal.init !== 'function') { OS_STATE.failed = true; return; }
+      OS_REF = OneSignal;
+      OS_STATE.ready = true;
+      var p = OneSignal.init({
+        appId: OS_APP_ID,
+        serviceWorkerParam: { scope: '/bucheon-dispatch/' },
+        serviceWorkerPath: 'bucheon-dispatch/OneSignalSDKWorker.js',
+        allowLocalhostAsSecureOrigin: true
+      });
+      Promise.resolve(p).then(function(){
+        OS_STATE.inited = true;
+        osBind();
+        osSyncUser();
+        osRefreshUi();
+      })['catch'](function(){ OS_STATE.failed = true; try { osRefreshUi(); } catch (e2) {} });
+    } catch (e) { OS_STATE.failed = true; try { osRefreshUi(); } catch (e2) {} }
+  });
+} catch (e) {}
+
+function osUserLocalId(){
+  try {
+    if (!USER) return '';
+    var e = String(USER.email || '').trim().toLowerCase();
+    if (e.indexOf('@') > 0) return e.split('@')[0];
+    return String(USER.name || '').trim();
+  } catch (e) { return ''; }
+}
+function osNormalizePerm(p){
+  try {
+    if (p === true) return 'granted';
+    if (p === false) return 'denied';
+    if (typeof p === 'string' && p) return p;
+  } catch (e) {}
+  return 'default';
+}
+function osRefreshState(ev){
+  try {
+    if (ev && ev.current && typeof ev.current.optedIn !== 'undefined') OS_STATE.subscribed = !!ev.current.optedIn;
+    var PS = OS_REF && OS_REF.User && OS_REF.User.PushSubscription;
+    if (PS && typeof PS.optedIn !== 'undefined') OS_STATE.subscribed = !!PS.optedIn;
+    var N = OS_REF && OS_REF.Notifications;
+    if (N && typeof N.permission !== 'undefined' && N.permission !== null) OS_STATE.perm = osNormalizePerm(N.permission);
+    else if (typeof Notification !== 'undefined' && Notification.permission) OS_STATE.perm = String(Notification.permission);
+  } catch (e) {}
+}
+function osBind(){
+  if (OS_BOUND || !OS_REF) return;
+  OS_BOUND = true;
+  try {
+    var N = OS_REF.Notifications;
+    if (N && typeof N.addEventListener === 'function') {
+      N.addEventListener('permissionChange', function(p){ try { OS_STATE.perm = osNormalizePerm(p); osRefreshState(); osRefreshUi(); } catch (e) {} });
+    }
+  } catch (e) {}
+  try {
+    var PS = OS_REF.User && OS_REF.User.PushSubscription;
+    if (PS && typeof PS.addEventListener === 'function') {
+      PS.addEventListener('change', function(ev){ try { osRefreshState(ev); osRefreshUi(); } catch (e) {} });
+    }
+  } catch (e) {}
+  osRefreshState();
+}
+function osRefreshUi(){
+  var b = $('notifyBtn');
+  if (!b) return;
+  var on = !!(OS_STATE.inited && OS_STATE.subscribed);
+  b.textContent = on ? '🔔 알림 켜짐' : '🔔 알림 받기';
+  b.classList.toggle('on', on);
+  b.setAttribute('aria-pressed', on ? 'true' : 'false');
+}
+function osSyncUser(){
+  try {
+    if (!OS_REF || !OS_STATE.inited) return;
+    var id = osUserLocalId();
+    if (!id || OS_STATE.userId === id) return;
+    OS_STATE.userId = id;
+    if (typeof OS_REF.login === 'function') {
+      var r = OS_REF.login(id);
+      if (r && typeof r['catch'] === 'function') r['catch'](function(){});
+    }
+  } catch (e) {}
+}
+function osLogoutUser(){
+  try {
+    OS_STATE.userId = '';
+    if (OS_REF && typeof OS_REF.logout === 'function') {
+      var r = OS_REF.logout();
+      if (r && typeof r['catch'] === 'function') r['catch'](function(){});
+    }
+  } catch (e) {}
+  OS_STATE.subscribed = false;
+  try { osRefreshUi(); } catch (e2) {}
+}
+function osIsIos(){
+  try { return /iPad|iPhone|iPod/.test(navigator.userAgent || ''); } catch (e) { return false; }
+}
+function osIsStandalone(){
+  try {
+    if (window.navigator.standalone === true) return true;
+    if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+  } catch (e) {}
+  return false;
+}
+function osSupported(){
+  try {
+    if (typeof Notification === 'undefined' || !('Notification' in window)) return false;
+    if (!('serviceWorker' in navigator)) return false;
+    if (!('PushManager' in window)) return false;
+    return true;
+  } catch (e) { return false; }
+}
+function osRequestEnable(){
+  if (osIsIos() && !osIsStandalone()) {
+    toast('아이폰은 홈 화면에 추가한 뒤 그 아이콘으로 열어야 알림을 받을 수 있습니다.', 3800);
+    return;
+  }
+  if (!osSupported()) {
+    toast('이 브라우저는 웹 알림을 지원하지 않습니다. 크롬·삼성 인터넷에서 열어 주세요.', 3600);
+    return;
+  }
+  if (!OS_STATE.ready || !OS_REF) {
+    toast('알림 서비스를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.', 3200);
+    return;
+  }
+  try {
+    osRefreshState();
+    if (OS_STATE.subscribed) {
+      osRefreshUi();
+      toast('알림이 이미 켜져 있습니다.', 2400);
+      return;
+    }
+    var N = OS_REF.Notifications;
+    var req = (N && typeof N.requestPermission === 'function') ? N.requestPermission() : null;
+    Promise.resolve(req).then(function(){
+      osRefreshState();
+      if (OS_STATE.perm === 'denied' || (typeof Notification !== 'undefined' && Notification.permission === 'denied')) {
+        toast('브라우저 알림 권한이 막혀 있습니다. 주소창 왼쪽 사이트 설정에서 알림을 허용해 주세요.', 4200);
+        return;
+      }
+      var PS = OS_REF.User && OS_REF.User.PushSubscription;
+      if (!PS || typeof PS.optIn !== 'function') {
+        osRefreshUi();
+        toast('알림을 켜지 못했습니다. 잠시 뒤 다시 시도해 주세요.', 3000);
+        return;
+      }
+      return Promise.resolve(PS.optIn()).then(function(){
+        osRefreshState();
+        osRefreshUi();
+        if (OS_STATE.subscribed) toast('알림을 켰습니다. 오후 5시 출하 마감 알림을 받게 됩니다.', 3000);
+        else toast('알림 권한을 허용해야 알림을 받을 수 있습니다.', 3200);
+      });
+    })['catch'](function(){
+      try { toast('알림을 켜지 못했습니다. 잠시 뒤 다시 시도해 주세요.', 3000); } catch (e) {}
+    });
+  } catch (e) {
+    try { toast('알림을 켜지 못했습니다. 잠시 뒤 다시 시도해 주세요.', 3000); } catch (e2) {}
+  }
+}
+
+/* ================= V2.9.4: 일자별 가동차량 (`가동차량` 탭 · getFleet/saveFleet) ================= */
+var FLEET = { map: {}, loaded: false, loading: false, err: '' };
+var FLEET_MODAL = { date: '', busy: false, autoTotal: '' };
+function fleetOf(ds){ return (ds && FLEET.map && FLEET.map[ds]) ? FLEET.map[ds] : null; }
+function fleetValText(v){ return (v === '' || v == null) ? '미정' : (fmt(v) + '대'); }
+function fleetNumVal(v){ return (v === '' || v == null) ? '' : String(v); }
+function resetFleetState(){ FLEET = { map: {}, loaded: false, loading: false, err: '' }; FLEET_MODAL = { date: '', busy: false, autoTotal: '' }; }
+function loadFleet(force){
+  if (!TOK || FLEET.loading) return;
+  if (FLEET.loaded && !force) return;
+  FLEET.loading = true;
+  dataApi('getFleet', [TOK, deviceName()]).then(function(res){
+    FLEET.loading = false; FLEET.loaded = true; FLEET.err = '';
+    var arr = (res && Array.isArray(res.fleet)) ? res.fleet : [];
+    var m = {};
+    arr.forEach(function(r){
+      if (r && /^\d{4}-\d{2}-\d{2}$/.test(String(r.date || ''))) m[String(r.date)] = r;
+    });
+    FLEET.map = m;
+    if (SHEET_DATE && $('sheet') && !$('sheet').hidden) { try { renderFleetBar(); } catch (e) {} }
+    if ($('dailyModal') && !$('dailyModal').hidden) { try { renderDailyModal(); } catch (e2) {} }
+  })['catch'](function(e){
+    FLEET.loading = false;
+    FLEET.err = (e && e.message) ? e.message : String(e || '');
+    if (FLEET.err.indexOf('AUTH_REQUIRED') < 0 && SHEET_DATE) { try { renderFleetBar(); } catch (e2) {} }
+  });
+}
+function renderFleetBar(){
+  var bar = $('fleetBar');
+  if (!bar) return;
+  if (!SHEET_DATE) { bar.hidden = true; return; }
+  bar.hidden = false;
+  var r = fleetOf(SHEET_DATE) || {};
+  var y = (r.yard === undefined ? '' : r.yard), re = (r.rental === undefined ? '' : r.rental), t = (r.total === undefined ? '' : r.total);
+  var has = !!(r.date || y !== '' || re !== '' || t !== '' || r.note);
+  var yt = $('fleetYardTxt'), rt = $('fleetRentalTxt'), tt = $('fleetTotalTxt'), nt = $('fleetNoteTxt'), chip = $('fleetChip');
+  if (yt) yt.textContent = fleetValText(y);
+  if (rt) rt.textContent = fleetValText(re);
+  if (tt) tt.textContent = fleetValText(t);
+  if (nt) {
+    if (r.note) { nt.textContent = '✎ ' + r.note; nt.className = 'fc-note'; }
+    else { nt.textContent = '비고 입력'; nt.className = 'fc-note empty'; }
+  }
+  if (chip) {
+    chip.classList.toggle('unset', !has);
+    chip.setAttribute('aria-label', SHEET_DATE + ' 가동차량 입력 — 마당 ' + fleetValText(y) + ', 용차 ' + fleetValText(re) + ', 총 ' + fleetValText(t) + (r.note ? ', 비고 ' + r.note : ''));
+  }
+}
+function openFleetModal(ds){
+  if (!ds) return;
+  FLEET_MODAL.date = ds;
+  FLEET_MODAL.busy = false;
+  var p = String(ds).split('-');
+  var wd = '';
+  try { wd = ' (' + WEEK_KO[new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])).getDay()] + ')'; } catch (e) {}
+  var lab = $('fleetDateLabel');
+  if (lab) lab.textContent = Number(p[0]) + '년 ' + Number(p[1]) + '월 ' + Number(p[2]) + '일' + wd + ' 가동차량';
+  var r = fleetOf(ds) || {};
+  var yEl = $('fleetYard'), rEl = $('fleetRental'), tEl = $('fleetTotal'), nEl = $('fleetNote');
+  if (yEl) yEl.value = fleetNumVal(r.yard);
+  if (rEl) rEl.value = fleetNumVal(r.rental);
+  if (tEl) tEl.value = fleetNumVal(r.total);
+  if (nEl) nEl.value = r.note || '';
+  var ys = fleetNumVal(r.yard), rs = fleetNumVal(r.rental), ts = fleetNumVal(r.total);
+  var autoOk = (ys !== '' && rs !== '' && String(parseInt(ys, 10) + parseInt(rs, 10)) === ts);
+  FLEET_MODAL.autoTotal = autoOk ? ts : '';
+  showFormErr('fleetErr', '');
+  var sb = $('fleetSaveBtn'); if (sb) { sb.disabled = false; sb.textContent = '저장'; }
+  var cb = $('fleetCancelBtn'); if (cb) cb.disabled = false;
+  $('fleetModal').hidden = false;
+  try { if (yEl) yEl.focus({ preventScroll: true }); } catch (e) {}
+}
+function closeFleetModal(refocus){
+  if (FLEET_MODAL.busy) return;
+  var el = $('fleetModal'); if (el) el.hidden = true;
+  FLEET_MODAL.date = '';
+  if (refocus && $('fleetChip') && $('sheet') && !$('sheet').hidden) { try { $('fleetChip').focus({ preventScroll: true }); } catch (e) {} }
+}
+function fleetParseIntInput(raw){
+  var t = String(raw == null ? '' : raw).replace(/[,\s]/g, '');
+  if (t === '') return { ok: true, val: '' };
+  if (!/^\d+$/.test(t)) return { ok: false, msg: '0 이상의 정수를 입력해 주세요.' };
+  var n = Number(t);
+  if (!isFinite(n) || n < 0 || Math.floor(n) !== n) return { ok: false, msg: '0 이상의 정수를 입력해 주세요.' };
+  return { ok: true, val: n };
+}
+function fleetAutoSuggestTotal(){
+  var yRaw = $('fleetYard') ? $('fleetYard').value : '', rRaw = $('fleetRental') ? $('fleetRental').value : '', tEl = $('fleetTotal');
+  if (!tEl) return;
+  var yp = fleetParseIntInput(yRaw), rp = fleetParseIntInput(rRaw);
+  var curT = String(tEl.value == null ? '' : tEl.value).trim();
+  if (yp.ok && rp.ok && yp.val !== '' && rp.val !== '') {
+    var sum = String(yp.val + rp.val);
+    if (curT === '' || curT === FLEET_MODAL.autoTotal) { tEl.value = sum; FLEET_MODAL.autoTotal = sum; }
+  } else if (curT !== '' && curT === FLEET_MODAL.autoTotal) {
+    tEl.value = '';
+    FLEET_MODAL.autoTotal = '';
+  }
+}
+function saveFleetForm(){
+  if (FLEET_MODAL.busy || !FLEET_MODAL.date) return;
+  var ds = FLEET_MODAL.date;
+  var yp = fleetParseIntInput($('fleetYard') ? $('fleetYard').value : '');
+  var rp = fleetParseIntInput($('fleetRental') ? $('fleetRental').value : '');
+  var tp = fleetParseIntInput($('fleetTotal') ? $('fleetTotal').value : '');
+  if (!yp.ok || !rp.ok || !tp.ok) { showFormErr('fleetErr', (yp.msg || rp.msg || tp.msg)); return; }
+  var noteEl = $('fleetNote');
+  var note = noteEl ? String(noteEl.value || '').trim().slice(0, 200) : '';
+  if (note.charAt(0) === '=') note = note.replace(/^=+/, '').trim();
+  showFormErr('fleetErr', '');
+  FLEET_MODAL.busy = true;
+  var sb = $('fleetSaveBtn'), cb = $('fleetCancelBtn');
+  if (sb) { sb.disabled = true; sb.innerHTML = '<span class="sp" aria-hidden="true"></span>저장 중…'; }
+  if (cb) cb.disabled = true;
+  dataApi('saveFleet', [TOK, deviceName(), { date: ds, yard: yp.val, rental: rp.val, total: tp.val, note: note }]).then(function(res){
+    FLEET_MODAL.busy = false;
+    if (sb) { sb.disabled = false; sb.textContent = '저장'; }
+    if (cb) cb.disabled = false;
+    if (!res || res.ok === false || !res.fleet) { showFormErr('fleetErr', '가동차량을 저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.'); return; }
+    var rec = res.fleet;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(rec.date || ''))) rec.date = ds;
+    FLEET.map[ds] = rec;
+    FLEET.loaded = true;
+    closeFleetModal(false);
+    renderFleetBar();
+    if ($('dailyModal') && !$('dailyModal').hidden) { try { renderDailyModal(); } catch (e) {} }
+    toast('가동차량을 저장했습니다');
+  })['catch'](function(e){
+    FLEET_MODAL.busy = false;
+    if (sb) { sb.disabled = false; sb.textContent = '저장'; }
+    if (cb) cb.disabled = false;
+    var m = (e && e.message) ? e.message : String(e || '');
+    if (m.indexOf('AUTH_REQUIRED') >= 0) { closeFleetModal(false); handleAuthRequiredInApp(); return; }
+    var msg = (m === 'BAD_REQUEST') ? '0 이상의 정수를 입력해 주세요.' : (m === 'BUSY' ? '다른 사람이 저장 중이에요. 잠시 뒤 다시 시도해 주세요.' : apiErrMsg(e));
+    showFormErr('fleetErr', msg);
+  });
+}
+
+/* ================= V2.9.4: 임원 요약 팝업 (?popup=daily 자동 오픈 · 📋 요약 버튼으로 다시 열기) ================= */
+var DAILY_AUTO_DONE = false;
+function urlPopupParam(){
+  try { return String(new URLSearchParams(location.search).get('popup') || '').toLowerCase(); } catch (e) { return ''; }
+}
+function dailyNextBizDate(fromDs){
+  var ds = fromDs || getTodayStr();
+  if (!ds) return '';
+  for (var i = 1; i <= 31; i++) {
+    var n = addDaysStr(ds, i);
+    if (n && isDispatchDay(n)) return n;
+  }
+  return '';
+}
+function dailyMonthTotal(todayStr){
+  var ym = String(todayStr || '').slice(0, 7), sum = 0, amap = actualsMap();
+  if (!ym) return 0;
+  Object.keys(amap).forEach(function(k){
+    if (k.indexOf(ym) !== 0 || k > todayStr) return;
+    var sh = Number(amap[k] && amap[k].shipped) || 0;
+    if (sh === 0) return;
+    sum += sh;
+  });
+  return Math.round(sum * 10) / 10;
+}
+function dailyPlanInfo(ds){
+  if (!ds) return { total: 0, kind: '' };
+  var epp = erpPlanFor(ds);
+  if (epp) return { total: erpPlanTotal(epp), kind: '자동 예상' };
+  var d = DAYS[ds];
+  if (d) return { total: dTotal(d), kind: '예정' };
+  return { total: 0, kind: '' };
+}
+function dailyMmdd(ds){
+  var p = String(ds || '').split('-');
+  return p.length === 3 ? (Number(p[1]) + '/' + Number(p[2])) : '';
+}
+function maybeOpenDailyFromUrl(){
+  if (DAILY_AUTO_DONE) return;
+  if (urlPopupParam() !== 'daily') return;
+  if (!USER || !DATA) return;
+  DAILY_AUTO_DONE = true;
+  try {
+    var u = new URL(location.href);
+    if (u.searchParams.get('popup') === 'daily') {
+      u.searchParams.delete('popup');
+      history.replaceState(null, '', u.pathname + (u.search || '') + u.hash);
+    }
+  } catch (e) {}
+  openDailyModal();
+}
+function fillDailyModal(){
+  var todayStr = getTodayStr() || (DATA && DATA.today) || '';
+  var dEl = $('dailyDateLabel');
+  if (dEl) {
+    var tp = String(todayStr).split('-');
+    if (tp.length === 3) dEl.textContent = tp[0] + '년 ' + Number(tp[1]) + '월 ' + Number(tp[2]) + '일 기준 · 오후 5시 마감 요약';
+    else dEl.textContent = '오늘 기준 · 오후 5시 마감 요약';
+  }
+  var act = dayActual(todayStr);
+  var planInfo = dailyPlanInfo(todayStr);
+  var planned = (act && act.planned) ? act.planned : planInfo.total;
+  var shipped = (act && typeof act.shipped === 'number') ? act.shipped : 0;
+  var remaining = (act && act.planned && typeof act.remaining === 'number') ? act.remaining : Math.max(planned - shipped, 0);
+  var tTitle = $('dailyTodayTitle');
+  if (tTitle) tTitle.textContent = '오늘 (' + dailyMmdd(todayStr) + ') 출하 실적';
+  var shEl = $('dailyTodayShipped'); if (shEl) shEl.textContent = fmtVol(shipped);
+  var rateEl = $('dailyTodayRate');
+  if (rateEl) rateEl.textContent = planned > 0 ? ('예정 대비 ' + (Math.round(shipped / planned * 1000) / 10).toFixed(1).replace(/\.0$/, '') + '%') : '';
+  var plEl = $('dailyTodayPlanned'); if (plEl) plEl.textContent = fmt(planned) + ' ㎥';
+  var rmEl = $('dailyTodayLeft'); if (rmEl) rmEl.textContent = fmtVol(remaining) + ' ㎥';
+  var mtEl = $('dailyMonthTotal'); if (mtEl) mtEl.textContent = fmt(dailyMonthTotal(todayStr)) + ' ㎥';
+
+  var nextDs = dailyNextBizDate(todayStr);
+  var nextPlan = dailyPlanInfo(nextDs);
+  var nTitle = $('dailyNextTitle');
+  if (nTitle) nTitle.textContent = nextDs ? ('다음 영업일 (' + dailyMmdd(nextDs) + ') 예정') : '다음 영업일 예정';
+  var npEl = $('dailyNextPlan'); if (npEl) npEl.textContent = nextDs ? fmt(nextPlan.total) : '–';
+  var nkEl = $('dailyNextKind');
+  if (nkEl) nkEl.textContent = !nextDs ? '' : (nextPlan.total > 0 ? (nextPlan.kind || '') : '예정 없음');
+
+  var flTitle = $('dailyFleetTitle');
+  if (flTitle) flTitle.textContent = nextDs ? ('가동차량 예정 (' + dailyMmdd(nextDs) + ')') : '가동차량 예정';
+  var fr = nextDs ? fleetOf(nextDs) : null;
+  var fEl = $('dailyFleetText');
+  if (fEl) {
+    if (!nextDs) fEl.textContent = '미정';
+    else if (!fr) fEl.textContent = '마당차 미정 · 용차 미정 · 총 미정 운용 예정';
+    else {
+      var fy = (fr.yard === '' || fr.yard == null) ? '미정' : (fmt(fr.yard) + '대');
+      var frt = (fr.rental === '' || fr.rental == null) ? '미정' : (fmt(fr.rental) + '대');
+      var ft = (fr.total === '' || fr.total == null) ? '미정' : (fmt(fr.total) + '대');
+      fEl.textContent = '마당차 ' + fy + ' · 용차 ' + frt + ' · 총 ' + ft + ' 운용 예정';
+    }
+  }
+  var noteEl = $('dailyFleetNote');
+  if (noteEl) {
+    if (fr && fr.note) { noteEl.textContent = '비고: ' + fr.note; noteEl.className = 'dnote'; }
+    else { noteEl.textContent = '비고: -'; noteEl.className = 'dnote dim'; }
+  }
+  var dm = $('dailyModal');
+  if (dm) { dm.setAttribute('data-next-date', nextDs || ''); dm.setAttribute('data-today', todayStr || ''); }
+  var efb = $('dailyEditFleetBtn'); if (efb) efb.disabled = !nextDs;
+  showFormErr('dailyErr', '');
+}
+function renderDailyModal(){ try { fillDailyModal(); } catch (e) {} }
+function openDailyModal(){
+  if (!USER) return;
+  if (!DATA) { toast('출하 자료를 불러오는 중입니다. 잠시 뒤 다시 열어 주세요.', 2600); return; }
+  if (!FLEET.loaded && !FLEET.loading) loadFleet(false);
+  fillDailyModal();
+  var el = $('dailyModal'); if (!el) return;
+  el.hidden = false;
+  try { $('dailyOkBtn').focus({ preventScroll: true }); } catch (e) {}
+}
+function closeDailyModal(refocus){
+  var el = $('dailyModal'); if (el) el.hidden = true;
+  if (refocus) { try { var b = $('dailyBtn'); if (b) b.focus({ preventScroll: true }); } catch (e) {} }
+}
+
+/* ================= V2.9.4: 오더 복제 — 복제 대상 날짜 선택 모달 ================= */
+var DUP_DATE_PEND = null;
+function openDupDateModal(it, secKey, ov){
+  if (EDIT_BUSY || !SHEET_DATE || !canAddDispatch()) return;
+  var d = DAYS[SHEET_DATE];
+  if (!d || !d.tab || SHEET_DATE < getTodayStr()) { toast('지난 날짜에는 추가할 수 없어요.', 2200); return; }
+  var src = it || {}, o = ov || {};
+  var nm = (o.name != null) ? o.name : (src.name || '');
+  var sp = (o.spec != null) ? o.spec : (src.spec || '');
+  var q = (o.qty != null) ? o.qty : ((src.qtyText != null && src.qtyText !== '') ? src.qtyText : (src.qty != null ? String(src.qty) : ''));
+  DUP_DATE_PEND = { it: it, secKey: secKey, ov: ov || null, srcDate: SHEET_DATE };
+  var sEl = $('dupDateSrc');
+  if (sEl) sEl.textContent = [secKey || '', nm, sp, (q !== '' ? fmt(q) + ' ㎥' : '')].filter(function(x){ return !!x; }).join(' · ');
+  var inp = $('dupDateInput');
+  if (inp) {
+    inp.value = SHEET_DATE;   /* 기본값 = 기존 복제와 같은 날짜(지금 열어 둔 날짜) */
+    try { inp.min = getTodayStr() || ''; } catch (e) {}
+  }
+  showFormErr('dupDateErr', '');
+  var ok = $('dupOkBtn'); if (ok) ok.disabled = false;
+  var cb = $('dupCancelBtn'); if (cb) cb.disabled = false;
+  $('dupDateModal').hidden = false;
+  try { if (inp) inp.focus({ preventScroll: true }); } catch (e) {}
+}
+function closeDupDateModal(refocus){
+  var el = $('dupDateModal'); if (el) el.hidden = true;
+  DUP_DATE_PEND = null;
+  if (refocus) { try { var r = $('editDupBtn'); if (r && r.offsetParent) r.focus({ preventScroll: true }); } catch (e) {} }
+}
+function confirmDupDate(){
+  if (!DUP_DATE_PEND) return;
+  var inp = $('dupDateInput');
+  var date = inp ? String(inp.value || '').trim() : '';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { showFormErr('dupDateErr', '복제할 날짜를 선택해 주세요.'); return; }
+  var today = getTodayStr();
+  if (today && date < today) { showFormErr('dupDateErr', '지난 날짜에는 복제할 수 없어요.'); return; }
+  if (dayShowsActual(date)) { showFormErr('dupDateErr', '이 날짜는 이미 출하 실적이 있어 복제할 수 없어요.'); return; }
+  var dd = DAYS[date];
+  if (!dd || !dd.tab) { showFormErr('dupDateErr', '이 날짜는 시트 탭이 없어 복제할 수 없어요.'); return; }
+  var pend = DUP_DATE_PEND;
+  var same = (date === pend.srcDate);
+  closeDupDateModal(false);
+  if (same) {
+    startDuplicateItem(pend.it, pend.secKey, pend.ov);
+  } else {
+    openDay(date);
+    startDuplicateItem(pend.it, pend.secKey, pend.ov);
+  }
+}
+
+/* ---------- V2.9.4 이벤트 연결 ---------- */
+(function(){
+  var nb = $('notifyBtn');
+  if (nb) nb.addEventListener('click', osRequestEnable);
+  var db = $('dailyBtn');
+  if (db) db.addEventListener('click', function(){ if (!USER) return; if ($('dailyModal') && !$('dailyModal').hidden) closeDailyModal(true); else openDailyModal(); });
+  var chip = $('fleetChip');
+  if (chip) chip.addEventListener('click', function(){ if (SHEET_DATE) openFleetModal(SHEET_DATE); });
+  var ff = $('fleetForm');
+  if (ff) ff.addEventListener('submit', function(ev){ ev.preventDefault(); saveFleetForm(); });
+  var fb = $('fleetBackdrop'); if (fb) fb.addEventListener('click', function(){ closeFleetModal(false); });
+  var fc = $('closeFleet'); if (fc) fc.addEventListener('click', function(){ closeFleetModal(false); });
+  var fcan = $('fleetCancelBtn'); if (fcan) fcan.addEventListener('click', function(){ closeFleetModal(true); });
+  var fy = $('fleetYard'); if (fy) fy.addEventListener('input', fleetAutoSuggestTotal);
+  var fr = $('fleetRental'); if (fr) fr.addEventListener('input', fleetAutoSuggestTotal);
+  var ft = $('fleetTotal'); if (ft) ft.addEventListener('input', function(){ FLEET_MODAL.autoTotal = ''; });
+  var dbk = $('dailyBackdrop'); if (dbk) dbk.addEventListener('click', function(){ closeDailyModal(true); });
+  var dcl = $('dailyCloseBtn'); if (dcl) dcl.addEventListener('click', function(){ closeDailyModal(true); });
+  var dok = $('dailyOkBtn'); if (dok) dok.addEventListener('click', function(){ closeDailyModal(true); });
+  var defl = $('dailyEditFleetBtn'); if (defl) defl.addEventListener('click', function(){
+    var dm = $('dailyModal'); var nd = dm ? String(dm.getAttribute('data-next-date') || '') : '';
+    if (nd) openFleetModal(nd);
+  });
+  var df = $('dupDateModal');
+  if (df) df.addEventListener('click', function(ev){
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#dupDateBackdrop') || t.closest('#dupCancelBtn')) closeDupDateModal(true);
+    else if (t.closest('#dupOkBtn')) confirmDupDate();
+  });
+})();
+osRefreshUi();
 
 function boot(){
   var verEl = $('appVer');
