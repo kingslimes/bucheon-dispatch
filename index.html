@@ -2491,6 +2491,25 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .ncmodal .dmsg{font-size:13.5px;font-weight:700;color:var(--slate-700)}
 .chart-sum{margin:0;padding:8px 10px;border-radius:11px;background:var(--slate-50);border:1px solid var(--slate-100);font-size:11.5px;font-weight:700;color:var(--slate-600);line-height:1.5;font-variant-numeric:tabular-nums;word-break:keep-all}
 .chart-sum b{font-weight:800;color:var(--navy-strong)}
+/* V3.0.4: 월별 출하량 추이 — 2026년 부천 평균 기온 꺾은선(오른쪽 축 #ea580c) + X축 아래 강수일수 점·숫자(≥1mm) */
+.chart-svgwrap .chart-temp-line{pointer-events:none}
+.chart-svgwrap .chart-temp-dot{pointer-events:none}
+.chart-svgwrap .chart-temp-dot.on{fill:#ea580c;r:3.2}
+.chart-svgwrap .chart-rain-dot{pointer-events:none}
+.chart-svgwrap .chart-rain-lab{pointer-events:none}
+.chart-info .ci-wx{display:inline-flex;align-items:center;gap:0 3px;flex-wrap:wrap}
+.chart-info .ci-temp{color:#c2410c;font-weight:800}
+.chart-info .ci-rain{color:#1d4ed8;font-weight:800}
+.chart-info .ci-dot{color:var(--slate-400)}
+.chart-info .ci-partial{font-weight:600;color:var(--slate-500);font-size:10.5px}
+.chart-note{margin:0;padding:0 2px 2px;font-size:9.6px;font-weight:600;color:var(--slate-500);line-height:1.5;word-break:keep-all;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:389px){ .chart-note{font-size:9.2px} }
+@media (max-width:370px){ .chart-note{font-size:8.6px} }
+@media (max-width:350px){ .chart-note{font-size:8.2px} }
+@media (max-width:330px){ .chart-note{font-size:7.6px} }
+.chart-note .cl-sw{display:inline-block;vertical-align:middle;margin:0 3px 1px 0}
+.chart-note .cl-sw.temp{width:14px;height:0;border-top:2px solid #ea580c}
+.chart-note .cl-sw.rain{width:7px;height:7px;border-radius:50%;background:#3b82f6}
 .chart-btns{padding:9px 14px calc(13px + env(safe-area-inset-bottom))}
 /* ⑥ 복제 날짜 선택 모달 */
 .dupmodal{max-width:400px}
@@ -2816,7 +2835,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   </section>
 
   <footer class="foot">
-    <span id="appVer">V3.0.3 · 제작자 : 이준규</span>
+    <span id="appVer">V3.0.4 · 제작자 : 이준규</span>
     <!-- V2.9.6: `시트 확인 …` 문구 제거 — footer 는 버전 한 줄 + 오른쪽 끝 버튼만 (한 줄 고정)
          V2.9.7: 📋 요약 바로 왼쪽에 ↩ 회차 버튼(회차내역 화면 토글) -->
     <button class="retbtn" id="tabReturns" type="button" title="회차내역" aria-pressed="false">↩ 회차</button>
@@ -3449,6 +3468,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
       <div class="chart-legend" id="chartLegend"></div>
       <div class="chart-svgwrap" id="chartSvgWrap"></div>
       <p class="chart-sum" id="chartSum"></p>
+      <p class="chart-note" id="chartNote" hidden></p>
     </div>
     <div class="dbtns chart-btns"><button type="button" class="btn-navy" id="chartOkBtn">닫기</button></div>
   </div>
@@ -3605,7 +3625,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V3.0.3';                       /* V3.0.3: 일간 출하량 추이 — 무출하일 제외 연속 배치 + 오른쪽 축 누적 추이 꺾은선 */
+var APP_VER = 'V3.0.4';                       /* V3.0.4: 월별 출하량 추이 — 2026년 부천 월평균 기온 꺾은선(오른쪽 축) + 강수일수 오버레이 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -17560,6 +17580,43 @@ function closeDailyModal(refocus){
    · Code.gs 무변경 — 앱에 이미 로드된 데이터(실적 actuals · 예정_ERP · DAYS · monthTargets)만 쓴다
    · 막대 호버/탭 → 상단 작은 표시줄(#chartInfo)에 날짜·구분·물량(월별은 실적/예정/합계) 표시
    · 서인천 탭에서는 절대 열지 않는다 — 토스트 `서인천 데이터 연결 전입니다.`만 */
+/* ================= V3.0.4: 2026년 부천 과거 날씨·기온 (정적 내장) =================
+   출처: Open-Meteo Archive API (archive-api.open-meteo.com/v1/archive)
+   · 부천공장 좌표 근방 latitude 37.5301, longitude 126.7834 · timezone Asia/Seoul
+   · 기간 2026-01-01 ~ 2026-12-24 (358일, 2026-12-25 조회 기준 최신 가용일)
+   · avgTemp  = 일별 temperature_2m_mean 의 월평균(°C, 소수 1자리 반올림)
+   · rainDays = 일별 precipitation_sum >= 1.0mm 인 날의 수
+   · precipMm = 일별 precipitation_sum 의 월 합계(mm)
+   · days     = 그 달 집계에 들어간 날 수 (2026년 12월은 24일까지)
+   · 2026년이 아닌 해(예: 2027년)에는 데이터가 없으므로 날씨 오버레이를 자동으로 숨긴다 */
+var WEATHER_MONTHLY = {
+  place: '부천', source: 'Open-Meteo', lat: 37.5301, lon: 126.7834, rainMin: 1.0,
+  years: {
+    2026: {
+      from: '2026-01-01', through: '2026-12-24', days: 358,
+      months: [
+        { avgTemp: -4.6, rainDays: 3, precipMm: 12.0, days: 31 },
+        { avgTemp: 1.1, rainDays: 2, precipMm: 3.2, days: 28 },
+        { avgTemp: 6.4, rainDays: 6, precipMm: 41.8, days: 31 },
+        { avgTemp: 13.5, rainDays: 7, precipMm: 42.3, days: 30 },
+        { avgTemp: 18.8, rainDays: 11, precipMm: 100.0, days: 31 },
+        { avgTemp: 23.9, rainDays: 13, precipMm: 97.1, days: 30 },
+        { avgTemp: 26.4, rainDays: 24, precipMm: 398.7, days: 31 },
+        { avgTemp: 27.9, rainDays: 20, precipMm: 214.2, days: 31 },
+        { avgTemp: 22.5, rainDays: 2, precipMm: 49.7, days: 30 },
+        { avgTemp: 15.9, rainDays: 10, precipMm: 70.3, days: 31 },
+        { avgTemp: 7.1, rainDays: 7, precipMm: 41.9, days: 30 },
+        { avgTemp: 4.7, rainDays: 10, precipMm: 124.9, days: 24 }
+      ]
+    }
+  }
+};
+function weatherYearFor(y){
+  try {
+    var wy = WEATHER_MONTHLY.years[y];
+    return (wy && wy.months && wy.months.length === 12) ? wy : null;
+  } catch (e) { return null; }
+}
 var CHART = { kind: '', y: 0, m: 0, rows: null, meta: null, sel: -1, dailyTarget: 0 };
 var CHART_TRIG_LAST = null;
 
@@ -17648,8 +17705,10 @@ function monthlyChartData(y){
   var yTarget = yearTargetFor(y);
   var refLine = 0;
   if (!anyTarget && yTarget > 0) { refLine = yTarget / 12; if (refLine > maxV) maxV = refLine; }
+  /* V3.0.4: 그 해의 정적 날씨 데이터(2026년만 존재) — 없으면 null → 오버레이·출처 자동 숨김 */
+  var weather = weatherYearFor(y);
   return { y: y, label: y + '년', rows: rows, yearTarget: yTarget, anyTarget: anyTarget, targets: targets,
-           refLine: refLine, actualSum: actualSum, planSum: planSum, maxV: maxV };
+           refLine: refLine, actualSum: actualSum, planSum: planSum, maxV: maxV, weather: weather };
 }
 function chartGridSvg(axis, L, R, T, B, W, H){
   var plotW = W - L - R, plotH = H - T - B, s = [];
@@ -17674,6 +17733,23 @@ function chartNiceAxisR(v){
   var ticks = [], t;
   for (t = 0; t <= max + 1e-6; t += step) ticks.push(Math.round(t));
   return { max: max, step: step, ticks: ticks };
+}
+/* V3.0.4: 월평균 기온 오른쪽 보조 Y축 — 최저/최고에서 5°C 단위로 올리고 내림(범위가 넓으면 10°C 간격) */
+function chartTempAxis(months){
+  var lo = null, hi = null;
+  (months || []).forEach(function(w){
+    if (!w || typeof w.avgTemp !== 'number' || !isFinite(w.avgTemp)) return;
+    if (lo === null || w.avgTemp < lo) lo = w.avgTemp;
+    if (hi === null || w.avgTemp > hi) hi = w.avgTemp;
+  });
+  if (lo === null) return null;
+  var a = Math.floor((lo - 1) / 5) * 5;
+  var b = Math.ceil((hi + 1) / 5) * 5;
+  if (b - a < 10) b = a + 10;
+  var step = (b - a) > 30 ? 10 : 5;
+  var ticks = [], t;
+  for (t = a; t <= b + 1e-6; t += step) ticks.push(Math.round(t));
+  return { min: a, max: b, step: step, ticks: ticks };
 }
 /* V3.0.3: X축에 표시할 남은 날짜 인덱스 — 실제 남은 날짜를 겹치지 않게 고르게 최대 8개 */
 function dailyChartLabelIdx(D, slot){
@@ -17768,16 +17844,23 @@ function dailyChartSvgHtml(D){
   s.push('</svg>');
   return s.join('');
 }
-/* 월별 SVG — 완료 월 진한 남색 · 당월(예상 포함) 실적+예정 스택 · 월별 목표 마커(없으면 연간 월평균 참고선) */
+/* 월별 SVG — 완료 월 진한 남색 · 당월(예상 포함) 실적+예정 스택 · 월별 목표 마커(없으면 연간 월평균 참고선)
+   V3.0.4: 그 해 날씨 데이터가 있으면(2026년) 오른쪽 보조 Y축에 월평균 기온(°C) 꺾은선(#ea580c) + 점 마커,
+           X축 아래에 강수일수(≥1mm) 점·숫자. 데이터 없는 해(2027년 등)는 기존 좌표계(R=6·H=230·B=28) 그대로 숨김 */
 function monthlyChartSvgHtml(D){
-  var W = 340, H = 230, L = 40, R = 6, T = 12, B = 28;
+  var wx = D.weather || null;
+  var wm = (wx && wx.months && wx.months.length === 12) ? wx.months : null;
+  var tAxis = wm ? chartTempAxis(wm) : null;
+  var hasW = !!tAxis;
+  var W = 340, H = hasW ? 244 : 230, L = 40, R = hasW ? 44 : 6, T = 12, B = hasW ? 42 : 28;
   var plotW = W - L - R, plotH = H - T - B;
   var slot = plotW / 12;
   var barW = Math.min(18, Math.max(10, slot * 0.6));
   var axis = chartNiceAxis(D.maxV * 1.04, 4);
   var base = T + plotH;
   function yv(v){ return T + plotH - (Math.max(0, v) / axis.max) * plotH; }
-  var s = ['<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(D.label + ' 월별 출하량 추이') + '" preserveAspectRatio="xMidYMid meet">'];
+  function yvT(v){ return T + plotH - ((v - tAxis.min) / (tAxis.max - tAxis.min)) * plotH; }
+  var s = ['<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(D.label + ' 월별 출하량 추이') + '" preserveAspectRatio="xMidYMid meet"' + (hasW ? ' data-weather="' + D.y + '"' : '') + '>'];
   s.push(chartGridSvg(axis, L, R, T, B, W, H));
   D.rows.forEach(function(r, i){
     var cx = L + (i + 0.5) * slot;
@@ -17806,9 +17889,37 @@ function monthlyChartSvgHtml(D){
     var yr = yv(D.refLine);
     s.push('<line class="chart-target-line chart-refline" x1="' + L + '" y1="' + yr.toFixed(1) + '" x2="' + (L + plotW) + '" y2="' + yr.toFixed(1) + '" stroke="#d97706" stroke-width="1.1" stroke-dasharray="4 3"/>');
   }
+  /* V3.0.4: 오른쪽 보조 Y축 — 월평균 기온(°C) 눈금 · 꺾은선 · 점 마커 */
+  if (hasW) {
+    var plotR = L + plotW;
+    s.push('<line class="chart-raxis chart-traxis" x1="' + plotR + '" y1="' + T + '" x2="' + plotR + '" y2="' + base + '" stroke="#f1d4bf" stroke-width="0.8"/>');
+    tAxis.ticks.forEach(function(tk){
+      var yk = yvT(tk);
+      s.push('<line class="chart-rtick" data-val="' + tk + '" x1="' + plotR + '" y1="' + yk.toFixed(1) + '" x2="' + (plotR + 3) + '" y2="' + yk.toFixed(1) + '" stroke="#f0c9ad" stroke-width="0.7"/>');
+      s.push('<text class="chart-tlab" data-val="' + tk + '" x="' + (plotR + 5) + '" y="' + (yk + 2.7).toFixed(1) + '" text-anchor="start" font-size="7.2" font-weight="700" fill="#c2410c">' + tk + '</text>');
+    });
+    var tPts = [];
+    wm.forEach(function(w, i){
+      if (!w || typeof w.avgTemp !== 'number' || !isFinite(w.avgTemp)) return;
+      tPts.push({ i: i, m: i + 1, x: L + (i + 0.5) * slot, y: yvT(w.avgTemp), v: w.avgTemp });
+    });
+    if (tPts.length > 1) {
+      s.push('<polyline class="chart-temp-line" data-n="' + tPts.length + '" points="' + tPts.map(function(p){ return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ') + '" fill="none" stroke="#ea580c" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>');
+    }
+    tPts.forEach(function(p){
+      var w = wm[p.i];
+      s.push('<circle class="chart-temp-dot" data-ci="' + p.i + '" data-month="' + p.m + '" data-temp="' + p.v + '" data-rain="' + w.rainDays + '" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="2.3" fill="#fff" stroke="#ea580c" stroke-width="1.5"/>');
+    });
+  }
   D.rows.forEach(function(r, i){
     var kind = (r.actual > 0 && r.plan > 0) ? 'both' : (r.actual > 0 ? 'actual' : (r.plan > 0 ? 'plan' : 'none'));
-    s.push('<rect class="chart-hit" data-ci="' + i + '" data-month="' + r.m + '" data-kind="' + kind + '" data-actual="' + r.actual + '" data-plan="' + r.plan + '" data-total="' + r.total + '" data-target="' + r.target + '" x="' + (L + i * slot).toFixed(2) + '" y="' + T + '" width="' + slot.toFixed(2) + '" height="' + plotH + '" fill="transparent" pointer-events="all"/>');
+    var hitOpen = '<rect class="chart-hit" data-ci="' + i + '" data-month="' + r.m + '" data-kind="' + kind + '" data-actual="' + r.actual + '" data-plan="' + r.plan + '" data-total="' + r.total + '" data-target="' + r.target + '" x="' + (L + i * slot).toFixed(2) + '" y="' + T + '" width="' + slot.toFixed(2) + '" height="' + plotH + '" fill="transparent" pointer-events="all"';
+    if (hasW && wm[i]) {
+      var ww = wm[i];
+      s.push(hitOpen + '><title>' + r.m + '월 평균 기온 ' + Number(ww.avgTemp).toFixed(1) + '°C · 강수 ' + ww.rainDays + '일(≥1mm) · 강수량 ' + Number(ww.precipMm).toFixed(1) + 'mm</title></rect>');
+    } else {
+      s.push(hitOpen + '/>');
+    }
   });
   var todayStr = getTodayStr();
   var tmon = todayStr ? Number(todayStr.slice(5, 7)) : 0;
@@ -17816,8 +17927,22 @@ function monthlyChartSvgHtml(D){
   D.rows.forEach(function(r, i){
     var cx = L + (i + 0.5) * slot;
     var isTod = (r.m === tmon && D.y === tyear);
-    s.push('<text x="' + cx.toFixed(1) + '" y="' + (base + 14) + '" text-anchor="middle" font-size="8.2" font-weight="' + (isTod ? 800 : 600) + '" fill="' + (isTod ? '#1e3a5f' : '#64748b') + '">' + r.m + '월</text>');
+    s.push('<text class="chart-mlab" x="' + cx.toFixed(1) + '" y="' + (base + 14) + '" text-anchor="middle" font-size="8.2" font-weight="' + (isTod ? 800 : 600) + '" fill="' + (isTod ? '#1e3a5f' : '#64748b') + '">' + r.m + '월</text>');
   });
+  /* V3.0.4: X축 아래 강수일수 — 작은 파란 점(강수일수에 비례해 커짐) + 숫자 */
+  if (hasW) {
+    D.rows.forEach(function(r, i){
+      var w = wm[i];
+      if (!w) return;
+      var cx = L + (i + 0.5) * slot;
+      var twoD = String(w.rainDays).length >= 2;
+      var rradN = 1.0 + Math.min(24, Math.max(0, w.rainDays)) * 0.055;
+      /* 한 자리: 점 cx-4.2 · 숫자 cx-1.4 / 두 자리: 점 cx-6.6 · 숫자 cx-2.2 — 달 칸 가운데에 점+숫자 나란히 */
+      var dotX = cx - (twoD ? 6.6 : 4.2), labX = cx - (twoD ? 2.2 : 1.4);
+      s.push('<circle class="chart-rain-dot" data-month="' + r.m + '" data-rain="' + w.rainDays + '" cx="' + dotX.toFixed(1) + '" cy="' + (base + 24.4).toFixed(1) + '" r="' + rradN.toFixed(2) + '" fill="#3b82f6"/>');
+      s.push('<text class="chart-rain-lab" data-month="' + r.m + '" data-rain="' + w.rainDays + '" data-precip="' + w.precipMm + '" x="' + labX.toFixed(1) + '" y="' + (base + 27.0) + '" text-anchor="start" font-size="6.2" font-weight="800" fill="#2563eb">' + w.rainDays + '</text>');
+    });
+  }
   s.push('</svg>');
   return s.join('');
 }
@@ -17869,7 +17994,29 @@ function monthlyChartInfoHtml(M, i){
            '<span class="ci-kind plan">예정</span><span class="ci-val">' + fmt(r.plan) + ' ㎥</span>',
            '<span class="ci-kind sum">합계</span><span class="ci-val">' + fmt(r.total) + ' ㎥</span>'];
   if (r.target > 0) s.push('<span class="ci-more">목표 ' + fmt(r.target) + ' ㎥</span>');
+  /* V3.0.4: 선택한 달의 평균 기온 · 강수일수 (그 해 날씨 데이터가 있을 때만) */
+  var w = (M.weather && M.weather.months) ? M.weather.months[i] : null;
+  if (w) {
+    var dim = new Date(M.y, r.m, 0).getDate();
+    var partial = !!(w.days && w.days < dim);
+    var tip = r.m + '월 강수량 ' + Number(w.precipMm).toFixed(1) + 'mm' + (partial ? ' · ' + r.m + '월은 ' + w.days + '일까지 집계' : '');
+    s.push('<span class="ci-wx" title="' + esc(tip) + '"><span class="ci-temp">평균 기온 ' + Number(w.avgTemp).toFixed(1) + '°C</span><span class="ci-dot" aria-hidden="true">·</span><span class="ci-rain">강수 ' + w.rainDays + '일</span>'
+           + (partial ? '<span class="ci-partial">(' + r.m + '/' + w.days + '까지)</span>' : '') + '</span>');
+  }
   return s.join('');
+}
+/* V3.0.4: 월별 팝업 하단 범례/출처 한 줄 — 날씨 데이터가 없으면 빈 문자열(자동 숨김) */
+function monthlyChartNoteHtml(M){
+  if (!M.weather) return '';
+  return '<i class="cl-sw temp"></i>평균 기온(°C, 오른쪽 축) · <i class="cl-sw rain"></i>강수일수(≥1mm) · 출처: Open-Meteo 부천(' + M.y + ')';
+}
+function monthlyChartNoteTitle(M){
+  var wy = M.weather;
+  if (!wy) return '';
+  var thru = String(wy.through || '');
+  var thruTxt = (thru.length === 10) ? (Number(thru.slice(5, 7)) + '/' + Number(thru.slice(8, 10)) + '까지') : '';
+  return '기간 ' + String(wy.from || '') + ' ~ ' + thru + (thruTxt ? ' (' + Number(thru.slice(5, 7)) + '월은 ' + Number(thru.slice(8, 10)) + '일까지 집계)' : '')
+       + ' · 부천공장 좌표 ' + WEATHER_MONTHLY.lat + ', ' + WEATHER_MONTHLY.lon + ' · 강수일수 = 일 강수량 ' + WEATHER_MONTHLY.rainMin + 'mm 이상';
 }
 function chartDefaultDailyIdx(D){
   var todayStr = getTodayStr();
@@ -17900,6 +18047,12 @@ function chartSelect(i){
   for (var k = 0; k < hits.length; k++) {
     if (ok && Number(hits[k].getAttribute('data-ci')) === i) hits[k].classList.add('on');
     else hits[k].classList.remove('on');
+  }
+  /* V3.0.4: 월별 기온 점 마커도 선택한 달을 강조 */
+  var tdots = wrap.querySelectorAll('.chart-temp-dot');
+  for (var kt = 0; kt < tdots.length; kt++) {
+    if (ok && Number(tdots[kt].getAttribute('data-ci')) === i) tdots[kt].classList.add('on');
+    else tdots[kt].classList.remove('on');
   }
   CHART.sel = ok ? i : -1;
   var info = $('chartInfo');
@@ -17932,6 +18085,8 @@ function openChartModal(kind, keepState){
     $('chartLegend').innerHTML = monthlyChartLegendHtml(M);
     $('chartSvgWrap').innerHTML = monthlyChartSvgHtml(M);
     $('chartSum').innerHTML = monthlyChartSumHtml(M);
+    var cnoteM = $('chartNote');
+    if (cnoteM) { cnoteM.innerHTML = monthlyChartNoteHtml(M); cnoteM.hidden = !cnoteM.innerHTML; cnoteM.title = monthlyChartNoteTitle(M); }
   } else {
     var D = dailyChartData(viewYM.y, viewYM.m);
     CHART = { kind: 'daily', y: D.y, m: D.m, rows: D.rows, meta: D, sel: -1, dailyTarget: D.dailyTarget };
@@ -17940,6 +18095,8 @@ function openChartModal(kind, keepState){
     $('chartLegend').innerHTML = dailyChartLegendHtml(D);
     $('chartSvgWrap').innerHTML = dailyChartSvgHtml(D);
     $('chartSum').innerHTML = dailyChartSumHtml(D);
+    var cnoteD = $('chartNote');
+    if (cnoteD) { cnoteD.innerHTML = ''; cnoteD.hidden = true; cnoteD.title = ''; }
   }
   try {
     el.setAttribute('data-chart-kind', CHART.kind);
@@ -17954,7 +18111,8 @@ function closeChartModal(refocus){
   var el = $('chartModal');
   if (el) { el.hidden = true; el.removeAttribute('data-chart-kind'); el.removeAttribute('data-chart-period'); }
   /* 닫을 때 그래프 내용을 비운다 — 부천 데이터가 DOM에 남지 않게(서인천 탭 격리) */
-  ['chartSvgWrap', 'chartLegend', 'chartInfo', 'chartSum'].forEach(function(id){ var n = $(id); if (n) n.innerHTML = ''; });
+  ['chartSvgWrap', 'chartLegend', 'chartInfo', 'chartSum', 'chartNote'].forEach(function(id){ var n = $(id); if (n) n.innerHTML = ''; });
+  var cnoteC = $('chartNote'); if (cnoteC) { cnoteC.hidden = true; cnoteC.title = ''; }
   var last = CHART_TRIG_LAST;
   CHART = { kind: '', y: 0, m: 0, rows: null, meta: null, sel: -1, dailyTarget: 0 };
   if (refocus && last) { try { last.focus({ preventScroll: true }); } catch (e) {} }
