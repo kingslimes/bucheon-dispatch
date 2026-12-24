@@ -1672,66 +1672,25 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .docs-vact:active{filter:brightness(.94)}
 .docs-vact:disabled,.docs-vbtn:disabled{opacity:.55}
 /* ---------- V2.6: 자료실 모아보기(발표용 슬라이드북) — 트리 · 드래그앤드랍 트레이 · 전체화면 슬라이드 뷰어 + 상단 필름스트립 ---------- */
-/* ① 자료실 트리 — 0행: 📚 공용 모음집 | 🔒 내 모음집 토글 + 새 모아보기 · 1행: 부천공장 폴더 아래 책 목록 */
-.docs-tree{flex:none;display:flex;flex-direction:column;gap:4px;min-width:0;padding:6px 14px 6px 14px;border-bottom:1px solid var(--slate-100);background:#f8fbff}
-.docs-scope-row{display:flex;align-items:center;gap:6px;min-width:0}
-.docs-scope{flex:none;display:inline-flex;align-items:center;gap:2px;padding:2px;border-radius:11px;background:#e3ecf8}
-.docs-scope-btn{flex:none;height:32px;padding:0 10px;border:none;border-radius:9px;background:transparent;color:var(--slate-600);font-family:inherit;font-size:11.5px;font-weight:800;line-height:1;letter-spacing:-.02em;white-space:nowrap}
-.docs-scope-btn:active{background:rgba(30,58,95,.08)}
-.docs-scope-btn.active{background:var(--white);color:var(--navy-strong);box-shadow:0 1px 3px rgba(15,23,42,.14)}
-.docs-scope-btn[data-docs-scope="private"].active{background:var(--navy-strong);color:#fff}
-.docs-scope-sp{flex:1 1 auto}
-.docs-tree-row{display:flex;align-items:center;gap:6px;min-width:0}
-.docs-tree-col{flex:none;display:flex;align-items:center;gap:3px}
-.docs-tree-root{font-size:12px;font-weight:800;color:var(--slate-700);letter-spacing:-.01em;white-space:nowrap}
-.docs-tree-branch{color:var(--slate-400);font-size:11px;font-weight:800;line-height:1}
-.docs-tree-books{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 2px}
-.docs-tree-books::-webkit-scrollbar{display:none}
-.docs-tree-empty{font-size:11px;font-weight:700;color:var(--slate-500);white-space:nowrap;padding:0 2px;line-height:1.3}
-.docs-book{flex:none;display:inline-flex;align-items:center;height:34px;border:1.5px solid var(--slate-200);border-radius:10px;background:var(--white);overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+/* ① V2.6.6: 모음집 독 — 초슬림 1줄 가로 스크롤(책 아이콘 위 · 아주 작은 이름 아래) + ＋ 모음집 작성 */
+.docs-dock{flex:none;border-top:1px solid #c7d6ea;background:#f3f8ff;box-shadow:0 -6px 16px rgba(15,23,42,.06)}
+.docs-dock-row{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;min-width:0;height:58px;padding:5px 10px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x}
+.docs-dock-row::-webkit-scrollbar{display:none}
+.docs-book{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:62px;height:48px;padding:4px 3px 3px;border:1.5px solid var(--slate-200);border-radius:11px;background:var(--white);font-family:inherit;color:var(--slate-800);box-shadow:0 1px 2px rgba(15,23,42,.05);-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;cursor:pointer}
 .docs-book.active{border-color:var(--navy);background:var(--navy-soft);box-shadow:0 0 0 2px rgba(30,58,95,.12)}
 .docs-book.drop-over{border-color:#c8470f;background:#fff3e8;box-shadow:0 0 0 2px rgba(200,71,15,.2)}
-.docs-book-main{display:inline-flex;align-items:center;gap:3px;height:100%;padding:0 8px;border:none;background:none;font-family:inherit;font-size:12px;font-weight:800;color:var(--slate-900);letter-spacing:-.01em;line-height:1;white-space:nowrap;max-width:150px}
-.docs-book-main:active{background:rgba(30,58,95,.08)}
-.docs-book-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:118px}
-.docs-book-n{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--navy-strong);color:#fff;font-size:9.5px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
-.docs-book-edit,.docs-book-del{flex:none;width:28px;height:100%;border:none;border-left:1px solid var(--slate-200);background:var(--white);font-size:12.5px;line-height:1;padding:0}
-.docs-book-edit:active,.docs-book-del:active{background:var(--slate-100)}
-.docs-book.editing{padding-left:2px}
-.docs-book-ico{font-size:12.5px;line-height:1}
-.docs-book-input{width:112px;height:30px;border:none;background:transparent;font-family:inherit;font-size:12.5px;font-weight:800;color:var(--slate-900);outline:none;padding:0 3px}
-.docs-book-ok{flex:none;height:100%;padding:0 9px;border:none;border-left:1px solid var(--slate-200);background:var(--navy-strong);color:#fff;font-family:inherit;font-size:11.5px;font-weight:800;line-height:1}
-.docs-book-add{flex:none;height:34px;padding:0 10px;border:1.5px dashed #9db6d4;border-radius:10px;background:var(--white);color:var(--navy);font-family:inherit;font-size:11.5px;font-weight:800;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.docs-book:active{background:#eaf2fd}
+.docs-book-ico{display:inline-flex;align-items:center;justify-content:center;height:22px;font-size:21px;line-height:1}
+.docs-book-name{display:block;width:100%;font-family:inherit;font-size:10.5px;font-weight:800;color:inherit;letter-spacing:-.03em;line-height:1.15;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.docs-book-n{position:absolute;top:2px;right:3px;min-width:13px;height:13px;padding:0 3px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;background:var(--navy-strong);color:#fff;font-size:8px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.docs-book.editing{flex-direction:row;gap:3px;width:auto;min-width:158px;padding:0 4px}
+.docs-book-input{flex:1 1 auto;min-width:0;width:96px;height:30px;border:none;background:transparent;font-family:inherit;font-size:12.5px;font-weight:800;color:var(--slate-900);outline:none;padding:0 2px}
+.docs-book-ok{flex:none;height:32px;padding:0 9px;border:none;border-radius:8px;background:var(--navy-strong);color:#fff;font-family:inherit;font-size:11px;font-weight:800;line-height:1}
+.docs-book-add{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:66px;height:48px;padding:4px 3px 3px;border:1.5px dashed #9db6d4;border-radius:11px;background:var(--white);color:var(--navy);font-family:inherit;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .docs-book-add:active{background:var(--navy-soft)}
-/* ② 모아보기 트레이 — 파일 카드를 끌어다 놓는 드롭 영역 + 담긴 파일 칩 */
-.docs-dock{flex:none;display:flex;flex-direction:column;min-height:0;border-top:1px solid #c7d6ea;box-shadow:0 -6px 16px rgba(15,23,42,.06)}
-.docs-tray{flex:none;display:flex;flex-direction:column;gap:5px;padding:8px 14px 8px;border-bottom:none;background:#f3f8ff;transition:background .12s,box-shadow .12s}
-.docs-tray.drop-over{background:#e3f0ff;box-shadow:inset 0 0 0 2px var(--navy)}
-.docs-tray-head{display:flex;align-items:center;gap:6px;min-width:0}
-.docs-tray-title{flex:0 1 auto;min-width:0;font-size:12.5px;font-weight:800;color:var(--navy-strong);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.docs-tray-count{flex:none;font-size:11px;font-weight:800;color:var(--slate-500);white-space:nowrap;font-variant-numeric:tabular-nums}
-.docs-tray-sp{flex:1 1 auto}
-.docs-tray-btn{flex:none;height:30px;padding:0 11px;border-radius:9px;font-family:inherit;font-size:11.5px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap}
-.docs-tray-btn.save{border:1.5px solid var(--navy);background:var(--white);color:var(--navy)}
-.docs-tray-btn.save:active{background:var(--navy-soft)}
-.docs-tray-btn.view{border:1.5px solid var(--navy);background:var(--navy-strong);color:#fff}
-.docs-tray-btn.view:active{background:var(--navy)}
-.docs-tray-btn:disabled{opacity:.45}
-.docs-tray-chips{display:flex;align-items:center;gap:5px;min-width:0;min-height:34px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:1px 1px 2px}
-.docs-tray-chips::-webkit-scrollbar{display:none}
-.docs-tray-chips.empty{min-height:12px}
-.docs-chip{flex:none;display:inline-flex;align-items:center;height:32px;border:1.5px solid #c7d6ea;border-radius:9px;background:var(--white);overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.05)}
-.docs-chip-open{display:inline-flex;align-items:center;gap:4px;height:100%;padding:0 6px;border:none;background:none;font-family:inherit;font-size:11.5px;font-weight:800;color:var(--slate-900);line-height:1;letter-spacing:-.01em;white-space:nowrap}
-.docs-chip-open:active{background:var(--navy-soft)}
-.docs-chip-emoji{font-size:14px;line-height:1}
-.docs-chip .docs-thumb{width:28px;height:22px;border-radius:5px}
-.docs-chip .docs-thumb .docs-thumb-ph{font-size:7px}
-.docs-chip-name{max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.docs-chip-x{flex:none;width:24px;height:100%;border:none;border-left:1px solid #dbe4ef;background:#f8fafc;color:var(--slate-500);font-family:inherit;font-size:14px;font-weight:800;line-height:1;padding:0}
-.docs-chip-x:active{background:#fee2e2;color:#b91c1c}
-.docs-tray-hint{margin:0;font-size:10.5px;font-weight:700;color:var(--slate-500);line-height:1.35;word-break:keep-all}
-.docs-tray-hint[hidden]{display:none!important}
-.docs-tray-hint b{color:var(--navy);font-weight:800}
+.docs-book-add .docs-book-ico{font-size:19px;font-weight:900}
+.docs-book-add .docs-book-name{color:var(--navy);font-size:10px;letter-spacing:-.04em}
+/* ①(계속) 파일 카드 — 드래그 · + 담기 버튼 */
 .docs-row[draggable="true"]{cursor:grab;-webkit-user-drag:element}
 .docs-row.dragging{opacity:.45}
 .docs-row.in-col{background:#f5f9ff}
@@ -1809,13 +1768,6 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .docs-pick-foot{flex:none;display:flex;align-items:center;justify-content:flex-end;gap:6px;padding:8px 14px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--slate-100)}
 #docsColDelModal{z-index:145}
 @media (max-width:400px){
-  .docs-tree{padding:5px 10px 6px 12px}
-  .docs-scope-btn{height:30px;padding:0 8px;font-size:11px}
-  .docs-tray{padding:7px 10px 7px}
-  .docs-book-main{max-width:128px;padding:0 7px}
-  .docs-book-name{max-width:98px}
-  .docs-book-edit,.docs-book-del{width:26px}
-  .docs-chip-name{max-width:76px}
   .dsl-head{padding-left:8px;padding-right:8px;gap:6px}
   .dsl-back{padding:0 10px;font-size:12px}
   .dsl-film{padding:6px 8px}
@@ -1826,6 +1778,21 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   .dsl-act{font-size:11.5px;height:40px}
   .dsl-cardwrap{padding:12px 52px}
 }
+/* V2.6.6: 모음집 책 꾸욱/우클릭 메뉴 · 슬라이드 뷰어 상단 편집 버튼 · 공장장 전용 폴더 잠금 표시 */
+.dsl-edit{flex:none;height:32px;padding:0 10px;border:1px solid rgba(255,255,255,.35);border-radius:9px;background:rgba(255,255,255,.1);color:#fff;font-family:inherit;font-size:12px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.dsl-edit:active{background:rgba(255,255,255,.22)}
+#docsColMenuWrap{position:fixed;inset:0;z-index:148}
+#docsColMenuWrap[hidden]{display:none!important}
+.docs-colmenu-back{position:absolute;inset:0;background:transparent}
+.docs-colmenu{position:absolute;display:flex;flex-direction:column;min-width:156px;padding:4px;border:1px solid #c7d6ea;border-radius:13px;background:var(--white);box-shadow:0 12px 30px rgba(15,23,42,.24)}
+.docs-colmenu-item{display:flex;align-items:center;height:40px;padding:0 12px;border:none;border-radius:9px;background:transparent;color:var(--slate-900);font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.01em;line-height:1;text-align:left;white-space:nowrap}
+.docs-colmenu-item:active{background:var(--navy-soft)}
+.docs-colmenu-item + .docs-colmenu-item{border-top:1px solid var(--slate-100);border-top-left-radius:0;border-top-right-radius:0}
+.docs-colmenu-item.danger{color:#b91c1c}
+.docs-colmenu-item.danger:active{background:#fee2e2}
+.docs-folder.locked{border-color:#b9cde6;background:#f5f9ff}
+.docs-folder.locked .docs-folder-ico{background:var(--navy-strong);border-color:var(--navy-strong);color:#fff;font-size:15px}
+.docs-folder-lock{display:inline-flex;align-items:center;height:17px;max-width:100%;padding:0 5px;border-radius:6px;background:var(--navy-strong);color:#fff;font-size:9.5px;font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #docsDelModal{z-index:140}
 @media (max-width:400px){
   .docs-head{padding:12px 12px 9px 14px}
@@ -2231,7 +2198,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V2.6.5 · 제작자 : 이준규</span>
+    <span id="appVer">V2.6.6 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -2422,38 +2389,9 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
       <div class="docs-empty" id="docsEmpty" hidden>올라온 자료가 없습니다. `+ 파일 올리기`로 첫 자료를 올려 보세요.</div>
       <div class="docs-list" id="docsList"></div>
     </div>
-    <!-- V2.6.2: 모아보기 독(Dock) — 창 아래(파일 목록 아래 · 푸터 위) 고정: 📚 공용 모음집 | 🔒 내 모음집 토글 + 책 트리 + 드래그앤드랍 트레이 + 저장/크게 보기 -->
+    <!-- V2.6.6: 모음집 독 — 초슬림 1줄 가로 스크롤: 내 모음집 책(📚 아이콘 위 · 아주 작은 이름 아래) + 오른쪽 끝 ＋ 모음집 작성 -->
     <div class="docs-dock" id="docsDock">
-      <!-- V2.6.2: 자료실 트리 — 0행: 공용 모음집 | 내 모음집 토글 + 새 모아보기 · 1행: 부천공장 폴더 아래 모음집 책 목록 -->
-      <div class="docs-tree" id="docsTree" aria-label="자료실 트리 — 부천공장과 모음집">
-        <div class="docs-scope-row">
-          <div class="docs-scope" id="docsScope" role="tablist" aria-label="모음집 구분 — 공용 모음집과 내 모음집">
-            <button type="button" class="docs-scope-btn active" id="docsScopeShared" data-docs-scope="shared" role="tab" aria-selected="true" aria-controls="docsTreeBooks">📚 공용 모음집</button>
-            <button type="button" class="docs-scope-btn" id="docsScopePrivate" data-docs-scope="private" role="tab" aria-selected="false" aria-controls="docsTreeBooks">🔒 내 모음집</button>
-          </div>
-          <span class="docs-scope-sp" aria-hidden="true"></span>
-          <button type="button" class="docs-book-add" id="docsBookAdd">+ 새 모아보기</button>
-        </div>
-        <div class="docs-tree-row">
-          <div class="docs-tree-col">
-            <span class="docs-tree-root" id="docsTreeRoot">📁 부천공장</span>
-            <span class="docs-tree-branch" aria-hidden="true">└</span>
-          </div>
-          <div class="docs-tree-books" id="docsTreeBooks" role="tabpanel" aria-label="모음집 책 목록"></div>
-        </div>
-      </div>
-      <!-- V2.6: 모아보기 트레이 — 파일 카드를 끌어다 놓는 드롭 영역 + 담긴 파일 칩 + 저장 / 크게 보기 -->
-      <div class="docs-tray" id="docsTray" aria-label="모아보기 트레이">
-        <div class="docs-tray-head">
-          <span class="docs-tray-title" id="docsTrayTitle">📚 모아보기</span>
-          <span class="docs-tray-count" id="docsTrayCount">0개</span>
-          <span class="docs-tray-sp"></span>
-          <button type="button" class="docs-tray-btn save" id="docsTraySave">저장</button>
-          <button type="button" class="docs-tray-btn view" id="docsTrayView">크게 보기</button>
-        </div>
-        <div class="docs-tray-chips" id="docsTrayChips"></div>
-        <div class="docs-tray-hint" id="docsTrayHint">자료 카드를 여기로 끌어다 놓거나 카드의 <b>+ 담기</b>를 누르세요.</div>
-      </div>
+      <div class="docs-dock-row" id="docsTreeBooks" role="list" aria-label="내 모음집"></div>
     </div>
     <div class="sheet-foot docs-foot" id="docsFoot"></div>
   </div>
@@ -2490,6 +2428,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
     <div class="dsl-mid">
       <span class="dsl-title" id="dslTitle">📚 모아보기</span>
       <span class="dsl-counter" id="dslCounter">0 / 0</span>
+      <button type="button" class="dsl-edit" id="dslEdit" aria-label="모음집 편집 메뉴 열기">✏️ 편집</button>
     </div>
   </div>
   <div class="dsl-film" id="dslFilm" role="listbox" aria-label="모아보기 미리보기 필름스트립"></div>
@@ -2531,7 +2470,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <div class="modal docs-pick" role="dialog" aria-modal="true" aria-labelledby="docsPickTitle">
     <div class="sheet-head docs-head">
       <div>
-        <h2 id="docsPickTitle">+ 모아보기에 추가</h2>
+        <h2 id="docsPickTitle">+ 모음집에 담기</h2>
         <div class="docs-sub" id="docsPickSub">자료실 파일을 골라 바로 담습니다.</div>
       </div>
       <button class="closebtn" id="docsPickClose" type="button" aria-label="닫기">✕</button>
@@ -2548,11 +2487,21 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 <div id="docsColDelModal" class="overlay overlay-top" hidden>
   <div class="backdrop" id="docsColDelBackdrop"></div>
   <div class="modal dmodal" role="alertdialog" aria-modal="true" aria-labelledby="docsColDelTitle" aria-describedby="docsColDelMsg">
-    <h2 id="docsColDelTitle">모아보기 삭제</h2>
+    <h2 id="docsColDelTitle">모음집 삭제</h2>
     <p class="dmsg" id="docsColDelMsg"></p>
-    <p class="dsub2">모아보기 목록만 지워집니다. 자료실 파일은 그대로 남습니다.</p>
+    <p class="dsub2">모음집 목록만 지워집니다. 자료실 파일은 그대로 남습니다.</p>
     <p class="formerr" id="docsColDelErr" hidden></p>
     <div class="dbtns"><button type="button" class="btn-ghost" id="docsColDelCancel">취소</button><button type="button" class="btn-danger" id="docsColDelOk">삭제</button></div>
+  </div>
+</div>
+
+<!-- V2.6.6: 모음집 책 꾸욱(500ms)/우클릭 메뉴 — 편집 · 이름 바꾸기 · 삭제 -->
+<div id="docsColMenuWrap" hidden>
+  <div class="docs-colmenu-back" id="docsColMenuBack"></div>
+  <div class="docs-colmenu" id="docsColMenu" role="menu" aria-label="모음집 메뉴">
+    <button type="button" class="docs-colmenu-item" id="docsColMenuEdit" role="menuitem">✏️ 편집</button>
+    <button type="button" class="docs-colmenu-item" id="docsColMenuRename" role="menuitem">이름 바꾸기</button>
+    <button type="button" class="docs-colmenu-item danger" id="docsColMenuDel" role="menuitem">🗑️ 삭제</button>
   </div>
 </div>
 
@@ -2681,7 +2630,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V2.6.5';                         /* V2.6.5: `ERP 데이터` 옆 `ERP 데이터 확인` 버튼 + 올린 엑셀을 앱과 같은 순서로 보는 8열 팝업(확정여부 포함) 추가 · `ERP 데이터` 모달의 6열 표 보기 제거(대조 요약·업로드 유지, 17시 이후 안내·저장 카드) · V2.6.3 토스트(z-index 20000) 유지 */
+var APP_VER = 'V2.6.6';                         /* V2.6.6: `공장장 전용` 서버 잠금(🔒 성하윤 공장장·이준규 관리자 2명만) + `#docsDock` 초슬림 1줄 내 모음집 전용 독(📚 아이콘 위·아주 작은 이름 아래 · ＋ 모음집 작성 · 탭=열기 · 꾸욱/우클릭=편집·이름 바꾸기·삭제) · 공용 모음집 제거 · V2.6.5 ERP 데이터 확인 8열 팝업 유지 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -8443,9 +8392,8 @@ function closeErpCompareModal(refocus){
 /* ---------- V2.6.5: ERP 데이터 확인 — 올린 출하요청및출하현황(S).xlsx 를 앱(`한눈에 현황판`)과 같은 순서로 보는 8열 팝업 ----------
    · 버튼: `#sheet` 헤더 `ERP 데이터` 바로 옆 `ERP 데이터 확인`(#erpCheckBtn) — 이 날짜에 저장된 ERP 데이터가 있을 때만 보이고 17시 이후에도 숨기지 않는다.
      (17시 이후 비교 배지·V 표시를 숨기는 V2.5.6 규칙은 그대로)
-   · 순서: `한눈에 현황판` 화면 순서 그대로 — 날짜 탭은 본사분 → 관수분 → 공장·딜러(각 구역 안 sortBoardEntries: 현장 묶음 합계↓ → 물량↓),
-     예정_ERP 날짜는 sortErpItems 순서. 대조(erpCompareBuild_)로 업무보드 행과 짝지어진 ERP 행을 그 순서대로 놓고,
-     앱에 없는 ERP 행(추가·미확정 단독)은 같은 규칙(구분 → 현장 묶음 → 물량)으로 뒤에 붙인다.
+   · 순서(V2.6.6): 단가유형 그룹(본사분 → 관수분 → 공장·딜러) 순서는 유지하고, 각 그룹 안에서 주문처(거래처코드) 묶음
+     합계 수량 내림차순 → 같은 주문처 안 요청수량 내림차순(동률 시 품목코드 오름차순). 날짜 탭·예정_ERP 모두 같은 규칙.
    · 표: 8열만 — 주문처 · 주문처명 · 품목 · 혼화제종류(3자리) · 요청수량(우측 정렬·총 합계) · 단가유형 · 비고 · 확정여부(미확정 빨간 배지).
    · 모달 z-index 136 (토스트 20000 보다 낮음) · 도구 버튼 없이 ✕ + 상단 총 건수/총 물량만. */
 var ERP_CHECK_UI = { date:'', compare:null, loading:false, openToken:0 };
@@ -8507,28 +8455,20 @@ function erpCheckAppKeys_(dateStr){
   return keys;
 }
 function erpCheckOrderRows_(res, dateStr){
-  var erpRows = (res && res.erpRows) || [];
-  var byBoard = {}, out = [], used = {};
-  ['unconf', 'diff', 'match'].forEach(function(g){
-    var list = (res && res.groups && res.groups[g]) || [];
-    list.forEach(function(en){
-      if (en && en.b && en.b.key && en.e && en.e.i != null) byBoard[en.b.key] = en.e;
-    });
-  });
-  erpCheckAppKeys_(dateStr).forEach(function(k){
-    var e = byBoard[k];
-    if (e && !used[e.i]) { used[e.i] = 1; out.push(e); }
-  });
-  var rest = [];
-  erpRows.forEach(function(e){ if (!used[e.i]) rest.push(e); });
+  var erpRows = (res && res.erpRows) ? res.erpRows.slice() : [];
+  /* V2.6.6 (사용자 지시): `정렬순서가 거래처 묶음 수량 많은 순으로` —
+     단가유형 그룹(본사분 → 관수분 → 공장·딜러) 순서는 유지하고, 각 그룹 안에서
+     주문처(거래처코드) 묶음 합계 수량 내림차순 → 같은 주문처 안에서는 요청수량 내림차순
+     (동률 시 품목코드 오름차순)으로 놓는다. 날짜 탭·예정_ERP 모두 같은 규칙. */
   function rank(t){ var ix = SEC_ORDER.indexOf(erpSecNorm(t)); return ix < 0 ? 99 : ix; }
   var secRanks = {}, order = [];
-  rest.forEach(function(e){
+  erpRows.forEach(function(e){
     var r = rank(e.priceType);
     if (!secRanks[r]) { secRanks[r] = []; order.push(r); }
     secRanks[r].push(e);
   });
   order.sort(function(a, b){ return a - b; });
+  var out = [];
   order.forEach(function(r){
     var groups = [], gk = {};
     secRanks[r].forEach(function(e){
@@ -8538,7 +8478,7 @@ function erpCheckOrderRows_(res, dateStr){
       g.rows.push(e); g.sum += Number(e.qty) || 0;
     });
     groups.sort(function(a, b){
-      if (a.sum !== b.sum) return b.sum - a.sum;
+      if (a.sum !== b.sum) return b.sum - a.sum;          /* 주문처 묶음 합계 수량 내림차순 */
       var c = a.name.localeCompare(b.name, 'ko');
       if (c !== 0) return c;
       return a.ord - b.ord;
@@ -8546,8 +8486,8 @@ function erpCheckOrderRows_(res, dateStr){
     groups.forEach(function(g){
       g.rows.sort(function(a, b){
         var qa = Number(a.qty) || 0, qb = Number(b.qty) || 0;
-        if (qa !== qb) return qb - qa;
-        var cs = String(a.spec || '').localeCompare(String(b.spec || ''), 'ko');
+        if (qa !== qb) return qb - qa;                    /* 같은 주문처 안 요청수량 내림차순 */
+        var cs = String(a.spec || '').localeCompare(String(b.spec || ''), 'ko');   /* 동률 시 품목코드(규격) 오름차순 */
         if (cs !== 0) return cs;
         return a.i - b.i;
       });
@@ -8615,7 +8555,7 @@ function renderErpCheckModal(){
     (unconf ? '<span class="ecx-uncchip">미확정 <b>' + fmt(unconf) + '</b>건</span>' : '');
   if (sub) sub.textContent = (ds ? erpDateLabel(ds) : '') + (cmp.fileName ? ' · ' + cmp.fileName : '');
   body.innerHTML = erpCheckTableHtml(rows);
-  if (foot) foot.textContent = '앱(한눈에 현황판)과 같은 순서 · 올린 사람 ' + (cmp.uploadedBy || '-') + ' · ' + (cmp.uploadedAt || '-');
+  if (foot) foot.textContent = '단가유형 → 주문처 묶음 합계 많은 순 · 올린 사람 ' + (cmp.uploadedBy || '-') + ' · ' + (cmp.uploadedAt || '-');
 }
 function openErpCheckModal(){
   var ds = SHEET_DATE;
@@ -9013,11 +8953,11 @@ var DOCS_UI = { docs: [], loadedAt: 0, loading: false, openToken: 0, q: '', path
   replaceId: '', replaceBusy: false, replaceFromViewer: false, viewerUrl: '', viewerName: '' };
 var DOCS_BLOB_CACHE = {};    /* id -> { url, mime, fileName } */
 var DOCS_THUMB_PENDING = {}; /* id -> true (썸네일 getDocBlob 요청 중) */
-/* V2.6: 자료실 모아보기 — 서버 `자료실모아보기` 탭(권한자 전용) · 트레이 · 슬라이드 뷰어 상태
-   V2.6.2: scope = 'shared'(📚 공용 모음집 — 권한자 모두) | 'private'(🔒 내 모음집 — 나만). 서버가 private 는 ownerId 가 본인 것만 내려준다. */
-var DOCS_COL = { list: [], loadedAt: 0, loading: false, scope: 'shared', activeId: '', items: [], seq: 0, dirty: false,
+/* V2.6.6: 모음집 — 공용 없음. 작성한 사람(ownerId === 본인)만 보고 쓰는 내 모음집만 남긴다. 서버가 본인 것만 내려준다.
+   독(Dock)은 초슬림 1줄: 📚 책 아이콘 위 · 아주 작은 이름 아래 · ＋ 모음집 작성. 꾸욱(~500ms)/우클릭 = 메뉴(편집·이름 바꾸기·삭제). */
+var DOCS_COL = { list: [], loadedAt: 0, loading: false, activeId: '', items: [], seq: 0, dirty: false,
   busy: false, saving: false, saveTimer: 0, renamingId: '', delId: '', delBusy: false, dragId: '',
-  pickSel: {}, pickerOpen: false, pendingOpenId: '', openTimer: 0 };
+  pickSel: {}, pickerOpen: false, menuId: '', menuFresh: false, pressTimer: 0, pressId: '', pressX: 0, pressY: 0, suppressClick: 0 };
 var DOCS_SLIDE = { open: false, index: 0, token: 0, zoomable: false };
 
 function canUseDocs(){ return !!(PERMS && PERMS.canUseDocs); }
@@ -9189,13 +9129,25 @@ function docsSearchMatches(q){
     return hay.indexOf(s) >= 0;
   });
 }
+/** V2.6.6: 폴더 경로 첫 단계가 `공장장 전용` 이면 잠긴 폴더 — 성하윤 공장장·이준규 관리자 2명에게만 서버가 내려준다. */
+function docsFolderLockedPath(p){
+  var parts = String(p == null ? '' : p).replace(/[\r\n\t]+/g, ' ').split('/');
+  for (var i = 0; i < parts.length; i++) {
+    var one = parts[i].replace(/\s+/g, ' ').trim();
+    if (!one) continue;
+    return one === '공장장 전용';
+  }
+  return false;
+}
 function docsFolderCardHtml(n){
   var childN = (n.children || []).length;
+  var locked = docsFolderLockedPath(n.path);
   var meta = '항목 ' + (Number(n.count) || 0) + '개';
   if (childN) meta += ' · 폴더 ' + childN + '개';
-  return '<button type="button" class="docs-folder" data-docs-folder="' + esc(n.path) + '" aria-label="' + esc(n.name + ' 폴더 열기, ' + meta) + '">' +
-    '<span class="docs-folder-ico" aria-hidden="true">📁</span>' +
+  return '<button type="button" class="docs-folder' + (locked ? ' locked' : '') + '" data-docs-folder="' + esc(n.path) + '" aria-label="' + esc((locked ? '🔒 ' : '') + n.name + ' 폴더 열기, ' + meta + (locked ? ', 공장장·관리자 전용' : '')) + '">' +
+    '<span class="docs-folder-ico" aria-hidden="true">' + (locked ? '🔒' : '📁') + '</span>' +
     '<span class="docs-folder-main"><span class="docs-folder-name">' + esc(n.name) + '</span>' +
+    (locked ? '<span class="docs-folder-lock">🔒 공장장·관리자 전용</span>' : '') +
     '<span class="docs-folder-meta">' + esc(meta) + '</span></span>' +
     '<span class="docs-folder-arrow" aria-hidden="true">›</span></button>';
 }
@@ -9215,7 +9167,7 @@ function docsRowHtml(d){
   html += lead;
   html += '<div class="docs-main">';
   html += '<button type="button" class="docs-name-btn docs-name" data-docs-open="' + esc(d.id) + '" aria-label="' + esc((d.fileName || '') + ' ' + actLabel) + '">' + esc(d.fileName || '') + '</button>';
-  html += '<div class="docs-meta"><span class="docs-cat ' + catCls + '" title="' + esc(folderTxt) + '">📁 ' + esc(folderTxt) + '</span>';
+  html += '<div class="docs-meta"><span class="docs-cat ' + catCls + '" title="' + esc(folderTxt) + '">' + (docsFolderLockedPath(d.folder) ? '🔒 ' : '📁 ') + esc(folderTxt) + '</span>';
   html += '<span>' + esc(docsUploaderName(d)) + ' · ' + esc(d.uploadedAt || '') + ' · ' + esc(docsSizeText(d.sizeBytes)) + '</span></div>';
   if (d.memo) html += '<div class="docs-memotxt">' + esc(d.memo) + '</div>';
   html += '</div>';
@@ -10075,16 +10027,10 @@ function docsColFind(id){
   for (var i = 0; i < list.length; i++) if (list[i] && list[i].id === id) return list[i];
   return null;
 }
-/** V2.6.2: 모음집 scope — 'private' 만 내 모음집, 나머지(빈칸 포함)는 공용(shared). */
-function docsColScopeOf(c){ return (c && c.scope === 'private') ? 'private' : 'shared'; }
-function docsColIconOf(c){ return docsColScopeOf(c) === 'private' ? '🔒' : '📚'; }
-/** V2.6.2: 현재 탭(scope)의 모음집만. 공용은 모두, 내 모음집은 서버가 이미 본인 것만 내려준다. */
-function docsColScopeList(scope){
-  var sc = (scope === 'private') ? 'private' : 'shared';
-  var out = [];
-  (DOCS_COL.list || []).forEach(function(c){ if (docsColScopeOf(c) === sc) out.push(c); });
-  return out;
-}
+/** V2.6.6: 공용 모음집 없음 — 모든 모음집은 작성한 사람 본인만(서버가 ownerId === 본인 것만 내려준다). */
+function docsColScopeOf(c){ return 'private'; }
+function docsColIconOf(c){ return '📚'; }
+function docsColScopeList(){ return (DOCS_COL.list || []).slice(); }
 function docsColActive(){ return DOCS_COL.activeId ? docsColFind(DOCS_COL.activeId) : null; }
 function docsColItemsDocs(){
   var out = [], items = DOCS_COL.items || [];
@@ -10105,12 +10051,10 @@ function docsShortName(name){
   var base = ext ? t.slice(0, t.length - ext.length - 1) : t;
   return base.slice(0, 11) + '…' + (ext ? '.' + ext : '');
 }
-function docsColNextDefaultName(scope){
-  var sc = (scope === 'private') ? 'private' : 'shared';
-  var prefix = sc === 'private' ? '내 모아보기' : '모아보기';
+function docsColNextDefaultName(){
+  var prefix = '모음집';
   var used = {};
   (DOCS_COL.list || []).forEach(function(c){
-    if (docsColScopeOf(c) !== sc) return;
     var t = String((c && c.title) || '').trim();
     if (t.indexOf(prefix) !== 0) return;
     var rest = t.slice(prefix.length).trim();
@@ -10129,88 +10073,99 @@ function docsColErrText(e){
   return '모아보기를 저장하지 못했습니다. 잠시 뒤 다시 시도해 주세요.';
 }
 
-/* ---- V2.6: 트리(0행 📚 공용 모음집 | 🔒 내 모음집 + ＋ 새 모아보기 · 1행 📁 부천공장 └ 현재 탭의 책 목록) ---- */
+/* ---- V2.6.6: 모음집 독(1줄 가로 스크롤) — 📚 책 아이콘 위 · 아주 작은 이름 아래 · 오른쪽 끝 ＋ 모음집 작성 ---- */
 function docsTreeRender(){
   var box = $('docsTreeBooks'); if (!box) return;
-  var sc = DOCS_COL.scope === 'private' ? 'private' : 'shared';
-  var scopeEls = document.querySelectorAll('#docsScope .docs-scope-btn');
-  for (var sb = 0; sb < scopeEls.length; sb++) {
-    var on = (scopeEls[sb].getAttribute('data-docs-scope') === sc);
-    scopeEls[sb].classList.toggle('active', on);
-    scopeEls[sb].setAttribute('aria-selected', on ? 'true' : 'false');
-  }
-  var list = docsColScopeList(sc);
+  var list = docsColScopeList();
   var html = '';
   for (var i = 0; i < list.length; i++) {
     var c = list[i];
-    var ico = docsColIconOf(c);
     if (DOCS_COL.renamingId === c.id) {
       html += '<span class="docs-book editing" data-col-id="' + esc(c.id) + '">' +
-        '<span class="docs-book-ico" aria-hidden="true">' + ico + '</span>' +
-        '<input class="docs-book-input" id="docsBookRename" type="text" maxlength="40" value="' + esc(c.title) + '" aria-label="모아보기 이름 바꾸기" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done">' +
+        '<span class="docs-book-ico" aria-hidden="true">📚</span>' +
+        '<input class="docs-book-input" id="docsBookRename" type="text" maxlength="40" value="' + esc(c.title) + '" aria-label="모음집 이름 바꾸기" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="done">' +
         '<button type="button" class="docs-book-ok" id="docsBookRenameOk" aria-label="이름 저장">확인</button>' +
         '</span>';
     } else {
       var n = (c.itemIds || []).length;
       var active = (DOCS_COL.activeId === c.id);
-      var bookLabel = ico + ' ' + c.title;
-      html += '<span class="docs-book' + (active ? ' active' : '') + '" data-col-book="' + esc(c.id) + '" data-col-id="' + esc(c.id) + '">' +
-        '<button type="button" class="docs-book-main" data-col-open="' + esc(c.id) + '" title="' + esc(c.title + ' 불러와 크게 보기 (' + n + '개)') + '" aria-label="' + esc(bookLabel + ' 불러와 크게 보기 (' + n + '개)') + '">' +
-        '<span class="docs-book-name">' + esc(bookLabel) + '</span><span class="docs-book-n">' + n + '</span></button>' +
-        '<button type="button" class="docs-book-edit" data-col-rename="' + esc(c.id) + '" aria-label="' + esc(c.title + ' 이름 바꾸기') + '" title="이름 바꾸기">✏️</button>' +
-        '<button type="button" class="docs-book-del" data-col-del="' + esc(c.id) + '" aria-label="' + esc(c.title + ' 삭제') + '" title="모아보기 삭제">🗑️</button>' +
-        '</span>';
+      html += '<button type="button" class="docs-book' + (active ? ' active' : '') + '" data-col-book="' + esc(c.id) + '" data-col-id="' + esc(c.id) + '" data-col-open="' + esc(c.id) + '" role="listitem" aria-pressed="' + (active ? 'true' : 'false') + '" aria-label="' + esc('📚 ' + c.title + ' 모음집 · ' + n + '개. 탭하면 열기, 꾸욱 누르거나 우클릭하면 메뉴') + '" title="' + esc('📚 ' + c.title + ' (' + n + '개)') + '">' +
+        '<span class="docs-book-ico" aria-hidden="true">📚</span>' +
+        '<span class="docs-book-name">' + esc(c.title) + '</span>' +
+        '<span class="docs-book-n" aria-hidden="true">' + n + '</span>' +
+        '</button>';
     }
   }
-  if (!list.length) {
-    html = '<span class="docs-tree-empty">' + (sc === 'private'
-      ? '아직 내 모음집이 없습니다 — + 새 모아보기로 만들어 보세요.'
-      : '아직 공용 모음집이 없습니다 — + 새 모아보기로 만들어 보세요.') + '</span>';
-  }
+  html += '<button type="button" class="docs-book-add" id="docsBookAdd" aria-label="새 모음집 작성"><span class="docs-book-ico" aria-hidden="true">＋</span><span class="docs-book-name">모음집 작성</span></button>';
   box.innerHTML = html;
   if (DOCS_COL.renamingId) { try { var inp = $('docsBookRename'); if (inp) { inp.focus(); inp.select(); } } catch (e) {} }
 }
 
-/* ---- V2.6: 트레이(담긴 파일 칩 · 저장 · 크게 보기) ---- */
-function docsChipHtml(d){
-  var kind = docsKindOf(d);
-  var ico;
-  if (kind === 'img') ico = '<span class="docs-thumb docs-chip-thumb" data-docs-thumb="' + esc(d.id) + '"><span class="docs-thumb-ph">IMG</span><img alt="" hidden></span>';
-  else ico = '<span class="docs-chip-emoji" aria-hidden="true">' + docsColEmoji(kind) + '</span>';
-  return '<span class="docs-chip" data-chip-id="' + esc(d.id) + '" title="' + esc(d.fileName || '') + '">' +
-    '<button type="button" class="docs-chip-open" data-chip-open="' + esc(d.id) + '" aria-label="' + esc((d.fileName || '') + ' 크게 보기') + '">' +
-    ico + '<span class="docs-chip-name">' + esc(docsShortName(d.fileName)) + '</span></button>' +
-    '<button type="button" class="docs-chip-x" data-col-remove="' + esc(d.id) + '" aria-label="' + esc((d.fileName || '') + ' 모아보기에서 빼기') + '">×</button>' +
-    '</span>';
+/* ---- V2.6.6: 모음집 책 조작 — 짧게 탭 = 열기(0개면 편집 창) · 꾸욱(~500ms)/우클릭 = 메뉴(편집 · 이름 바꾸기 · 삭제) ---- */
+function docsColOpenBook(id){
+  if (DOCS_COL.suppressClick) { DOCS_COL.suppressClick = 0; return; }   /* 방금 꾸욱 누르기/우클릭으로 메뉴를 연 클릭은 무시 */
+  if (DOCS_COL.renamingId || !id) return;
+  var c = docsColFind(id); if (!c) return;
+  docsColSelect(id);
+  if ((DOCS_COL.items || []).length) openDocsSlide(0);
+  else openDocsColPicker();   /* 담긴 파일이 0개면 바로 편집(파일 담기) 창 */
 }
-function renderDocsTray(){
-  var titleEl = $('docsTrayTitle'), cntEl = $('docsTrayCount'), chips = $('docsTrayChips'), hint = $('docsTrayHint');
-  if (!chips) return;
-  var col = docsColActive();
-  var docs = docsColItemsDocs();
-  var sc = DOCS_COL.scope === 'private' ? 'private' : 'shared';
-  if (titleEl) titleEl.textContent = col ? ((sc === 'private' ? '🔒 ' : '📚 ') + col.title) : (sc === 'private' ? '🔒 내 모음집 없음' : '📚 공용 모음집 없음');
-  if (cntEl) cntEl.textContent = docs.length + '개';
-  chips.innerHTML = docs.map(docsChipHtml).join('');
-  chips.classList.toggle('empty', !docs.length);
-  if (hint) {
-    if (!docs.length) {
-      hint.hidden = false;
-      if (sc === 'private') {
-        hint.innerHTML = col
-          ? '🔒 내 모음집은 나만 봅니다. 자료 카드를 여기로 끌어다 놓거나 카드의 <b>+ 담기</b>를 누르면 담깁니다.'
-          : '🔒 내 모음집은 나만 봅니다. <b>+ 새 모아보기</b>로 만들거나 자료 카드를 이곳으로 끌어다 놓으세요.';
-      } else {
-        hint.innerHTML = col
-          ? '📚 공용 모음집은 자료실 권한자 모두 봅니다. 자료 카드를 여기로 끌어다 놓거나 카드의 <b>+ 담기</b>를 누르면 담깁니다.'
-          : '📚 <b>+ 새 모아보기</b>를 만들거나 자료 카드를 이곳으로 끌어다 놓으세요.';
-      }
-    } else hint.hidden = true;
+function docsColMenuOpen(id, anchorEl){
+  var c = docsColFind(id); if (!c) return;
+  var wrap = $('docsColMenuWrap'), menu = $('docsColMenu');
+  if (!wrap || !menu) return;
+  DOCS_COL.menuId = id;
+  DOCS_COL.menuFresh = true;
+  setTimeout(function(){ DOCS_COL.menuFresh = false; }, 420);   /* 꾸욱 누른 손가락이 떨어질 때의 click 은 무시 */
+  wrap.hidden = false;
+  var r = anchorEl && anchorEl.getBoundingClientRect ? anchorEl.getBoundingClientRect() : null;
+  var mw = menu.offsetWidth || 160, mh = menu.offsetHeight || 136;
+  var left = 12, top = 80;
+  if (r) {
+    left = Math.round(r.left + r.width / 2 - mw / 2);
+    if (r.top < window.innerHeight * 0.5) top = Math.round(r.bottom + 8);
+    else top = Math.round(r.top - mh - 8);
   }
-  var saveBtn = $('docsTraySave'); if (saveBtn) saveBtn.disabled = !col;
-  var viewBtn = $('docsTrayView'); if (viewBtn) viewBtn.disabled = !docs.length;
-  docsLoadThumbs(docs);
+  if (left < 8) left = 8;
+  if (left + mw > window.innerWidth - 8) left = Math.max(8, window.innerWidth - mw - 8);
+  if (top < 8) top = 8;
+  if (top + mh > window.innerHeight - 8) top = Math.max(8, window.innerHeight - mh - 8);
+  menu.style.left = left + 'px';
+  menu.style.top = top + 'px';
+  try { $('docsColMenuEdit').focus({ preventScroll: true }); } catch (e) {}
 }
+function docsColMenuClose(refocus){
+  var wrap = $('docsColMenuWrap');
+  if (wrap) wrap.hidden = true;
+  DOCS_COL.menuId = '';
+  if (refocus) {
+    try {
+      var ab = document.querySelector('#docsTreeBooks .docs-book.active') || $('dslEdit') || $('docsBookAdd');
+      if (ab && ab.focus) ab.focus({ preventScroll: true });
+    } catch (e) {}
+  }
+}
+function docsColMenuAction(act){
+  var id = DOCS_COL.menuId; if (!id) return;
+  docsColMenuClose(false);
+  var c = docsColFind(id); if (!c) return;
+  if (act === 'edit') {
+    var wasOpen = DOCS_SLIDE.open && DOCS_COL.activeId === id;
+    docsColSelect(id);
+    if ((DOCS_COL.items || []).length) {
+      if (!wasOpen) openDocsSlide(0);
+      else toast('아래 + 추가 · − 빼기 · ◀ 순서 ▶ 로 편집합니다.', 2400);
+    } else openDocsColPicker();   /* 0개 → 파일 담기(편집) 창 */
+  } else if (act === 'rename') {
+    if (DOCS_SLIDE.open) closeDocsSlide(false);
+    docsColSelect(id);
+    docsColStartRename(id);
+  } else if (act === 'delete') {
+    docsColOpenDelete(id);
+  }
+}
+/* ---- V2.6.6: 트레이(요약 줄 · 칩 · 긴 안내 문구) 제거 — 독 1줄과 큰 슬라이드 뷰어가 그 역할을 한다 ---- */
+function renderDocsTray(){}
 function renderDocsCol(){
   docsTreeRender();
   renderDocsTray();
@@ -10232,8 +10187,7 @@ function loadDocsCols(){
     DOCS_COL.loading = false;
     DOCS_COL.list = (res && Array.isArray(res.collections)) ? res.collections : [];
     DOCS_COL.loadedAt = Date.now();
-    var sc = DOCS_COL.scope === 'private' ? 'private' : 'shared';
-    var scoped = docsColScopeList(sc);
+    var scoped = docsColScopeList();
     var act = null;
     for (var i = 0; i < scoped.length; i++) if (scoped[i].id === DOCS_COL.activeId) { act = scoped[i]; break; }
     if (!act) act = scoped[0] || null;
@@ -10259,20 +10213,17 @@ function docsColQueueSave(){
 }
 function docsColSave(auto, cb){
   if (!DOCS_COL.activeId) {
-    if (!auto) toast('모아보기를 먼저 고르거나 + 새 모아보기를 눌러 주세요.', 2800);
+    if (!auto) toast('모음집을 먼저 고르거나 ＋ 모음집 작성으로 만들어 주세요.', 2800);
     return Promise.resolve(null);
   }
   var col = docsColFind(DOCS_COL.activeId);
   if (!col) return Promise.resolve(null);
-  var title = col.title || '모아보기';
-  var scope = docsColScopeOf(col);
+  var title = col.title || '모음집';
   var ids = (DOCS_COL.items || []).slice();
   var mySeq = DOCS_COL.seq;
   DOCS_COL.saving = true;
-  var saveBtn = $('docsTraySave'); if (saveBtn) saveBtn.disabled = true;
-  return dataApi('saveDocCollection', [TOK, deviceName(), DOCS_COL.activeId, title, JSON.stringify(ids), scope]).then(function(res){
+  return dataApi('saveDocCollection', [TOK, deviceName(), DOCS_COL.activeId, title, JSON.stringify(ids), 'private']).then(function(res){
     DOCS_COL.saving = false;
-    if (saveBtn) saveBtn.disabled = false;
     if (res && Array.isArray(res.collections)) DOCS_COL.list = res.collections;
     if (res && res.collection && res.collection.id === DOCS_COL.activeId) {
       var cc = docsColFind(DOCS_COL.activeId);
@@ -10281,12 +10232,11 @@ function docsColSave(auto, cb){
     if (DOCS_COL.seq === mySeq) DOCS_COL.dirty = false;
     else if (DOCS_COL.dirty) docsColQueueSave();   /* 저장 중에 또 바뀌었으면 한 번 더 */
     docsTreeRender();
-    if (!auto) toast((scope === 'private' ? '🔒' : '📚') + ' ‘' + title + '’ 모아보기를 저장했습니다.', 2200);
+    if (!auto) toast('📚 ‘' + title + '’ 모음집을 저장했습니다.', 2200);
     if (typeof cb === 'function') cb(res);
     return res;
   }).catch(function(e){
     DOCS_COL.saving = false;
-    if (saveBtn) saveBtn.disabled = false;
     var m = (e && e.message) ? e.message : String(e || '');
     if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return null; }
     toast(docsColErrText(e), 3400);
@@ -10296,19 +10246,17 @@ function docsColSave(auto, cb){
 function docsColCreate(cb){
   if (DOCS_COL.busy || !canUseDocs()) return;
   DOCS_COL.busy = true;
-  var sc = DOCS_COL.scope === 'private' ? 'private' : 'shared';
-  var name = docsColNextDefaultName(sc);
-  dataApi('saveDocCollection', [TOK, deviceName(), '', name, '[]', sc]).then(function(res){
+  var name = docsColNextDefaultName();
+  dataApi('saveDocCollection', [TOK, deviceName(), '', name, '[]', 'private']).then(function(res){
     DOCS_COL.busy = false;
     if (res && Array.isArray(res.collections)) DOCS_COL.list = res.collections;
     var c = (res && res.collection) ? res.collection : null;
     if (c && c.id) {
-      DOCS_COL.scope = docsColScopeOf(c);
       DOCS_COL.activeId = c.id; DOCS_COL.items = []; DOCS_COL.seq++; DOCS_COL.dirty = false;
       DOCS_COL.renamingId = '';
     }
     renderDocsCol();
-    toast((sc === 'private' ? '🔒' : '📚') + ' 새 모아보기 ‘' + name + '’을(를) 만들었습니다. ✏️로 이름을 바꿀 수 있어요.', 3200);
+    toast('📚 새 모음집 ‘' + name + '’을(를) 만들었습니다. 이름은 꾸욱 눌러 바꿀 수 있어요.', 3000);
     if (typeof cb === 'function') cb(c);
   }).catch(function(e){
     DOCS_COL.busy = false;
@@ -10317,28 +10265,9 @@ function docsColCreate(cb){
     toast(docsColErrText(e), 3400);
   });
 }
-/** V2.6.2: 📚 공용 모음집 | 🔒 내 모음집 토글 — 현재 탭(scope)만 바꾸고 그 탭의 첫 모음집을 고른다. */
-function docsColSetScope(scope){
-  var sc = (scope === 'private') ? 'private' : 'shared';
-  if (DOCS_COL.scope === sc) return;
-  if (DOCS_COL.activeId && DOCS_COL.dirty) docsColSave(true);
-  DOCS_COL.scope = sc;
-  DOCS_COL.renamingId = '';
-  var scoped = docsColScopeList(sc);
-  var act = scoped[0] || null;
-  DOCS_COL.activeId = act ? act.id : '';
-  var raw = act ? (act.itemIds || []).slice() : [];
-  var kept = raw.filter(function(x){ return !!docsFind(x); });
-  DOCS_COL.items = kept;
-  DOCS_COL.seq++; DOCS_COL.dirty = !!(act && kept.length !== raw.length);
-  renderDocsCol();
-  if (act && kept.length !== raw.length) docsColQueueSave();
-  toast(sc === 'private' ? '🔒 내 모음집 — 나만 볼 수 있습니다.' : '📚 공용 모음집 — 자료실 권한자 모두가 봅니다.', 2000);
-}
 function docsColSelect(id, opts){
   var c = docsColFind(id); if (!c) return;
   if (DOCS_COL.activeId && DOCS_COL.activeId !== id && DOCS_COL.dirty) docsColSave(true);
-  DOCS_COL.scope = docsColScopeOf(c);
   DOCS_COL.activeId = id;
   var raw = (c.itemIds || []).slice();
   var kept = raw.filter(function(x){ return !!docsFind(x); });
@@ -10349,7 +10278,7 @@ function docsColSelect(id, opts){
   if (kept.length !== raw.length) docsColQueueSave();
   if (opts && opts.openViewer) {
     if (kept.length) openDocsSlide(0);
-    else toast('‘' + c.title + '’에 담긴 자료가 없습니다. 자료 카드를 끌어다 놓거나 + 담기를 눌러 보세요.', 3000);
+    else openDocsColPicker();
   }
 }
 function docsColAdd(id, targetColId){
@@ -10357,7 +10286,6 @@ function docsColAdd(id, targetColId){
   if (targetColId && targetColId !== DOCS_COL.activeId) {
     var tc = docsColFind(targetColId);
     if (!tc) return;
-    DOCS_COL.scope = docsColScopeOf(tc);
     DOCS_COL.activeId = targetColId;
     DOCS_COL.items = (tc.itemIds || []).slice().filter(function(x){ return !!docsFind(x); });
     DOCS_COL.seq++;
@@ -10365,13 +10293,13 @@ function docsColAdd(id, targetColId){
   if (!DOCS_COL.activeId) { docsColCreate(function(){ docsColAdd(id); }); return; }
   if ((DOCS_COL.items || []).indexOf(id) >= 0) {
     var ac = docsColActive();
-    toast('이미 ‘' + ((ac && ac.title) || '모아보기') + '’에 담겨 있습니다.', 1800);
+    toast('이미 ‘' + ((ac && ac.title) || '모음집') + '’에 담겨 있습니다.', 1800);
     return;
   }
   DOCS_COL.items.push(id); DOCS_COL.seq++; DOCS_COL.dirty = true;
   renderDocsCol();
   docsColQueueSave();
-  toast('모아보기에 담았습니다. (' + DOCS_COL.items.length + '개)', 1800);
+  toast('모음집에 담았습니다. (' + DOCS_COL.items.length + '개)', 1800);
 }
 function docsColRemove(id){
   var i = (DOCS_COL.items || []).indexOf(id);
@@ -10379,7 +10307,7 @@ function docsColRemove(id){
   DOCS_COL.items.splice(i, 1); DOCS_COL.seq++; DOCS_COL.dirty = true;
   renderDocsCol();
   docsColQueueSave();
-  toast('모아보기에서 뺐습니다.', 1600);
+  toast('모음집에서 뺐습니다.', 1600);
 }
 function docsColToggle(id){
   if ((DOCS_COL.items || []).indexOf(id) >= 0) docsColRemove(id); else docsColAdd(id);
@@ -10450,12 +10378,12 @@ function docsColCommitRename(soft){
   if (raw === old) { docsTreeRender(); return; }
   c.title = raw;
   var items = (DOCS_COL.activeId === id) ? (DOCS_COL.items || []).slice() : (c.itemIds || []).slice();
-  docsTreeRender(); renderDocsTray();
+  docsTreeRender();
   dataApi('saveDocCollection', [TOK, deviceName(), id, raw, JSON.stringify(items)]).then(function(res){
     if (res && Array.isArray(res.collections)) DOCS_COL.list = res.collections;
     if (DOCS_COL.activeId === id) DOCS_COL.dirty = false;
     renderDocsCol();
-    toast('모아보기 이름을 ‘' + raw + '’(으)로 바꾸고 저장했습니다.', 2400);
+    toast('모음집 이름을 ‘' + raw + '’(으)로 바꾸고 저장했습니다.', 2400);
   }).catch(function(e){
     c.title = old;
     renderDocsCol();
@@ -10467,11 +10395,9 @@ function docsColCommitRename(soft){
 function docsColOpenDelete(id){
   var c = docsColFind(id); if (!c) return;
   DOCS_COL.delId = id;
-  $('docsColDelMsg').textContent = '‘' + docsColIconOf(c) + ' ' + c.title + '’ 모아보기를 삭제할까요?';
+  $('docsColDelMsg').textContent = '‘📚 ' + c.title + '’ 모음집을 삭제할까요?';
   var dsub = document.querySelector('#docsColDelModal .dsub2');
-  if (dsub) dsub.textContent = docsColScopeOf(c) === 'private'
-    ? '내 모음집 목록만 지워집니다. 자료실 파일은 그대로 남습니다.'
-    : '공용 모음집 목록만 지워집니다. 자료실 파일은 그대로 남습니다.';
+  if (dsub) dsub.textContent = '모음집 목록만 지워집니다. 자료실 파일은 그대로 남습니다.';
   var er = $('docsColDelErr'); if (er) { er.hidden = true; er.textContent = ''; }
   $('docsColDelModal').hidden = false;
   try { $('docsColDelCancel').focus({ preventScroll: true }); } catch (e) {}
@@ -10492,14 +10418,15 @@ function docsColConfirmDelete(){
     if (res && Array.isArray(res.collections)) DOCS_COL.list = res.collections;
     else DOCS_COL.list = (DOCS_COL.list || []).filter(function(c){ return c.id !== id; });
     if (DOCS_COL.activeId === id) {
-      var first = docsColScopeList(DOCS_COL.scope)[0] || null;
+      if (DOCS_SLIDE.open) closeDocsSlide(false);
+      var first = docsColScopeList()[0] || null;
       DOCS_COL.activeId = first ? first.id : '';
       DOCS_COL.items = first ? (first.itemIds || []).slice() : [];
       DOCS_COL.seq++; DOCS_COL.dirty = false;
     }
     docsColCloseDelete(false);
     renderDocsCol();
-    toast('모아보기를 삭제했습니다.', 2200);
+    toast('모음집을 삭제했습니다.', 2200);
   }).catch(function(e){
     DOCS_COL.delBusy = false; if (okBtn) okBtn.disabled = false;
     var m = (e && e.message) ? e.message : String(e || '');
@@ -10516,7 +10443,7 @@ function docsColPickerRender(){
   var docs = DOCS_UI.docs || [];
   var col = docsColActive();
   var sub = $('docsPickSub');
-  if (sub) sub.textContent = '자료실 파일 ' + docs.length + '개 · ‘' + (col ? docsColIconOf(col) + ' ' + col.title : '모아보기') + '’에 담을 파일을 체크하세요.';
+  if (sub) sub.textContent = '자료실 파일 ' + docs.length + '개 · ‘📚 ' + (col ? col.title : '모음집') + '’에 담을 파일을 체크하세요.';
   if (!docs.length) { listEl.innerHTML = '<div class="docs-empty">자료실에 올라온 파일이 없습니다.</div>'; return; }
   var html = '';
   for (var i = 0; i < docs.length; i++) {
@@ -10536,7 +10463,7 @@ function docsColPickerRender(){
   docsLoadThumbs(docs);
 }
 function openDocsColPicker(){
-  if (!canUseDocs() || !DOCS_COL.activeId) { toast('모아보기를 먼저 고르거나 + 새 모아보기를 눌러 주세요.', 2800); return; }
+  if (!canUseDocs() || !DOCS_COL.activeId) { toast('모음집을 먼저 고르거나 ＋ 모음집 작성으로 만들어 주세요.', 2800); return; }
   DOCS_COL.pickSel = {};
   DOCS_COL.pickerOpen = true;
   $('docsColPick').hidden = false;
@@ -10571,7 +10498,7 @@ function docsColPickerConfirm(){
   renderDocsCol();
   docsColQueueSave();
   if (DOCS_SLIDE.open) { docsSlideCounter(); docsSlideRenderFilm(); }
-  toast(added + '개를 모아보기에 담았습니다.', 2200);
+  toast(added + '개를 모음집에 담았습니다.', 2200);
 }
 
 /* ---- V2.6: 전체화면 슬라이드 뷰어(크게 보기) — 1/N · ◀ ▶ · 좌우 스와이프 · ←/→ 키 · 상단 필름스트립 ---- */
@@ -10582,8 +10509,8 @@ function docsSlideCurDoc(){
 }
 function docsSlideTitleText(){
   var col = docsColActive();
-  if (!col) return (DOCS_COL.scope === 'private' ? '🔒' : '📚') + ' 모아보기';
-  return docsColIconOf(col) + ' ' + col.title;
+  if (!col) return '📚 모음집';
+  return '📚 ' + col.title;
 }
 function docsSlideCounter(){
   var n = (DOCS_COL.items || []).length;
@@ -10684,7 +10611,7 @@ function renderDocsSlide(){
 function openDocsSlide(idx){
   if (!canUseDocs()) return;
   var items = DOCS_COL.items || [];
-  if (!items.length) { toast('모아보기에 담긴 자료가 없습니다. 먼저 파일을 담아 주세요.', 2800); return; }
+  if (!items.length) { toast('모음집에 담긴 자료가 없습니다. 먼저 파일을 담아 주세요.', 2800); return; }
   DOCS_SLIDE.open = true;
   DOCS_SLIDE.index = Math.max(0, Math.min(items.length - 1, Number(idx) || 0));
   var v = $('docsSlide'); if (v) v.hidden = false;
@@ -10698,8 +10625,9 @@ function closeDocsSlide(refocus){
   DOCS_VIEW.open = false; DOCS_VIEW.imgLoaded = false; DOCS_VIEW.scale = 1; DOCS_VIEW.tx = 0; DOCS_VIEW.ty = 0;
   try { var im = $('dslImg'); if (im) { im.removeAttribute('src'); im.onload = null; im.onerror = null; im.style.transform = 'none'; im.style.width = ''; im.style.height = ''; } } catch (e) {}
   if (DOCS_COL.dirty && DOCS_COL.activeId) docsColSave(true);
+  docsColMenuClose(false);
   renderDocsCol();
-  if (refocus && $('docsTrayView')) { try { $('docsTrayView').focus({ preventScroll: true }); } catch (e2) {} }
+  if (refocus) { try { var ab = document.querySelector('#docsTreeBooks .docs-book.active'); if (ab) ab.focus({ preventScroll: true }); } catch (e2) {} }
 }
 function docsSlideShow(idx){
   if (!DOCS_SLIDE.open) return;
@@ -10737,14 +10665,14 @@ function docsSlideRemove(){
   if (!arr.length) {
     docsColQueueSave();
     closeDocsSlide(true);
-    toast('‘' + ((d && d.fileName) || '자료') + '’을(를) 모아보기에서 뺐습니다. 담긴 자료가 없습니다.', 2800);
+    toast('‘' + ((d && d.fileName) || '자료') + '’을(를) 모음집에서 뺐습니다. 담긴 자료가 없습니다.', 2800);
     return;
   }
   if (DOCS_SLIDE.index >= arr.length) DOCS_SLIDE.index = arr.length - 1;
   renderDocsCol();
   renderDocsSlide();
   docsColQueueSave();
-  toast('‘' + ((d && d.fileName) || '자료') + '’을(를) 모아보기에서 뺐습니다.', 2200);
+  toast('‘' + ((d && d.fileName) || '자료') + '’을(를) 모음집에서 뺐습니다.', 2200);
 }
 function docsSlideOpenFile(){
   var d = docsSlideCurDoc(); if (!d) return;
@@ -10806,18 +10734,57 @@ if ($('docsList')) {
     docsClearDropHighlight();
   });
 }
+function docsColPressCancel(){
+  if (DOCS_COL.pressTimer) { clearTimeout(DOCS_COL.pressTimer); DOCS_COL.pressTimer = 0; }
+  DOCS_COL.pressId = '';
+}
 if ($('docsTreeBooks')) {
-  $('docsTreeBooks').addEventListener('dblclick', function(ev){
+  /* V2.6.6: 꾸욱 누르기(~500ms) · PC 우클릭 → 모음집 메뉴(편집 · 이름 바꾸기 · 삭제) */
+  $('docsTreeBooks').addEventListener('pointerdown', function(ev){
+    if (ev.button && ev.button !== 0) return;
+    var b = ev.target && ev.target.closest ? ev.target.closest('[data-col-book]') : null;
+    if (!b || DOCS_COL.renamingId) return;
+    docsColPressCancel();
+    DOCS_COL.pressId = b.getAttribute('data-col-book') || '';
+    DOCS_COL.pressX = ev.clientX; DOCS_COL.pressY = ev.clientY;
+    DOCS_COL.pressTimer = setTimeout(function(){
+      DOCS_COL.pressTimer = 0;
+      var id = DOCS_COL.pressId; DOCS_COL.pressId = '';
+      if (!id) return;
+      DOCS_COL.suppressClick = 1;
+      setTimeout(function(){ DOCS_COL.suppressClick = 0; }, 650);
+      var el = $('docsTreeBooks').querySelector('[data-col-book="' + id + '"]');
+      docsColMenuOpen(id, el || b);
+    }, 500);
+  });
+  $('docsTreeBooks').addEventListener('pointermove', function(ev){
+    if (!DOCS_COL.pressTimer) return;
+    if (Math.abs(ev.clientX - DOCS_COL.pressX) > 10 || Math.abs(ev.clientY - DOCS_COL.pressY) > 10) docsColPressCancel();
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function(evn){
+    $('docsTreeBooks').addEventListener(evn, docsColPressCancel);
+  });
+  $('docsTreeBooks').addEventListener('scroll', docsColPressCancel, { passive: true });
+  $('docsTreeBooks').addEventListener('contextmenu', function(ev){
     var b = ev.target && ev.target.closest ? ev.target.closest('[data-col-book]') : null;
     if (!b) return;
-    /* V2.6: 이름 더블클릭 = 이름 바꾸기 — 클릭 한 번에 예약된 '불러와 크게 보기'는 취소한다 */
-    if (DOCS_COL.openTimer) { clearTimeout(DOCS_COL.openTimer); DOCS_COL.openTimer = 0; }
-    DOCS_COL.pendingOpenId = '';
-    docsColStartRename(b.getAttribute('data-col-book'));
+    ev.preventDefault();
+    docsColPressCancel();
+    DOCS_COL.suppressClick = 1;
+    setTimeout(function(){ DOCS_COL.suppressClick = 0; }, 650);
+    docsColMenuOpen(b.getAttribute('data-col-book') || '', b);
   });
   $('docsTreeBooks').addEventListener('keydown', function(ev){
     var t = ev.target;
-    if (!t || t.id !== 'docsBookRename') return;
+    if (!t) return;
+    if (t.id !== 'docsBookRename') {
+      /* 키보드 메뉴 열기: Shift+F10 또는 ContextMenu 키 */
+      if (ev.key === 'ContextMenu' || (ev.shiftKey && ev.key === 'F10')) {
+        var kb = t.closest ? t.closest('[data-col-book]') : null;
+        if (kb) { ev.preventDefault(); docsColMenuOpen(kb.getAttribute('data-col-book') || '', kb); }
+      }
+      return;
+    }
     if (ev.key === 'Enter') { ev.preventDefault(); ev.stopPropagation(); docsColCommitRename(false); return; }
     if (ev.key === 'Escape' || ev.key === 'Esc') { ev.preventDefault(); ev.stopPropagation(); docsColCancelRename(); return; }
   });
@@ -10828,7 +10795,7 @@ if ($('docsTreeBooks')) {
       if (DOCS_COL.renamingId && $('docsBookRename')) docsColCommitRename(true);
     }, 90);
   });
-  /* 트리의 📚 모아보기 책 위로 파일 카드 끌어다 놓기 → 그 모아보기에 바로 담기 */
+  /* 모음집 책 위로 파일 카드 끌어다 놓기 → 그 모음집에 바로 담기 */
   $('docsTreeBooks').addEventListener('dragover', function(ev){
     var b = ev.target && ev.target.closest ? ev.target.closest('[data-col-book]') : null;
     if (!b) { docsClearDropHighlight(); return; }
@@ -10851,48 +10818,22 @@ if ($('docsTreeBooks')) {
     if (id) docsColAdd(id, cid);
   });
 }
-if ($('docsTray')) {
-  $('docsTray').addEventListener('dragover', function(ev){
-    ev.preventDefault();
-    try { if (ev.dataTransfer) ev.dataTransfer.dropEffect = 'copy'; } catch (e) {}
-    $('docsTray').classList.add('drop-over');
-  });
-  $('docsTray').addEventListener('dragleave', function(ev){
-    if (!ev.relatedTarget || !$('docsTray').contains(ev.relatedTarget)) $('docsTray').classList.remove('drop-over');
-  });
-  $('docsTray').addEventListener('drop', function(ev){
-    ev.preventDefault();
-    docsClearDropHighlight();
-    var id = docsDragDataId(ev);
-    DOCS_COL.dragId = '';
-    if (id) docsColAdd(id);
-  });
-  if ($('docsTraySave')) $('docsTraySave').addEventListener('click', function(){ docsColSave(false); });
-  if ($('docsTrayView')) $('docsTrayView').addEventListener('click', function(){
-    if (!(DOCS_COL.items || []).length) { toast('먼저 모아보기에 자료를 담아 주세요.', 2600); return; }
-    openDocsSlide(0);
-  });
-}
+if ($('docsColMenuBack')) $('docsColMenuBack').addEventListener('click', function(){
+  if (DOCS_COL.menuFresh) return;   /* 꾸욱 누른 손가락이 떨어질 때의 click 은 무시 */
+  docsColMenuClose(false);
+});
+if ($('docsColMenuEdit')) $('docsColMenuEdit').addEventListener('click', function(){ docsColMenuAction('edit'); });
+if ($('docsColMenuRename')) $('docsColMenuRename').addEventListener('click', function(){ docsColMenuAction('rename'); });
+if ($('docsColMenuDel')) $('docsColMenuDel').addEventListener('click', function(){ docsColMenuAction('delete'); });
+if ($('dslEdit')) $('dslEdit').addEventListener('click', function(){
+  if (DOCS_COL.activeId) docsColMenuOpen(DOCS_COL.activeId, $('dslEdit'));
+});
 if ($('docsModal')) $('docsModal').addEventListener('click', function(ev){
   var t = ev.target;
   if (!t || !t.closest) return;
-  var cScope = t.closest('#docsScope [data-docs-scope]'); if (cScope) { docsColSetScope(cScope.getAttribute('data-docs-scope')); return; }
-  var cbAdd = t.closest('#docsBookAdd'); if (cbAdd) { docsColCreate(); return; }
+  var cbAdd = t.closest('#docsBookAdd'); if (cbAdd) { docsColCreate(function(c){ if (c) openDocsColPicker(); }); return; }
   var cbOk = t.closest('#docsBookRenameOk'); if (cbOk) { docsColCommitRename(false); return; }
-  var cOpen = t.closest('[data-col-open]'); if (cOpen) {
-    /* 한 번 클릭 = 불러와 크게 보기 · 더블클릭(이름 바꾸기)과 구분하려고 260ms 기다린다 */
-    var openId = cOpen.getAttribute('data-col-open') || '';
-    if (DOCS_COL.openTimer) clearTimeout(DOCS_COL.openTimer);
-    DOCS_COL.pendingOpenId = openId;
-    DOCS_COL.openTimer = setTimeout(function(){
-      DOCS_COL.openTimer = 0;
-      var pid = DOCS_COL.pendingOpenId; DOCS_COL.pendingOpenId = '';
-      if (pid) docsColSelect(pid, { openViewer: true });
-    }, 260);
-    return;
-  }
-  var cRen = t.closest('[data-col-rename]'); if (cRen) { if (DOCS_COL.renamingId) docsColCommitRename(false); docsColStartRename(cRen.getAttribute('data-col-rename')); return; }
-  var cDel = t.closest('[data-col-del]'); if (cDel) { docsColOpenDelete(cDel.getAttribute('data-col-del')); return; }
+  var cOpen = t.closest('[data-col-open]'); if (cOpen) { docsColOpenBook(cOpen.getAttribute('data-col-open') || ''); return; }
   var cTog = t.closest('[data-col-toggle]'); if (cTog) { docsColToggle(cTog.getAttribute('data-col-toggle')); return; }
   var cRem = t.closest('[data-col-remove]'); if (cRem) { docsColRemove(cRem.getAttribute('data-col-remove')); return; }
   var cChip = t.closest('[data-chip-open]'); if (cChip) {
