@@ -2458,13 +2458,10 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .ttab{position:relative;z-index:1;flex:1 1 0;min-width:0;height:30px;border:none;border-radius:9px;background:transparent;color:var(--navy-strong);font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.01em;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;padding:0 4px;-webkit-tap-highlight-color:transparent;transition:color .18s ease}
 .ttab.active{color:#fff}
 .teamtabs.nocal .teamthumb{opacity:0}
-/* V3.0: 서인천 탭 — 준비 중 한 줄만 담백하게(과한 카드·장식 없음). 부천 화면은 숨겨 데이터 노출 0 */
-.seoview{display:flex;align-items:center;justify-content:center;padding:56px 16px 96px;min-height:260px}
-.seomsg{margin:0;font-size:14px;font-weight:700;color:var(--slate-500);letter-spacing:-.01em;text-align:center;word-break:keep-all;line-height:1.5}
-#app.factory-empty{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
-#app.factory-empty .controls{justify-content:center}
-#app.factory-empty .controls .actions{display:none}
-#app.factory-empty .seoview{flex:1 1 auto;padding:24px 16px 96px}
+/* V3.0.1: 서인천 탭 — 부천과 같은 요약 카드·달력 기본 틀을 빈 데이터(0)로 보여 준다.
+   부천 전용 액션(자료실·새로고침·거래처 찾기)과 footer 버튼(회차·요약·알림)은 CSS로 숨긴다 — 부천 데이터 노출 0 */
+#app.factory-seo .controls .actions{display:none}
+#app.factory-seo .foot .retbtn,#app.factory-seo .foot .dailybtn,#app.factory-seo .foot .notifybtn{display:none}
 /* 팀 탭 아래 기능 버튼 줄은 별도 줄 — `↩ 회차내역` · `📁 자료실` 서로 분리된 독립 버튼 유지 */
 .viewtabs{margin:0 0 10px}
 /* 홈 한 화면 수납(home-c1~c4)에서 팀 탭도 같은 단계로 압축 */
@@ -2694,16 +2691,12 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
     </div>
   </section>
 
-  <!-- V3.0: 공장 탭 바 — 부천 | 서인천 슬라이드 세그먼트. 서인천 탭은 준비 중(본문 비움), 부천 탭은 기존 화면 그대로 -->
+  <!-- V3.0.1: 공장 탭 바 — 부천 | 서인천 슬라이드 세그먼트. 서인천 탭은 같은 요약 카드·달력 틀을 빈 데이터(0)로 그린다 -->
   <nav class="teamtabs" id="teamTabs" hidden aria-label="공장 탭">
     <span class="teamthumb" id="teamThumb" aria-hidden="true"></span>
     <button type="button" class="ttab active" id="tabFactoryBucheon" data-team="bucheon" data-view="calendar" aria-pressed="true">부천</button>
     <button type="button" class="ttab" id="tabFactorySeoincheon" data-team="seoincheon" data-view="calendar" aria-pressed="false">서인천</button>
   </nav>
-  <!-- V3.0: 서인천 탭 — 깔끔하게 비워 둔 본문(한 줄 안내만). 부천 데이터 절대 노출 금지 -->
-  <section id="seoincheonView" class="seoview" hidden aria-label="서인천공장 업무보드">
-    <p class="seomsg">서인천공장 업무보드 준비 중입니다.</p>
-  </section>
   <!-- V2.9.7: 기능 버튼 줄(#viewTabs — ↩ 회차내역 | 📁 자료실) 제거 — 📁 자료실은 상단 액션 줄, ↩ 회차는 footer 오른쪽(📋 요약 왼쪽)으로 이동 -->
 
   <section class="summary" aria-label="이번 달 요약">
@@ -2777,7 +2770,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   </section>
 
   <footer class="foot">
-    <span id="appVer">V3.0 · 제작자 : 이준규</span>
+    <span id="appVer">V3.0.1 · 제작자 : 이준규</span>
     <!-- V2.9.6: `시트 확인 …` 문구 제거 — footer 는 버전 한 줄 + 오른쪽 끝 버튼만 (한 줄 고정)
          V2.9.7: 📋 요약 바로 왼쪽에 ↩ 회차 버튼(회차내역 화면 토글) -->
     <button class="retbtn" id="tabReturns" type="button" title="회차내역" aria-pressed="false">↩ 회차</button>
@@ -3537,7 +3530,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V3.0';                         /* V3.0: 상단 공장 탭 바 — 부천 | 서인천 2칸 슬라이드(서인천은 준비 중 빈 화면) */
+var APP_VER = 'V3.0.1';                       /* V3.0.1: 서인천 탭 — 부천과 같은 요약 카드·달력 기본 틀(빈 데이터 0) */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -3894,7 +3887,7 @@ function apiErrMsg(e){
 
 /* ---------- 상태 ---------- */
 var VIEW = 'calendar';                        /* V2.9.5: 'calendar' | 'returns' (주간회의 화면 제거) */
-var TEAM_TAB = 'bucheon';                     /* V3.0: 'bucheon' | 'seoincheon' — 공장 탭(서인천은 준비 중 빈 화면) */
+var TEAM_TAB = 'bucheon';                     /* V3.0: 'bucheon' | 'seoincheon' — 공장 탭(서인천은 같은 달력 틀에 빈 데이터) */
 var DIR_EDITING = false;                      /* V1.8: 공장장 지시사항 입력 중 여부 */
 var MEET_OPEN = null;
 var MEET_DATE = '';                            /* V1.8.1: 선택된 주간회의 날짜(비면 최신) */
@@ -5361,8 +5354,76 @@ function computeConservativePace(y, m, todayStr, actualTotal){
            days: days, remainSum: Math.round(remainSum), plannedDays: plannedDays, estDays: estDays };
 }
 
-function renderMonth(){
+/* V3.0.1: 서인천 탭 달력 — 부천과 똑같은 월 달력 기본 틀(날짜·요일·공휴일·날씨)만 그린다.
+   숫자는 모두 0, 일자별 물량 알약은 전부 비어 있고, 부천 데이터(DAYS·실적·예정·보고·목표)는 읽지 않는다 */
+function renderSeoincheonMonth(){
+  if (!viewYM) ensureViewYM();
   var y = viewYM.y, m = viewYM.m;
+  $('monthTitle').textContent = y + '년 ' + m + '월';
+  var lg = $('reportLegend'); if (lg) lg.hidden = true;
+  var first = new Date(y, m - 1, 1).getDay();
+  var dim = new Date(y, m, 0).getDate();
+  var rows = Math.ceil((first + dim) / 7);
+  var prefix = y + '-' + pad2(m) + '-';
+  var todayStr = getTodayStr();
+  /* 요약 카드 — 부천과 같은 모양, 숫자는 빈/0. 잔여 출하일만 평일 달력 기준으로 계산 */
+  var remainDays = dispatchDayCount(y, m) - (todayStr ? elapsedDispatchDays(y, m, addDaysStr(todayStr, -1)) : 0);
+  if (remainDays < 0) remainDays = 0;
+  var isPastMonth = !!(todayStr && (y < Number(todayStr.slice(0, 4)) || (y === Number(todayStr.slice(0, 4)) && m < Number(todayStr.slice(5, 7)))));
+  $('sumMainLabel').textContent = isPastMonth ? (m + '월 출하 실적') : (m + '월 출하 예상');
+  $('sumAll').textContent = '0';
+  $('sumTotal').textContent = '0';
+  $('sumActual').textContent = '0';
+  $('sumActualRange').textContent = '';
+  var sumRow = $('sumActualRow'); if (sumRow) sumRow.hidden = false;
+  $('sumDays').textContent = remainDays + '일';
+  var tgtRow = $('sumTargetRow');
+  if (tgtRow) {
+    tgtRow.hidden = false;
+    $('sumTargetSeg').hidden = false;
+    $('sumYearSeg').hidden = false;
+    $('sumPaceSeg').hidden = true;      /* 페이스 예상은 실적이 있어야 계산 — 서인천은 숨김 */
+    $('sumTarget').textContent = '0';
+    $('sumRate').textContent = '0%';
+    $('sumYearActual').textContent = '0';
+    $('sumYearRate').textContent = '0%';
+  }
+  var pbtn = $('paceInfoBtn'), ptip = $('paceTip');
+  if (pbtn) { pbtn.hidden = true; pbtn.setAttribute('aria-expanded', 'false'); pbtn.classList.remove('open'); }
+  if (ptip) ptip.hidden = true;
+  var upd = $('calUpdateNote'); if (upd) upd.textContent = '서인천 데이터 연결 전입니다.';
+  var html = '';
+  for (var i = 0; i < rows * 7; i++) {
+    if (i < first) { html += '<div class="day out" aria-hidden="true"></div>'; continue; }
+    var dayNum = i - first + 1;
+    if (dayNum > dim) { html += '<div class="day out" aria-hidden="true"></div>'; continue; }
+    var ds = prefix + pad2(dayNum);
+    var wd = i % 7;
+    var isPast = !!(todayStr && ds < todayStr);
+    var hol = KR_HOLIDAYS[ds] || '';
+    var holHtml = hol ? '<span class="hname">' + esc(hol) + '</span>' : '';
+    var holAria = hol ? ', ' + esc(hol) : '';
+    var dhead = '<span class="dhead"><span class="dnum">' + dayNum + '</span>' + ((ds === todayStr) ? '<span class="dtoday">오늘</span>' : '') + weatherIconHtml(ds) + '</span>';
+    var wtmp = weatherCellTempHtml(ds);
+    var dmeta = '<span class="dmeta">' + wtmp + '</span>';
+    var cls = 'day';
+    if (wd === 0) cls += ' sun';
+    if (wd === 6) cls += ' sat';
+    if (hol) cls += ' hol';
+    if (ds === todayStr) cls += ' today';
+    if (isPast) cls += ' past';
+    html += '<div class="' + cls + '" data-date="' + ds + '" role="button" tabindex="0" aria-label="' + m + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일' + holAria + ', 서인천 데이터 연결 전">' +
+      dhead + dmeta + holHtml + '</div>';
+  }
+  $('grid').innerHTML = html;
+  layoutDayBadges();
+  scheduleHomeFit();
+}
+function renderMonth(){
+  /* V3.0.1: 서인천 탭 — 부천 데이터를 읽지 않는 빈 달력 틀만 그린다 */
+  if (TEAM_TAB === 'seoincheon') { renderSeoincheonMonth(); return; }
+  var y = viewYM.y, m = viewYM.m;
+  var updNote = $('calUpdateNote'); if (updNote) updNote.textContent = '매일 17:00·21:00 출하 실적 자동 업데이트';
   $('monthTitle').textContent = y + '년 ' + m + '월';
   ensureMonthDetails(y + '-' + pad2(m));   /* V1.8.4: 보이는 달의 실적상세가 없으면 getMonthDetails 로 읽어 온다 */
   var lg = $('reportLegend');
@@ -6189,7 +6250,8 @@ function renderMeetingView(){
   var mnx = $('meetNext');
   if (mnx) mnx.addEventListener('click', function(){ var i = dates.indexOf(MEET_DATE); if (i >= 0 && i < dates.length - 1) { MEET_DATE = dates[i + 1]; renderMeetingView(); } });
 }
-/* V3.0: 공장 탭 활성 표시 — 부천 | 서인천 2칸. 서인천 탭에서는 본문(요약·달력·회차·footer)을 숨기고 준비 중 한 줄만 보여 준다 */
+/* V3.0.1: 공장 탭 활성 표시 — 부천 | 서인천 2칸. 서인천 탭에서도 같은 요약·달력 틀을 보여 주되,
+   부천 전용 액션·footer 버튼은 #app.factory-seo CSS로 숨긴다(부천 데이터 노출 0) */
 var FACTORY_TAB_META = {
   bucheon: { sub: '한일시멘트 부천공장', title: '한일시멘트 부천공장 레미콘 업무보드' },
   seoincheon: { sub: '한일시멘트 서인천공장', title: '한일시멘트 서인천공장 레미콘 업무보드' }
@@ -6208,13 +6270,11 @@ function syncTeamTabs(){
   var nav = $('teamTabs'); if (nav) nav.classList.toggle('nocal', !cal);
   var th = $('teamThumb'); if (th) th.style.transform = 'translateX(' + (teamTabIndex(TEAM_TAB) * 100) + '%)';
   try { document.documentElement.setAttribute('data-team-tab', TEAM_TAB); document.documentElement.setAttribute('data-factory-tab', TEAM_TAB); } catch (e) {}
-  /* V3.0: 서인천 탭 — 준비 중 빈 화면. 부천 데이터(요약·달력·회차·자료실·거래처 찾기·footer)는 노출하지 않는다 */
-  var app = $('app'); if (app) app.classList.toggle('factory-empty', seo);
-  var seoView = $('seoincheonView'); if (seoView) seoView.hidden = !seo;
-  var sumEl = document.querySelector('.summary'); if (sumEl) sumEl.hidden = (seo || VIEW !== 'calendar');
-  var calEl = document.querySelector('.calwrap'); if (calEl) calEl.hidden = (seo || VIEW !== 'calendar');
-  var footEl = document.querySelector('.foot'); if (footEl) footEl.hidden = seo;
-  var actEl = document.querySelector('.controls .actions'); if (actEl) actEl.hidden = seo;
+  /* V3.0.1: 서인천 탭 — 요약·달력·footer는 그대로 보이고(안은 빈 데이터), 부천 전용 버튼만 CSS로 숨긴다 */
+  var app = $('app'); if (app) app.classList.toggle('factory-seo', seo);
+  var sumEl = document.querySelector('.summary'); if (sumEl) sumEl.hidden = (VIEW !== 'calendar');
+  var calEl = document.querySelector('.calwrap'); if (calEl) calEl.hidden = (VIEW !== 'calendar');
+  var footEl = document.querySelector('.foot'); if (footEl) footEl.hidden = false;
   var meta = FACTORY_TAB_META[TEAM_TAB] || FACTORY_TAB_META.bucheon;
   var bs = $('brandSub'); if (bs) bs.textContent = meta.sub;
   try { document.title = meta.title; } catch (eT) {}
@@ -6223,6 +6283,9 @@ function applyTeamTab(t){
   TEAM_TAB = (t === 'seoincheon') ? 'seoincheon' : 'bucheon';
   if (TEAM_TAB === 'seoincheon') VIEW = 'calendar';
   applyView('calendar');
+  /* V3.0.1: 탭에 맞는 화면을 다시 그린다 — 서인천은 부천 데이터를 읽지 않는 빈 달력, 부천은 기존 달력 복원 */
+  try { renderMonth(); } catch (e) {}
+  try { scheduleHomeFit(0); } catch (e) {}
 }
 function applyView(v){
   if (v === 'meeting') v = 'calendar';   /* V2.9.5: 주간회의 화면 제거 — 요청이 와도 달력으로 */
@@ -10017,10 +10080,7 @@ function homeOverlayOpen(){
 function fitHomeToViewport(){
   var app = $('app');
   if (!app || app.hidden) return;
-  /* V3.0: 서인천 탭은 준비 중 빈 화면 — 달력 수납·압축·가운데 정렬을 모두 해제하고 빈 화면 레이아웃만 쓴다 */
-  if (TEAM_TAB === 'seoincheon') { app.classList.add('factory-empty'); homeFitClear(app); return; }
-  app.classList.remove('factory-empty');
-  var mv = $('meetingView');
+    var mv = $('meetingView');
   var rv = $('returnsView');
   if ((mv && !mv.hidden) || (rv && !rv.hidden)) {   /* 주간회의·회차내역 탭: 달력 탭 전용 단계·맞춤은 모두 해제 */
     homeFitClear(app);
@@ -14389,6 +14449,8 @@ function applyEditAutoMix(){
 }
 function openDay(dateStr){
   if (!dateStr) return;
+  /* V3.0.1: 서인천 탭 — 날짜를 눌러도 부천 오더를 열지 않고 빈 안내만 보여 준다 */
+  if (TEAM_TAB === 'seoincheon') { toast('서인천 데이터 연결 전입니다.', 2200); return; }
   var t = getTodayStr();
   var isPast = !!(t && dateStr < t);
   var actView = isPast || dayShowsActual(dateStr); /* V1.8.1: 오늘 실적 있으면 실적 팝업 */
@@ -17276,6 +17338,7 @@ function fillDailyModal(){
 function renderDailyModal(){ try { fillDailyModal(); } catch (e) {} }
 function openDailyModal(){
   if (!USER) return;
+  if (TEAM_TAB === 'seoincheon') return;   /* V3.0.1: 서인천 탭에서는 부천 요약 팝업을 열지 않는다 */
   if (!DATA) { toast('출하 자료를 불러오는 중입니다. 잠시 뒤 다시 열어 주세요.', 2600); return; }
   if (!FLEET.loaded && !FLEET.loading) loadFleet(false);
   fillDailyModal();
