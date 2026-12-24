@@ -2480,6 +2480,15 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .chart-svgwrap .chart-hit{cursor:pointer;fill:transparent}
 .chart-svgwrap .chart-hit.on{fill:rgba(30,58,95,.07)}
 .chart-svgwrap .chart-bar{pointer-events:none}
+.chart-svgwrap .chart-trend{pointer-events:none}
+.chart-svgwrap .chart-dot{pointer-events:none}
+.chart-svgwrap .chart-empty{padding:46px 10px;text-align:center;font-size:12.5px;font-weight:700;color:var(--slate-500);line-height:1.5}
+.chart-legend .cl-sw.trend{width:14px;height:0;border-top:2px solid #059669;border-radius:0}
+.chart-legend .cl-trend-txt{font-weight:800;color:#047857}
+.chart-info .ci-kind.cum{background:#d1fae5;color:#065f46;border:1px solid #a7f3d0}
+/* V3.0.3: 🔔 알림 켜기/끄기 확인 모달 */
+.ncmodal{max-width:340px}
+.ncmodal .dmsg{font-size:13.5px;font-weight:700;color:var(--slate-700)}
 .chart-sum{margin:0;padding:8px 10px;border-radius:11px;background:var(--slate-50);border:1px solid var(--slate-100);font-size:11.5px;font-weight:700;color:var(--slate-600);line-height:1.5;font-variant-numeric:tabular-nums;word-break:keep-all}
 .chart-sum b{font-weight:800;color:var(--navy-strong)}
 .chart-btns{padding:9px 14px calc(13px + env(safe-area-inset-bottom))}
@@ -2807,7 +2816,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   </section>
 
   <footer class="foot">
-    <span id="appVer">V3.0.2 · 제작자 : 이준규</span>
+    <span id="appVer">V3.0.3 · 제작자 : 이준규</span>
     <!-- V2.9.6: `시트 확인 …` 문구 제거 — footer 는 버전 한 줄 + 오른쪽 끝 버튼만 (한 줄 고정)
          V2.9.7: 📋 요약 바로 왼쪽에 ↩ 회차 버튼(회차내역 화면 토글) -->
     <button class="retbtn" id="tabReturns" type="button" title="회차내역" aria-pressed="false">↩ 회차</button>
@@ -3445,6 +3454,16 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   </div>
 </div>
 
+<!-- ============ V3.0.3: 🔔 알림 켜기/끄기 확인 모달 ============ -->
+<div id="notifyConfirm" class="overlay overlay-top" hidden>
+  <div class="backdrop" id="notifyBackdrop"></div>
+  <div class="modal dmodal ncmodal" role="alertdialog" aria-modal="true" aria-labelledby="notifyConfirmTitle" aria-describedby="notifyConfirmMsg">
+    <h2 id="notifyConfirmTitle">출하 마감 알림 켜기</h2>
+    <p class="dmsg" id="notifyConfirmMsg">오후 5시 출하 마감 알림을 켜시겠어요?</p>
+    <div class="dbtns"><button type="button" class="btn-ghost" id="notifyCancelBtn">취소</button><button type="button" class="btn-navy" id="notifyOkBtn">알림 켜기</button></div>
+  </div>
+</div>
+
 <!-- ============ V2.9.4 → V2.9.8: 오더 복제 — 복제 개수(1~5) · 세로 N단 복제 카드(날짜·규격·수량·혼화제) ============ -->
 <div id="dupDateModal" class="overlay overlay-top" hidden>
   <div class="backdrop" id="dupDateBackdrop"></div>
@@ -3586,7 +3605,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V3.0.2';                       /* V3.0.2: 월목표·연예상 줄 → 출하량 추이 그래프 팝업(일간·월별, 순수 SVG) */
+var APP_VER = 'V3.0.3';                       /* V3.0.3: 일간 출하량 추이 — 무출하일 제외 연속 배치 + 오른쪽 축 누적 추이 꺾은선 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -15344,6 +15363,8 @@ document.addEventListener('keydown', function(ev){
     }
     return;
   }
+  /* V3.0.3: 🔔 알림 켜기/끄기 확인 모달이 열려 있으면 그것만 먼저 닫는다 (취소와 같다) */
+  if ($('notifyConfirm') && !$('notifyConfirm').hidden) { closeNotifyConfirm(true); return; }
   /* V3.0.2: 출하량 추이 그래프 팝업이 열려 있으면 그것만 먼저 닫는다 */
   if ($('chartModal') && !$('chartModal').hidden) { closeChartModal(true); return; }
   /* V2.9.4: 가동차량 입력 · 복제 날짜 선택 · 임원 요약 팝업이 열려 있으면 그것만 먼저 닫는다 */
@@ -15393,7 +15414,7 @@ var KB = { open: false, lastFocus: null, timer: 0, timer2: 0, blurTimer: 0, kb: 
 var KB_MIN = 80;
 var KB_BASE_MIN = 120;
 var KB_MOBILE_MAX = 768;
-var KB_MODAL_IDS = ['codeRegModal', 'delConfirm', 'clientSheet', 'searchSheet', 'itemSheet', 'sheet', 'adminModal', 'admResetModal', 'erpCompareModal', 'erpCheckModal', 'docsModal', 'docsDelModal', 'fleetModal', 'dailyModal', 'chartModal', 'dupDateModal', 'retDispatchPickModal'];
+var KB_MODAL_IDS = ['codeRegModal', 'delConfirm', 'notifyConfirm', 'clientSheet', 'searchSheet', 'itemSheet', 'sheet', 'adminModal', 'admResetModal', 'erpCompareModal', 'erpCheckModal', 'docsModal', 'docsDelModal', 'fleetModal', 'dailyModal', 'chartModal', 'dupDateModal', 'retDispatchPickModal'];
 function kbMetrics(){
   var vv = window.visualViewport;
   var ih = Math.round(window.innerHeight || 0);
@@ -17195,6 +17216,68 @@ function osRequestEnable(){
   }
 }
 
+/* ================= V3.0.3: 🔔 알림 켜기/끄기 확인 모달 =================
+   footer `🔔 알림 / 🔔 켜짐` 버튼을 누르면 곧바로 구독·해지하지 않고 확인 창을 먼저 띄운다.
+   · 꺼짐 → 켜기: "오후 5시 출하 마감 알림을 켜시겠어요?"  [취소] [알림 켜기]
+   · 켜짐 → 끄기: "출하 마감 알림을 끄시겠어요?"          [취소] [알림 끄기]
+   [취소]는 아무 상태도 바꾸지 않고 닫기만 · 승인했을 때만 기존 OneSignal 구독(osRequestEnable)·해지(osRequestDisable)를 실행 */
+var NOTIFY_CONFIRM_LAST = null;
+function notifyConfirmIsOn(){ return !!(OS_STATE.inited && OS_STATE.subscribed === true); }
+function openNotifyConfirm(){
+  var el = $('notifyConfirm');
+  if (!el) return;
+  NOTIFY_CONFIRM_LAST = $('notifyBtn');
+  var on = notifyConfirmIsOn();
+  el.setAttribute('data-notify-mode', on ? 'disable' : 'enable');
+  var msg = $('notifyConfirmMsg'), ok = $('notifyOkBtn'), ttl = $('notifyConfirmTitle');
+  if (ttl) ttl.textContent = on ? '출하 마감 알림 끄기' : '출하 마감 알림 켜기';
+  if (msg) msg.textContent = on ? '출하 마감 알림을 끄시겠어요?' : '오후 5시 출하 마감 알림을 켜시겠어요?';
+  if (ok) ok.textContent = on ? '알림 끄기' : '알림 켜기';
+  /* 앞선 안내 토스트가 확인 창을 가리지 않게 걷어낸다 */
+  try { clearTimeout(toast._tm); var tst = $('toast'); if (tst) tst.classList.remove('show'); } catch (e0) {}
+  el.hidden = false;
+  try { var cb = $('notifyCancelBtn'); if (cb) cb.focus({ preventScroll: true }); } catch (e) {}
+}
+function closeNotifyConfirm(refocus){
+  var el = $('notifyConfirm');
+  if (!el || el.hidden) return;
+  el.hidden = true;
+  el.removeAttribute('data-notify-mode');
+  var last = NOTIFY_CONFIRM_LAST;
+  NOTIFY_CONFIRM_LAST = null;
+  if (refocus && last) { try { last.focus({ preventScroll: true }); } catch (e) {} }
+}
+function notifyConfirmApprove(){
+  var el = $('notifyConfirm');
+  var mode = el ? (el.getAttribute('data-notify-mode') || '') : '';
+  closeNotifyConfirm(true);
+  if (mode === 'disable') osRequestDisable();
+  else osRequestEnable();
+}
+function osRequestDisable(){
+  if (!OS_STATE.ready || !OS_REF) {
+    toast('알림 서비스를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.', 3200);
+    return;
+  }
+  try {
+    var PS = OS_REF.User && OS_REF.User.PushSubscription;
+    if (!PS || typeof PS.optOut !== 'function') {
+      toast('알림을 끄지 못했습니다. 잠시 뒤 다시 시도해 주세요.', 3000);
+      return;
+    }
+    return Promise.resolve(PS.optOut()).then(function(){
+      osRefreshState();
+      osRefreshUi();
+      if (!OS_STATE.subscribed) toast('알림을 껐습니다. 오후 5시 출하 마감 알림을 받지 않습니다.', 3000);
+      else toast('알림을 끄지 못했습니다. 잠시 뒤 다시 시도해 주세요.', 3000);
+    })['catch'](function(){
+      try { toast('알림을 끄지 못했습니다. 잠시 뒤 다시 시도해 주세요.', 3000); } catch (e) {}
+    });
+  } catch (e) {
+    try { toast('알림을 끄지 못했습니다. 잠시 뒤 다시 시도해 주세요.', 3000); } catch (e2) {}
+  }
+}
+
 /* ================= V2.9.4: 일자별 가동차량 (`가동차량` 탭 · getFleet/saveFleet) ================= */
 var FLEET = { map: {}, loaded: false, loading: false, err: '' };
 var FLEET_MODAL = { date: '', busy: false, autoTotal: '' };
@@ -17493,7 +17576,9 @@ function chartNiceAxis(v, nTicks){
   for (t = 0; t <= max + 1e-6; t += step) ticks.push(Math.round(t));
   return { max: max, step: step, ticks: ticks };
 }
-/* 선택된 달(y, m)의 일간 실적·예정 — renderMonth 합계와 같은 우선순위(실적 > 예정_ERP > 원본 시트 예정) */
+/* 선택된 달(y, m)의 일간 실적·예정 — renderMonth 합계와 같은 우선순위(실적 > 예정_ERP > 원본 시트 예정)
+   V3.0.3: 실적도 0, 예정도 0 인 날(주말·공휴일·무출하일)은 rows 에서 뺀다 — 값이 있는 날만 X축에 연속 배치.
+           행마다 누적(cumActual = 실적 누적 · cumTotal = 실적+예정 누적)을 붙여 꺾은선에 쓴다. */
 function dailyChartData(y, m){
   var todayStr = getTodayStr();
   var ym = y + '-' + pad2(m);
@@ -17502,7 +17587,7 @@ function dailyChartData(y, m){
   var amap = actualsMap();
   var target = monthTarget(ym);
   var totalDays = dispatchDayCount(y, m);
-  var rows = [], maxV = 0, actualSum = 0, planSum = 0;
+  var rows = [], maxV = 0, actualSum = 0, planSum = 0, cumA = 0, cumT = 0;
   for (var d = 1; d <= dim; d++){
     var ds = prefix + pad2(d);
     var a = amap[ds];
@@ -17515,14 +17600,18 @@ function dailyChartData(y, m){
     }
     if (act !== 0) actualSum += act;
     if (plan > 0) planSum += plan;
+    if (!(act !== 0 || plan > 0)) continue;   /* V3.0.3: 무출하일(0·0) 제외 */
     var av = Math.abs(act);
     if (av > maxV) maxV = av;
     if (plan > maxV) maxV = plan;
-    rows.push({ d: d, date: ds, actual: act, plan: plan, isDispatch: isDispatchDay(ds) });
+    if (act !== 0) cumA += act;
+    cumT += (act !== 0 ? act : 0) + (plan > 0 ? plan : 0);
+    rows.push({ d: d, date: ds, actual: act, plan: plan, isDispatch: isDispatchDay(ds), cumActual: cumA, cumTotal: cumT });
   }
   var dailyTarget = (target > 0 && totalDays > 0) ? (target / totalDays) : 0;
+  var cumMax = Math.max(actualSum, actualSum + planSum);
   return { y: y, m: m, ym: ym, label: y + '년 ' + m + '월', rows: rows, target: target, totalDays: totalDays,
-           dailyTarget: dailyTarget, actualSum: actualSum, planSum: planSum, maxV: maxV };
+           dailyTarget: dailyTarget, actualSum: actualSum, planSum: planSum, maxV: maxV, cumMax: cumMax };
 }
 /* 선택된 연도(y)의 월별 실적·예정 — yearForecastFor 와 같은 기준(1~12월 실적 + 오늘 이후 예정) */
 function monthlyChartData(y){
@@ -17571,19 +17660,62 @@ function chartGridSvg(axis, L, R, T, B, W, H){
   });
   return s.join('');
 }
-/* 일간 SVG — 실적일 진한 남색 막대 · 예정일 연한 파란 막대 · 일평균 목표 점선(월목표 ÷ 영업일수) */
+/* V3.0.3: 오른쪽 보조 Y축(누적 추이) 눈금 — 0 ~ max(월목표, 누적합계), 위쪽으로 4~5칸 */
+function chartNiceAxisR(v){
+  if (!(v > 0)) v = 4;
+  var raw = v / 4;
+  var mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
+  var norm = raw / mag;
+  var cand = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10], pick = 10;
+  for (var i = 0; i < cand.length; i++){ if (norm <= cand[i] + 1e-9) { pick = cand[i]; break; } }
+  var step = pick * mag;
+  if (step >= 1) step = Math.max(1, Math.round(step));
+  var max = Math.ceil(v / step - 1e-9) * step;
+  var ticks = [], t;
+  for (t = 0; t <= max + 1e-6; t += step) ticks.push(Math.round(t));
+  return { max: max, step: step, ticks: ticks };
+}
+/* V3.0.3: X축에 표시할 남은 날짜 인덱스 — 실제 남은 날짜를 겹치지 않게 고르게 최대 8개 */
+function dailyChartLabelIdx(D, slot){
+  var n = D.rows.length, out = [];
+  if (!n) return out;
+  if (n === 1) return [0];
+  var plotW = slot * n;
+  var minGapPx = 22;
+  var maxByWidth = Math.max(2, Math.floor(plotW / minGapPx));
+  var k = Math.min(8, n, maxByWidth);
+  if (k < 2) k = 2;
+  for (var j = 0; j < k; j++){
+    var idx = Math.round(j * (n - 1) / (k - 1));
+    if (out.length && out[out.length - 1] >= idx) continue;
+    out.push(idx);
+  }
+  return out;
+}
+/* 일간 SVG — 실적일 진한 남색 막대 · 예정일 연한 파란 막대 · 일평균 목표 점선(월목표 ÷ 영업일수)
+   V3.0.3: 무출하일(0·0) 제외 연속 배치 · 오른쪽 보조 Y축 누적 추이 꺾은선(실적 누적 실선 · 예정 누적 점선 #059669) */
 function dailyChartSvgHtml(D){
-  var W = 340, H = 230, L = 40, R = 6, T = 12, B = 28;
+  var W = 340, H = 230, L = 40, R = 46, T = 12, B = 28;
   var plotW = W - L - R, plotH = H - T - B;
   var n = D.rows.length;
+  if (!n) return '<div class="chart-empty">이 달에는 출하 실적·예정이 없습니다.</div>';
   var slot = plotW / n;
   var barW = Math.min(9, Math.max(3.6, slot * 0.62));
   var axis = chartNiceAxis(Math.max(D.maxV, D.dailyTarget) * 1.04, 4);
   var base = T + plotH;
   function yv(v){ return T + plotH - (Math.max(0, v) / axis.max) * plotH; }
   var todayStr = getTodayStr();
+  var rAxis = chartNiceAxisR(Math.max(D.target > 0 ? D.target : 0, D.cumMax));
+  function yvR(v){ return T + plotH - (Math.max(0, v) / rAxis.max) * plotH; }
   var s = ['<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(D.label + ' 일간 출하량 추이') + '" preserveAspectRatio="xMidYMid meet">'];
   s.push(chartGridSvg(axis, L, R, T, B, W, H));
+  /* 오른쪽 보조 Y축 — 누적 추이 눈금 */
+  s.push('<line class="chart-raxis" x1="' + (L + plotW) + '" y1="' + T + '" x2="' + (L + plotW) + '" y2="' + base + '" stroke="#dbe3ee" stroke-width="0.8"/>');
+  rAxis.ticks.forEach(function(tk){
+    var yr = yvR(tk);
+    s.push('<line class="chart-rtick" data-val="' + tk + '" x1="' + (L + plotW) + '" y1="' + yr.toFixed(1) + '" x2="' + (L + plotW + 3) + '" y2="' + yr.toFixed(1) + '" stroke="#cbd5e1" stroke-width="0.7"/>');
+    s.push('<text class="chart-rlab" data-val="' + tk + '" x="' + (L + plotW + 5) + '" y="' + (yr + 2.7).toFixed(1) + '" text-anchor="start" font-size="7.2" font-weight="700" fill="#94a3b8">' + fmt(tk) + '</text>');
+  });
   if (D.dailyTarget > 0) {
     var yt = yv(D.dailyTarget);
     s.push('<line class="chart-target-line" data-target-val="' + D.dailyTarget + '" x1="' + L + '" y1="' + yt.toFixed(1) + '" x2="' + (L + plotW) + '" y2="' + yt.toFixed(1) + '" stroke="#d97706" stroke-width="1.1" stroke-dasharray="4 3"/>');
@@ -17596,18 +17728,42 @@ function dailyChartSvgHtml(D){
     var x = L + (i + 0.5) * slot - barW / 2;
     s.push('<rect class="chart-bar ' + kind + '" data-date="' + r.date + '" data-kind="' + kind + '" data-val="' + val + '" x="' + x.toFixed(2) + '" y="' + top.toFixed(1) + '" width="' + barW.toFixed(2) + '" height="' + h.toFixed(1) + '" rx="1.2" fill="' + (kind === 'actual' ? '#102344' : '#93b4e0') + '"/>');
   });
+  /* V3.0.3: 누적 추이 꺾은선 — 실적 누적 실선 · 예정 누적 점선(오른쪽 축) */
+  var actPts = [], planPts = [];
+  D.rows.forEach(function(r, i){
+    var cx = L + (i + 0.5) * slot;
+    if (r.actual !== 0) actPts.push({ x: cx, y: yvR(r.cumActual), date: r.date, v: r.cumActual });
+    else if (r.plan > 0) planPts.push({ x: cx, y: yvR(r.cumTotal), date: r.date, v: r.cumTotal });
+  });
+  if (planPts.length && actPts.length) {
+    var lastA = actPts[actPts.length - 1];
+    planPts.unshift({ x: lastA.x, y: yvR(lastA.v), anchor: true });   /* 실적 마지막 점에서 점선이 이어지게 */
+  }
+  function trendPts(pts){ return pts.map(function(p){ return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' '); }
+  if (actPts.length) {
+    s.push('<polyline class="chart-trend actual" data-trend="actual" data-n="' + actPts.length + '" points="' + trendPts(actPts) + '" fill="none" stroke="#059669" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>');
+  }
+  if (planPts.length) {
+    s.push('<polyline class="chart-trend plan" data-trend="plan" data-n="' + planPts.length + '" points="' + trendPts(planPts) + '" fill="none" stroke="#059669" stroke-width="1.6" stroke-dasharray="4 2.8" stroke-linejoin="round" stroke-linecap="round"/>');
+  }
+  actPts.forEach(function(p){
+    s.push('<circle class="chart-dot actual" data-date="' + p.date + '" data-cum="' + p.v + '" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="1.9" fill="#059669" stroke="#fff" stroke-width="0.6"/>');
+  });
+  planPts.forEach(function(p){
+    if (p.anchor) return;
+    s.push('<circle class="chart-dot plan" data-date="' + p.date + '" data-cum="' + p.v + '" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="1.7" fill="#fff" stroke="#059669" stroke-width="1.1"/>');
+  });
   D.rows.forEach(function(r, i){
     var val = r.actual !== 0 ? Math.abs(r.actual) : (r.plan > 0 ? r.plan : 0);
     var kind = r.actual !== 0 ? 'actual' : (r.plan > 0 ? 'plan' : 'none');
     s.push('<rect class="chart-hit" data-ci="' + i + '" data-date="' + r.date + '" data-kind="' + kind + '" data-val="' + val + '" x="' + (L + i * slot).toFixed(2) + '" y="' + T + '" width="' + slot.toFixed(2) + '" height="' + plotH + '" fill="transparent" pointer-events="all"/>');
   });
-  var labels = [1, 5, 10, 15, 20, 25];
-  if (n > 25 && labels.indexOf(n) < 0) labels.push(n);
-  labels.forEach(function(dn){
-    if (dn > n) return;
-    var cx = L + (dn - 0.5) * slot;
-    var isTod = D.rows[dn - 1] && D.rows[dn - 1].date === todayStr;
-    s.push('<text x="' + cx.toFixed(1) + '" y="' + (base + 14) + '" text-anchor="middle" font-size="8.4" font-weight="' + (isTod ? 800 : 600) + '" fill="' + (isTod ? '#1e3a5f' : '#64748b') + '">' + dn + '</text>');
+  /* V3.0.3: X축 라벨 — 실제 남은 날짜(무출하일 제외), 겹치지 않게 자동 간격 */
+  dailyChartLabelIdx(D, slot).forEach(function(i){
+    var r = D.rows[i];
+    var cx = L + (i + 0.5) * slot;
+    var isTod = r.date === todayStr;
+    s.push('<text class="chart-xlab" data-day="' + r.d + '" x="' + cx.toFixed(1) + '" y="' + (base + 14) + '" text-anchor="middle" font-size="8.4" font-weight="' + (isTod ? 800 : 600) + '" fill="' + (isTod ? '#1e3a5f' : '#64748b') + '">' + r.d + '</text>');
   });
   s.push('</svg>');
   return s.join('');
@@ -17668,6 +17824,9 @@ function monthlyChartSvgHtml(D){
 function dailyChartLegendHtml(D){
   var s = ['<span class="cl-item"><i class="cl-sw actual"></i>실적</span>',
            '<span class="cl-item"><i class="cl-sw plan"></i>예정</span>'];
+  if (D.rows && D.rows.length) {
+    s.push('<span class="cl-item"><i class="cl-sw trend"></i><b class="cl-trend-txt">누적 추이</b><span class="cl-note">(오른쪽 축 · 실선 실적 · 점선 예정)</span></span>');
+  }
   if (D.dailyTarget > 0) {
     s.push('<span class="cl-item"><i class="cl-sw target"></i>일평균 목표 <b class="cl-target-num">' + fmt(Math.round(D.dailyTarget)) + ' ㎥</b><span class="cl-note">(월목표 ' + fmt(D.target) + ' ÷ 영업일 ' + D.totalDays + '일)</span></span>');
   }
@@ -17698,6 +17857,7 @@ function dailyChartInfoHtml(D, i){
   if (hasAct) s.push('<span class="ci-kind actual">실적</span><span class="ci-val">' + fmt(Math.abs(r.actual)) + ' ㎥</span>');
   if (hasPlan) s.push('<span class="ci-kind plan">예정</span><span class="ci-val">' + fmt(r.plan) + ' ㎥</span>');
   if (!hasAct && !hasPlan) s.push('<span class="ci-kind sum">기록 없음</span><span class="ci-val">0 ㎥</span>');
+  if (typeof r.cumTotal === 'number') s.push('<span class="ci-kind cum">누적</span><span class="ci-val">' + fmt(r.cumTotal) + ' ㎥</span>');
   if (D.dailyTarget > 0) s.push('<span class="ci-more">일평균 목표 ' + fmt(Math.round(D.dailyTarget)) + ' ㎥</span>');
   return s.join('');
 }
@@ -17713,12 +17873,19 @@ function monthlyChartInfoHtml(M, i){
 }
 function chartDefaultDailyIdx(D){
   var todayStr = getTodayStr();
+  var n = D.rows ? D.rows.length : 0;
+  if (!n) return -1;
   if (todayStr && todayStr.slice(0, 7) === D.ym) {
     var t = Number(todayStr.slice(8, 10));
-    if (t >= 1 && t <= D.rows.length) return t - 1;
+    var prev = -1;
+    for (var i = 0; i < n; i++) {
+      if (D.rows[i].d === t) return i;            /* 오늘 칸이 있으면 오늘 */
+      if (D.rows[i].d < t) prev = i; else break;
+    }
+    if (prev >= 0) return prev;                   /* 오늘이 무출하일로 빠졌으면 오늘 이전 마지막 날 */
+    return 0;
   }
-  for (var i = D.rows.length - 1; i >= 0; i--) { if (D.rows[i].actual !== 0 || D.rows[i].plan > 0) return i; }
-  return -1;
+  return n - 1;
 }
 function chartDefaultMonthlyIdx(M){
   for (var i = M.rows.length - 1; i >= 0; i--) { if (M.rows[i].isCurrent) return i; }
@@ -18147,7 +18314,13 @@ function confirmDupDate(){
 /* ---------- V2.9.4 이벤트 연결 ---------- */
 (function(){
   var nb = $('notifyBtn');
-  if (nb) nb.addEventListener('click', osRequestEnable);
+  if (nb) nb.addEventListener('click', openNotifyConfirm);   /* V3.0.3: 먼저 확인 모달 → 승인해야만 구독·해지 */
+  var ncf = $('notifyConfirm');
+  if (ncf) {
+    var ncbk = $('notifyBackdrop'); if (ncbk) ncbk.addEventListener('click', function(){ closeNotifyConfirm(true); });
+    var ncan = $('notifyCancelBtn'); if (ncan) ncan.addEventListener('click', function(){ closeNotifyConfirm(true); });
+    var nok = $('notifyOkBtn'); if (nok) nok.addEventListener('click', notifyConfirmApprove);
+  }
   var db = $('dailyBtn');
   if (db) db.addEventListener('click', function(){ if (!USER) return; if ($('dailyModal') && !$('dailyModal').hidden) closeDailyModal(true); else openDailyModal(); });
   var chip = $('fleetChip');
