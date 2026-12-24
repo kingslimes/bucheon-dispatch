@@ -2771,7 +2771,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   </section>
 
   <footer class="foot">
-    <span id="appVer">V2.9.8 · 제작자 : 이준규</span>
+    <span id="appVer">V2.9.9 · 제작자 : 이준규</span>
     <!-- V2.9.6: `시트 확인 …` 문구 제거 — footer 는 버전 한 줄 + 오른쪽 끝 버튼만 (한 줄 고정)
          V2.9.7: 📋 요약 바로 왼쪽에 ↩ 회차 버튼(회차내역 화면 토글) -->
     <button class="retbtn" id="tabReturns" type="button" title="회차내역" aria-pressed="false">↩ 회차</button>
@@ -3536,7 +3536,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V2.9.8';                       /* V2.9.8: 회차 출하내역 팝업 원탭 선택 · 오더 복제 다중 날짜(최대 5) · 복제 배지 */
+var APP_VER = 'V2.9.9';                       /* V2.9.9: 오더 복제 카드 — 규격을 바꾸면 그 거래처·규격 최근 혼화제 자동 입력(카드별·수동 수정 보호) */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -17286,6 +17286,7 @@ function closeDailyModal(refocus){
 var DUP_MAX = 5;
 var DUP_DATE_PEND = null;      /* { it, secKey, ov, srcDate, count, done: {카드idx:true} } */
 var DUP_SAVE_BUSY = false;
+var DUP_CARD_MIX = {};          /* V2.9.9: 카드별 혼화제 자동입력 상태 { idx: { manual:bool, auto:string } } */
 function dupDateAddDays(ds, n){
   var p = String(ds || '').split('-');
   if (p.length !== 3) return '';
@@ -17334,6 +17335,60 @@ function dupBaseVals(pend){
   var hasRef = (o.refNote != null);
   return { name: nameV, spec: specV, qty: qtyV, mix: mixV, note: noteV, hasRef: hasRef, refNote: hasRef ? String(o.refNote).trim() : '' };
 }
+/* V2.9.9: 복제 카드 규격별 최근 혼화제 자동 입력 — 일반 추가 폼(latestMixFor)과 같은 이력·같은 원칙
+   · 카드마다 독립 상태 DUP_CARD_MIX[idx] = { manual:bool, auto:string }
+   · 처음 열 때는 원본 혼화제 그대로(manual=false, auto='') → 사용자가 규격을 바꾸면 그 원본 거래처(+코드)와
+     새 규격의 가장 최근 혼화제를 찾아 그 카드에만 채운다.
+   · 혼화제 칸을 손으로 고친 카드(manual=true)는 규격을 바꿔도 덮어쓰지 않는다.
+   · 이력이 없는 규격이면 자동으로 채웠던 값만 비우고 원본·직접 적은 값은 억지로 지우지 않는다. */
+function dupCardMixState(idx){
+  idx = Number(idx) || 0;
+  if (!DUP_CARD_MIX[idx]) DUP_CARD_MIX[idx] = { manual: false, auto: '' };
+  return DUP_CARD_MIX[idx];
+}
+function dupSetMixHint(idx, on){
+  var h = $('dupMixHint' + (Number(idx) || 0));
+  if (!h) return;
+  h.hidden = !on;
+  if (on) h.setAttribute('aria-label', '과거 기준 자동 입력'); else h.removeAttribute('aria-label');
+}
+function dupSourceEntry(){
+  if (!DUP_DATE_PEND) return null;
+  var base = dupBaseVals(DUP_DATE_PEND);
+  var nm = String(base.name || '').trim();
+  if (!nm) return null;
+  var found = findEntryForName(nm);
+  var ent = found ? entryOfClientEntry(found) : entryOfPlanName(nm);
+  if (!ent) return null;
+  if (!ent.clientCode) {
+    var code = clientCodeHint(nm);
+    if (code) ent = { kind: 'detail', client: ent.client || '', site: ent.site || '', full: ent.full || '', clientCode: code };
+  }
+  return ent;
+}
+function dupApplyAutoMix(idx, specText){
+  if (!DUP_DATE_PEND) return;
+  idx = Number(idx) || 0;
+  var card = document.querySelector('#dupDateInputs .dupcard[data-dup-idx="' + idx + '"]');
+  if (!card) return;
+  var mixEl = card.querySelector('.dcard-mix');
+  if (!mixEl) return;
+  var st = dupCardMixState(idx);
+  if (st.manual) return;                       /* 사용자가 손으로 고친 혼화제는 덮어쓰지 않는다 */
+  var spec = String(specText == null ? '' : specText).trim();
+  var ent = dupSourceEntry();
+  var hit = ent ? latestMixFor(ent, spec) : null;
+  if (hit && hit.adm) {
+    mixEl.value = hit.adm;
+    st.auto = hit.adm;
+    dupSetMixHint(idx, true);
+    return;
+  }
+  /* 최근 이력이 없는 규격 — 자동으로 채웠던 값만 비우고 원본·직접 입력값은 억지로 지우지 않는다 */
+  if (st.auto && String(mixEl.value || '').trim() === st.auto) mixEl.value = '';
+  st.auto = '';
+  dupSetMixHint(idx, false);
+}
 function dupCardHtml(i, c){
   var today = getTodayStr() || '';
   return '<div class="dupcard" data-dup-idx="' + i + '">' +
@@ -17343,7 +17398,7 @@ function dupCardHtml(i, c){
       '<div class="dupcf-row">' +
         '<label><span>규격</span><input id="dupCardSpec' + i + '" class="dcard-spec" data-dup-idx="' + i + '" type="text" maxlength="30" autocomplete="off" placeholder="예) 25-300-15" value="' + esc(c.spec || '') + '" aria-label="' + (i + 1) + '번째 규격"></label>' +
         '<label><span>수량 ㎥</span><input id="dupCardQty' + i + '" class="dcard-qty" data-dup-idx="' + i + '" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="' + esc(c.qty || '') + '" aria-label="' + (i + 1) + '번째 수량"></label>' +
-        '<label><span>혼화제</span><input id="dupCardMix' + i + '" class="dcard-mix" data-dup-idx="' + i + '" type="text" maxlength="30" autocomplete="off" placeholder="혼화제" value="' + esc(c.mix || '') + '" aria-label="' + (i + 1) + '번째 혼화제"></label>' +
+        '<label><span>혼화제 <span class="autohint dcard-mixhint" id="dupMixHint' + i + '" hidden title="과거 기준 자동 입력">자동 입력</span></span><input id="dupCardMix' + i + '" class="dcard-mix" data-dup-idx="' + i + '" type="text" maxlength="30" autocomplete="off" placeholder="혼화제" value="' + esc(c.mix || '') + '" aria-label="' + (i + 1) + '번째 혼화제"></label>' +
       '</div>' +
     '</div>' +
   '</div>';
@@ -17380,6 +17435,12 @@ function dupSyncOkLabel(){
 function dupRenderCards(cards){
   var host = $('dupDateInputs'); if (!host) return;
   host.innerHTML = (cards || []).map(function(c, i){ return dupCardHtml(i, c); }).join('');
+  Array.prototype.forEach.call(host.querySelectorAll('.dupcard'), function(card, n){
+    var idx = Number(card.getAttribute('data-dup-idx')); if (!isFinite(idx)) idx = n;
+    var st = DUP_CARD_MIX[idx];
+    var mixEl = card.querySelector('.dcard-mix');
+    dupSetMixHint(idx, !!(st && st.auto && mixEl && String(mixEl.value || '').trim() === st.auto));
+  });
   dupSyncWarn();
   dupSyncOkLabel();
 }
@@ -17396,7 +17457,7 @@ function dupSetCount(n){
   n = Math.max(1, Math.min(DUP_MAX, Number(n) || 1));
   var cur = DUP_DATE_PEND.count || 1;
   var cards = dupReadCards().slice(0, cur);
-  if (n < cur) cards = cards.slice(0, n);
+  if (n < cur) { cards = cards.slice(0, n); for (var q = n; q < cur; q++) delete DUP_CARD_MIX[q]; }
   if (n > cur) {
     var base = dupBaseVals(DUP_DATE_PEND);
     for (var i = cur; i < n; i++) {
@@ -17418,6 +17479,7 @@ function openDupDateModal(it, secKey, ov){
   var d = DAYS[SHEET_DATE];
   if (!d || !d.tab || SHEET_DATE < getTodayStr()) { toast('지난 날짜에는 추가할 수 없어요.', 2200); return; }
   DUP_DATE_PEND = { it: it, secKey: secKey, ov: ov || null, srcDate: SHEET_DATE, count: 1, done: {} };
+  DUP_CARD_MIX = {};             /* V2.9.9: 모달을 새로 열면 카드별 자동입력 상태 초기화 */
   var base = dupBaseVals(DUP_DATE_PEND);
   var sEl = $('dupDateSrc');
   if (sEl) sEl.textContent = [secKey || '', base.name, base.spec, (base.qty !== '' ? fmt(base.qty) + ' ㎥' : '')].filter(function(x){ return !!x; }).join(' · ');
@@ -17433,6 +17495,7 @@ function closeDupDateModal(refocus){
   if (DUP_SAVE_BUSY) return;
   var el = $('dupDateModal'); if (el) el.hidden = true;
   DUP_DATE_PEND = null;
+  DUP_CARD_MIX = {};
   showFormErr('dupDateErr', '');
   if (refocus) { try { var r = $('editDupBtn'); if (r && r.offsetParent) r.focus({ preventScroll: true }); } catch (e) {} }
 }
@@ -17596,6 +17659,14 @@ function confirmDupDate(){
     var el = ev.target;
     if (el && el.classList) el.classList.remove('bad');
     showFormErr('dupDateErr', '');
+    if (el && el.classList && el.classList.contains('dcard-mix')) {
+      var mi = Number(el.getAttribute('data-dup-idx')); if (!isFinite(mi)) mi = 0;
+      var ms = dupCardMixState(mi);
+      ms.manual = true; ms.auto = ''; dupSetMixHint(mi, false);      /* V2.9.9: 손으로 고친 카드 */
+    }
+    if (el && el.classList && el.classList.contains('dcard-spec')) {
+      dupApplyAutoMix(Number(el.getAttribute('data-dup-idx')), el.value);   /* V2.9.9: 규격 변경 → 최근 혼화제 */
+    }
     dupSyncWarn();
   });
 })();
