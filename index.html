@@ -1956,8 +1956,39 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .docs-ftag.s{background:#fff3e8;color:#9a3412;border-color:#fed7aa}
 .docs-tnode.virtual .docs-tname{font-weight:900}
 .docs-tnode.virtual .docs-tico{filter:saturate(1.1)}
+/* ---------- V2.9.2: 자료실 다중·드래그앤드랍 업로드 · 파일 다중 선택 일괄 삭제 · 폴더 트리 우클릭 메뉴 ---------- */
+.docs-selbtn{flex:none;height:36px;padding:0 8px;border:1.5px solid var(--slate-300);border-radius:10px;background:var(--white);color:var(--navy);font-family:inherit;font-size:11.5px;font-weight:800;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.docs-selbtn:active{background:var(--navy-soft)}
+.docs-selbtn[aria-pressed="true"]{background:var(--navy-strong);border-color:var(--navy-strong);color:#fff}
+.docs-selbtn:disabled{opacity:.55}
+.docs-selbar{flex:none;display:flex;align-items:center;gap:6px;padding:6px 14px;border-bottom:1px solid #c7d9f0;background:#edf5ff;min-width:0}
+.docs-selbar[hidden]{display:none!important}
+.docs-seltxt{flex:1 1 auto;min-width:0;font-size:12px;font-weight:800;color:var(--navy-strong);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.docs-selbar .docs-selbtn{height:30px;padding:0 10px;font-size:11.5px;border-radius:9px}
+.docs-selbar .docs-selbtn.del{border-color:#fecaca;background:#fff;color:#dc2626}
+.docs-selbar .docs-selbtn.del:active{background:#fee2e2}
+.docs-selchk{flex:none;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--slate-300);border-radius:6px;background:#fff;color:#fff;font-size:12px;font-weight:900;line-height:1;box-sizing:border-box}
+.docs-selchk.on{background:var(--navy-strong);border-color:var(--navy-strong)}
+.docs-row.sel{background:#eef5ff}
+.docs-seq{flex:none;display:flex;align-items:center;gap:7px;padding:6px 14px;border-bottom:1px solid #c7d9f0;background:#eff6ff;min-width:0}
+.docs-seq[hidden]{display:none!important}
+.docs-seq .docs-pbar{flex:0 0 56px;height:6px;border-radius:999px;background:#dbeafe;overflow:hidden}
+.docs-seq .docs-pbar i{display:block;height:100%;width:0;background:#2563eb;border-radius:999px;transition:width .2s}
+.docs-seq .docs-ptext{flex:1 1 auto;min-width:0;font-size:11px;font-weight:800;color:#1d4ed8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.docs-seq-loc{flex:none;max-width:38%;font-size:10.5px;font-weight:800;color:#1e40af;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.docs-seq-loc[hidden]{display:none!important}
+.docs-dropzone{position:absolute;inset:6px;z-index:20;display:flex;align-items:center;justify-content:center;padding:18px;border:2px dashed #2563eb;border-radius:16px;background:rgba(239,246,255,.94);color:#1d4ed8;text-align:center;pointer-events:none}
+.docs-dropzone[hidden]{display:none!important}
+.docs-dropzone-in{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.docs-dropzone-ico{font-size:34px;line-height:1}
+.docs-dropzone-in b{font-size:15px;font-weight:900;letter-spacing:-.02em;color:#1d4ed8}
+.docs-dropzone-sub{font-size:12px;font-weight:800;color:#1e40af;opacity:.85;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#docsFolderDelModal,#docsBulkDelModal{z-index:141}
 @media (max-width:640px){
   .docsmodal{max-width:600px}
+  .docs-selbtn{padding:0 7px;font-size:11px}
+  .docs-selbar{padding:6px 10px}
+  .docs-seq{padding:6px 10px}
   .docs-split.tree-open .docs-tree{width:156px}
   .docs-tree-inner{width:156px}
   .pdfv-name{display:none}
@@ -2346,7 +2377,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <section id="meetingView" class="meeting" hidden aria-label="주간회의"></section>
 
   <footer class="foot">
-    <span id="appVer">V2.9.1 · 제작자 : 이준규</span>
+    <span id="appVer">V2.9.2 · 제작자 : 이준규</span>
     <span id="syncInfo"></span>
   </footer>
 </div>
@@ -2509,6 +2540,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
       </div>
       <div class="docs-tools">
         <input class="docs-search" id="docsSearch" type="search" placeholder="파일명 · 메모 검색" aria-label="자료 검색" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+        <button type="button" class="docs-selbtn" id="docsSelectBtn" aria-pressed="false" title="여러 파일을 골라 한 번에 삭제">선택</button>
         <button type="button" class="docs-folderbtn" id="docsNewFolderTop" title="현재 폴더 아래에 새 폴더 만들기">+ 새 폴더</button>
         <button type="button" class="docs-addbtn" id="docsAddBtn">+ 파일 올리기</button>
       </div>
@@ -2517,7 +2549,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
       <div class="docs-urow">
         <button type="button" class="docs-filebtn" id="docsFileBtn">파일 선택</button>
         <span class="docs-filename" id="docsFileName">PDF · 엑셀 · 사진 · PPT · DOCX · 최대 20MB</span>
-        <input id="docsFile" type="file" accept=".pdf,.xlsx,.xls,.csv,.ppt,.pptx,.doc,.docx,.jpg,.jpeg,.png,.webp,.heic,application/pdf,image/*" hidden>
+        <input id="docsFile" type="file" multiple accept=".pdf,.xlsx,.xls,.csv,.ppt,.pptx,.doc,.docx,.jpg,.jpeg,.png,.webp,.heic,application/pdf,image/*" hidden>
       </div>
       <div class="docs-urow">
         <span class="docs-flab">올릴 위치</span>
@@ -2542,6 +2574,17 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
         <button type="button" class="docs-gobtn" id="docsUploadGo">올리기</button>
       </div>
     </div>
+    <!-- V2.9.2: 순차 업로드·삭제 진행 막대 + 다중 선택 슬림 바 -->
+    <div class="docs-seq" id="docsSeqBar" hidden>
+      <div class="docs-pbar"><i id="docsSeqFill"></i></div>
+      <span class="docs-ptext" id="docsSeqText" aria-live="polite">업로드 중…</span>
+      <span class="docs-seq-loc" id="docsSeqLoc" hidden></span>
+    </div>
+    <div class="docs-selbar" id="docsSelBar" hidden>
+      <span class="docs-seltxt" id="docsSelText" aria-live="polite">0개 선택됨</span>
+      <button type="button" class="docs-selbtn del" id="docsSelDelBtn">🗑️ 선택 삭제</button>
+      <button type="button" class="docs-selbtn" id="docsSelClearBtn">해제</button>
+    </div>
     <div class="sheet-body docs-body" id="docsBody">
       <div class="docs-empty" id="docsLoading" hidden><span class="sp" aria-hidden="true"></span>불러오는 중…</div>
       <div class="docs-folders" id="docsFolders" hidden></div>
@@ -2555,6 +2598,14 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
       <div class="docs-dock-row" id="docsTreeBooks" role="list" aria-label="내 모음집"></div>
     </div>
     <div class="sheet-foot docs-foot" id="docsFoot"></div>
+    <!-- V2.9.2: OS 탐색기 파일을 끌어오면 보이는 업로드 드랍존 (내부 드래그·모음집 담기와 충돌 금지 — Files 타입일 때만) -->
+    <div class="docs-dropzone" id="docsDropZone" hidden aria-hidden="true">
+      <div class="docs-dropzone-in">
+        <div class="docs-dropzone-ico" aria-hidden="true">📤</div>
+        <b>여기에 놓으면 현재 폴더에 업로드</b>
+        <span class="docs-dropzone-sub" id="docsDropZoneSub">현재 폴더</span>
+      </div>
+    </div>
   </div>
 </div>
 <!-- V2.5.3: 자료실 교체(업데이트)용 파일 선택 — 숨김 input -->
@@ -2698,7 +2749,9 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 <div id="docsFolderMenuWrap" hidden>
   <div class="docs-colmenu-back" id="docsFolderMenuBack"></div>
   <div class="docs-colmenu" id="docsFolderMenu" role="menu" aria-label="폴더 명령">
+    <button type="button" class="docs-colmenu-item" id="docsFolderMenuAdd" role="menuitem">➕ 하위 폴더 추가</button>
     <button type="button" class="docs-colmenu-item" id="docsFolderMenuMove" role="menuitem">📁 폴더 이동</button>
+    <button type="button" class="docs-colmenu-item danger" id="docsFolderMenuDel" role="menuitem">🗑️ 폴더 삭제</button>
   </div>
 </div>
 
@@ -2764,6 +2817,30 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
     <p class="dsub2">목록에서 숨겨집니다. 시트 기록은 deleted=TRUE 로 남습니다.</p>
     <p class="formerr" id="docsDelErr" hidden></p>
     <div class="dbtns"><button type="button" class="btn-ghost" id="docsDelCancel">취소</button><button type="button" class="btn-danger" id="docsDelOk">삭제</button></div>
+  </div>
+</div>
+
+<!-- V2.9.2: 파일 다중 선택 일괄 삭제 확인 -->
+<div id="docsBulkDelModal" class="overlay overlay-top" hidden>
+  <div class="backdrop" id="docsBulkDelBackdrop"></div>
+  <div class="modal dmodal" role="alertdialog" aria-modal="true" aria-labelledby="docsBulkDelTitle" aria-describedby="docsBulkDelMsg">
+    <h2 id="docsBulkDelTitle">선택 삭제</h2>
+    <p class="dmsg" id="docsBulkDelMsg"></p>
+    <p class="dsub2">목록에서 숨겨집니다. 짝(원본 · PDF 미리보기)이 있으면 함께 삭제되고, 시트 기록은 deleted=TRUE 로 남습니다.</p>
+    <p class="formerr" id="docsBulkDelErr" hidden></p>
+    <div class="dbtns"><button type="button" class="btn-ghost" id="docsBulkDelCancel">취소</button><button type="button" class="btn-danger" id="docsBulkDelOk">삭제</button></div>
+  </div>
+</div>
+
+<!-- V2.9.2: 폴더 삭제 확인 -->
+<div id="docsFolderDelModal" class="overlay overlay-top" hidden>
+  <div class="backdrop" id="docsFolderDelBackdrop"></div>
+  <div class="modal dmodal" role="alertdialog" aria-modal="true" aria-labelledby="docsFolderDelTitle" aria-describedby="docsFolderDelMsg">
+    <h2 id="docsFolderDelTitle">폴더 삭제</h2>
+    <p class="dmsg" id="docsFolderDelMsg"></p>
+    <p class="dsub2">폴더 안의 파일도 모두 삭제됩니다. 시트 기록은 deleted=TRUE 로 남습니다.</p>
+    <p class="formerr" id="docsFolderDelErr" hidden></p>
+    <div class="dbtns"><button type="button" class="btn-ghost" id="docsFolderDelCancel">취소</button><button type="button" class="btn-danger" id="docsFolderDelOk">삭제</button></div>
   </div>
 </div>
 
@@ -2880,7 +2957,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V2.9.1';                       /* V2.9.1: 연예상(연간 출하 예상 = 1~직전월 확정 실적 + 이번 달 실적+남은 예상) 기준을 월목표 % 와 통일 · V2.9 기능 전부 유지 */
+var APP_VER = 'V2.9.2';                       /* V2.9.2: 자료실 다중·드래그앤드랍 업로드 · 파일 다중 선택 일괄 삭제 · 폴더 트리 우클릭(하위 폴더 추가·폴더 삭제) · V2.9.1 기능 전부 유지 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -9270,7 +9347,9 @@ var DOCS_CAT_CLASS = { '공통': 'common', '영업': 'sales', '품질': 'quality
 var DOCS_UI = { docs: [], loadedAt: 0, loading: false, openToken: 0, q: '', path: [], uploadOpen: false, uploading: false,
   uploadFolder: '', newFolderOpen: false, chosenFile: null, uploadErr: '', delId: '', delBusy: false, openBusyId: '',
   replaceId: '', replaceBusy: false, replaceFromViewer: false, viewerUrl: '', viewerName: '',
-  treeOpen: null, treeClosed: {}, menuId: '', menuFresh: false, rowSuppressClick: 0, folderMenuPath: '', moveBusy: false, pdfBusyId: '' };
+  treeOpen: null, treeClosed: {}, menuId: '', menuFresh: false, rowSuppressClick: 0, folderMenuPath: '', moveBusy: false, pdfBusyId: '',
+  selectMode: false, selIds: {}, selAnchor: '', bulkBusy: false, delFolderPath: '' };
+var DOCS_SEQ = { active: false, mode: '', total: 0, done: 0, current: '' };   /* V2.9.2: 순차 업로드·삭제 진행 상태 */
 var DOCS_BLOB_CACHE = {};    /* id -> { url, mime, fileName } */
 /* ================= V2.9 성능: 자료 바이트 IndexedDB 영구 캐시 =================
    · 한 번 받은 PDF/이미지 dataURL 을 브라우저 IndexedDB(`bcd_docs_v1` > `docs`)에 docId 키로 저장한다.
@@ -9668,7 +9747,9 @@ function docsRowHtml(d){
   var dispName = merged ? docsPreviewBaseOf(d.fileName) : (d.fileName || '');
   var actLabel = merged ? 'PDF 미리보기 보기' : ((kind === 'img') ? '크게 보기' : (kind === 'pdf' ? 'PDF 보기' : (docsIsOffice(d) ? 'PDF 미리보기' : '받기')));
   var aria = merged ? (dispName + ' · ' + actLabel + ' · 원본 ' + orig.fileName) : ((d.fileName || '') + ' · ' + actLabel);
-  var html = '<div class="docs-row' + (inCol ? ' in-col' : '') + '" data-doc-id="' + esc(d.id) + '"' + (merged ? ' data-docs-pair="1"' : '') + ' draggable="true" role="listitem" aria-label="' + esc(aria) + '">';
+  var selOn = !!(DOCS_UI.selectMode && DOCS_UI.selIds && DOCS_UI.selIds[d.id]);
+  var html = '<div class="docs-row' + (inCol ? ' in-col' : '') + (selOn ? ' sel' : '') + '" data-doc-id="' + esc(d.id) + '"' + (merged ? ' data-docs-pair="1"' : '') + ' draggable="true" role="listitem" aria-selected="' + (selOn ? 'true' : 'false') + '" aria-label="' + esc(aria) + '">';
+  if (DOCS_UI.selectMode) html += '<span class="docs-selchk' + (selOn ? ' on' : '') + '" data-docs-chk="1" aria-hidden="true">' + (selOn ? '✓' : '') + '</span>';
   html += '<span class="docs-badge ' + kind + '">' + esc(docsBadgeText(d)) + '</span>';
   html += '<button type="button" class="docs-name-btn docs-name" data-docs-open="' + esc(d.id) + '" aria-label="' + esc(dispName + ' ' + actLabel) + '">' + esc(dispName) + '</button>';
   /* V2.9: 공장장 미러링 뷰 — 행 옆에 아주 작은 부천/서인천 태그 */
@@ -9743,6 +9824,8 @@ function renderDocsModal(){
   }
   files = docsViewFiles(files);   /* V2.8: 짝(원본 Office + (미리보기).pdf)은 1줄로 합쳐 보여 준다 */
   files = files.slice().sort(docsNameCmp);   /* V2.9: 파일명 숫자 인식 오름차순(00 → 01 → 02 …) — 폴더·미러링·검색 공통 */
+  /* V2.9.2: 사라진 자료는 선택에서도 뺀다 */
+  (function(){ var ids = DOCS_UI.selIds || {}; Object.keys(ids).forEach(function(id){ if (!docsFind(id)) delete ids[id]; }); })();
   if (foldersEl) {
     foldersEl.innerHTML = folders.map(docsFolderCardHtml).join('');
     foldersEl.hidden = !folders.length;
@@ -9767,6 +9850,7 @@ function renderDocsModal(){
   docsLoadThumbs(files);
   renderDocsTray();   /* V2.6: 담긴 칩·담기 버튼 상태를 목록과 함께 맞춘다 */
   docsTreePaneRender();   /* V2.7: 좌측 탐색기 폴더 트리 */
+  docsSelSyncUi();   /* V2.9.2: 다중 선택 바·토글 상태 */
 }
 function loadDocsList(force){
   if (!TOK || !canUseDocs()) return Promise.resolve([]);
@@ -9802,6 +9886,7 @@ function openDocsModal(){
   DOCS_UI.newFolderOpen = false; DOCS_UI.uploadFolder = ''; DOCS_UI.path = [];
   DOCS_UI.q = ''; DOCS_UI.replaceId = ''; DOCS_UI.replaceBusy = false;
   DOCS_UI.loading = true;
+  docsSelExit(); docsDropZoneHide();   /* V2.9.2: 다중 선택·드랍존 초기화 */
   if ($('docsSearch')) $('docsSearch').value = '';
   if ($('docsNewFolderName')) $('docsNewFolderName').value = '';
   try { $('docsMemo').value = ''; } catch (e) {}
@@ -9826,7 +9911,7 @@ function openDocsModal(){
 }
 function closeDocsModal(refocus, force){
   var m = $('docsModal'); if (!m || m.hidden) return;
-  if ((DOCS_UI.uploading || DOCS_UI.replaceBusy) && !force) return;   /* 올리는 중에는 닫지 않는다 */
+  if ((DOCS_UI.uploading || DOCS_UI.replaceBusy || DOCS_UI.bulkBusy) && !force) return;   /* 올리는 중·삭제 중에는 닫지 않는다 */
   if (DOCS_COL.dirty && DOCS_COL.activeId) { try { docsColSave(true); } catch (eSave) {} }   /* V2.6: 자동 저장 못 끝낸 변경을 보낸다 */
   if (DOCS_COL.saveTimer) { clearTimeout(DOCS_COL.saveTimer); DOCS_COL.saveTimer = 0; }
   closeDocsSlide(false); closeDocsColPicker(true); docsColCloseDelete(false); closeDocsViewer(); closeDocsDelete(false);
@@ -9836,6 +9921,7 @@ function closeDocsModal(refocus, force){
   DOCS_UI.openToken++; DOCS_UI.loading = false; DOCS_UI.uploadOpen = false; DOCS_UI.chosenFile = null; DOCS_UI.uploadErr = '';
   DOCS_UI.newFolderOpen = false; DOCS_UI.uploadFolder = '';
   DOCS_UI.openBusyId = ''; DOCS_UI.uploading = false; DOCS_UI.replaceId = '';
+  docsSelExit(); docsDropZoneHide(); DOCS_UI.bulkBusy = false; DOCS_UI.delFolderPath = ''; docsSeqUi(false, 0, '');
   if (refocus && $('tabDocs')) { try { $('tabDocs').focus({ preventScroll: true }); } catch (e) {} }
 }
 function docsSetPath(pathArr){
@@ -9843,6 +9929,7 @@ function docsSetPath(pathArr){
   DOCS_UI.q = ''; if ($('docsSearch')) $('docsSearch').value = '';
   DOCS_UI.uploadFolder = docsIsMirrorPath(docsCurPath()) ? '' : docsCurPath();   /* V2.9: 공장장 가상 뷰는 실제 폴더가 아니다 */
   DOCS_UI.newFolderOpen = false;
+  docsSelExit();   /* V2.9.2: 폴더를 바꾸면 선택 해제 */
   if (!docsIsMirrorPath(docsCurPath())) docsTreeExpandFor(docsCurPath());   /* V2.7: 선택 폴더까지 트리 펼침 */
   renderDocsModal();
 }
@@ -10067,6 +10154,413 @@ function docsFolderProtectedClient(p){
   return false;
 }
 
+/* ================= V2.9.2: 자료실 다중·드래그앤드랍 업로드 · 다중 선택 삭제 · 폴더 우클릭 메뉴 ================= */
+var DOCS_DEFAULT_UPLOAD_FOLDER = '부천공장/공용';
+function docsModalOpen(){ var m = $('docsModal'); return !!(m && !m.hidden); }
+/** OS 탐색기에서 끌어온 파일 드래그인지 — dataTransfer.types 에 'Files' 가 있을 때만 참.
+    앱 내부의 파일 행·폴더 드래그(이동·모음집 담기)와는 절대 섞이지 않는다. */
+function docsIsFileDrag(ev){
+  try {
+    var dt = ev && ev.dataTransfer;
+    if (!dt || !dt.types) return false;
+    for (var i = 0; i < dt.types.length; i++) { if (dt.types[i] === 'Files') return true; }
+    return false;
+  } catch (e) { return false; }
+}
+/* ---------- 다중 선택 상태 ---------- */
+function docsSelCount(){ var ids = DOCS_UI.selIds || {}; var n = 0; for (var k in ids) if (ids.hasOwnProperty(k) && ids[k] && docsFind(k)) n++; return n; }
+function docsSelClear(){ DOCS_UI.selIds = {}; DOCS_UI.selAnchor = ''; }
+function docsSelExit(){ DOCS_UI.selectMode = false; docsSelClear(); }
+function docsSelSyncUi(){
+  var btn = $('docsSelectBtn');
+  if (btn) {
+    btn.setAttribute('aria-pressed', DOCS_UI.selectMode ? 'true' : 'false');
+    btn.textContent = DOCS_UI.selectMode ? '완료' : '선택';
+    btn.disabled = !!(DOCS_UI.uploading || DOCS_UI.bulkBusy);
+  }
+  var n = docsSelCount();
+  var bar = $('docsSelBar'); if (bar) bar.hidden = !(n > 0);
+  var t = $('docsSelText'); if (t) t.textContent = n + '개 선택됨';
+  var del = $('docsSelDelBtn'); if (del) del.disabled = !(n > 0) || !!DOCS_UI.bulkBusy;
+  var clr = $('docsSelClearBtn'); if (clr) clr.disabled = !!DOCS_UI.bulkBusy;
+}
+function docsVisibleRowIds(){
+  var out = [];
+  try {
+    var els = document.querySelectorAll('#docsList .docs-row');
+    for (var i = 0; i < els.length; i++) out.push(els[i].getAttribute('data-doc-id') || '');
+  } catch (e) {}
+  return out;
+}
+/** 행 클릭 — 선택 모드에서 누르면 토글, Shift+클릭은 범위 선택, Ctrl/⌘+클릭은 바로 다중 선택 시작 */
+function docsSelClickRow(id, ev){
+  if (!id || !docsFind(id)) return;
+  if (!DOCS_UI.selectMode) DOCS_UI.selectMode = true;
+  var ids = DOCS_UI.selIds || (DOCS_UI.selIds = {});
+  var shift = !!(ev && ev.shiftKey);
+  var anchor = DOCS_UI.selAnchor || '';
+  if (shift && anchor && anchor !== id) {
+    var order = docsVisibleRowIds();
+    var a = order.indexOf(anchor), b = order.indexOf(id);
+    if (a >= 0 && b >= 0) {
+      var lo = Math.min(a, b), hi = Math.max(a, b);
+      for (var i = lo; i <= hi; i++) if (order[i]) ids[order[i]] = 1;
+    } else { ids[id] = 1; }
+  } else if (ids[id]) { delete ids[id]; }
+  else { ids[id] = 1; }
+  DOCS_UI.selAnchor = id;
+  renderDocsModal();
+}
+/* ---------- 순차 작업 진행 막대 (#docsSeqBar) ---------- */
+function docsSeqUi(on, pct, text, loc){
+  var bar = $('docsSeqBar'); if (!bar) return;
+  bar.hidden = !on;
+  if (!on) return;
+  var p = Math.max(0, Math.min(100, Number(pct) || 0));
+  var fill = $('docsSeqFill'); if (fill) fill.style.width = p + '%';
+  var tx = $('docsSeqText'); if (tx) tx.textContent = text || '';
+  var lc = $('docsSeqLoc'); if (lc) { lc.textContent = loc ? ('→ ' + loc) : ''; lc.hidden = !loc; }
+}
+function docsFileCheck(file){
+  if (!file) return '파일을 먼저 선택해 주세요.';
+  var ext = docsExtOf(file.name);
+  if (!DOCS_EXT_KIND[ext]) return 'PDF · 엑셀(xlsx/xls/csv) · 사진(jpg/png/webp/heic) · PPT(pptx/ppt) · DOCX(docx/doc)만 올릴 수 있습니다.';
+  if (file.size > DOCS_MAX_BYTES) return '파일은 최대 20MB까지 올릴 수 있습니다. (이 파일 ' + docsSizeText(file.size) + ')';
+  if (!(file.size > 0)) return '빈 파일은 올릴 수 없습니다.';
+  return '';
+}
+function docsFileShortFail(file){
+  var ext = docsExtOf(file && file.name);
+  if (!DOCS_EXT_KIND[ext]) return '허용되지 않는 형식';
+  if (file.size > DOCS_MAX_BYTES) return '최대 20MB 초과';
+  return '빈 파일';
+}
+function docsFailureSummary(fails){
+  var arr = fails || [];
+  var s = arr.slice(0, 3).map(function(f){ return f.name + '(' + (f.text || '실패') + ')'; }).join(', ');
+  if (arr.length > 3) s += ' 외 ' + (arr.length - 3) + '개';
+  return s;
+}
+function docsDeleteShortErr(m){
+  if (m === 'FORBIDDEN') return '권한 없음';
+  if (m === 'NOT_FOUND') return '이미 삭제됨';
+  if (m === 'BUSY') return '잠시 뒤 다시';
+  if (m === 'AUTH_REQUIRED') return '다시 로그인 필요';
+  return '실패';
+}
+/** 다중 업로드·드래그앤드랍의 도착 폴더 — 현재 열린 폴더(또는 새 폴더로 정한 위치).
+    `공장장` 평면 미러링 뷰·루트처럼 업로드 폴더가 모호하면 `부천공장/공용` 으로 폴백한다. */
+function docsSeqTargetFolder(){
+  var up = docsNormPath(DOCS_UI.uploadFolder);
+  var cur = docsNormPath(docsCurPath());
+  var folder = '';
+  if (DOCS_UI.uploadOpen && up && !docsIsMirrorPath(up)) folder = up;
+  else if (cur && !docsIsMirrorPath(cur)) folder = cur;
+  if (!folder) return { folder: DOCS_DEFAULT_UPLOAD_FOLDER, fallback: true };
+  return { folder: folder, fallback: false };
+}
+function docsDropZoneShow(on){
+  var el = $('docsDropZone'); if (!el) return;
+  if (on) {
+    var tgt = docsSeqTargetFolder();
+    var sub = $('docsDropZoneSub');
+    if (sub) sub.textContent = '→ ' + tgt.folder.split('/').join(' › ') + (tgt.fallback ? ' · 현재 폴더가 없어 기본 폴더로 올라갑니다' : '');
+  }
+  el.hidden = !on;
+}
+function docsDropZoneHide(){ var el = $('docsDropZone'); if (el) el.hidden = true; }
+/** 한 파일 업로드(작은 파일 1방 · 3MB 초과는 청크) — 기존 docsDoUpload 로직을 공용 함수로 뺐다 */
+function docsUploadOneFile(file, folder, memo, onProgress){
+  var ext = docsExtOf(file.name);
+  var mime = DOCS_EXT_MIME[ext] || file.type || '';
+  function pr(pct, note){ try { if (onProgress) onProgress(pct, note || ''); } catch (e) {} }
+  if (file.size <= DOCS_CHUNK_BYTES) {
+    return docsReadBase64(file).then(function(b64){
+      pr(35, '');
+      return dataApi('uploadDoc', [TOK, deviceName(), folder, file.name, mime, b64, memo]);
+    });
+  }
+  var total = Math.ceil(file.size / DOCS_CHUNK_BYTES);
+  var uploadId = '';
+  return dataApi('beginDocUpload', [TOK, deviceName(), folder, file.name, mime, file.size, memo]).then(function(res){
+    uploadId = (res && res.uploadId) ? String(res.uploadId) : '';
+    if (!uploadId) throw new Error('UPLOAD_FAILED');
+    var chain = Promise.resolve();
+    for (var i = 0; i < total; i++) {
+      (function(idx){
+        chain = chain.then(function(){
+          var s = idx * DOCS_CHUNK_BYTES, e = Math.min(file.size, s + DOCS_CHUNK_BYTES);
+          return docsReadBase64(file.slice(s, e)).then(function(b64){
+            return dataApi('uploadDocChunk', [TOK, deviceName(), uploadId, idx, b64]);
+          }).then(function(){
+            pr(Math.round(((idx + 1) / (total + 1)) * 100), '조각 ' + (idx + 1) + '/' + total);
+          });
+        });
+      })(i);
+    }
+    return chain.then(function(){
+      pr(94, 'cleanup');
+      return dataApi('finishDocUpload', [TOK, deviceName(), uploadId]);
+    });
+  }).catch(function(e){
+    if (uploadId) { try { dataApi('cancelDocUpload', [TOK, deviceName(), uploadId]).catch(function(){}); } catch (e2) {} }
+    throw e;
+  });
+}
+/** V2.9.2: 여러 파일을 현재 폴더에 '하나씩 순서대로' 올린다 (Apps Script 동시 요청 충돌 방지).
+    개별 실패는 모아 두었다가 마지막에 요약 토스트로 알리고, 다음 파일은 계속 올린다. */
+function docsStartSequentialUpload(files, folderOpt){
+  if (DOCS_UI.uploading || DOCS_UI.bulkBusy || !canUseDocs()) return;
+  var list = [];
+  for (var i = 0; i < (files || []).length; i++) if (files[i]) list.push(files[i]);
+  if (!list.length) return;
+  var tgt = docsSeqTargetFolder();
+  var folder = docsNormPath(folderOpt || tgt.folder);
+  var fallback = !!tgt.fallback;
+  if (!folder || docsIsMirrorPath(folder)) { folder = DOCS_DEFAULT_UPLOAD_FOLDER; fallback = true; }
+  var todo = [], fails = [];
+  list.forEach(function(f){
+    var bad = docsFileCheck(f);
+    if (bad) fails.push({ name: f.name, text: docsFileShortFail(f) });
+    else todo.push(f);
+  });
+  if (!todo.length) {
+    var m0 = '올릴 수 있는 파일이 없습니다. — ' + docsFailureSummary(fails);
+    DOCS_UI.uploadErr = m0; setDocsUploadErr(m0);
+    toast(m0, 4800);
+    return;
+  }
+  var total = todo.length, okN = 0, authAbort = false;
+  DOCS_UI.uploading = true; DOCS_UI.uploadErr = '';
+  setDocsUploadErr('');
+  DOCS_SEQ = { active: true, mode: 'upload', total: total, done: 0, current: todo[0].name };
+  setDocsUploadBusy(true);
+  docsSelSyncUi();
+  var locText = folder.split('/').join(' › ');
+  docsSeqUi(true, 0, '업로드 중 1/' + total + ' · ' + todo[0].name, locText);
+  toast((fallback ? '현재 폴더가 없어 ‘' + locText + '’에 업로드합니다. · ' : '') + '업로드 중 1/' + total + ' · ' + todo[0].name, 2600);
+  var chain = Promise.resolve();
+  todo.forEach(function(f, idx){
+    chain = chain.then(function(){
+      if (authAbort) { fails.push({ name: f.name, text: '다시 로그인 필요' }); return; }
+      DOCS_SEQ.done = idx; DOCS_SEQ.current = f.name;
+      var baseTxt = '업로드 중 ' + (idx + 1) + '/' + total + ' · ' + f.name;
+      docsSeqUi(true, Math.round(idx / total * 100), baseTxt, locText);
+      toast(baseTxt, 2600);
+      return docsUploadOneFile(f, folder, '', function(pct, note){
+        var overall = Math.round(((idx + (Number(pct) || 0) / 100) / total) * 100);
+        docsSeqUi(true, overall, baseTxt + (note === 'cleanup' ? ' · 정리 중…' : (note ? ' · ' + note : '')), locText);
+      }).then(function(res){
+        if (res && Array.isArray(res.docs)) { DOCS_UI.docs = res.docs; DOCS_UI.loadedAt = Date.now(); }
+        else if (res && res.doc) { DOCS_UI.docs = [res.doc].concat(DOCS_UI.docs || []); }
+        okN++;
+        DOCS_SEQ.done = okN;
+        DOCS_UI.path = folder.split('/');
+        DOCS_UI.uploadFolder = folder;
+        renderDocsModal();
+      }).catch(function(e){
+        var m = (e && e.message) ? e.message : String(e || '');
+        if (m.indexOf('AUTH_REQUIRED') >= 0) { authAbort = true; fails.push({ name: f.name, text: '다시 로그인 필요' }); return; }
+        fails.push({ name: f.name, text: docsErrMsg(e) });
+      });
+    });
+  });
+  chain.then(function(){
+    DOCS_UI.uploading = false; DOCS_SEQ = { active: false, mode: '', total: 0, done: 0, current: '' };
+    setDocsUploadBusy(false); docsSeqUi(false, 0, '');
+    try { $('docsFile').value = ''; } catch (e0) {}
+    DOCS_UI.chosenFile = null;
+    if (!fails.length) { DOCS_UI.uploadOpen = false; DOCS_UI.newFolderOpen = false; }
+    syncDocsUploadBox();
+    renderDocsModal();
+    if (authAbort) { handleAuthRequiredInApp(); return; }
+    if (!fails.length) {
+      toast(okN + '개 업로드 완료' + (fallback ? ' · ' + locText : ''), 3200);
+    } else {
+      var msg = (okN ? (okN + '개 업로드 완료 · ') : '') + fails.length + '개 실패 — ' + docsFailureSummary(fails);
+      DOCS_UI.uploadErr = msg;
+      DOCS_UI.uploadOpen = true; DOCS_UI.newFolderOpen = false;
+      syncDocsUploadBox();
+      toast(msg, 5600);
+    }
+  });
+}
+/* ---------- 순차 삭제(다중 선택 · 폴더 삭제 공용) ---------- */
+function docsCleanupDeletedId(id){
+  var c = DOCS_BLOB_CACHE[id];
+  if (c && c.url && String(c.url).indexOf('blob:') === 0) { try { URL.revokeObjectURL(c.url); } catch (e) {} }
+  delete DOCS_BLOB_CACHE[id];
+  delete DOCS_PDF.docs[id];
+  docsIdbDelete(id);
+  if (DOCS_VIEW.open && DOCS_VIEW.id === id) closeDocsViewer();
+  docsColDropRef(id);
+}
+function docsExpandPairIds(selIds){
+  var out = [], seen = {};
+  (selIds || []).forEach(function(id){
+    var partner = docsPairPartnerId(id);
+    [id, partner].forEach(function(x){
+      if (x && !seen[x] && docsFind(x)) { seen[x] = 1; out.push(x); }
+    });
+  });
+  return out;
+}
+function docsDeleteIdsSequential(ids, label){
+  ids = (ids || []).filter(function(x, i, a){ return x && a.indexOf(x) === i; });
+  var total = ids.length, done = 0, fails = [], authAbort = false;
+  if (!total) return Promise.resolve({ done: 0, total: 0, fails: [], authAbort: false });
+  DOCS_SEQ = { active: true, mode: 'delete', total: total, done: 0, current: '' };
+  docsSeqUi(true, 0, (label || '삭제 중') + ' 0/' + total, '');
+  var chain = Promise.resolve();
+  ids.forEach(function(id, idx){
+    chain = chain.then(function(){
+      var d = docsFind(id);
+      var nm = d ? (docsDisplayName(d) || d.fileName || id) : id;
+      if (authAbort) { fails.push({ name: nm, text: '다시 로그인 필요' }); return; }
+      docsSeqUi(true, Math.round(idx / total * 100), (label || '삭제 중') + ' ' + (idx + 1) + '/' + total + ' · ' + nm, '');
+      return dataApi('deleteDoc', [TOK, deviceName(), id]).then(function(res){
+        done++;
+        docsCleanupDeletedId(id);
+        if (res && Array.isArray(res.docs)) { DOCS_UI.docs = res.docs; DOCS_UI.loadedAt = Date.now(); }
+        else DOCS_UI.docs = (DOCS_UI.docs || []).filter(function(x){ return x && x.id !== id; });
+        docsSeqUi(true, Math.round(done / total * 100), (label || '삭제 중') + ' ' + done + '/' + total + ' · ' + nm, '');
+      }).catch(function(e){
+        var m = (e && e.message) ? e.message : String(e || '');
+        if (m.indexOf('AUTH_REQUIRED') >= 0) authAbort = true;
+        fails.push({ name: nm, text: docsDeleteShortErr(m) });
+      });
+    });
+  });
+  return chain.then(function(){
+    DOCS_SEQ = { active: false, mode: '', total: 0, done: 0, current: '' };
+    docsSeqUi(false, 0, '');
+    return { done: done, total: total, fails: fails, authAbort: authAbort };
+  });
+}
+/* ---------- 다중 선택 일괄 삭제 ---------- */
+function openDocsBulkDelete(){
+  if (DOCS_UI.bulkBusy) return;
+  var n = docsSelCount(); if (!n) return;
+  var modal = $('docsBulkDelModal'); if (!modal) return;
+  var msg = $('docsBulkDelMsg'); if (msg) msg.textContent = '선택한 ' + n + '개 자료를 삭제할까요?';
+  var er = $('docsBulkDelErr'); if (er) { er.hidden = true; er.textContent = ''; }
+  modal.hidden = false;
+  try { $('docsBulkDelCancel').focus({ preventScroll: true }); } catch (e) {}
+}
+function closeDocsBulkDelete(refocus){
+  var m = $('docsBulkDelModal'); if (!m || m.hidden) return;
+  m.hidden = true;
+  if (refocus && docsModalOpen()) { try { $('docsClose').focus({ preventScroll: true }); } catch (e) {} }
+}
+function confirmDocsBulkDelete(){
+  if (DOCS_UI.bulkBusy) return;
+  var selIds = Object.keys(DOCS_UI.selIds || {}).filter(function(id){ return !!(DOCS_UI.selIds[id] && docsFind(id)); });
+  if (!selIds.length) { closeDocsBulkDelete(false); return; }
+  var ids = docsExpandPairIds(selIds);
+  var selCount = selIds.length;
+  DOCS_UI.bulkBusy = true;
+  var okBtn = $('docsBulkDelOk'); if (okBtn) okBtn.disabled = true;
+  var cancelBtn = $('docsBulkDelCancel'); if (cancelBtn) cancelBtn.disabled = true;
+  docsSelSyncUi();
+  docsDeleteIdsSequential(ids, '삭제 중').then(function(R){
+    DOCS_UI.bulkBusy = false;
+    if (okBtn) okBtn.disabled = false;
+    if (cancelBtn) cancelBtn.disabled = false;
+    closeDocsBulkDelete(false);
+    docsSelExit();
+    renderDocsModal();
+    if (R.authAbort) { handleAuthRequiredInApp(); return; }
+    if (!R.fails.length) {
+      if (R.done > selCount) toast(selCount + '개 자료를 삭제했습니다. (원본·미리보기 포함 ' + R.done + '개)', 3400);
+      else toast(R.done + '개 자료를 삭제했습니다.', 3200);
+    } else {
+      var msg = (R.done ? R.done + '개 삭제 완료 · ' : '') + R.fails.length + '개 실패 — ' + docsFailureSummary(R.fails);
+      toast(msg, 5600);
+      loadDocsList(true).then(function(){ renderDocsModal(); });
+    }
+  });
+}
+/* ---------- 폴더 트리 우클릭(길게 누르기) 메뉴: 하위 폴더 추가 · 폴더 삭제 ---------- */
+function docsOpenNewFolderIn(path){
+  if (DOCS_UI.uploading || DOCS_UI.bulkBusy || DOCS_UI.replaceBusy) return;
+  var p = docsNormPath(path); if (!p || p === DOCS_MIRROR_PATH) return;
+  docsTreeExpandFor(p);
+  DOCS_UI.path = p.split('/');
+  DOCS_UI.q = ''; if ($('docsSearch')) $('docsSearch').value = '';
+  docsSelExit();
+  DOCS_UI.uploadFolder = p;
+  DOCS_UI.uploadOpen = true;
+  DOCS_UI.uploadErr = '';
+  DOCS_UI.chosenFile = null;
+  DOCS_UI.newFolderOpen = true;
+  renderDocsModal();
+  syncDocsUploadBox();
+  try { $('docsNewFolderName').focus({ preventScroll: true }); } catch (e) {}
+}
+function docsFolderSubtreeDocs(path){
+  var p = docsNormPath(path); if (!p) return [];
+  return (DOCS_UI.docs || []).filter(function(d){
+    var f = docsNormPath(d && d.folder);
+    return f === p || f.indexOf(p + '/') === 0;
+  });
+}
+function openDocsFolderDelete(path){
+  var p = docsNormPath(path); if (!p) return;
+  if (p === DOCS_MIRROR_PATH) { toast('공장장 보기는 실제 폴더가 아니라 삭제할 수 없습니다.', 3200); return; }
+  if (docsFolderProtectedClient(p)) { toast('기본 폴더는 삭제할 수 없습니다.', 3200); return; }
+  var modal = $('docsFolderDelModal'); if (!modal) return;
+  DOCS_UI.delFolderPath = p;
+  var docs = docsFolderSubtreeDocs(p);
+  var viewN = docsViewFiles(docs).length;
+  var label = p.split('/').join(' › ');
+  var msg = $('docsFolderDelMsg');
+  if (msg) msg.textContent = viewN
+    ? ('‘' + label + '’ 폴더와 그 안의 파일 ' + viewN + '개(하위 폴더 포함)를 모두 삭제할까요?')
+    : ('‘' + label + '’ 폴더를 삭제할까요?');
+  var er = $('docsFolderDelErr'); if (er) { er.hidden = true; er.textContent = ''; }
+  modal.hidden = false;
+  try { $('docsFolderDelCancel').focus({ preventScroll: true }); } catch (e) {}
+}
+function closeDocsFolderDelete(refocus){
+  var m = $('docsFolderDelModal'); if (!m || m.hidden) return;
+  m.hidden = true;
+  DOCS_UI.delFolderPath = '';
+  if (refocus && docsModalOpen()) { try { $('docsClose').focus({ preventScroll: true }); } catch (e) {} }
+}
+function confirmDocsFolderDelete(){
+  if (DOCS_UI.bulkBusy) return;
+  var p = DOCS_UI.delFolderPath; if (!p) { closeDocsFolderDelete(false); return; }
+  var docs = docsFolderSubtreeDocs(p);
+  var viewN = docsViewFiles(docs).length;
+  var ids = docsExpandPairIds(docs.map(function(d){ return d.id; }).filter(function(id){ return docsFind(id); }));
+  DOCS_UI.bulkBusy = true;
+  var okBtn = $('docsFolderDelOk'); if (okBtn) okBtn.disabled = true;
+  var cancelBtn = $('docsFolderDelCancel'); if (cancelBtn) cancelBtn.disabled = true;
+  docsDeleteIdsSequential(ids, '삭제 중').then(function(R){
+    DOCS_UI.bulkBusy = false;
+    if (okBtn) okBtn.disabled = false;
+    if (cancelBtn) cancelBtn.disabled = false;
+    closeDocsFolderDelete(false);
+    if (R.authAbort) { handleAuthRequiredInApp(); return; }
+    var cur = docsCurPath();
+    if (cur === p || cur.indexOf(p + '/') === 0) {
+      var parent = p.split('/').slice(0, -1).join('/');
+      docsSelExit();
+      docsSetPath(parent ? parent.split('/') : []);
+    } else {
+      renderDocsModal();
+    }
+    var label = p.split('/').join(' › ');
+    if (!R.fails.length) {
+      toast(viewN ? ('‘' + label + '’ 폴더와 파일 ' + viewN + '개를 삭제했습니다.') : ('‘' + label + '’ 폴더를 삭제했습니다.'), 3600);
+    } else {
+      var msg = (R.done ? R.done + '개 삭제 완료 · ' : '') + R.fails.length + '개 실패 — ' + docsFailureSummary(R.fails);
+      toast('‘' + label + '’ 폴더 삭제: ' + msg, 5600);
+      loadDocsList(true).then(function(){ renderDocsModal(); });
+    }
+  });
+}
+
 /* ---- V2.7: 이동 (moveDoc · moveDocFolder) — 팝업으로 고르기 + 드래그 앤 드랍 공용 ---- */
 function closeDocsMoveModal(refocus){
   var m = $('docsMoveModal'); if (!m || m.hidden) return;
@@ -10271,6 +10765,8 @@ function docsFolderMenuOpen(path, anchorEl, fresh){
   DOCS_UI.folderMenuPath = p;
   DOCS_UI.menuFresh = !!fresh;
   if (fresh) setTimeout(function(){ DOCS_UI.menuFresh = false; }, 420);
+  var addBtn = $('docsFolderMenuAdd'); if (addBtn) addBtn.hidden = (p === DOCS_MIRROR_PATH);
+  var delBtn = $('docsFolderMenuDel'); if (delBtn) delBtn.hidden = (p === DOCS_MIRROR_PATH || docsFolderProtectedClient(p));
   wrap.hidden = false;
   var r = anchorEl && anchorEl.getBoundingClientRect ? anchorEl.getBoundingClientRect() : null;
   var mw = menu.offsetWidth || 150, mh = menu.offsetHeight || 56;
@@ -10286,12 +10782,14 @@ function docsFolderMenuOpen(path, anchorEl, fresh){
   if (top + mh > window.innerHeight - 8) top = Math.max(8, window.innerHeight - mh - 8);
   menu.style.left = left + 'px';
   menu.style.top = top + 'px';
-  try { $('docsFolderMenuMove').focus({ preventScroll: true }); } catch (e) {}
+  try { var fr = menu.querySelector('.docs-colmenu-item:not([hidden])'); if (fr) fr.focus({ preventScroll: true }); } catch (e) {}
 }
 function docsFolderMenuAction(act){
   var p = DOCS_UI.folderMenuPath; docsFolderMenuClose(false);
   if (!p) return;
-  if (act === 'move') openDocsMoveFolder(p);
+  if (act === 'move') { openDocsMoveFolder(p); return; }
+  if (act === 'add') { docsOpenNewFolderIn(p); return; }
+  if (act === 'del') { openDocsFolderDelete(p); return; }
 }
 
 /* ---- V2.7: 꾸욱(500ms, 이동 없음) · 우클릭 공용 롱프레스 ---- */
@@ -10360,6 +10858,7 @@ function docsDropClearHighlight(){
   } catch (e) {}
 }
 function docsOnDragOver(ev){
+  if (docsIsFileDrag(ev)) return;   /* V2.9.2: OS 파일 드래그는 업로드 드랍존이 맡는다 — 내부 이동과 충돌 금지 */
   var node = docsDropTargetNode(ev);
   if (!node) { docsDropClearHighlight(); return; }
   ev.preventDefault();
@@ -10368,10 +10867,12 @@ function docsOnDragOver(ev){
   node.classList.add('drag-over');
 }
 function docsOnDragLeave(ev){
+  if (docsIsFileDrag(ev)) return;
   var node = docsDropTargetNode(ev);
   if (node) node.classList.remove('drag-over');
 }
 function docsOnDrop(ev){
+  if (docsIsFileDrag(ev)) return;   /* V2.9.2: OS 파일 드롭은 업로드 드랍존(#docsModal .docsmodal drop)에서만 처리 */
   var node = docsDropTargetNode(ev);
   if (!node) return;
   ev.preventDefault();
@@ -11275,36 +11776,33 @@ function docsReadBase64(blobPart){
   });
 }
 function onDocsFileChosen(ev){
-  /* V2.5.3: 업로드는 원본 파일 바이트를 그대로 보낸다 — 이미지를 재압축(저화질 변환)하지 않는다. */
+  /* V2.5.3: 업로드는 원본 파일 바이트를 그대로 보낸다 — 이미지를 재압축(저화질 변환)하지 않는다.
+     V2.9.2: 여러 파일 선택(multiple) — 1개면 기존처럼 확인 후 [올리기], 2개 이상은 현재 폴더에 바로 순서대로 올린다. */
   var input = ev && ev.target ? ev.target : $('docsFile');
-  var file = input && input.files && input.files[0];
-  if (!file) { DOCS_UI.chosenFile = null; syncDocsUploadBox(); return; }
+  var files = [];
+  try { files = (input && input.files) ? Array.prototype.slice.call(input.files) : []; } catch (eL) { files = []; }
+  if (!files.length) { DOCS_UI.chosenFile = null; syncDocsUploadBox(); return; }
   if (DOCS_UI.uploading) { try { input.value = ''; } catch (e) {} return; }
   DOCS_UI.uploadErr = '';
-  var ext = docsExtOf(file.name);
-  if (!DOCS_EXT_KIND[ext]) {
-    DOCS_UI.chosenFile = null;
-    DOCS_UI.uploadErr = 'PDF · 엑셀(xlsx/xls/csv) · 사진(jpg/png/webp/heic) · PPT(pptx/ppt) · DOCX(docx/doc)만 올릴 수 있습니다.';
-    try { input.value = ''; } catch (e2) {}
+  if (files.length === 1) {
+    var file = files[0];
+    var bad = docsFileCheck(file);
+    if (bad) {
+      DOCS_UI.chosenFile = null;
+      DOCS_UI.uploadErr = bad;
+      try { input.value = ''; } catch (e2) {}
+      syncDocsUploadBox();
+      return;
+    }
+    DOCS_UI.chosenFile = file;
     syncDocsUploadBox();
     return;
   }
-  if (file.size > DOCS_MAX_BYTES) {
-    DOCS_UI.chosenFile = null;
-    DOCS_UI.uploadErr = '파일은 최대 20MB까지 올릴 수 있습니다. (이 파일 ' + docsSizeText(file.size) + ')';
-    try { input.value = ''; } catch (e3) {}
-    syncDocsUploadBox();
-    return;
-  }
-  if (!(file.size > 0)) {
-    DOCS_UI.chosenFile = null;
-    DOCS_UI.uploadErr = '빈 파일은 올릴 수 없습니다.';
-    try { input.value = ''; } catch (e4) {}
-    syncDocsUploadBox();
-    return;
-  }
-  DOCS_UI.chosenFile = file;
+  /* 2개 이상 — 바로 순차 업로드 시작 */
+  try { input.value = ''; } catch (e3) {}
+  DOCS_UI.chosenFile = null;
   syncDocsUploadBox();
+  docsStartSequentialUpload(files, null);
 }
 function docsOpenNewFolder(){
   if (DOCS_UI.uploading || DOCS_UI.replaceBusy) return;
@@ -11355,43 +11853,13 @@ function docsDoUpload(){
     return;
   }
   var memo = String($('docsMemo').value || '').trim().slice(0, 200);
-  var mime = DOCS_EXT_MIME[ext] || file.type || '';
   DOCS_UI.uploading = true; DOCS_UI.uploadErr = '';
   setDocsUploadErr(''); setDocsUploadBusy(true); setDocsProgress(true, 0, '올리는 중…');
-  var work;
-  if (file.size <= DOCS_CHUNK_BYTES) {
-    work = docsReadBase64(file).then(function(b64){
-      setDocsProgress(true, 35, '올리는 중…');
-      return dataApi('uploadDoc', [TOK, deviceName(), folder, file.name, mime, b64, memo]);
-    });
-  } else {
-    var total = Math.ceil(file.size / DOCS_CHUNK_BYTES);
-    var uploadId = '';
-    work = dataApi('beginDocUpload', [TOK, deviceName(), folder, file.name, mime, file.size, memo]).then(function(res){
-      uploadId = (res && res.uploadId) ? String(res.uploadId) : '';
-      if (!uploadId) throw new Error('UPLOAD_FAILED');
-      var chain = Promise.resolve();
-      for (var i = 0; i < total; i++) {
-        (function(idx){
-          chain = chain.then(function(){
-            var s = idx * DOCS_CHUNK_BYTES, e = Math.min(file.size, s + DOCS_CHUNK_BYTES);
-            return docsReadBase64(file.slice(s, e)).then(function(b64){
-              return dataApi('uploadDocChunk', [TOK, deviceName(), uploadId, idx, b64]);
-            }).then(function(){
-              setDocsProgress(true, Math.round(((idx + 1) / (total + 1)) * 100), '올리는 중… 조각 ' + (idx + 1) + '/' + total);
-            });
-          });
-        })(i);
-      }
-      return chain.then(function(){
-        setDocsProgress(true, 94, '파일을 정리하는 중…');
-        return dataApi('finishDocUpload', [TOK, deviceName(), uploadId]);
-      });
-    }).catch(function(e){
-      if (uploadId) { try { dataApi('cancelDocUpload', [TOK, deviceName(), uploadId]).catch(function(){}); } catch (e2) {} }
-      throw e;
-    });
-  }
+  /* V2.9.2: 한 파일 업로드 본체는 docsUploadOneFile 로 공용화 (다중·드랍 업로드와 같은 경로) */
+  var work = docsUploadOneFile(file, folder, memo, function(pct, note){
+    if (note === 'cleanup') setDocsProgress(true, 94, '파일을 정리하는 중…');
+    else setDocsProgress(true, pct, '올리는 중…' + (note ? (' ' + note) : ''));
+  });
   work.then(function(res){
     DOCS_UI.uploading = false; DOCS_UI.uploadErr = '';
     setDocsUploadBusy(false); setDocsProgress(false, 0, '');
@@ -11425,6 +11893,13 @@ if ($('docsModal')) $('docsModal').addEventListener('click', function(ev){
   if (fm) { ev.preventDefault(); ev.stopPropagation(); docsFolderMenuOpen(fm.getAttribute('data-folder-more'), fm, false); return; }
   var mr = t && t.closest ? t.closest('[data-docs-more]') : null;
   if (mr) { ev.preventDefault(); ev.stopPropagation(); docsRowMenuOpen(mr.getAttribute('data-docs-more'), mr, false); return; }
+  /* V2.9.2: 파일 다중 선택 — 선택 모드에서는 행 클릭=토글, PC는 Ctrl/⌘+클릭 · Shift+클릭으로 바로 다중 선택 */
+  var rowEl = t && t.closest ? t.closest('#docsList .docs-row') : null;
+  if (rowEl && (DOCS_UI.selectMode || ev.ctrlKey || ev.metaKey || ev.shiftKey)) {
+    ev.preventDefault(); ev.stopPropagation();
+    docsSelClickRow(rowEl.getAttribute('data-doc-id') || '', ev);
+    return;
+  }
   var fb = t && t.closest ? t.closest('[data-docs-folder]') : null;
   if (fb) { docsSetPath(String(fb.getAttribute('data-docs-folder') || '').split('/')); return; }
   var cr = t && t.closest ? t.closest('[data-docs-crumb]') : null;
@@ -11447,7 +11922,7 @@ if ($('docsModal')) $('docsModal').addEventListener('click', function(ev){
 });
 if ($('docsBackdrop')) $('docsBackdrop').addEventListener('click', function(){ closeDocsModal(true); });
 if ($('docsClose')) $('docsClose').addEventListener('click', function(){ closeDocsModal(true); });
-if ($('docsSearch')) $('docsSearch').addEventListener('input', function(){ DOCS_UI.q = $('docsSearch').value || ''; renderDocsModal(); });
+if ($('docsSearch')) $('docsSearch').addEventListener('input', function(){ DOCS_UI.q = $('docsSearch').value || ''; DOCS_UI.selIds = {}; DOCS_UI.selAnchor = ''; renderDocsModal(); });
 if ($('docsSearch')) $('docsSearch').addEventListener('keydown', function(ev){ if (ev.key === 'Enter') ev.preventDefault(); });
 if ($('docsAddBtn')) $('docsAddBtn').addEventListener('click', function(){
   if (DOCS_UI.uploading) return;
@@ -11463,6 +11938,60 @@ if ($('docsAddBtn')) $('docsAddBtn').addEventListener('click', function(){
   if (DOCS_UI.uploadOpen) { try { (DOCS_UI.newFolderOpen ? $('docsNewFolderName') : $('docsFileBtn')).focus({ preventScroll: true }); } catch (e) {} }
 });
 if ($('docsNewFolderTop')) $('docsNewFolderTop').addEventListener('click', docsOpenNewFolder);
+/* V2.9.2: 선택 모드 토글 · 선택 바 · 다중 선택 삭제 모달 · 폴더 삭제 모달 */
+if ($('docsSelectBtn')) $('docsSelectBtn').addEventListener('click', function(){
+  if (DOCS_UI.uploading || DOCS_UI.bulkBusy) return;
+  DOCS_UI.selectMode = !DOCS_UI.selectMode;
+  docsSelClear();
+  renderDocsModal();
+});
+if ($('docsSelClearBtn')) $('docsSelClearBtn').addEventListener('click', function(){
+  if (DOCS_UI.bulkBusy) return;
+  docsSelExit();
+  renderDocsModal();
+});
+if ($('docsSelDelBtn')) $('docsSelDelBtn').addEventListener('click', openDocsBulkDelete);
+if ($('docsBulkDelBackdrop')) $('docsBulkDelBackdrop').addEventListener('click', function(){ if (!DOCS_UI.bulkBusy) closeDocsBulkDelete(true); });
+if ($('docsBulkDelCancel')) $('docsBulkDelCancel').addEventListener('click', function(){ if (!DOCS_UI.bulkBusy) closeDocsBulkDelete(true); });
+if ($('docsBulkDelOk')) $('docsBulkDelOk').addEventListener('click', confirmDocsBulkDelete);
+if ($('docsFolderDelBackdrop')) $('docsFolderDelBackdrop').addEventListener('click', function(){ if (!DOCS_UI.bulkBusy) closeDocsFolderDelete(true); });
+if ($('docsFolderDelCancel')) $('docsFolderDelCancel').addEventListener('click', function(){ if (!DOCS_UI.bulkBusy) closeDocsFolderDelete(true); });
+if ($('docsFolderDelOk')) $('docsFolderDelOk').addEventListener('click', confirmDocsFolderDelete);
+/* V2.9.2: OS 탐색기 파일 드래그앤드랍 업로드 드랍존 (dataTransfer.types 에 'Files' 가 있을 때만) */
+(function(){
+  var box = document.querySelector('#docsModal .docsmodal');
+  if (!box) return;
+  box.addEventListener('dragover', function(ev){
+    if (!docsIsFileDrag(ev)) return;   /* 내부 파일/폴더 드래그는 기존 이동·모음집 담기 핸들러가 맡는다 */
+    ev.preventDefault();
+    try { if (ev.dataTransfer) ev.dataTransfer.dropEffect = 'copy'; } catch (e) {}
+    docsDropZoneShow(true);
+  });
+  box.addEventListener('dragleave', function(ev){
+    if (!docsIsFileDrag(ev)) return;
+    var rt = ev.relatedTarget;
+    if (rt && box.contains && box.contains(rt)) return;
+    docsDropZoneHide();
+  });
+  box.addEventListener('drop', function(ev){
+    if (!docsIsFileDrag(ev)) return;
+    ev.preventDefault(); ev.stopPropagation();
+    docsDropZoneHide();
+    var files = [];
+    try { files = (ev.dataTransfer && ev.dataTransfer.files) ? Array.prototype.slice.call(ev.dataTransfer.files) : []; } catch (e) { files = []; }
+    if (!files.length) return;
+    docsStartSequentialUpload(files, null);
+  });
+})();
+window.addEventListener('dragover', function(ev){
+  if (!docsModalOpen() || !docsIsFileDrag(ev)) return;
+  ev.preventDefault();   /* 자료실이 열린 채 파일을 떨어뜨려 브라우저가 파일을 여는 것을 막는다 */
+});
+window.addEventListener('drop', function(ev){
+  if (!docsModalOpen() || !docsIsFileDrag(ev)) return;
+  ev.preventDefault();
+  docsDropZoneHide();
+});
 if ($('docsNewFolderBtn')) $('docsNewFolderBtn').addEventListener('click', function(){
   if (DOCS_UI.uploading) return;
   if (DOCS_UI.newFolderOpen) { DOCS_UI.newFolderOpen = false; syncDocsUploadBox(); return; }
@@ -11599,7 +12128,9 @@ if ($('docsDelOk')) $('docsDelOk').addEventListener('click', confirmDocsDelete);
   if ($('docsRowMenuReplace')) $('docsRowMenuReplace').addEventListener('click', function(){ docsRowMenuAction('replace'); });
   if ($('docsRowMenuDel')) $('docsRowMenuDel').addEventListener('click', function(){ docsRowMenuAction('del'); });
   if ($('docsFolderMenuBack')) $('docsFolderMenuBack').addEventListener('click', function(){ if (DOCS_UI.menuFresh) return; docsFolderMenuClose(false); });
+  if ($('docsFolderMenuAdd')) $('docsFolderMenuAdd').addEventListener('click', function(){ docsFolderMenuAction('add'); });
   if ($('docsFolderMenuMove')) $('docsFolderMenuMove').addEventListener('click', function(){ docsFolderMenuAction('move'); });
+  if ($('docsFolderMenuDel')) $('docsFolderMenuDel').addEventListener('click', function(){ docsFolderMenuAction('del'); });
   if ($('docsMoveBackdrop')) $('docsMoveBackdrop').addEventListener('click', function(){ closeDocsMoveModal(true); });
   if ($('docsMoveCancel')) $('docsMoveCancel').addEventListener('click', function(){ closeDocsMoveModal(true); });
   if ($('docsMoveList')) $('docsMoveList').addEventListener('click', function(ev){
@@ -12804,6 +13335,7 @@ if ($('docsTreeBooks')) {
   });
   /* 모음집 책 위로 파일 카드 끌어다 놓기 → 그 모음집에 바로 담기 */
   $('docsTreeBooks').addEventListener('dragover', function(ev){
+    if (docsIsFileDrag(ev)) return;   /* V2.9.2: OS 파일 드래그는 업로드 드랍존이 맡는다 */
     var b = ev.target && ev.target.closest ? ev.target.closest('[data-col-book]') : null;
     if (!b) { docsClearDropHighlight(); return; }
     ev.preventDefault();
@@ -12811,10 +13343,12 @@ if ($('docsTreeBooks')) {
     if (!b.classList.contains('drop-over')) { docsClearDropHighlight(); b.classList.add('drop-over'); }
   });
   $('docsTreeBooks').addEventListener('dragleave', function(ev){
+    if (docsIsFileDrag(ev)) return;
     var b = ev.target && ev.target.closest ? ev.target.closest('[data-col-book]') : null;
     if (b) b.classList.remove('drop-over');
   });
   $('docsTreeBooks').addEventListener('drop', function(ev){
+    if (docsIsFileDrag(ev)) return;   /* V2.9.2: OS 파일 드롭은 업로드 드랍존에서만 */
     var b = ev.target && ev.target.closest ? ev.target.closest('[data-col-book]') : null;
     if (!b) return;
     ev.preventDefault();
