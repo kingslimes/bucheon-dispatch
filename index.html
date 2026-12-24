@@ -8936,7 +8936,7 @@ function initHomeFit(){
    · 이미지 업로드: 재압축하지 않고 원본 바이트 그대로 올린다 — 조직도 같은 고해상도 자료의 글씨가 뭉개지지 않게
      (긴 변 2400px·q0.90 같은 축소/압축도 하지 않음). */
 var DOCS_FOLDERS = ['부천공장', '부천공장/조직도', '회의자료', '품질·공정', '인사·행정'];
-var DOCS_FOLDER_ORDER = ['부천공장', '조직도', '회의자료', '품질·공정', '인사·행정'];
+var DOCS_FOLDER_ORDER = ['공장장 전용', '부천공장', '서인천공장', '공용', '조직도', '공장 현황서철 2026.12', '영업팀', '품질팀', '관리팀', '회의자료', '품질·공정', '인사·행정'];
 var DOCS_ROOT_LABEL = '자료';
 var DOCS_MAX_BYTES = 20 * 1024 * 1024;
 var DOCS_CHUNK_BYTES = 3 * 1024 * 1024;
@@ -9055,6 +9055,13 @@ function docsTreeBuild(docs){
   (docs || []).forEach(function(d){
     var p = docsNormPath(d && d.folder);
     ensure(p).files.push(d);
+  });
+  /* V2.6.6: 자료실 기본 폴더 트리 — 자료가 없어도 항상 보인다.
+     부천공장 · 서인천공장 아래 `공용 · 영업팀 · 품질팀 · 관리팀` 4개씩.
+     `공장장 전용` 잠금 폴더는 서버가 잠긴 자료를 내려준 공장장·관리자 2명에게만(자료가 생기면 그때 나타난다). */
+  ['부천공장', '서인천공장'].forEach(function(top){ ensure(top); });
+  ['부천공장', '서인천공장'].forEach(function(top){
+    ['공용', '영업팀', '품질팀', '관리팀'].forEach(function(sub){ ensure(top + '/' + sub); });
   });
   Object.keys(nodes).forEach(function(p){
     if (!p) return;
