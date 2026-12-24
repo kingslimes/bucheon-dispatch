@@ -505,7 +505,9 @@ html.kb-form-compact #sheet .sheet-tools{display:none}
 .autohint{display:inline-block;margin-left:5px;padding:1px 5px;border-radius:5px;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;font-size:9.5px;font-weight:800;line-height:1.35;letter-spacing:-.01em;vertical-align:1px;white-space:nowrap}
 
 /* ---------- V1.5 팀장 보고 배지 · 보고 카드 · 보고작성 폼 ---------- */
-.day .rbadges{display:flex;gap:1px;margin-top:2px;justify-content:flex-start;min-width:0;flex-wrap:nowrap}
+/* V2.9.7: 보고 배지(영·품·관·기)는 기온 줄(.dmeta) 왼쪽에 절대 배치 — 줄 높이·칸 높이를 늘리지 않는다 */
+.day .dmeta{position:relative;display:block;min-width:0}
+.day .rbadges{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:1px;height:13px;max-height:13px;margin:0;flex-wrap:nowrap;overflow:hidden;justify-content:flex-start;max-width:100%}
 .rbadge{flex:none;display:inline-flex;align-items:center;justify-content:center;
   min-width:0;height:13px;padding:0;border-radius:4px;font-size:8.5px;font-weight:800;line-height:1;
   letter-spacing:-.02em;font-family:inherit}
@@ -554,15 +556,17 @@ html.kb-form-compact #sheet .sheet-tools{display:none}
 .vtab .hidebadge{margin-left:3px;transform:translateY(-5px)}
 .repcard-title .hidebadge{margin-left:4px;transform:translateY(-5px)}
 /* 월 요약 — 출하 예상 + 목표/달성률/페이스 */
-.sum-target{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:5px 0 0;padding-left:4px;font-size:12px;font-weight:700;color:var(--slate-600);font-variant-numeric:tabular-nums}
+.sum-target{position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:nowrap;margin:5px 0 0;padding-left:4px;font-size:12px;font-weight:700;color:var(--slate-600);font-variant-numeric:tabular-nums}
 .sum-target b{font-weight:800;color:var(--slate-800)}
 .sum-target #sumRate{color:var(--navy-strong)}
 .sum-target #sumYearRate{color:var(--navy-strong)}
 .sum-target #sumPace{color:#047857}
 /* V2.9: 월목표·연예상/연목표 — PC 는 한 줄(`·` 구분), 모바일(<720px)은 시원한 초간결 2줄
    V2.9.1: 연누계(확정 실적만) → 연예상(월목표 % 와 같은 기준: 실적 + 남은 예상)
-   1줄: 월목표 40,000 ㎥ · 92.6%   2줄: 연예상 448,200 / 460,000 ㎥ · 97.4% */
-#sumTargetSeg{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 2px;min-width:0;line-height:1.5;max-width:100%}
+   1줄: 월목표 40,000 ㎥ · 92.6%   2줄: 연예상 448,200 / 460,000 ㎥ · 97.4%
+   V2.9.7: 페이스 예상 배지(.pacepill)를 왼쪽 2줄 텍스트의 오른쪽 빈 자리로 끌어올림 — 한 줄(2줄 높이) 수납
+   · 왼쪽 #sumTargetSeg flex:1 1 auto;min-width:0 / 오른쪽 .pacepill flex:0 0 auto;white-space:nowrap */
+#sumTargetSeg{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 2px;min-width:0;flex:1 1 auto;line-height:1.5;max-width:100%}
 #sumTargetSeg[hidden]{display:none!important}
 #sumTargetSeg .tgt-month,#sumTargetSeg .tgt-year{white-space:nowrap}
 #sumTargetSeg .tgt-sep{display:none;color:var(--slate-300);font-weight:700}
@@ -570,7 +574,7 @@ html.kb-form-compact #sheet .sheet-tools{display:none}
 @media (max-width:519px){ #sumTargetSeg .tgt-month,#sumTargetSeg .tgt-year{flex:0 0 100%} }
 .sum-target .sep{color:var(--slate-300);font-weight:600}
 /* V1.8.2: 페이스 예상 — 연초록 타원 배지(오른쪽 끝) 안에 ? 버튼까지 함께 */
-.pacepill{display:inline-flex;align-items:center;gap:2px;margin-left:auto;padding:3px 10px;border-radius:999px;background:#ecfdf5;border:1px solid #a7f3d0;color:#047857;font-size:12px;font-weight:800;line-height:1.4;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pacepill{display:inline-flex;align-items:center;gap:2px;flex:0 0 auto;margin-left:auto;padding:3px 10px;border-radius:999px;background:#ecfdf5;border:1px solid #a7f3d0;color:#047857;font-size:12px;font-weight:800;line-height:1.4;white-space:nowrap;font-variant-numeric:tabular-nums}
 .pacepill[hidden]{display:none}
 .pacepill #sumPace{color:#047857;font-weight:800}
 /* 페이스 예상 ? 설명 버튼 + 말풍선 */
@@ -1544,6 +1548,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 #app.home-c4 .calwrap{padding:4px 4px 5px}
 #app.home-c4 .weekhead{margin-bottom:1px}
 #app.home-c4 .grid{gap:2px}
+#app.home-c3 .day .rbadges,#app.home-c4 .day .rbadges{display:none}
 #app.home-c4 .day{min-height:38px;padding:1px 2px;border-radius:7px}
 #app.home-c4 .day .vol{font-size:9px;padding:0 2px}
 #app.home-c4 .day .vol.none{font-size:7.8px}
@@ -2176,6 +2181,11 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   #sumTargetSeg{font-size:11px}
   .pacepill{font-size:10.5px;padding:2px 8px}
   .pacepill .paceinfo{width:14px;height:14px;margin-left:2px}
+  /* V2.9.7: 페이스 배지를 두 줄 텍스트 오른쪽으로 끌어올린 뒤 344px 폭에서도 겹침· 넘침이 없게 살짝 조임 */
+  #sumTargetSeg{font-size:10.5px}
+  .pacepill{font-size:10px;padding:2px 7px}
+  .pacepill .paceinfo{width:13px;height:13px;margin-left:1px}
+  .sum-target{gap:5px}
   .sum-actual>div{padding:7px 8px 7px}
   .sum-actual .sa-val{font-size:14.5px}
   .dirnote{margin-top:7px;padding:6px 8px 6px 8px}
@@ -2229,8 +2239,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   .foot{margin-top:8px}
 }
 /* ---------- V2.9.3: 회차내역 탭 (전체 직원) · 요약 칩 · 구분/상태 필터 · 카드 목록 · 등록/수정 모달 ---------- */
-#tabReturns{color:var(--navy-strong)}
-#tabReturns .vt-emoji{margin-right:3px;font-size:12.5px;line-height:1}
+/* V2.9.7: 회차내역 버튼은 footer 오른쪽 `↩ 회차`(#tabReturns.retbtn)로 이동 — 색·높이는 `.foot .retbtn` 규칙이 정한다 */
 .returns{display:flex;flex-direction:column;gap:10px;padding-bottom:4px}
 .rhead{background:var(--white);border:1px solid var(--slate-100);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 12px 11px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .rtop{display:flex;align-items:center;gap:8px;min-width:0}
@@ -2300,7 +2309,17 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .retmodal .dbtns{margin-top:2px}
 .retmodal .fldhint b{color:var(--navy-strong);font-weight:800}
 @media (max-width:519px){ .retgrid2{grid-template-columns:1fr} }
-@media (max-width:379px){ #tabReturns .vt-emoji{display:none} }
+/* ---------- V2.9.7: 회차 등록 — 날짜별 거래처 선택 · 규격 자동 채움 ---------- */
+.retmodal .fld select.retpick{width:100%;height:36px;padding:0 8px;border:1.5px solid var(--slate-200);border-radius:10px;background:var(--white);color:var(--slate-800);font-family:inherit;font-size:12.5px;font-weight:700;outline:none;letter-spacing:-.01em;text-overflow:ellipsis}
+.retmodal .fld select.retpick:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(30,58,95,.13)}
+.retmodal .fld select.retpick:disabled{background:var(--slate-100);color:var(--slate-400)}
+.retmodal .fld .fldhint.retpickinfo.none{color:#b45309}
+.retspecpick{display:flex;flex-wrap:wrap;gap:5px;margin-top:1px;min-width:0}
+.retspecchip{display:inline-flex;align-items:center;gap:4px;min-height:31px;border:1.5px solid #c7d7ea;background:var(--navy-soft);color:var(--navy);border-radius:9px;font-family:inherit;font-size:12px;font-weight:800;padding:3px 9px;letter-spacing:-.01em;white-space:nowrap;line-height:1.25;max-width:100%}
+.retspecchip em{font-style:normal;font-size:10.5px;font-weight:700;color:#64748b;font-variant-numeric:tabular-nums}
+.retspecchip:active{background:#dce7f5}
+.retspecchip.on{background:var(--navy-strong);border-color:var(--navy-strong);color:#fff}
+.retspecchip.on em{color:#bfdbfe}
 
 /* ================= V2.9.4 ================= */
 /* ① 상단 탭 바 — 각 탭을 독립된 버튼으로 분리 (명확한 간격 · 개별 테두리/배경/라운드) */
@@ -2308,12 +2327,12 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .vtab{flex:1 1 0;min-width:0;border:1.5px solid #cdd9e8;border-radius:11px;background:var(--white);color:var(--navy-strong);box-shadow:0 1px 2px rgba(15,23,42,.05)}
 .vtab.active{background:var(--navy-strong);color:#fff;border-color:var(--navy-strong);box-shadow:0 3px 8px rgba(23,48,79,.22)}
 .vtab.active .hidebadge{background:#fff;border-color:#fecaca;color:#b91c1c}
-#tabReturns,#tabDocs{color:var(--navy-strong)}
-#tabReturns.active,#tabDocs.active{color:#fff}
+#tabDocs{color:var(--navy-strong)}
+#tabDocs.active{color:#fff}
 @media (max-width:430px){
   .viewtabs{gap:5px}
   .vtab{font-size:12px;padding:0 4px;border-radius:9px}
-  #tabReturns .vt-emoji{margin-right:2px;font-size:12px}
+  #tabDocs .vt-emoji{margin-right:2px;font-size:12px}
   .vtab .hidebadge{margin-left:2px}
   .actions{gap:4px}
   .actions > .ghost.small,.actions > .searchbtn{font-size:11.5px;padding:0 4px}
@@ -2324,7 +2343,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 }
 /* ② 헤더 상단 바 알림 버튼 */
 .notifybtn.on{border-color:#a7d3b8;background:#e9f7ee;color:#166534}
-.notifybtn,.dailybtn{white-space:nowrap}
+.notifybtn,.dailybtn,.retbtn{white-space:nowrap}
 /* ③ 날짜 상세 상단 가동차량 칩 (물량 바로 아래) */
 #sheet .fleetbar{grid-column:1/-1;grid-row:3;margin-top:6px;min-width:0}
 .fleetchip{display:flex;align-items:center;gap:6px;width:100%;min-width:0;padding:6px 10px;border:1px solid #d3dfee;border-radius:10px;background:var(--navy-soft);color:var(--navy-strong);font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.01em;line-height:1.3;text-align:left;cursor:pointer;overflow:hidden}
@@ -2410,11 +2429,12 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 #sheet .fleetbar{grid-row:2;margin-top:0}
 #sheet .sheet-split{grid-row:3}
 #sheet .sheet-split[hidden]{display:none!important}
-/* ② footer 줄 우측 끝 — `📋 요약` · `🔔 알림` 아주 작고 은은한 버튼. 헤더·액션 줄·달력은 전혀 차지하지 않는다 */
-.foot .notifybtn,.foot .dailybtn{margin-left:0;position:relative;flex:none;height:24px;padding:0 7px;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--slate-500);font-family:inherit;font-size:11px;font-weight:700;letter-spacing:-.01em;line-height:1;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;transition:background .12s,border-color .12s,color .12s}
-.foot .dailybtn{margin-left:auto}
-.foot .notifybtn:hover,.foot .dailybtn:hover{background:var(--slate-100);border-color:var(--slate-200)}
-.foot .notifybtn:active,.foot .dailybtn:active{background:var(--slate-200)}
+/* ② footer 줄 우측 끝 — `↩ 회차` · `📋 요약` · `🔔 알림` 아주 작고 은은한 버튼. 헤더·액션 줄·달력은 전혀 차지하지 않는다 */
+.foot .notifybtn,.foot .dailybtn,.foot .retbtn{margin-left:0;position:relative;flex:none;height:24px;padding:0 7px;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--slate-500);font-family:inherit;font-size:11px;font-weight:700;letter-spacing:-.01em;line-height:1;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;transition:background .12s,border-color .12s,color .12s}
+.foot .retbtn{margin-left:auto}
+.foot .notifybtn:hover,.foot .dailybtn:hover,.foot .retbtn:hover{background:var(--slate-100);border-color:var(--slate-200)}
+.foot .notifybtn:active,.foot .dailybtn:active,.foot .retbtn:active{background:var(--slate-200)}
+.foot .retbtn.on{color:var(--navy-strong);background:var(--navy-soft);border-color:#c7d7ea}
 .foot .notifybtn.on{color:#166534;background:#e9f7ee;border-color:#bbdfc9}
 .foot .notifybtn.on::after{content:"";position:absolute;top:1px;right:1px;width:6px;height:6px;border-radius:50%;background:#22c55e;border:1.5px solid #fff;box-sizing:content-box}
 /* ③ 모바일 액션 줄 3개(오늘·새로고침·거래처 찾기)가 390px·344px에서도 한 줄 무잘림 */
@@ -2438,7 +2458,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   .topbar{gap:4px}
   .user{gap:4px}
   .user .adminpill{padding:0 7px}
-  .foot .notifybtn,.foot .dailybtn{font-size:10px;height:22px;padding:0 6px}
+  .foot .notifybtn,.foot .dailybtn,.foot .retbtn{font-size:10px;height:22px;padding:0 6px}
 }
 @media (max-width:365px){
   .user{gap:3px}
@@ -2506,10 +2526,12 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    (한 줄 높이를 --hd-row-h 로 지정 — 빈 공백을 아래에 남기지 않고 달력이 화면을 채운다) */
 #app.home-grow #grid{grid-auto-rows:var(--hd-row-h)}
 /* V2.9.6: footer 한 줄 고정 — 왼쪽 버전 텍스트는 남는 폭 안에서만 줄바꿈(flex:1 1 auto;min-width:0),
-   오른쪽 📋 요약·🔔 알림은 flex:none 으로 같은 줄 오른쪽 끝에 항상 붙어 있다(좁은 커버 화면에서 알림이 아랫줄로 밀리지 않게) */
-#app .foot{flex-wrap:nowrap;gap:6px;align-items:center}
+   오른쪽 버튼은 flex:none 으로 같은 줄 오른쪽 끝에 항상 붙어 있다(좁은 커버 화면에서 아랫줄로 밀리지 않게)
+   V2.9.7: 오른쪽 끝 `↩ 회차`(margin-left:auto) · `📋 요약` · `🔔 알림/켜짐` 3개 버튼 같은 줄 */
+#app .foot{flex-wrap:nowrap;gap:5px;align-items:center}
 #app .foot #appVer{flex:1 1 auto;min-width:0;line-height:1.3;overflow-wrap:anywhere}
-#app .foot .dailybtn{margin-left:auto;flex:none}
+#app .foot .retbtn{margin-left:auto;flex:none}
+#app .foot .dailybtn{margin-left:0;flex:none}
 #app .foot .notifybtn{margin-left:0;flex:none}
 </style>
 </head>
@@ -2603,7 +2625,8 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
       <button class="navbtn" id="nextBtn" type="button" aria-label="다음 달">›</button>
     </div>
     <div class="actions">
-      <button class="ghost small" id="todayBtn" type="button">오늘</button>
+      <!-- V2.9.7: `오늘` 버튼 제거 — 그 자리에 📁 자료실(canUseDocs 권한자만 표시, 로그인 전체 회차는 footer `↩ 회차`) -->
+      <button class="ghost small docsbtn" id="tabDocs" type="button" aria-label="자료실" title="자료실" hidden><span class="vt-emoji" aria-hidden="true">📁</span>자료실</button>
       <button class="ghost small" id="refreshBtn" type="button" aria-label="새로고침">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:3px"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>새로고침
       </button>
@@ -2619,11 +2642,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
     <button type="button" class="ttab" id="tabTeamQuality" data-team="quality" data-view="calendar" aria-pressed="false">품질팀</button>
     <button type="button" class="ttab" id="tabTeamAdmin" data-team="admin" data-view="calendar" aria-pressed="false">관리팀</button>
   </nav>
-  <!-- V2.9.5: 기능 버튼 줄 — 팀 탭과 분리한 독립 버튼. 회차내역=로그인 전체 직원 · 자료실=권한자(canUseDocs)만 (주간회의 버튼·화면은 제거) -->
-  <nav class="viewtabs" id="viewTabs" hidden aria-label="기능">
-    <button type="button" class="vtab" id="tabReturns" data-view="returns" title="회차내역"><span class="vt-emoji" aria-hidden="true">↩</span>회차내역</button>
-    <button type="button" class="vtab" id="tabDocs" data-view="docs" title="자료실" hidden><span class="vt-emoji" aria-hidden="true">📁</span>자료실</button>
-  </nav>
+  <!-- V2.9.7: 기능 버튼 줄(#viewTabs — ↩ 회차내역 | 📁 자료실) 제거 — 📁 자료실은 상단 액션 줄, ↩ 회차는 footer 오른쪽(📋 요약 왼쪽)으로 이동 -->
 
   <section class="summary" aria-label="이번 달 요약">
     <div class="sum-main">
@@ -2696,8 +2715,10 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   </section>
 
   <footer class="foot">
-    <span id="appVer">V2.9.6 · 제작자 : 이준규</span>
-    <!-- V2.9.6: `시트 확인 …` 문구 제거 — footer 는 버전 한 줄 + 오른쪽 끝 📋 요약 · 🔔 알림만 (한 줄 고정) -->
+    <span id="appVer">V2.9.7 · 제작자 : 이준규</span>
+    <!-- V2.9.6: `시트 확인 …` 문구 제거 — footer 는 버전 한 줄 + 오른쪽 끝 버튼만 (한 줄 고정)
+         V2.9.7: 📋 요약 바로 왼쪽에 ↩ 회차 버튼(회차내역 화면 토글) -->
+    <button class="retbtn" id="tabReturns" type="button" title="회차내역" aria-pressed="false">↩ 회차</button>
     <button class="dailybtn" id="dailyBtn" type="button" title="오늘 출하 요약 팝업">📋 요약</button>
     <button class="notifybtn" id="notifyBtn" type="button" aria-pressed="false" aria-label="알림 받기" title="알림 받기 — 오후 5시 출하 마감 알림">🔔 알림</button>
   </footer>
@@ -3188,6 +3209,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
         <div class="fld"><label for="retManager">담당자</label><input id="retManager" type="text" maxlength="30" placeholder="담당자"></div>
       </div>
       <div class="fld"><label for="retCustomer">거래처</label><input id="retCustomer" type="text" maxlength="80" list="retCustomerList" autocomplete="off" placeholder="거래처명을 입력하거나 목록에서 고르세요"><datalist id="retCustomerList"></datalist></div>
+      <div class="fld retpickfld"><label for="retCustomerPick">이 날짜 거래처에서 고르기</label><select id="retCustomerPick" class="retpick" autocomplete="off" disabled><option value="">날짜를 선택하세요</option></select><p class="fldhint retpickinfo" id="retPickInfo">날짜를 고르면 그날 출하·예정 거래처를 불러와 규격을 자동으로 채웁니다.</p><div class="retspecpick" id="retSpecPick" role="group" aria-label="규격 선택" hidden></div></div>
       <div class="fld"><span class="flab">구분</span>
         <div class="rtypes" id="retTypeChips" role="group" aria-label="회차 구분">
           <button type="button" class="rtype-chip" data-ret-form-type="규격변경">규격변경</button>
@@ -3421,7 +3443,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V2.9.6';                       /* V2.9.6: 폴드6 펼친 화면·태블릿 세로 수납(fitHomeToViewport) 래치 제거·남는 공간 달력 채우기 */
+var APP_VER = 'V2.9.7';                       /* V2.9.7: 회차 등록 일자→거래처→규격 자동 채움 · 임원 요약 팝업 '자동 예상' 표기 제거 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -4647,12 +4669,7 @@ $('refreshBtn').addEventListener('click', function(){ NET_AUTO_TRIED = false; lo
     if (ev.key === 'Escape' || ev.key === 'Esc') closePaceTip(true);
   });
 })();
-$('todayBtn').addEventListener('click', function(){
-  if (!DATA) return;
-  var t = (getTodayStr() || DATA.today || '').split('-');
-  viewYM = { y: Number(t[0]), m: Number(t[1]) };
-  renderMonth();
-});
+/* V2.9.7: `오늘` 버튼(#todayBtn) 제거 — 이 자리에 📁 자료실 버튼이 들어간다 */
 $('prevBtn').addEventListener('click', function(){ shiftMonth(-1); });
 $('nextBtn').addEventListener('click', function(){ shiftMonth(1); });
 function shiftMonth(delta){
@@ -5345,12 +5362,12 @@ function renderMonth(){
       }
     }
   }
-  var vt = $('viewTabs'), tt = $('teamTabs');
+  var tt = $('teamTabs');
   /* V2.9.5: 팀 탭(영업팀|품질팀|관리팀)은 로그인하면 누구에게나 보인다.
-     기능 버튼 줄은 회차내역(전체 직원)·자료실(canUseDocs 권한자만)으로 유지. 주간회의 버튼·화면은 제거됐다. */
+     V2.9.7: 기능 버튼 줄(#viewTabs) 제거 — 📁 자료실은 상단 액션 줄(canUseDocs 권한자만),
+     ↩ 회차는 footer 오른쪽 버튼(로그인한 전체 직원). 주간회의 버튼·화면은 없다. */
   var retLoggedIn = !!(USER || PERMS);
   var tabsShown = !!(retLoggedIn || canViewWeekly() || canUseDocs());
-  if (vt) vt.hidden = !tabsShown;
   if (tt) tt.hidden = !tabsShown;
   var tdTab = $('tabDocs'); if (tdTab) tdTab.hidden = !canUseDocs();
   var trTab = $('tabReturns'); if (trTab) trTab.hidden = !retLoggedIn;
@@ -5374,8 +5391,11 @@ function renderMonth(){
     var hol = KR_HOLIDAYS[ds] || '';
     var holHtml = hol ? '<span class="hname">' + esc(hol) + '</span>' : '';
     var holAria = hol ? ', ' + esc(hol) : '';
-    var dhead = '<span class="dhead"><span class="dnum">' + dayNum + '</span>' + ((ds === todayStr) ? '<span class="dtoday">오늘</span>' : '') + weatherIconHtml(ds) + '</span>';
+        var dhead = '<span class="dhead"><span class="dnum">' + dayNum + '</span>' + ((ds === todayStr) ? '<span class="dtoday">오늘</span>' : '') + weatherIconHtml(ds) + '</span>';
     var wtmp = weatherCellTempHtml(ds);
+    /* V2.9.7: 팀장 보고 미니 배지(영·품·관·기)는 기온 줄(wtmp) 왼쪽에 절대 배치 — 칸 높이를 늘리지 않아
+       물량 알약 바닥선이 모든 칸에서 칼같이 맞는다(layoutDayBadges 가 기온 글자 폭을 빼고 최대 폭을 정한다) */
+    var dmeta = '<span class="dmeta">' + reportBadgesHtml(ds) + wtmp + '</span>';
     var cls = 'day';
     if (wd === 0) cls += ' sun';
     if (wd === 6) cls += ' sat';
@@ -5390,22 +5410,21 @@ function renderMonth(){
       if (act) {
         html += '<div class="' + cls + ' past actual" data-date="' + ds + '" data-past="1" role="button" tabindex="0" aria-label="' +
           (m) + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일' + pastHolAria + ', 실적 ' + fmt(act.shipped) + ' 세제곱미터, 상세 보기">' +
-          dhead + wtmp + holHtml + reportBadgesHtml(ds) +
+          dhead + dmeta + holHtml +
           '<span class="vol actual">' + fmt(act.shipped) + '</span></div>';
         continue;
       }
       html += '<div class="' + cls + ' past" data-date="' + ds + '" data-past="1" role="button" tabindex="0" aria-label="' +
         (m) + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일' + pastHolAria + ', 과거 날짜 (실적 반영 예정)">' +
-        dhead + wtmp + holHtml + reportBadgesHtml(ds) + '</div>';
+        dhead + dmeta + holHtml + '</div>';
       continue;
     }
     /* V1.8.1: 오늘 날짜에 실적(actuals[date].shipped>0)이 있으면 예정 대신 실적 배지로 표시 */
     var todayAct = (ds === todayStr) ? dayActualBadge(ds) : null;
     if (todayAct) {
-      var todayRb = reportBadgesHtml(ds);
       html += '<div class="' + cls + ' actual" data-date="' + ds + '" role="button" tabindex="0" aria-label="' +
         (m) + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일' + holAria + ', 실적 ' + fmt(todayAct.shipped) + ' 세제곱미터, 상세 보기">' +
-        dhead + wtmp + holHtml + todayRb +
+        dhead + dmeta + holHtml +
         '<span class="vol actual">' + fmt(todayAct.shipped) + '</span></div>';
       continue;
     }
@@ -5417,48 +5436,76 @@ function renderMonth(){
         cls += ' has';
         html += '<div class="' + cls + '" data-date="' + ds + '" data-erp="1" role="button" tabindex="0" aria-label="' +
           (m) + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일' + holAria + ', 자동 예상 ' + fmt(epTotal) + ' 세제곱미터, 상세 보기">' +
-          dhead + wtmp + holHtml + reportBadgesHtml(ds) +
+          dhead + dmeta + holHtml +
           '<span class="vol erp">' + fmt(epTotal) + '</span></div>';
         continue;
       }
     }
     if (d2) {
       var tt2 = dTotal(d2);
-      var rbHtml = reportBadgesHtml(ds);
       if (tt2 > 0) {
         cls += ' has';
         /* V1.5 지시: 출하량 히트맵 제거 — 물량 배지는 한 가지 네이비 톤(#edf2f9 / #1e3a5f)으로 통일 */
         html += '<div class="' + cls + '" data-date="' + ds + '" role="button" tabindex="0" aria-label="' +
           (m) + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일' + holAria + ', ' + fmt(tt2) + ' 세제곱미터, 상세 보기">' +
-          dhead + wtmp + holHtml + rbHtml +
+          dhead + dmeta + holHtml +
           '<span class="vol">' + fmt(tt2) + '</span></div>';
       } else if (withinHorizon) {
         /* V1.8.4: 오늘~+14일 평일 중 데이터 0 — 점선 알약 `입력값 없음` */
         cls += ' zero noneinput';
         html += '<div class="' + cls + '" data-date="' + ds + '" role="button" tabindex="0" aria-label="' +
           (m) + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일' + holAria + ', 입력값 없음, 상세 보기">' +
-          dhead + wtmp + holHtml + rbHtml +
+          dhead + dmeta + holHtml +
           '<span class="vol none">입력값 없음</span></div>';
       } else {
         /* V1.8.4: 2주를 넘는 먼 미래의 0 — 배지 없는 빈 칸 유지(탭은 열림) */
         html += '<div class="' + cls + '" data-date="' + ds + '" role="button" tabindex="0" aria-label="' +
           (m) + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일' + holAria + ', 입력값 없음, 상세 보기">' +
-          dhead + wtmp + holHtml + rbHtml + '</div>';
+          dhead + dmeta + holHtml + '</div>';
       }
     } else if (withinHorizon) {
       /* V1.8.4: 오늘~+14일 평일인데 데이터가 없는 날 — 점선 알약 `입력값 없음` */
       cls += ' zero noneinput';
       html += '<div class="' + cls + '" aria-label="' +
         (m) + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일' + holAria + ', 입력값 없음">' +
-        dhead + wtmp + holHtml + reportBadgesHtml(ds) +
+        dhead + dmeta + holHtml +
         '<span class="vol none">입력값 없음</span></div>';
     } else {
       html += '<div class="' + cls + '"' + (hol ? ' aria-label="' + m + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일, ' + esc(hol) + '"' : '') + '>' +
-        dhead + wtmp + holHtml + reportBadgesHtml(ds) + '</div>';
+        dhead + dmeta + holHtml + '</div>';
     }
   }
   $('grid').innerHTML = html;
+  layoutDayBadges();   /* V2.9.7: 기온 글자와 겹치지 않게 보고 배지 최대 폭 보정 */
   scheduleHomeFit();   /* V2.4: 홈 한 화면 수납 */
+}
+/* V2.9.7: 보고 배지(절대 배치)가 그 칸 기온 글자(wtmp)와 겹치지 않도록 남는 폭을 max-width 로 준다.
+   · 기온 글자의 실제 왼쪽 좌표(Range)까지 남는 만큼만 — 배지는 통째로 보이거나(1·2·3개) 아예 안 보이게 잘라 반토막이 없다.
+   · 오늘 칸처럼 기온 글자가 왼쪽으로 밀린 경우(.day.today .wtmp padding-right)도 그대로 반영된다. */
+function layoutDayBadges(){
+  var metas = document.querySelectorAll('#grid .day .dmeta');
+  Array.prototype.forEach.call(metas, function(el){
+    var rb = el.querySelector('.rbadges'); if (!rb) return;
+    var er = el.getBoundingClientRect();
+    var left = er.left, right = er.right;
+    var wt = el.querySelector('.wtmp');
+    var tx = right;
+    if (wt && wt.textContent) {
+      try {
+        var rg = document.createRange(); rg.selectNodeContents(wt);
+        var tb = rg.getBoundingClientRect();
+        if (tb && tb.width > 0) tx = Math.min(right, tb.left);
+      } catch (e) {}
+    }
+    var avail = Math.floor(tx - left - 2);
+    var first = rb.firstElementChild;
+    var unit = first ? (first.getBoundingClientRect().width || 0) + 1 : 10;
+    if (!(unit > 0)) unit = 10;
+    var cnt = avail > 0 ? Math.floor((avail + 1) / unit) : 0;
+    var maxN = rb.children.length || 0;
+    if (cnt > maxN) cnt = maxN;
+    rb.style.maxWidth = cnt <= 0 ? '0px' : Math.ceil(cnt * unit - 1) + 'px';
+  });
 }
 /* V1.8.4: 오늘~오늘+14일(2주 이내) 평일(주말·공휴일 제외) 여부 — `입력값 없음` 점선 알약 표시 범위 */
 function addDaysStr(ds, n){
@@ -6048,25 +6095,23 @@ function applyView(v){
      V2.9.3: 회차내역 탭에서는 월 이동 바·요약·달력을 모두 숨긴다 */
   var calEls = document.querySelectorAll('.summary, .calwrap');
   Array.prototype.forEach.call(calEls, function(el){ el.hidden = (v !== 'calendar'); });
-  var ctrl = document.querySelector('.controls'); if (ctrl) ctrl.hidden = (v === 'returns');
+  var ctrl = document.querySelector('.controls'); if (ctrl) ctrl.hidden = false;   /* V2.9.7: 상단 액션 줄(📁 자료실·↻ 새로고침·🔍 거래처 찾기)은 회차내역 화면에서도 그대로 쓴다 */
+  var mnav = document.querySelector('.controls .monthnav'); if (mnav) mnav.hidden = (v !== 'calendar');   /* 달 이동은 달력 화면에서만 */
   var mv = $('meetingView'); if (mv) mv.hidden = (v !== 'meeting');
   var rv = $('returnsView'); if (rv) rv.hidden = (v !== 'returns');
   var tr = $('tabReturns');
-  if (tr) tr.classList.toggle('active', v === 'returns');
+  if (tr) { tr.classList.toggle('on', v === 'returns'); tr.setAttribute('aria-pressed', v === 'returns' ? 'true' : 'false'); }
   if (v === 'calendar' && TEAM_TAB !== 'sales' && TEAM_TAB !== 'quality' && TEAM_TAB !== 'admin') TEAM_TAB = 'sales';
   syncTeamTabs();
   if (v === 'returns') { renderReturnsView(); loadReturns(false); }
   try { window.scrollTo(0, 0); } catch (e) {}
   scheduleHomeFit();   /* V2.4: 달력 탭이면 한 화면 수납 다시 계산, 회의 탭이면 단계 해제 */
 }
-/* V2.9.5: 기능 버튼 줄 — 회차내역(화면 전환) · 자료실(모달) */
-if ($('viewTabs')) $('viewTabs').addEventListener('click', function(ev){
-  var b = ev.target.closest ? ev.target.closest('.vtab') : null;
-  if (!b) return;
-  var dv = b.getAttribute('data-view') || 'calendar';
-  if (dv === 'docs') { openDocsModal(); return; }   /* V2.4: 자료실 탭 → 모달 */
-  if (dv === 'meeting') return;                     /* V2.9.5: 주간회의 버튼·화면 제거 */
-  applyView(dv);
+/* V2.9.7: 기능 버튼 줄 제거 — 📁 자료실은 상단 액션 줄(#tabDocs→모달), ↩ 회차는 footer 오른쪽 버튼(#tabReturns→화면 토글) */
+if ($('tabDocs')) $('tabDocs').addEventListener('click', function(){ openDocsModal(); });
+if ($('tabReturns')) $('tabReturns').addEventListener('click', function(){
+  if (!(USER || PERMS)) return;
+  applyView(VIEW === 'returns' ? 'calendar' : 'returns');
 });
 /* V2.9.5: 팀 탭 바 — 영업팀|품질팀|관리팀. 지금은 셋 다 달력 화면을 열고 선택 상태만 TEAM_TAB 으로 나눠 둔다 */
 if ($('teamTabs')) $('teamTabs').addEventListener('click', function(ev){
@@ -9843,6 +9888,7 @@ function fitHomeToViewport(){
     homeFitClear(app);
     return;
   }
+  try { layoutDayBadges(); } catch (eB) {}   /* V2.9.7: 폭·회전이 바뀌면 보고 배지 최대 폭도 다시 계산 */
   var vh = homeFitVh();
   if (!(vh > 0)) return;
   /* V2.9.6: 넓고 세로가 짧은 화면(폴드6 펼친 화면·태블릿·PC) 표식을 html 에 붙인다 —
@@ -16137,6 +16183,191 @@ function retBuildDatalists(){
     sdl.innerHTML = sopts.slice(0, 300).map(function(n){ return '<option value="' + esc(n) + '"></option>'; }).join('');
   }
 }
+/* ---------- V2.9.7: 회차 등록 — 일자 → 거래처 선택 → 규격 자동 채움 ----------
+   · 날짜를 고르면 그 날짜의 출하·예정 행을 클라이언트 메모리에서 모아 거래처 후보를 만든다.
+     우선순위: 실적상세(DATA.actualDetails[ds]) → 예정_ERP(DATA.erpPlans[ds]) → DAYS(DATA.days[ds].sections)
+   · 거래처를 고르면 그 날짜 그 거래처의 규격(specDisplayText 표기)을 `변경 전` 규격에 자동 입력한다.
+     같은 거래처가 복수 규격이면 규격 칩을 보여 주고 한 번 탭으로 고르게 한다. 직접 입력·수정은 언제나 가능.
+   · 수정(편집) 모드로 열 때는 기존 저장된 거래처·규격을 건드리지 않는다(목록·칩만 채워 둔다). */
+var RET_PICK = { date: '', src: '', rows: 0, list: [] };
+function retPickSrcLabel(src){
+  return ({ '실적상세': '출하 실적', '예정_ERP': '예정', 'DAYS': '시트 예정' })[src] || '';
+}
+function retPickSortSpecs(list){
+  list.forEach(function(c){
+    c.specs.sort(function(a, b){ return (b.qty - a.qty) || String(a.spec).localeCompare(String(b.spec), 'ko'); });
+  });
+  return list;
+}
+function retPickCandidates(ds){
+  var map = {}, order = [], src = '';
+  ds = String(ds == null ? '' : ds).trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(ds)) return { src: '', rows: 0, list: [] };
+  var add = function(name, spec, qty, code){
+    name = String(name == null ? '' : name).replace(/\s+/g, ' ').trim();
+    if (!name) return;
+    var c = map[name];
+    if (!c) { c = map[name] = { name: name, code: String(code == null ? '' : code).trim(), specs: [], seen: {}, qty: 0 }; order.push(c); }
+    if (!c.code && code) c.code = String(code).trim();
+    var q = Number(qty) || 0;
+    c.qty += q;
+    var sp = String(spec == null ? '' : spec).trim();
+    if (!sp) return;
+    var k = specNormKey(sp) || sp;
+    var s = c.seen[k];
+    if (!s) { s = c.seen[k] = { spec: sp, qty: 0 }; c.specs.push(s); }
+    s.qty += q;
+  };
+  /* ① 실적상세 — 그 날 출하 행(수량 0·미출하 행 제외) */
+  var det = dayDetails(ds).filter(detailRowShown);
+  if (det.length) {
+    det.forEach(function(r){
+      var d = detailRowDisplay(r);
+      add(detailFillName(d.client, d.site) || detailDisplay(d.client, d.site), specDisplayText(r.spec),
+          Math.abs(Number(r.shipped) || 0), d.code || r.clientCode);
+    });
+    return { src: '실적상세', rows: det.length, list: retPickSortSpecs(order) };
+  }
+  /* ② 예정_ERP — 오늘 이후 날짜의 예정 오더 */
+  var plan = erpPlanFor(ds);
+  if (plan && plan.items && plan.items.length) {
+    plan.items.forEach(function(r){
+      add(erpPlanRowName(r), specDisplayText(r.spec), Number(r.planned) || 0, erpRowCode(r));
+    });
+    return { src: '예정_ERP', rows: plan.items.length, list: retPickSortSpecs(order) };
+  }
+  /* ③ DAYS — 시트 예정 탭(구분별 items) */
+  var d0 = DAYS[ds];
+  if (d0 && Array.isArray(d0.sections)) {
+    var cnt = 0;
+    d0.sections.forEach(function(sec){
+      (sec.items || []).forEach(function(it){
+        var nm = String(it && it.name == null ? '' : it.name).trim();
+        if (!nm) return;
+        add(nm, specDisplayText(it.spec), Number(it.qty) || 0, '');
+        cnt++;
+      });
+    });
+    if (cnt) return { src: 'DAYS', rows: cnt, list: retPickSortSpecs(order) };
+  }
+  return { src: '', rows: 0, list: [] };
+}
+function retPickMatch(name){
+  var q = String(name == null ? '' : name).trim();
+  var list = (RET_PICK && RET_PICK.list) || [];
+  if (!q || !list.length) return null;
+  var i;
+  for (i = 0; i < list.length; i++) if (list[i].name === q) return list[i];
+  var nq = normName(q);
+  if (!nq) return null;
+  for (i = 0; i < list.length; i++) if (normName(list[i].name) === nq) return list[i];
+  if (nq.length >= 3) {
+    for (i = 0; i < list.length; i++) if (normName(list[i].name).indexOf(nq) >= 0) return list[i];
+  }
+  return null;
+}
+function retPickOptionLabel(c){
+  var nm = String((c && c.name) || '');
+  var al = '';
+  try { al = formatAliasLines(nm, (c && c.code) || '').join(' ').trim(); } catch (e) { al = ''; }
+  if (!al || normName(al) === normName(nm)) return nm;
+  return al + ' · ' + nm;      /* 별명 먼저 — 거래처명(풀네임) 확인용 */
+}
+function retPickRenderChips(c, currentSpec){
+  var box = $('retSpecPick'); if (!box) return;
+  if (!c || !c.specs || c.specs.length < 2) { box.innerHTML = ''; box.hidden = true; return; }
+  var cur = String(currentSpec == null ? '' : currentSpec).trim();
+  box.innerHTML = c.specs.map(function(s){
+    var on = !!cur && specsMatch(s.spec, cur);
+    return '<button type="button" class="retspecchip' + (on ? ' on' : '') + '" data-ret-spec="' + esc(s.spec) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+      esc(s.spec) + (s.qty ? ' <em>' + fmtVol(s.qty) + '㎥</em>' : '') + '</button>';
+  }).join('');
+  box.hidden = false;
+}
+function retPickSyncChipState(){
+  var box = $('retSpecPick'); if (!box || box.hidden) return;
+  var cur = String($('retBeforeSpec') ? $('retBeforeSpec').value : '').trim();
+  Array.prototype.forEach.call(box.querySelectorAll('.retspecchip'), function(b){
+    var on = !!cur && specsMatch(b.getAttribute('data-ret-spec') || '', cur);
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+function retPickApplyCandidate(c){
+  var inp = $('retCustomer'); if (inp) inp.value = c.name;
+  var spEl = $('retBeforeSpec');
+  var top = (c.specs && c.specs.length) ? c.specs[0].spec : '';
+  if (spEl) spEl.value = top;
+  retPickRenderChips(c, top);
+  var info = $('retPickInfo');
+  if (info) {
+    if (c.specs.length > 1) info.textContent = '규격이 ' + c.specs.length + '개예요 — 아래 규격을 탭하거나 직접 입력하세요.';
+    else if (top) info.textContent = '규격 ' + top + ' 자동 입력 — 직접 수정해도 됩니다.';
+    else info.textContent = '이 거래처의 규격 정보가 없어요 — 직접 입력해 주세요.';
+    info.classList.remove('none');
+  }
+}
+function retPickBuild(applyMatch){
+  var sel = $('retCustomerPick'), info = $('retPickInfo');
+  var ds = String($('retDate') ? $('retDate').value : '').trim();
+  var ok = /^\d{4}-\d{2}-\d{2}$/.test(ds);
+  var res = ok ? retPickCandidates(ds) : { src: '', rows: 0, list: [] };
+  RET_PICK = { date: ds, src: res.src, rows: res.rows, list: res.list };
+  var cur = String($('retCustomer') ? $('retCustomer').value : '').trim();
+  var hit = retPickMatch(cur);
+  if (sel) {
+    if (!ok) {
+      sel.innerHTML = '<option value="">날짜를 선택하세요</option>';
+      sel.disabled = true;
+    } else if (!res.list.length) {
+      sel.innerHTML = '<option value="">이 날짜에는 거래처 내역이 없어요</option>';
+      sel.disabled = true;
+    } else {
+      var opts = ['<option value="">거래처 선택 (' + res.list.length + '곳)</option>'];
+      res.list.forEach(function(c){ opts.push('<option value="' + esc(c.name) + '">' + esc(retPickOptionLabel(c)) + '</option>'); });
+      sel.innerHTML = opts.join('');
+      sel.disabled = false;
+      sel.value = hit ? hit.name : '';
+    }
+  }
+  /* 날짜를 바꿨는데 이미 고른 거래처가 새 날짜에도 있으면(등록 모드) 그 날짜 기준으로 규격을 다시 채운다.
+     수정(편집) 모드에서는 기존 값을 절대 건드리지 않는다. */
+  if (applyMatch && hit && !RET_STATE.editId) {
+    retPickApplyCandidate(hit);
+    if (sel && !sel.disabled) sel.value = hit.name;
+    return RET_PICK;
+  }
+  if (info) {
+    if (!ok) info.textContent = '날짜를 고르면 그날 출하·예정 거래처를 불러와 규격을 자동으로 채웁니다.';
+    else if (!res.list.length) info.textContent = '해당 일자 출하·예정 내역 없음 — 직접 입력 가능';
+    else info.textContent = '이 날짜 ' + retPickSrcLabel(res.src) + ' ' + res.rows + '건 · 거래처 ' + res.list.length + '곳 — 거래처를 고르면 규격을 자동으로 채워요.';
+    info.classList.toggle('none', !!(ok && !res.list.length));
+  }
+  retPickRenderChips(hit, String($('retBeforeSpec') ? $('retBeforeSpec').value : '').trim());
+  return RET_PICK;
+}
+function retPickOnCustomerInput(){
+  var cur = String($('retCustomer') ? $('retCustomer').value : '').trim();
+  var hit = retPickMatch(cur);
+  var sel = $('retCustomerPick');
+  if (sel && !sel.disabled) sel.value = hit ? hit.name : '';
+  retPickRenderChips(hit, String($('retBeforeSpec') ? $('retBeforeSpec').value : '').trim());
+}
+function retPickOnSelect(){
+  var sel = $('retCustomerPick'); if (!sel || sel.disabled) return;
+  var c = retPickMatch(sel.value);
+  if (!c) return;
+  retPickApplyCandidate(c);
+}
+function retPickApplySpec(spec){
+  var spEl = $('retBeforeSpec'); if (!spEl) return;
+  spec = String(spec == null ? '' : spec).trim();
+  if (!spec) return;
+  spEl.value = spec;
+  retPickSyncChipState();
+  var info = $('retPickInfo');
+  if (info) { info.textContent = '규격 ' + spec + ' 선택 — 직접 수정해도 됩니다.'; info.classList.remove('none'); }
+}
 function openReturnModal(item){
   var m = $('retModal'); if (!m) return;
   RET_STATE.editId = (item && item.id) ? item.id : '';
@@ -16153,6 +16384,7 @@ function openReturnModal(item){
   $('retProcessed').value = item ? (item.processedDate || '') : '';
   retFormErr('');
   retBuildDatalists();
+  retPickBuild(false);   /* V2.9.7: 일자별 거래처 후보·규격 칩 — 편집 모드에선 기존 값 보존(채우기만) */
   $('retSaveBtn').disabled = false; $('retSaveBtn').textContent = '저장';
   RET_STATE.busy = false;
   m.hidden = false;
@@ -16307,9 +16539,22 @@ function confirmReturnDelete(){
       if (t.closest('#retBackdrop') || t.closest('#retCloseBtn') || t.closest('#retCancelBtn')) { closeReturnModal(); return; }
       var chip = t.closest('.rtype-chip');
       if (chip) retSetType(chip.getAttribute('data-ret-form-type') || '미분류');
+      var spc = t.closest('.retspecchip');
+      if (spc) retPickApplySpec(spc.getAttribute('data-ret-spec') || '');
     });
     var form = $('retForm');
     if (form) form.addEventListener('submit', function(ev){ ev.preventDefault(); saveReturnForm(); });
+    var rd = $('retDate');
+    if (rd) {
+      rd.addEventListener('change', function(){ retPickBuild(true); });
+      rd.addEventListener('input', function(){ retPickBuild(true); });
+    }
+    var rc = $('retCustomer');
+    if (rc) rc.addEventListener('input', function(){ retPickOnCustomerInput(); });
+    var rp = $('retCustomerPick');
+    if (rp) rp.addEventListener('change', function(){ retPickOnSelect(); });
+    var rb = $('retBeforeSpec');
+    if (rb) rb.addEventListener('input', function(){ retPickSyncChipState(); });
   }
   var del = $('retDelModal');
   if (del) del.addEventListener('click', function(ev){
@@ -16709,7 +16954,7 @@ function dailyMonthTotal(todayStr){
 function dailyPlanInfo(ds){
   if (!ds) return { total: 0, kind: '' };
   var epp = erpPlanFor(ds);
-  if (epp) return { total: erpPlanTotal(epp), kind: '자동 예상' };
+  if (epp) return { total: erpPlanTotal(epp), kind: '예정' };   /* V2.9.7: 임원 요약 팝업에서 '자동 예상' 표기 제거 — 물량 숫자는 그대로, 구분은 '예정'으로 */
   var d = DAYS[ds];
   if (d) return { total: dTotal(d), kind: '예정' };
   return { total: 0, kind: '' };
