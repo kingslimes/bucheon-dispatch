@@ -2309,17 +2309,73 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .retmodal .dbtns{margin-top:2px}
 .retmodal .fldhint b{color:var(--navy-strong);font-weight:800}
 @media (max-width:519px){ .retgrid2{grid-template-columns:1fr} }
-/* ---------- V2.9.7: 회차 등록 — 날짜별 거래처 선택 · 규격 자동 채움 ---------- */
-.retmodal .fld select.retpick{width:100%;height:36px;padding:0 8px;border:1.5px solid var(--slate-200);border-radius:10px;background:var(--white);color:var(--slate-800);font-family:inherit;font-size:12.5px;font-weight:700;outline:none;letter-spacing:-.01em;text-overflow:ellipsis}
-.retmodal .fld select.retpick:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(30,58,95,.13)}
-.retmodal .fld select.retpick:disabled{background:var(--slate-100);color:var(--slate-400)}
+/* ---------- V2.9.7 → V2.9.8: 회차 등록 — 출하내역 팝업 원탭 선택 · 규격 자동 채움 ---------- */
 .retmodal .fld .fldhint.retpickinfo.none{color:#b45309}
+.retpickbtn{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;height:40px;padding:0 10px;border:1.5px solid #c7d7ea;border-radius:11px;background:var(--navy-soft);color:var(--navy-strong);font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.01em;line-height:1;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.retpickbtn:active{background:#dce7f5}
+.retpickbtn:disabled{border-color:var(--slate-200);background:var(--slate-100);color:var(--slate-400)}
+.retpickbtn .rp-ico{font-size:14px;line-height:1}
+#retPickOpenLabel{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .retspecpick{display:flex;flex-wrap:wrap;gap:5px;margin-top:1px;min-width:0}
 .retspecchip{display:inline-flex;align-items:center;gap:4px;min-height:31px;border:1.5px solid #c7d7ea;background:var(--navy-soft);color:var(--navy);border-radius:9px;font-family:inherit;font-size:12px;font-weight:800;padding:3px 9px;letter-spacing:-.01em;white-space:nowrap;line-height:1.25;max-width:100%}
 .retspecchip em{font-style:normal;font-size:10.5px;font-weight:700;color:#64748b;font-variant-numeric:tabular-nums}
 .retspecchip:active{background:#dce7f5}
 .retspecchip.on{background:var(--navy-strong);border-color:var(--navy-strong);color:#fff}
 .retspecchip.on em{color:#bfdbfe}
+/* V2.9.8: 출하내역 선택 팝업(#retDispatchPickModal) — 그날 출하·예정 행 전체를 한눈에 보고 1탭 자동 채움 */
+#retDispatchPickModal{z-index:128}
+.retdpmodal{max-width:480px;max-height:88vh;padding:0;gap:0;overflow:hidden}
+.rdp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:14px 10px 10px 18px;border-bottom:1px solid var(--slate-100);background:linear-gradient(180deg,#f2f6fc,#fff);flex:none}
+.rdp-headtx{flex:1 1 auto;min-width:0}
+.rdp-head h2{margin:0;font-size:16px;font-weight:800;color:var(--slate-900);letter-spacing:-.02em}
+.rdp-sub{margin:3px 0 0;font-size:12px;font-weight:700;color:var(--slate-500);line-height:1.35;word-break:keep-all}
+.rdp-searchbar{padding:9px 14px 8px;flex:none}
+.rdp-list{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px 10px 10px;display:flex;flex-direction:column;gap:6px}
+.rdprow{display:flex;align-items:center;gap:8px;width:100%;min-width:0;padding:9px 10px;border:1.5px solid var(--slate-200);border-radius:12px;background:var(--white);text-align:left;font-family:inherit;color:var(--slate-900);-webkit-tap-highlight-color:transparent}
+.rdprow:active{background:var(--navy-soft);border-color:#c7d7ea}
+.rdp-alias{flex:0 0 auto;min-width:38px;max-width:58px;display:inline-flex;align-items:center;justify-content:center;padding:4px 5px;border-radius:8px;background:#eef4fb;border:1px solid #d3dfee;color:#0f172a;font-size:11px;font-weight:800;line-height:1.2;letter-spacing:-.01em;word-break:keep-all;text-align:center}
+.rdp-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+.rdp-name{font-size:12.5px;font-weight:800;color:var(--slate-900);line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}
+.rdp-meta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0}
+.rdp-spec{display:inline-flex;align-items:center;padding:1px 6px;border-radius:6px;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;font-size:11px;font-weight:800;line-height:1.35;white-space:nowrap}
+.rdp-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:10.5px;font-weight:700;color:#64748b;letter-spacing:.03em}
+.rdp-qty{flex:0 0 auto;display:inline-flex;align-items:baseline;gap:2px;min-width:58px;justify-content:flex-end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rdp-qty b{font-size:15px;font-weight:900;color:var(--navy-deep);letter-spacing:-.02em}
+.rdp-qty i{font-style:normal;font-size:10px;font-weight:700;color:var(--slate-500)}
+.rdp-qty.ret b{color:#dc2626}
+.rdp-empty{padding:26px 12px;text-align:center;font-size:12.5px;font-weight:700;color:var(--slate-500);line-height:1.5;word-break:keep-all}
+.rdp-foot{flex:none;padding:8px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--slate-100);background:#fbfdff;display:flex}
+.rdp-foot .btn-ghost{flex:1 1 auto;height:40px;border-radius:11px;font-family:inherit;font-size:13.5px;font-weight:800}
+/* V2.9.8: 복제 — 개수 선택(1~5) · 세로 N단 복제 카드(날짜·규격·수량·혼화제 개별 편집) */
+.dupmodal{max-width:460px;padding:16px 0 0;gap:0;overflow:hidden;max-height:90vh}
+.duphead{padding:0 18px 8px;flex:none}
+.duphead h2{margin:0;font-size:15.5px;font-weight:800;color:var(--slate-900);letter-spacing:-.01em}
+.dupcountrow{padding:0 18px 8px;display:flex;flex-direction:column;gap:5px;flex:none}
+.dupcountrow .flab{font-size:11.5px;font-weight:700;color:var(--slate-600)}
+.dupmodal .dupcounts{display:flex;gap:5px}
+.dupmodal .dupcount{flex:1 1 0;min-width:0;height:34px;border:1.5px solid var(--slate-200);border-radius:9px;background:var(--white);color:var(--slate-600);font-family:inherit;font-size:13px;font-weight:800;line-height:1;-webkit-tap-highlight-color:transparent}
+.dupmodal .dupcount.on{border-color:var(--navy-strong);background:var(--navy-strong);color:#fff}
+.dupmodal .dupcount:disabled{opacity:.55}
+.dupbody{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px 14px 8px 18px;display:flex;flex-direction:column;gap:8px}
+.dupdates{display:flex;flex-direction:column;gap:8px}
+.dupcard{flex:none;border:1.5px solid var(--slate-200);border-radius:13px;background:var(--slate-50);padding:8px 9px 9px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.dupc-head{display:flex;align-items:center;gap:6px;min-width:0}
+.dupnum{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--navy-strong);color:#fff;font-size:10.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.dupc-title{font-size:11.5px;font-weight:800;color:var(--navy-strong);letter-spacing:-.01em}
+.dupcf{display:flex;flex-direction:column;gap:6px;min-width:0}
+.dupcf label{display:flex;flex-direction:column;gap:2px;min-width:0}
+.dupcf label>span{font-size:10px;font-weight:700;color:var(--slate-500);line-height:1.2}
+.dupcf input{width:100%;min-width:0;height:34px;padding:0 8px;border:1.5px solid var(--slate-200);border-radius:9px;background:var(--white);color:var(--slate-900);font-family:inherit;font-size:13px;font-weight:700;outline:none}
+.dupcf input:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(30,58,95,.13)}
+.dupcf input.bad{border-color:#dc2626;box-shadow:0 0 0 3px rgba(220,38,38,.12)}
+.dupcf-row{display:grid;grid-template-columns:1.25fr .85fr 1fr;gap:6px;min-width:0}
+.dupmodal .dfoot{padding:8px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--slate-100);background:var(--white);flex:none}
+.dupmodal .dfoot .dbtns{margin-top:0}
+.duphint-warn{margin:0;padding:7px 10px;border-radius:9px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;font-size:11.5px;font-weight:700;line-height:1.4;word-break:keep-all}
+.dupmodal #dupDateHint{margin:0}
+/* V2.9.8: 복제된 오더 `복제` 배지 — 한눈에 현황판 메타 · 상세 시트 · 거래처 이력 */
+.dupbadge{display:inline-flex;align-items:center;height:17px;padding:0 6px;border-radius:6px;background:#fff7ed;border:1px solid #fdba74;color:#c2410c;font-size:10px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap;vertical-align:middle}
+.bmeta .dupbadge{display:inline-block;height:auto;padding:0 3px;border-radius:3px;font-size:7.6px;font-weight:800;line-height:1.15;color:#c2410c;background:#fff7ed;border:1px solid #fdba74;letter-spacing:-.01em;vertical-align:baseline;margin-right:1px}
 
 /* ================= V2.9.4 ================= */
 /* ① 상단 탭 바 — 각 탭을 독립된 버튼으로 분리 (명확한 간격 · 개별 테두리/배경/라운드) */
@@ -2715,7 +2771,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   </section>
 
   <footer class="foot">
-    <span id="appVer">V2.9.7 · 제작자 : 이준규</span>
+    <span id="appVer">V2.9.8 · 제작자 : 이준규</span>
     <!-- V2.9.6: `시트 확인 …` 문구 제거 — footer 는 버전 한 줄 + 오른쪽 끝 버튼만 (한 줄 고정)
          V2.9.7: 📋 요약 바로 왼쪽에 ↩ 회차 버튼(회차내역 화면 토글) -->
     <button class="retbtn" id="tabReturns" type="button" title="회차내역" aria-pressed="false">↩ 회차</button>
@@ -3208,8 +3264,13 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
         <div class="fld"><label for="retDate">날짜</label><input id="retDate" type="date"></div>
         <div class="fld"><label for="retManager">담당자</label><input id="retManager" type="text" maxlength="30" placeholder="담당자"></div>
       </div>
+      <div class="fld retpickfld">
+        <span class="flab">출하내역에서 가져오기</span>
+        <button type="button" class="retpickbtn" id="retPickOpenBtn" aria-haspopup="dialog" aria-controls="retDispatchPickModal" disabled><span class="rp-ico" aria-hidden="true">📋</span><span id="retPickOpenLabel">이날 출하내역에서 선택</span></button>
+        <p class="fldhint retpickinfo" id="retPickInfo">날짜를 고르면 그날 출하·예정 내역을 한눈에 보여 드립니다.</p>
+        <div class="retspecpick" id="retSpecPick" role="group" aria-label="규격 선택" hidden></div>
+      </div>
       <div class="fld"><label for="retCustomer">거래처</label><input id="retCustomer" type="text" maxlength="80" list="retCustomerList" autocomplete="off" placeholder="거래처명을 입력하거나 목록에서 고르세요"><datalist id="retCustomerList"></datalist></div>
-      <div class="fld retpickfld"><label for="retCustomerPick">이 날짜 거래처에서 고르기</label><select id="retCustomerPick" class="retpick" autocomplete="off" disabled><option value="">날짜를 선택하세요</option></select><p class="fldhint retpickinfo" id="retPickInfo">날짜를 고르면 그날 출하·예정 거래처를 불러와 규격을 자동으로 채웁니다.</p><div class="retspecpick" id="retSpecPick" role="group" aria-label="규격 선택" hidden></div></div>
       <div class="fld"><span class="flab">구분</span>
         <div class="rtypes" id="retTypeChips" role="group" aria-label="회차 구분">
           <button type="button" class="rtype-chip" data-ret-form-type="규격변경">규격변경</button>
@@ -3241,6 +3302,23 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
       <p class="formerr" id="retFormErr" hidden></p>
       <div class="dbtns"><button type="button" class="btn-ghost" id="retCancelBtn">취소</button><button type="submit" class="btn-navy" id="retSaveBtn">저장</button></div>
     </form>
+  </div>
+</div>
+
+<!-- ============ V2.9.8: 회차 등록 — 그날 출하내역 팝업 선택(원탭 자동 채움) ============ -->
+<div id="retDispatchPickModal" class="overlay overlay-top" hidden>
+  <div class="backdrop" id="retDispatchPickBackdrop"></div>
+  <div class="modal retdpmodal" role="dialog" aria-modal="true" aria-labelledby="retDispatchPickTitle">
+    <div class="rdp-head">
+      <div class="rdp-headtx">
+        <h2 id="retDispatchPickTitle">출하내역에서 선택</h2>
+        <p class="rdp-sub" id="retDispatchPickSub"></p>
+      </div>
+      <button type="button" class="closebtn" id="retDispatchPickClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="rdp-searchbar"><input id="retDispatchPickSearch" class="rsearch" type="search" autocomplete="off" placeholder="🔍 거래처명 · 별명 · 규격 검색" aria-label="출하내역 검색"></div>
+    <div class="rdp-list" id="retDispatchPickList" role="listbox" aria-label="그날 출하내역"></div>
+    <div class="rdp-foot"><button type="button" class="btn-ghost" id="retDispatchPickManual">직접 입력</button></div>
   </div>
 </div>
 
@@ -3317,16 +3395,31 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   </div>
 </div>
 
-<!-- ============ V2.9.4: 오더 복제 — 복제할 날짜 선택 모달 ============ -->
+<!-- ============ V2.9.4 → V2.9.8: 오더 복제 — 복제 개수(1~5) · 세로 N단 복제 카드(날짜·규격·수량·혼화제) ============ -->
 <div id="dupDateModal" class="overlay overlay-top" hidden>
   <div class="backdrop" id="dupDateBackdrop"></div>
   <div class="modal dmodal dupmodal" role="dialog" aria-modal="true" aria-labelledby="dupDateTitle">
-    <h2 id="dupDateTitle">복제할 날짜 선택</h2>
-    <p class="dmsg" id="dupDateSrc"></p>
-    <div class="fld"><label for="dupDateInput">복제 대상 날짜</label><input id="dupDateInput" type="date"></div>
-    <p class="fldhint" id="dupDateHint">선택한 날짜에 같은 오더(현장명·규격·물량·혼화제·비고)를 복제합니다. 기본값은 지금 보고 있는 날짜입니다.</p>
-    <p class="formerr" id="dupDateErr" hidden></p>
-    <div class="dbtns"><button type="button" class="btn-ghost" id="dupCancelBtn">취소</button><button type="button" class="btn-navy" id="dupOkBtn">복제</button></div>
+    <div class="duphead">
+      <h2 id="dupDateTitle">복제할 날짜 선택</h2>
+      <p class="dmsg" id="dupDateSrc"></p>
+    </div>
+    <div class="dupcountrow">
+      <span class="flab" id="dupCountLabel">복제 개수 (최대 5개)</span>
+      <div class="dupcounts" id="dupCountBtns" role="group" aria-label="복제 개수 선택">
+        <button type="button" class="dupcount on" data-dup-count="1" aria-pressed="true">1</button>
+        <button type="button" class="dupcount" data-dup-count="2" aria-pressed="false">2</button>
+        <button type="button" class="dupcount" data-dup-count="3" aria-pressed="false">3</button>
+        <button type="button" class="dupcount" data-dup-count="4" aria-pressed="false">4</button>
+        <button type="button" class="dupcount" data-dup-count="5" aria-pressed="false">5</button>
+      </div>
+    </div>
+    <div class="dupbody">
+      <div class="dupdates" id="dupDateInputs"></div>
+      <p class="duphint-warn" id="dupDateWarn" hidden></p>
+      <p class="fldhint" id="dupDateHint">복제 카드마다 <b>날짜·규격·수량·혼화제</b>를 따로 고칠 수 있어요. 날짜는 다음 영업일로 미리 채워 두었습니다. 규격·수량·혼화제를 그대로 둔 카드는 비고에 <b>[복제]</b> 표시가 붙고(수정 저장 시 자동 해제), 하나라도 바꾼 카드는 바로 확정 등록됩니다.</p>
+      <p class="formerr" id="dupDateErr" hidden></p>
+    </div>
+    <div class="dfoot"><div class="dbtns"><button type="button" class="btn-ghost" id="dupCancelBtn">취소</button><button type="button" class="btn-navy" id="dupOkBtn">1건 복제 저장</button></div></div>
   </div>
 </div>
 
@@ -3443,7 +3536,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V2.9.7';                       /* V2.9.7: 회차 등록 일자→거래처→규격 자동 채움 · 임원 요약 팝업 '자동 예상' 표기 제거 */
+var APP_VER = 'V2.9.8';                       /* V2.9.8: 회차 출하내역 팝업 원탭 선택 · 오더 복제 다중 날짜(최대 5) · 복제 배지 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -3696,11 +3789,38 @@ function boardQtyClass(q){ q = Number(q) || 0; return q >= 500 ? 'hi' : (q >= 30
 function boardQtyHtml(q, trucks){
   return '<span class="bqty"><b>' + fmtVol(q) + '</b><i>㎥</i></span>';
 }
+/* ---------- V2.9.8: 복제 항목 표시 — 비고(note) 앞 `[복제] ` 태그 + 작은 `복제` 배지 ----------
+   · 복제 저장 때 규격·수량·혼화제를 그대로 둔 카드의 비고 앞에 `[복제] ` 가 1회만 붙는다.
+   · 날짜 상세(한눈에 현황판·상세 시트·거래처 이력)에서 `[복제]`로 시작하는 비고는 주황 `복제` 배지 + 나머지 글자로 보여 준다.
+   · 수정 모달에서 저장하면(또는 사용자가 비고에서 직접 지우면) 태그가 떨어져 일반 확정 항목이 된다. */
+var DUP_NOTE_TAG = '[복제]';
+function dupNoteIsTagged(note){ return String(note == null ? '' : note).trim().indexOf(DUP_NOTE_TAG) === 0; }
+function dupNoteTagged(note){
+  var t = String(note == null ? '' : note).trim();
+  if (t.indexOf(DUP_NOTE_TAG) === 0) return t;
+  return DUP_NOTE_TAG + (t ? ' ' + t : '');
+}
+function dupNoteStrip(note){
+  var t = String(note == null ? '' : note).trim();
+  if (t.indexOf(DUP_NOTE_TAG) !== 0) return t;
+  t = t.slice(DUP_NOTE_TAG.length);
+  return t.replace(/^\s+/, '');
+}
+function dupNoteBadgeHtml(note){
+  if (!dupNoteIsTagged(note)) return '';
+  return '<span class="dupbadge" title="복제된 오더 — 수정 저장하면 복제 표시가 떨어집니다">복제</span>';
+}
+function dupNoteRest(note){
+  return dupNoteIsTagged(note) ? dupNoteStrip(note) : String(note == null ? '' : note).trim();
+}
 function boardMetaHtml(o){
   var h = '';
   if (o && o.spec) h += '<span class="bspec' + (o.hlSpec ? ' ec-hl' : '') + '">' + esc(formatSpecR(o.spec)) + '</span>';
   if (o && o.adm) h += '<span class="bmix' + (o.hlAdm ? ' ec-hl' : '') + '">혼화 ' + esc(o.adm) + '</span>';
-  if (o && o.note) h += '<span class="bnote">' + esc(o.note) + '</span>';
+  if (o && o.note) {
+    var dupB = dupNoteBadgeHtml(o.note), restN = dupNoteRest(o.note);
+    if (dupB || restN) h += '<span class="bnote">' + dupB + (dupB && restN ? ' ' : '') + esc(restN) + '</span>';
+  }
   if (o && o.refNote) h += '<span class="bref">' + esc(o.refNote) + '</span>';
   if (o && o.trucks) h += '<span class="btrc">' + fmt(o.trucks) + '대</span>';
   return '<span class="bmeta">' + h + '</span>';
@@ -7530,7 +7650,8 @@ function renderItemSheet(){
   h += '<div class="irow" data-ifield="qty"><span class="ik">수량</span><span class="iv num" id="itemQty">' + esc(fmtVol(d.qty)) + ' ㎥' + (d.trucks > 0 ? ' <span class="btrc" style="font-size:11px;color:#64748b;font-weight:700">' + fmt(d.trucks) + '대</span>' : '') + '</span></div>';
   h += '<div class="irow" data-ifield="adm"><span class="ik">혼화제</span>' + (d.adm ? '<span class="iv mix" id="itemAdm">' + esc(d.adm) + (d.admAuto ? '<em>과거 실적 기준 자동</em>' : '') + '</span>' : '<span class="iv dim" id="itemAdm">–</span>') + '</div>';
   if (d.kind === 'sheet') {
-    h += '<div class="irow" data-ifield="note"><span class="ik">비고(입력)</span>' + (d.note ? '<span class="iv" id="itemNote">' + esc(d.note) + '</span>' : '<span class="iv dim" id="itemNote">–</span>') + '</div>';
+    var noteBadge = dupNoteBadgeHtml(d.note), noteRest = dupNoteRest(d.note);
+    h += '<div class="irow" data-ifield="note"><span class="ik">비고(입력)</span>' + ((noteBadge || noteRest) ? '<span class="iv" id="itemNote">' + noteBadge + (noteBadge && noteRest ? ' ' : '') + esc(noteRest) + '</span>' : '<span class="iv dim" id="itemNote">–</span>') + '</div>';
     h += '<div class="irow" data-ifield="refnote"><span class="ik">비고(참고)</span>' + (d.refNote ? '<span class="iv refv" id="itemRef">' + esc(d.refNote) + '</span>' : '<span class="iv dim" id="itemRef">–</span>') + '</div>';
   }
   h += '</div>';
@@ -8337,7 +8458,7 @@ function clientRowHtml(x){
   var isRet = isAct && qty < 0;      /* V1.9.1: 반품(음수) 실적 행 — 수량 빨간색 + `−N ㎥` + 작은 `반품` 칩 */
   /* V1.8: 날짜 | 규격 | 수량 | 혼화제 | 비고   · V1.9: 비고(참고)가 있으면 비고 칸 아래에 함께 표시(가운데 정렬) */
   var noteParts = '';
-  if (x.note) noteParts += '<span class="cnote-v">' + esc(x.note) + '</span>';
+  if (x.note) { var xnb = dupNoteBadgeHtml(x.note), xnr = dupNoteRest(x.note); noteParts += '<span class="cnote-v">' + xnb + (xnb && xnr ? ' ' : '') + esc(xnr) + '</span>'; }
   if (x.refNote) noteParts += '<span class="cnote-ref">' + esc(x.refNote) + '</span>';   /* V1.9.2: 비고(참고) 중복 라벨 제거 — 메모 값만 */
   return '<tr' + (isRet ? ' class="ret"' : '') + '>' +
     '<td class="cdate"><span class="cd">' + md + '</span><span class="cbadge ' + (isAct ? 'actual' : 'plan') + '">' + (isAct ? '실적' : '예정') + '</span></td>' +
@@ -14555,6 +14676,8 @@ function onEditSubmit(ev){
   if (fields.indexOf('note') >= 0) {
     var note = $('editNote').value.trim();
     if (badFormula(note)) { showFormErr('editErr', '수식(=)으로 시작하는 내용은 저장할 수 없어요.'); return; }
+    note = dupNoteStrip(note);      /* V2.9.8: 수정 저장 → 복제 태그 자동 해제(일반 확정 항목) */
+    try { $('editNote').value = note; } catch (e) {}
     payload.note = note;
     /* V1.9: 비고(참고) — 앱 전용(`부천공장_팀장보고` 비고참고 탭) 저장 */
     var refEl = $('editRefNote');
@@ -15125,7 +15248,7 @@ var KB = { open: false, lastFocus: null, timer: 0, timer2: 0, blurTimer: 0, kb: 
 var KB_MIN = 80;
 var KB_BASE_MIN = 120;
 var KB_MOBILE_MAX = 768;
-var KB_MODAL_IDS = ['codeRegModal', 'delConfirm', 'clientSheet', 'searchSheet', 'itemSheet', 'sheet', 'adminModal', 'admResetModal', 'erpCompareModal', 'erpCheckModal', 'docsModal', 'docsDelModal', 'fleetModal', 'dailyModal', 'dupDateModal'];
+var KB_MODAL_IDS = ['codeRegModal', 'delConfirm', 'clientSheet', 'searchSheet', 'itemSheet', 'sheet', 'adminModal', 'admResetModal', 'erpCompareModal', 'erpCheckModal', 'docsModal', 'docsDelModal', 'fleetModal', 'dailyModal', 'dupDateModal', 'retDispatchPickModal'];
 function kbMetrics(){
   var vv = window.visualViewport;
   var ih = Math.round(window.innerHeight || 0);
@@ -16183,13 +16306,15 @@ function retBuildDatalists(){
     sdl.innerHTML = sopts.slice(0, 300).map(function(n){ return '<option value="' + esc(n) + '"></option>'; }).join('');
   }
 }
-/* ---------- V2.9.7: 회차 등록 — 일자 → 거래처 선택 → 규격 자동 채움 ----------
-   · 날짜를 고르면 그 날짜의 출하·예정 행을 클라이언트 메모리에서 모아 거래처 후보를 만든다.
+/* ---------- V2.9.8: 회차 등록 — 그날 출하내역 팝업 선택 → 원탭 자동 채움 ----------
+   · 날짜를 고르면 그 날짜의 출하·예정 행 전체(별명·거래처명·규격·수량)를 클라이언트 메모리에서 모은다.
      우선순위: 실적상세(DATA.actualDetails[ds]) → 예정_ERP(DATA.erpPlans[ds]) → DAYS(DATA.days[ds].sections)
-   · 거래처를 고르면 그 날짜 그 거래처의 규격(specDisplayText 표기)을 `변경 전` 규격에 자동 입력한다.
-     같은 거래처가 복수 규격이면 규격 칩을 보여 주고 한 번 탭으로 고르게 한다. 직접 입력·수정은 언제나 가능.
-   · 수정(편집) 모드로 열 때는 기존 저장된 거래처·규격을 건드리지 않는다(목록·칩만 채워 둔다). */
-var RET_PICK = { date: '', src: '', rows: 0, list: [] };
+   · 신규 등록 모드에서 날짜를 새로 고르거나 바꾸면, 그 날짜에 내역이 있을 때 선택 팝업(#retDispatchPickModal)이
+     자동으로 열린다. 행을 1번 탭하면 팝업이 닫히고 `거래처` + `변경 전 규격`이 즉시 채워진다.
+   · 규격이 여러 개인 거래처는 규격 칩(#retSpecPick)으로 한 번 더 고를 수 있고, 직접 입력·수정은 언제나 가능하다.
+   · 수정(편집) 모드에서는 자동 팝업을 띄우지 않고 기존 저장값을 그대로 보존한다. */
+var RET_PICK = { date: '', src: '', rows: 0, list: [], items: [] };
+var RET_PICK_Q = '';
 function retPickSrcLabel(src){
   return ({ '실적상세': '출하 실적', '예정_ERP': '예정', 'DAYS': '시트 예정' })[src] || '';
 }
@@ -16199,42 +16324,61 @@ function retPickSortSpecs(list){
   });
   return list;
 }
-function retPickCandidates(ds){
-  var map = {}, order = [], src = '';
+function retPickAliasText(name, code){
+  var nm = String(name == null ? '' : name);
+  var al = '';
+  try { al = formatAliasLines(nm, String(code == null ? '' : code)).join(' ').trim(); } catch (e) { al = ''; }
+  return al || nm;
+}
+function retPickCollect(ds){
+  var map = {}, order = [], src = '', items = [];
   ds = String(ds == null ? '' : ds).trim();
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(ds)) return { src: '', rows: 0, list: [] };
-  var add = function(name, spec, qty, code){
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(ds)) return { src: '', rows: 0, list: [], items: [] };
+  var addCand = function(name, spec, qty, code){
     name = String(name == null ? '' : name).replace(/\s+/g, ' ').trim();
-    if (!name) return;
+    if (!name) return null;
     var c = map[name];
     if (!c) { c = map[name] = { name: name, code: String(code == null ? '' : code).trim(), specs: [], seen: {}, qty: 0 }; order.push(c); }
     if (!c.code && code) c.code = String(code).trim();
     var q = Number(qty) || 0;
     c.qty += q;
     var sp = String(spec == null ? '' : spec).trim();
-    if (!sp) return;
-    var k = specNormKey(sp) || sp;
-    var s = c.seen[k];
-    if (!s) { s = c.seen[k] = { spec: sp, qty: 0 }; c.specs.push(s); }
-    s.qty += q;
+    if (sp) {
+      var k = specNormKey(sp) || sp;
+      var s0 = c.seen[k];
+      if (!s0) { s0 = c.seen[k] = { spec: sp, qty: 0 }; c.specs.push(s0); }
+      s0.qty += q;
+    }
+    return c;
   };
-  /* ① 실적상세 — 그 날 출하 행(수량 0·미출하 행 제외) */
-  var det = dayDetails(ds).filter(detailRowShown);
+  var pushRow = function(name, spec, qty, code, disp){
+    var c = addCand(name, spec, qty, code);
+    if (!c) return;
+    var nm = c.name, sp = String(spec == null ? '' : spec).trim(), cd = String(code == null ? '' : code).trim();
+    var al = retPickAliasText(nm, cd);
+    items.push({ name: nm, code: cd, spec: sp, qty: Number(qty) || 0, disp: (disp == null ? (Number(qty) || 0) : disp),
+                 alias: al, hay: (al + ' ' + nm + ' ' + sp + ' ' + cd).toLowerCase() });
+  };
+  /* ① 실적상세 — 그 날 출하 행(수량 0·미출하 행 제외), 화면과 같은 정렬 */
+  var det = sortActualDetailRows(dayDetails(ds).filter(detailRowShown));
   if (det.length) {
     det.forEach(function(r){
       var d = detailRowDisplay(r);
-      add(detailFillName(d.client, d.site) || detailDisplay(d.client, d.site), specDisplayText(r.spec),
-          Math.abs(Number(r.shipped) || 0), d.code || r.clientCode);
+      var shipped = Number(r.shipped) || 0;
+      pushRow(detailFillName(d.client, d.site) || detailDisplay(d.client, d.site), specDisplayText(r.spec),
+              Math.abs(shipped), d.code || r.clientCode, shipped);
     });
-    return { src: '실적상세', rows: det.length, list: retPickSortSpecs(order) };
+    return { src: '실적상세', rows: det.length, list: retPickSortSpecs(order), items: items };
   }
   /* ② 예정_ERP — 오늘 이후 날짜의 예정 오더 */
   var plan = erpPlanFor(ds);
   if (plan && plan.items && plan.items.length) {
-    plan.items.forEach(function(r){
-      add(erpPlanRowName(r), specDisplayText(r.spec), Number(r.planned) || 0, erpRowCode(r));
+    var erpRows = sortErpItems(plan.items);
+    erpRows.forEach(function(x){
+      var r = x.r || x;
+      pushRow(erpPlanRowName(r), specDisplayText(r.spec), Number(r.planned) || 0, erpRowCode(r), Number(r.planned) || 0);
     });
-    return { src: '예정_ERP', rows: plan.items.length, list: retPickSortSpecs(order) };
+    return { src: '예정_ERP', rows: plan.items.length, list: retPickSortSpecs(order), items: items };
   }
   /* ③ DAYS — 시트 예정 탭(구분별 items) */
   var d0 = DAYS[ds];
@@ -16244,13 +16388,13 @@ function retPickCandidates(ds){
       (sec.items || []).forEach(function(it){
         var nm = String(it && it.name == null ? '' : it.name).trim();
         if (!nm) return;
-        add(nm, specDisplayText(it.spec), Number(it.qty) || 0, '');
+        pushRow(nm, specDisplayText(it.spec), Number(it.qty) || 0, '', Number(it.qty) || 0);
         cnt++;
       });
     });
-    if (cnt) return { src: 'DAYS', rows: cnt, list: retPickSortSpecs(order) };
+    if (cnt) return { src: 'DAYS', rows: cnt, list: retPickSortSpecs(order), items: items };
   }
-  return { src: '', rows: 0, list: [] };
+  return { src: '', rows: 0, list: [], items: [] };
 }
 function retPickMatch(name){
   var q = String(name == null ? '' : name).trim();
@@ -16266,21 +16410,14 @@ function retPickMatch(name){
   }
   return null;
 }
-function retPickOptionLabel(c){
-  var nm = String((c && c.name) || '');
-  var al = '';
-  try { al = formatAliasLines(nm, (c && c.code) || '').join(' ').trim(); } catch (e) { al = ''; }
-  if (!al || normName(al) === normName(nm)) return nm;
-  return al + ' · ' + nm;      /* 별명 먼저 — 거래처명(풀네임) 확인용 */
-}
 function retPickRenderChips(c, currentSpec){
   var box = $('retSpecPick'); if (!box) return;
   if (!c || !c.specs || c.specs.length < 2) { box.innerHTML = ''; box.hidden = true; return; }
   var cur = String(currentSpec == null ? '' : currentSpec).trim();
-  box.innerHTML = c.specs.map(function(s){
-    var on = !!cur && specsMatch(s.spec, cur);
-    return '<button type="button" class="retspecchip' + (on ? ' on' : '') + '" data-ret-spec="' + esc(s.spec) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
-      esc(s.spec) + (s.qty ? ' <em>' + fmtVol(s.qty) + '㎥</em>' : '') + '</button>';
+  box.innerHTML = c.specs.map(function(s0){
+    var on = !!cur && specsMatch(s0.spec, cur);
+    return '<button type="button" class="retspecchip' + (on ? ' on' : '') + '" data-ret-spec="' + esc(s0.spec) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+      esc(s0.spec) + (s0.qty ? ' <em>' + fmtVol(s0.qty) + '㎥</em>' : '') + '</button>';
   }).join('');
   box.hidden = false;
 }
@@ -16293,71 +16430,135 @@ function retPickSyncChipState(){
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
 }
-function retPickApplyCandidate(c){
+function retPickApplyCandidate(c, pickedSpec){
+  if (!c) return;
   var inp = $('retCustomer'); if (inp) inp.value = c.name;
   var spEl = $('retBeforeSpec');
-  var top = (c.specs && c.specs.length) ? c.specs[0].spec : '';
-  if (spEl) spEl.value = top;
-  retPickRenderChips(c, top);
+  var spec = String(pickedSpec == null ? '' : pickedSpec).trim();
+  if (!spec && c.specs && c.specs.length) spec = c.specs[0].spec;
+  if (spEl) spEl.value = spec;
+  retPickRenderChips(c, spec);
   var info = $('retPickInfo');
   if (info) {
     if (c.specs.length > 1) info.textContent = '규격이 ' + c.specs.length + '개예요 — 아래 규격을 탭하거나 직접 입력하세요.';
-    else if (top) info.textContent = '규격 ' + top + ' 자동 입력 — 직접 수정해도 됩니다.';
+    else if (spec) info.textContent = '규격 ' + spec + ' 자동 입력 — 직접 수정해도 됩니다.';
     else info.textContent = '이 거래처의 규격 정보가 없어요 — 직접 입력해 주세요.';
     info.classList.remove('none');
   }
 }
-function retPickBuild(applyMatch){
-  var sel = $('retCustomerPick'), info = $('retPickInfo');
+function retPickSetBtnLabel(res){
+  var ok = /^\d{4}-\d{2}-\d{2}$/.test(String(RET_PICK.date || ''));
+  var lab = $('retPickOpenLabel'), btn = $('retPickOpenBtn');
+  var n = (res && res.items) ? res.items.length : 0;
+  if (lab) lab.textContent = '이날 출하내역에서 선택' + (ok ? ' (' + n + '건)' : '');
+  if (btn) btn.disabled = !(ok && n > 0);
+}
+function retPickBuild(){
   var ds = String($('retDate') ? $('retDate').value : '').trim();
   var ok = /^\d{4}-\d{2}-\d{2}$/.test(ds);
-  var res = ok ? retPickCandidates(ds) : { src: '', rows: 0, list: [] };
-  RET_PICK = { date: ds, src: res.src, rows: res.rows, list: res.list };
+  var res = ok ? retPickCollect(ds) : { src: '', rows: 0, list: [], items: [] };
+  RET_PICK = { date: ds, src: res.src, rows: res.rows, list: res.list, items: res.items };
+  retPickSetBtnLabel(res);
   var cur = String($('retCustomer') ? $('retCustomer').value : '').trim();
   var hit = retPickMatch(cur);
-  if (sel) {
-    if (!ok) {
-      sel.innerHTML = '<option value="">날짜를 선택하세요</option>';
-      sel.disabled = true;
-    } else if (!res.list.length) {
-      sel.innerHTML = '<option value="">이 날짜에는 거래처 내역이 없어요</option>';
-      sel.disabled = true;
-    } else {
-      var opts = ['<option value="">거래처 선택 (' + res.list.length + '곳)</option>'];
-      res.list.forEach(function(c){ opts.push('<option value="' + esc(c.name) + '">' + esc(retPickOptionLabel(c)) + '</option>'); });
-      sel.innerHTML = opts.join('');
-      sel.disabled = false;
-      sel.value = hit ? hit.name : '';
-    }
-  }
-  /* 날짜를 바꿨는데 이미 고른 거래처가 새 날짜에도 있으면(등록 모드) 그 날짜 기준으로 규격을 다시 채운다.
-     수정(편집) 모드에서는 기존 값을 절대 건드리지 않는다. */
-  if (applyMatch && hit && !RET_STATE.editId) {
-    retPickApplyCandidate(hit);
-    if (sel && !sel.disabled) sel.value = hit.name;
-    return RET_PICK;
-  }
+  var info = $('retPickInfo');
   if (info) {
-    if (!ok) info.textContent = '날짜를 고르면 그날 출하·예정 거래처를 불러와 규격을 자동으로 채웁니다.';
-    else if (!res.list.length) info.textContent = '해당 일자 출하·예정 내역 없음 — 직접 입력 가능';
-    else info.textContent = '이 날짜 ' + retPickSrcLabel(res.src) + ' ' + res.rows + '건 · 거래처 ' + res.list.length + '곳 — 거래처를 고르면 규격을 자동으로 채워요.';
-    info.classList.toggle('none', !!(ok && !res.list.length));
+    if (!ok) { info.textContent = '날짜를 고르면 그날 출하·예정 내역을 한눈에 보여 드립니다.'; info.classList.remove('none'); }
+    else if (!res.items.length) { info.textContent = '해당 일자 출하·예정 내역 없음 — 직접 입력 가능'; info.classList.add('none'); }
+    else { info.textContent = '이 날짜 ' + retPickSrcLabel(res.src) + ' ' + res.rows + '건 · 거래처 ' + res.list.length + '곳 — 버튼을 눌러 고르면 거래처·규격이 자동 입력돼요.'; info.classList.remove('none'); }
   }
   retPickRenderChips(hit, String($('retBeforeSpec') ? $('retBeforeSpec').value : '').trim());
   return RET_PICK;
 }
+/* ---------- 출하내역 선택 팝업(#retDispatchPickModal) ---------- */
+function retPickFiltered(){
+  var q = String(RET_PICK_Q || '').trim().toLowerCase();
+  var items = (RET_PICK && RET_PICK.items) || [];
+  var out = [];
+  items.forEach(function(it){ if (!q || String(it.hay || '').indexOf(q) >= 0) out.push(it); });
+  return out;
+}
+function retPickSubText(){
+  var ds = String(RET_PICK.date || '');
+  var p = ds.split('-');
+  var wd = '';
+  try { if (p.length === 3) wd = ' (' + WEEK_KO[new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])).getDay()] + ')'; } catch (e) {}
+  var src = retPickSrcLabel(RET_PICK.src);
+  var total = (RET_PICK.items || []).length;
+  var sum = 0;
+  (RET_PICK.items || []).forEach(function(it){ sum += Number(it.disp) || 0; });
+  var head = ds + wd + ' · ' + src + ' ' + total + '건' + (total ? ' · ' + fmtVol(sum) + '㎥' : '');
+  var q = String(RET_PICK_Q || '').trim();
+  if (!q) return head + ' — 한 번 탭하면 거래처·규격이 자동으로 채워져요.';
+  return head + ' · 검색 ' + retPickFiltered().length + '건 / 전체 ' + total + '건';
+}
+function retPickRowHtml(it, idx){
+  var al = String(it.alias || it.name || '');
+  var qtyCls = (Number(it.disp) < 0) ? ' ret' : '';
+  return '<button type="button" class="rdprow" role="option" data-rp-idx="' + idx + '" aria-label="' + esc(al + ' ' + (it.name || '') + (it.spec ? ' ' + it.spec : '') + ' ' + fmtVol(it.disp) + ' 세제곱미터 자동 입력') + '">' +
+    '<span class="rdp-alias">' + esc(al) + '</span>' +
+    '<span class="rdp-main"><span class="rdp-name">' + esc(it.name || '') + '</span>' +
+      '<span class="rdp-meta">' + (it.spec ? '<span class="rdp-spec">' + esc(it.spec) + '</span>' : '') +
+      (it.code ? '<span class="rdp-code">' + esc(it.code) + '</span>' : '') + '</span></span>' +
+    '<span class="rdp-qty' + qtyCls + '"><b>' + fmtVol(it.disp) + '</b><i>㎥</i></span>' +
+    '</button>';
+}
+function retPickRenderList(){
+  var box = $('retDispatchPickList'); if (!box) return;
+  var sub = $('retDispatchPickSub');
+  if (sub) sub.textContent = retPickSubText();
+  var srcItems = (RET_PICK && RET_PICK.items) || [];
+  var q = String(RET_PICK_Q || '').trim().toLowerCase();
+  var html = '';
+  if (!srcItems.length) html = '<div class="rdp-empty">이 날짜에는 출하·예정 내역이 없습니다.</div>';
+  else {
+    var nShown = 0;
+    srcItems.forEach(function(it, i){
+      if (q && String(it.hay || '').indexOf(q) < 0) return;
+      html += retPickRowHtml(it, i);
+      nShown++;
+    });
+    if (!nShown) html = '<div class="rdp-empty">검색어와 맞는 출하내역이 없습니다.<br>다른 거래처명·별명·규격으로 찾아보세요.</div>';
+  }
+  box.innerHTML = html;
+  try { box.scrollTop = 0; } catch (e) {}
+}
+function retPickOpen(){
+  var ds = String($('retDate') ? $('retDate').value : '').trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(ds)) return false;
+  if (!RET_PICK || RET_PICK.date !== ds) retPickBuild();
+  if (!RET_PICK.items || !RET_PICK.items.length) return false;
+  RET_PICK_Q = '';
+  var s0 = $('retDispatchPickSearch'); if (s0) s0.value = '';
+  retPickRenderList();
+  var m = $('retDispatchPickModal'); if (m) m.hidden = false;
+  return true;
+}
+function retPickClose(){
+  var m = $('retDispatchPickModal'); if (m) m.hidden = true;
+  RET_PICK_Q = '';
+  var s0 = $('retDispatchPickSearch'); if (s0) s0.value = '';
+}
+function retPickChoose(idx){
+  var it = (RET_PICK && RET_PICK.items) ? RET_PICK.items[idx] : null;
+  if (!it) return;
+  var c = retPickMatch(it.name);
+  if (!c) c = { name: it.name, code: it.code || '', qty: it.qty, specs: (it.spec ? [{ spec: it.spec, qty: it.qty }] : []) };
+  retPickApplyCandidate(c, it.spec);
+  retPickClose();
+}
+function retPickOnDateChange(){
+  retPickBuild();
+  if (RET_STATE.editId) return;              /* 편집 모드 — 자동 팝업 X, 기존 저장값 보존 */
+  var ds = RET_PICK.date;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(ds)) return;
+  if (!RET_PICK.items.length) return;        /* 0건 — 자동 팝업 X (버튼 아래 안내) */
+  retPickOpen();                             /* 날짜 고르면 → 팝업 쫙 → 1탭으로 끝 */
+}
 function retPickOnCustomerInput(){
   var cur = String($('retCustomer') ? $('retCustomer').value : '').trim();
   var hit = retPickMatch(cur);
-  var sel = $('retCustomerPick');
-  if (sel && !sel.disabled) sel.value = hit ? hit.name : '';
   retPickRenderChips(hit, String($('retBeforeSpec') ? $('retBeforeSpec').value : '').trim());
-}
-function retPickOnSelect(){
-  var sel = $('retCustomerPick'); if (!sel || sel.disabled) return;
-  var c = retPickMatch(sel.value);
-  if (!c) return;
-  retPickApplyCandidate(c);
 }
 function retPickApplySpec(spec){
   var spEl = $('retBeforeSpec'); if (!spEl) return;
@@ -16384,13 +16585,15 @@ function openReturnModal(item){
   $('retProcessed').value = item ? (item.processedDate || '') : '';
   retFormErr('');
   retBuildDatalists();
-  retPickBuild(false);   /* V2.9.7: 일자별 거래처 후보·규격 칩 — 편집 모드에선 기존 값 보존(채우기만) */
+  retPickClose();
+  retPickBuild();        /* V2.9.8: 일자별 출하내역·규격 칩 — 편집 모드에선 자동 팝업 X, 기존 값 보존 */
   $('retSaveBtn').disabled = false; $('retSaveBtn').textContent = '저장';
   RET_STATE.busy = false;
   m.hidden = false;
   try { (item ? $('retCustomer') : $('retCustomer')).focus({ preventScroll: true }); } catch (e) {}
 }
 function closeReturnModal(){
+  retPickClose();
   var m = $('retModal'); if (m) m.hidden = true;
   RET_STATE.editId = '';
   retFormErr('');
@@ -16537,6 +16740,7 @@ function confirmReturnDelete(){
       var t = ev.target;
       if (!t || !t.closest) return;
       if (t.closest('#retBackdrop') || t.closest('#retCloseBtn') || t.closest('#retCancelBtn')) { closeReturnModal(); return; }
+      if (t.closest('#retPickOpenBtn')) { retPickOpen(); return; }
       var chip = t.closest('.rtype-chip');
       if (chip) retSetType(chip.getAttribute('data-ret-form-type') || '미분류');
       var spc = t.closest('.retspecchip');
@@ -16546,15 +16750,30 @@ function confirmReturnDelete(){
     if (form) form.addEventListener('submit', function(ev){ ev.preventDefault(); saveReturnForm(); });
     var rd = $('retDate');
     if (rd) {
-      rd.addEventListener('change', function(){ retPickBuild(true); });
-      rd.addEventListener('input', function(){ retPickBuild(true); });
+      rd.addEventListener('change', retPickOnDateChange);
+      rd.addEventListener('input', retPickOnDateChange);
     }
     var rc = $('retCustomer');
     if (rc) rc.addEventListener('input', function(){ retPickOnCustomerInput(); });
-    var rp = $('retCustomerPick');
-    if (rp) rp.addEventListener('change', function(){ retPickOnSelect(); });
     var rb = $('retBeforeSpec');
     if (rb) rb.addEventListener('input', function(){ retPickSyncChipState(); });
+  }
+  var rdp = $('retDispatchPickModal');
+  if (rdp) {
+    rdp.addEventListener('click', function(ev){
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      if (t.closest('#retDispatchPickBackdrop') || t.closest('#retDispatchPickClose')) { retPickClose(); return; }
+      if (t.closest('#retDispatchPickManual')) {
+        retPickClose();
+        try { var ci = $('retCustomer'); if (ci) ci.focus({ preventScroll: true }); } catch (e) {}
+        return;
+      }
+      var row = t.closest('.rdprow');
+      if (row) retPickChoose(Number(row.getAttribute('data-rp-idx')) || 0);
+    });
+    var rds = $('retDispatchPickSearch');
+    if (rds) rds.addEventListener('input', function(){ RET_PICK_Q = rds.value || ''; retPickRenderList(); });
   }
   var del = $('retDelModal');
   if (del) del.addEventListener('click', function(ev){
@@ -16567,6 +16786,8 @@ function confirmReturnDelete(){
     if (ev.key !== 'Escape' && ev.key !== 'Esc') return;
     var dm = $('retDelModal');
     if (dm && !dm.hidden) { closeReturnDelete(); return; }
+    var pm = $('retDispatchPickModal');
+    if (pm && !pm.hidden) { retPickClose(); return; }
     var mm = $('retModal');
     if (mm && !mm.hidden) { closeReturnModal(); }
   });
@@ -17055,54 +17276,285 @@ function closeDailyModal(refocus){
   if (refocus) { try { var b = $('dailyBtn'); if (b) b.focus({ preventScroll: true }); } catch (e) {} }
 }
 
-/* ================= V2.9.4: 오더 복제 — 복제 대상 날짜 선택 모달 ================= */
-var DUP_DATE_PEND = null;
+/* ================= V2.9.4 → V2.9.8: 오더 복제 — 복제 대상 날짜 다중 선택(최대 5개) · 세로 N단 카드 =================
+   · 복제 개수 1~5 중 고르면 그 수만큼 세로로 분리된 복제 카드를 펼친다.
+     카드마다 날짜(기본: 원본 날짜 다음 영업일들) · 규격 · 수량 · 혼화제를 개별로 고칠 수 있다.
+   · `N건 복제 저장` → 기존 단일 복제와 같은 addDispatchItem API 로 N건 순차 저장(Code.gs 변경 없음).
+   · 원본과 규격·수량·혼화제가 그대로인 카드는 비고 앞에 `[복제] ` 태그(1회만)가 붙고,
+     하나라도 바꾼 카드는 `[복제]` 없이 바로 확정 등록된다. 수정 모달에서 저장하면 태그가 자동으로 떨어진다.
+   · 같은 날짜 중복은 막지 않고 경고만 띄운다(같은 거래처라도 규격·시간이 다를 수 있으므로). */
+var DUP_MAX = 5;
+var DUP_DATE_PEND = null;      /* { it, secKey, ov, srcDate, count, done: {카드idx:true} } */
+var DUP_SAVE_BUSY = false;
+function dupDateAddDays(ds, n){
+  var p = String(ds || '').split('-');
+  if (p.length !== 3) return '';
+  var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  d.setDate(d.getDate() + n);
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+}
+function dupDateCheck(ds){
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(ds)) return '복제할 날짜를 선택해 주세요.';
+  var today = getTodayStr();
+  if (today && ds < today) return '지난 날짜에는 복제할 수 없어요.';
+  if (dayShowsActual(ds)) return '이 날짜는 이미 출하 실적이 있어 복제할 수 없어요.';
+  var dd = DAYS[ds];
+  if (!dd || !dd.tab) return '이 날짜는 시트 탭이 없어 복제할 수 없어요.';
+  return '';
+}
+function dupNextTarget(fromDate, used){
+  var d = fromDate, fallback = '', guard = 0;
+  used = used || [];
+  while (guard < 150) {
+    guard++;
+    d = dupDateAddDays(d, 1);
+    if (!d || d.length !== 10) break;
+    if (!isDispatchDay(d)) continue;
+    if (used.indexOf(d) >= 0) continue;
+    if (!fallback) fallback = d;
+    if (!dupDateCheck(d)) return d;
+  }
+  return fallback;
+}
+function dupBaseVals(pend){
+  var it = (pend && pend.it) || {}, o = (pend && pend.ov) || {};
+  var nameV = String((o.name != null) ? o.name : (it.name || '')).trim();
+  var specV = String((o.spec != null) ? o.spec : (it.spec || '')).trim();
+  var qtyV;
+  if (o.qty != null) qtyV = String(o.qty);
+  else qtyV = (it.qtyText != null && it.qtyText !== '') ? String(it.qtyText) : (it.qty != null ? String(it.qty) : '');
+  var mixV;
+  if (o.mix != null) mixV = String(o.mix).trim();
+  else {
+    var mixSaved = String(it.mix == null ? '' : it.mix).trim();
+    if (mixSaved) mixV = mixSaved;
+    else { var pa = plannedAdm(it); mixV = pa ? pa.adm : ''; }
+  }
+  var noteV = (o.note != null) ? String(o.note) : String(it.note == null ? '' : it.note);
+  var hasRef = (o.refNote != null);
+  return { name: nameV, spec: specV, qty: qtyV, mix: mixV, note: noteV, hasRef: hasRef, refNote: hasRef ? String(o.refNote).trim() : '' };
+}
+function dupCardHtml(i, c){
+  var today = getTodayStr() || '';
+  return '<div class="dupcard" data-dup-idx="' + i + '">' +
+    '<div class="dupc-head"><span class="dupnum">' + (i + 1) + '</span><span class="dupc-title">' + (i + 1) + '번째 복제</span></div>' +
+    '<div class="dupcf">' +
+      '<label class="dupcf-date"><span>날짜</span><input id="dupDateInput' + i + '" class="dupdate dcard-date" data-dup-idx="' + i + '" type="date" value="' + esc(c.date || '') + '" min="' + esc(today) + '" aria-label="' + (i + 1) + '번째 복제 날짜"></label>' +
+      '<div class="dupcf-row">' +
+        '<label><span>규격</span><input id="dupCardSpec' + i + '" class="dcard-spec" data-dup-idx="' + i + '" type="text" maxlength="30" autocomplete="off" placeholder="예) 25-300-15" value="' + esc(c.spec || '') + '" aria-label="' + (i + 1) + '번째 규격"></label>' +
+        '<label><span>수량 ㎥</span><input id="dupCardQty' + i + '" class="dcard-qty" data-dup-idx="' + i + '" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="' + esc(c.qty || '') + '" aria-label="' + (i + 1) + '번째 수량"></label>' +
+        '<label><span>혼화제</span><input id="dupCardMix' + i + '" class="dcard-mix" data-dup-idx="' + i + '" type="text" maxlength="30" autocomplete="off" placeholder="혼화제" value="' + esc(c.mix || '') + '" aria-label="' + (i + 1) + '번째 혼화제"></label>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+function dupReadCards(){
+  var host = $('dupDateInputs'); if (!host) return [];
+  var out = [];
+  Array.prototype.forEach.call(host.querySelectorAll('.dupcard'), function(card, n){
+    var idx = Number(card.getAttribute('data-dup-idx'));
+    if (!isFinite(idx)) idx = n;
+    var g = function(cls){ var el = card.querySelector('.' + cls); return el ? String(el.value || '').trim() : ''; };
+    out.push({ idx: idx, date: g('dcard-date'), spec: g('dcard-spec'), qty: g('dcard-qty'), mix: g('dcard-mix') });
+  });
+  out.sort(function(a, b){ return a.idx - b.idx; });
+  return out;
+}
+function dupSyncWarn(){
+  var w = $('dupDateWarn'); if (!w) return;
+  var cnt = {}, dups = [];
+  dupReadCards().forEach(function(c){ if (c.date) cnt[c.date] = (cnt[c.date] || 0) + 1; });
+  Object.keys(cnt).sort().forEach(function(d){
+    if (cnt[d] > 1) { var p = d.split('-'); dups.push(Number(p[1]) + '/' + Number(p[2]) + ' ×' + cnt[d]); }
+  });
+  if (!dups.length) { w.hidden = true; w.textContent = ''; return; }
+  w.hidden = false;
+  w.textContent = '⚠️ 같은 날짜가 ' + dups.join(', ') + ' 들어 있어요 — 그래도 날짜마다 각각 복제됩니다.';
+}
+function dupSyncOkLabel(){
+  if (DUP_SAVE_BUSY) return;
+  var ok = $('dupOkBtn');
+  var n = DUP_DATE_PEND ? DUP_DATE_PEND.count : 1;
+  if (ok) ok.textContent = n + '건 복제 저장';
+}
+function dupRenderCards(cards){
+  var host = $('dupDateInputs'); if (!host) return;
+  host.innerHTML = (cards || []).map(function(c, i){ return dupCardHtml(i, c); }).join('');
+  dupSyncWarn();
+  dupSyncOkLabel();
+}
+function dupSyncCountUi(){
+  var n = DUP_DATE_PEND ? DUP_DATE_PEND.count : 1;
+  Array.prototype.forEach.call(document.querySelectorAll('#dupCountBtns .dupcount'), function(b){
+    var on = Number(b.getAttribute('data-dup-count')) === n;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+function dupSetCount(n){
+  if (!DUP_DATE_PEND || DUP_SAVE_BUSY) return;
+  n = Math.max(1, Math.min(DUP_MAX, Number(n) || 1));
+  var cur = DUP_DATE_PEND.count || 1;
+  var cards = dupReadCards().slice(0, cur);
+  if (n < cur) cards = cards.slice(0, n);
+  if (n > cur) {
+    var base = dupBaseVals(DUP_DATE_PEND);
+    for (var i = cur; i < n; i++) {
+      var last = '';
+      for (var j = cards.length - 1; j >= 0; j--) { if (cards[j].date) { last = cards[j].date; break; } }
+      if (!last) last = DUP_DATE_PEND.srcDate || getTodayStr();
+      var used = cards.filter(function(x){ return !!x.date; }).map(function(x){ return x.date; });
+      cards.push({ idx: i, date: dupNextTarget(last, used), spec: base.spec, qty: base.qty, mix: base.mix });
+    }
+  }
+  for (var z = 0; z < cards.length; z++) cards[z].idx = z;
+  DUP_DATE_PEND.count = n;
+  dupSyncCountUi();
+  dupRenderCards(cards);
+  showFormErr('dupDateErr', '');
+}
 function openDupDateModal(it, secKey, ov){
-  if (EDIT_BUSY || !SHEET_DATE || !canAddDispatch()) return;
+  if (EDIT_BUSY || DUP_SAVE_BUSY || !SHEET_DATE || !canAddDispatch()) return;
   var d = DAYS[SHEET_DATE];
   if (!d || !d.tab || SHEET_DATE < getTodayStr()) { toast('지난 날짜에는 추가할 수 없어요.', 2200); return; }
-  var src = it || {}, o = ov || {};
-  var nm = (o.name != null) ? o.name : (src.name || '');
-  var sp = (o.spec != null) ? o.spec : (src.spec || '');
-  var q = (o.qty != null) ? o.qty : ((src.qtyText != null && src.qtyText !== '') ? src.qtyText : (src.qty != null ? String(src.qty) : ''));
-  DUP_DATE_PEND = { it: it, secKey: secKey, ov: ov || null, srcDate: SHEET_DATE };
+  DUP_DATE_PEND = { it: it, secKey: secKey, ov: ov || null, srcDate: SHEET_DATE, count: 1, done: {} };
+  var base = dupBaseVals(DUP_DATE_PEND);
   var sEl = $('dupDateSrc');
-  if (sEl) sEl.textContent = [secKey || '', nm, sp, (q !== '' ? fmt(q) + ' ㎥' : '')].filter(function(x){ return !!x; }).join(' · ');
-  var inp = $('dupDateInput');
-  if (inp) {
-    inp.value = SHEET_DATE;   /* 기본값 = 기존 복제와 같은 날짜(지금 열어 둔 날짜) */
-    try { inp.min = getTodayStr() || ''; } catch (e) {}
-  }
+  if (sEl) sEl.textContent = [secKey || '', base.name, base.spec, (base.qty !== '' ? fmt(base.qty) + ' ㎥' : '')].filter(function(x){ return !!x; }).join(' · ');
+  dupSyncCountUi();
+  dupRenderCards([{ idx: 0, date: dupNextTarget(SHEET_DATE, []), spec: base.spec, qty: base.qty, mix: base.mix }]);
   showFormErr('dupDateErr', '');
   var ok = $('dupOkBtn'); if (ok) ok.disabled = false;
   var cb = $('dupCancelBtn'); if (cb) cb.disabled = false;
   $('dupDateModal').hidden = false;
-  try { if (inp) inp.focus({ preventScroll: true }); } catch (e) {}
+  try { var f = $('dupDateInput0'); if (f) f.focus({ preventScroll: true }); } catch (e) {}
 }
 function closeDupDateModal(refocus){
+  if (DUP_SAVE_BUSY) return;
   var el = $('dupDateModal'); if (el) el.hidden = true;
   DUP_DATE_PEND = null;
+  showFormErr('dupDateErr', '');
   if (refocus) { try { var r = $('editDupBtn'); if (r && r.offsetParent) r.focus({ preventScroll: true }); } catch (e) {} }
 }
-function confirmDupDate(){
-  if (!DUP_DATE_PEND) return;
-  var inp = $('dupDateInput');
-  var date = inp ? String(inp.value || '').trim() : '';
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { showFormErr('dupDateErr', '복제할 날짜를 선택해 주세요.'); return; }
-  var today = getTodayStr();
-  if (today && date < today) { showFormErr('dupDateErr', '지난 날짜에는 복제할 수 없어요.'); return; }
-  if (dayShowsActual(date)) { showFormErr('dupDateErr', '이 날짜는 이미 출하 실적이 있어 복제할 수 없어요.'); return; }
-  var dd = DAYS[date];
-  if (!dd || !dd.tab) { showFormErr('dupDateErr', '이 날짜는 시트 탭이 없어 복제할 수 없어요.'); return; }
+function dupBuildPayloads(pairs){
   var pend = DUP_DATE_PEND;
-  var same = (date === pend.srcDate);
-  closeDupDateModal(false);
-  if (same) {
-    startDuplicateItem(pend.it, pend.secKey, pend.ov);
-  } else {
-    openDay(date);
-    startDuplicateItem(pend.it, pend.secKey, pend.ov);
+  if (!pend) return { err: '복제할 항목을 찾을 수 없어요.' };
+  var base = dupBaseVals(pend);
+  var secK = (pend.secKey && ADD_SECS.indexOf(pend.secKey) >= 0) ? pend.secKey : (ADD_SECS.indexOf(ADD_SEC) >= 0 ? ADD_SEC : '본사분');
+  if (!base.name) return { err: '현장명이 비어 있어 복제할 수 없어요.' };
+  var nameEntry = findEntryForName(base.name);
+  var name = (nameEntry && nameEntry.fill) ? nameEntry.fill : base.name;
+  var baseSpecN = formatSpecR(base.spec);
+  var baseQ = parseQtyInput(base.qty, true);
+  var baseQtyNum = baseQ.ok ? baseQ.num : NaN;
+  var out = [];
+  for (var i = 0; i < pairs.length; i++) {
+    var c = pairs[i].c, idx = pairs[i].idx;
+    var prefix = (pairs.length > 1 ? (idx + 1) + '번째 카드: ' : '');
+    var ds = c.date;
+    var msg = dupDateCheck(ds);
+    if (msg) return { err: prefix + msg, idx: idx, field: 'date' };
+    var spec = formatSpecR(c.spec);
+    var q = parseQtyInput(c.qty, true);
+    if (!q.ok) return { err: prefix + q.msg, idx: idx, field: 'qty' };
+    var mix = String(c.mix == null ? '' : c.mix).trim();
+    /* 원본과 규격·수량·혼화제가 그대로면 [복제] 태그 유지, 하나라도 직접 바꾸면 바로 확정(태그 없음) */
+    var changed = (spec !== baseSpecN) || !(isFinite(baseQtyNum) && q.num === baseQtyNum) || (mix !== base.mix);
+    var note = changed ? dupNoteStrip(base.note) : dupNoteTagged(base.note);
+    if (/^=/.test(name) || /^=/.test(spec) || /^=/.test(mix) || /^=/.test(note)) return { err: '수식(=)으로 시작하는 내용은 저장할 수 없어요.', idx: idx, field: '' };
+    var dd = DAYS[ds];
+    var refNote = base.hasRef ? base.refNote : planRefNote(ds, secK, pend.it || {});
+    if (/^=/.test(refNote)) return { err: '수식(=)으로 시작하는 내용은 저장할 수 없어요.', idx: idx, field: '' };
+    out.push({ date: ds, sheetName: dd.tab, sectionKey: secK, name: name, spec: spec, qty: q.num, mix: mix, note: note, refNote: refNote });
   }
+  return { payloads: out };
+}
+function dupMarkBad(idx, field){
+  try {
+    var card = document.querySelector('#dupDateInputs .dupcard[data-dup-idx="' + idx + '"]');
+    if (!card) return;
+    var el = card.querySelector(field === 'qty' ? '.dcard-qty' : (field === 'date' ? '.dcard-date' : '.dcard-spec'));
+    if (el) { el.classList.add('bad'); try { el.focus({ preventScroll: true }); } catch (e) {} }
+  } catch (e) {}
+}
+function dupSaveStop(k, total, msg, doneN, hasDup){
+  DUP_SAVE_BUSY = false;
+  var ok = $('dupOkBtn'), cb = $('dupCancelBtn');
+  if (ok) ok.disabled = false;
+  if (cb) cb.disabled = false;
+  dupSyncOkLabel();
+  try { rerenderAfterWrite(); } catch (e) {}
+  var prefix = doneN > 0 ? (doneN + '건은 복제됐어요. ') : '';
+  showFormErr('dupDateErr', prefix + (total > 1 ? (k + 1) + '번째 카드' : '이 카드') + ' 복제에 실패했어요: ' + msg);
+  toast(prefix + '복제하지 못했어요: ' + msg, 3600);
+}
+function finishDupSave(n, hasDup){
+  DUP_SAVE_BUSY = false;
+  var ok = $('dupOkBtn'), cb = $('dupCancelBtn');
+  if (ok) ok.disabled = false;
+  if (cb) cb.disabled = false;
+  DUP_DATE_PEND = null;
+  var el = $('dupDateModal'); if (el) el.hidden = true;
+  showFormErr('dupDateErr', '');
+  try { rerenderAfterWrite(); } catch (e) {}
+  toast(hasDup ? (n + '건 복제했습니다.') : (n + '개 날짜에 복제했습니다.'));
+}
+function confirmDupDate(){
+  if (DUP_SAVE_BUSY || !DUP_DATE_PEND) return;
+  var pend = DUP_DATE_PEND;
+  var cards = dupReadCards();
+  var total = cards.length;
+  var cnt = {}, hasDup = false;
+  cards.forEach(function(c){ if (c.date) cnt[c.date] = (cnt[c.date] || 0) + 1; });
+  Object.keys(cnt).forEach(function(d){ if (cnt[d] > 1) hasDup = true; });
+  var pairs = [];
+  for (var i = 0; i < total; i++) if (!pend.done[i]) pairs.push({ c: cards[i], idx: i });
+  if (!pairs.length) { finishDupSave(0, hasDup); return; }
+  var built = dupBuildPayloads(pairs);
+  if (built.err) {
+    showFormErr('dupDateErr', built.err);
+    if (built.idx != null) dupMarkBad(built.idx, built.field || '');
+    return;
+  }
+  showFormErr('dupDateErr', '');
+  var payloads = built.payloads;
+  DUP_SAVE_BUSY = true;
+  var ok = $('dupOkBtn'), cb = $('dupCancelBtn');
+  if (cb) cb.disabled = true;
+  if (ok) ok.disabled = true;
+  var doneN = 0;
+  var step = function(k){
+    if (k >= payloads.length) {
+      var all = 0;
+      for (var z = 0; z < total; z++) if (pend.done[z]) all++;
+      finishDupSave(all, hasDup);
+      return;
+    }
+    if (ok) ok.textContent = (k + 1) + '/' + payloads.length + ' 복제 중…';
+    dataApi('addDispatchItem', [TOK, deviceName(), payloads[k]]).then(function(res){
+      if (!res || res.ok === false || !res.calendar) {
+        var em = (res && res.error) ? editErrMsg(new Error(res.error)) : '복제하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+        dupSaveStop(k, payloads.length, em, doneN, hasDup);
+        return;
+      }
+      pend.done[pairs[k].idx] = true;
+      doneN++;
+      try { adoptCalendar(res.calendar); } catch (e) {}
+      step(k + 1);
+    }).catch(function(e){
+      var m = (e && e.message) ? e.message : String(e || '');
+      if (m.indexOf('AUTH_REQUIRED') >= 0) {
+        DUP_SAVE_BUSY = false;
+        if (ok) ok.disabled = false;
+        if (cb) cb.disabled = false;
+        closeDupDateModal(false);
+        handleAuthRequiredInApp();
+        return;
+      }
+      dupSaveStop(k, payloads.length, editErrMsg(e) || '복제하지 못했어요.', doneN, hasDup);
+    });
+  };
+  step(0);
 }
 
 /* ---------- V2.9.4 이벤트 연결 ---------- */
@@ -17134,6 +17586,17 @@ function confirmDupDate(){
     if (!t || !t.closest) return;
     if (t.closest('#dupDateBackdrop') || t.closest('#dupCancelBtn')) closeDupDateModal(true);
     else if (t.closest('#dupOkBtn')) confirmDupDate();
+    else {
+      var cbtn = t.closest('.dupcount');
+      if (cbtn) dupSetCount(Number(cbtn.getAttribute('data-dup-count')) || 1);
+    }
+  });
+  var dinp = $('dupDateInputs');
+  if (dinp) dinp.addEventListener('input', function(ev){
+    var el = ev.target;
+    if (el && el.classList) el.classList.remove('bad');
+    showFormErr('dupDateErr', '');
+    dupSyncWarn();
   });
 })();
 osRefreshUi();
