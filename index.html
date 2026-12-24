@@ -2446,6 +2446,43 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .dnote.dim{color:var(--slate-400);font-weight:600}
 .daily-btns{padding:10px 16px calc(14px + env(safe-area-inset-bottom))}
 .daily-btns button{flex:1}
+/* ⑤-b V3.0.2: 출하량 추이 그래프 팝업 — 홈 요약 카드의 `월목표`(일간) · `연예상`(월별) 줄을 눌러 연다.
+   · 누를 수 있다는 티는 옅은 점선 밑줄 + 아주 작은 `›`(::after)만 — 줄바꿈·높이 증가 없음
+   · 그래프는 순수 SVG(실적 #102344 · 예정 #93b4e0 · 목표 점선 #d97706), 외부 라이브러리 없음 */
+#sumTargetSeg .chart-trig{cursor:pointer;-webkit-tap-highlight-color:transparent;text-decoration-line:underline;text-decoration-style:dotted;text-decoration-color:rgba(148,163,184,.6);text-decoration-thickness:1px;text-underline-offset:2px}
+#sumTargetSeg .chart-trig:hover{text-decoration-color:rgba(30,58,95,.5)}
+#sumTargetSeg .chart-trig:focus-visible{outline:2px solid var(--navy);outline-offset:2px;border-radius:4px}
+#sumTargetSeg .chart-trig::after{content:'›';display:inline-block;margin-left:2px;font-size:.78em;line-height:1;font-weight:800;color:#94a3b8;vertical-align:.06em}
+.chartmodal{max-width:520px;padding:0;gap:0;overflow:hidden}
+.chart-head{position:relative;padding:15px 48px 11px 18px;border-bottom:1px solid var(--slate-100);background:linear-gradient(180deg,#f2f6fc,#fff)}
+.chart-head h2{margin:0;font-size:16px;font-weight:800;color:var(--slate-900);letter-spacing:-.01em}
+.chart-sub{margin-top:2px;font-size:12px;font-weight:700;color:var(--slate-500)}
+.chart-head .closebtn{position:absolute;right:12px;top:12px}
+.chart-body{display:flex;flex-direction:column;gap:8px;padding:11px 14px 4px;overflow-y:auto;-webkit-overflow-scrolling:touch;min-height:0}
+.chart-info{display:flex;align-items:center;gap:4px 6px;flex-wrap:wrap;min-height:30px;padding:6px 10px;border-radius:10px;background:var(--navy-soft);border:1px solid #d3dfee;font-size:12px;font-weight:700;color:var(--slate-700);font-variant-numeric:tabular-nums;line-height:1.35}
+.chart-info .ci-date{font-weight:800;color:var(--navy-strong)}
+.chart-info .ci-kind{display:inline-flex;align-items:center;padding:1px 6px;border-radius:999px;font-size:10.5px;font-weight:800;line-height:1.45;white-space:nowrap}
+.chart-info .ci-kind.actual{background:#102344;color:#fff}
+.chart-info .ci-kind.plan{background:#93b4e0;color:#10243b}
+.chart-info .ci-kind.sum{background:#dbe6f5;color:var(--navy-strong);border:1px solid #c7d7ea}
+.chart-info .ci-val{font-weight:800;color:var(--navy-strong)}
+.chart-info .ci-more{font-weight:600;color:var(--slate-500)}
+.chart-legend{display:flex;align-items:center;gap:3px 10px;flex-wrap:wrap;font-size:11px;font-weight:700;color:var(--slate-600);line-height:1.45}
+.chart-legend .cl-item{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.chart-legend .cl-sw{display:inline-block;flex:none;width:10px;height:10px;border-radius:2px}
+.chart-legend .cl-sw.actual{background:#102344}
+.chart-legend .cl-sw.plan{background:#93b4e0}
+.chart-legend .cl-sw.target{width:14px;height:0;border-top:2px dashed #d97706;border-radius:0}
+.chart-legend .cl-target-num{font-weight:800;color:#b45309}
+.chart-legend .cl-note{font-weight:600;color:var(--slate-500)}
+.chart-svgwrap{width:100%;border:1px solid var(--slate-200);border-radius:13px;background:#fbfdff;padding:5px 3px 2px;overflow:hidden}
+.chart-svgwrap svg{display:block;width:100%;height:auto;max-width:100%;touch-action:manipulation}
+.chart-svgwrap .chart-hit{cursor:pointer;fill:transparent}
+.chart-svgwrap .chart-hit.on{fill:rgba(30,58,95,.07)}
+.chart-svgwrap .chart-bar{pointer-events:none}
+.chart-sum{margin:0;padding:8px 10px;border-radius:11px;background:var(--slate-50);border:1px solid var(--slate-100);font-size:11.5px;font-weight:700;color:var(--slate-600);line-height:1.5;font-variant-numeric:tabular-nums;word-break:keep-all}
+.chart-sum b{font-weight:800;color:var(--navy-strong)}
+.chart-btns{padding:9px 14px calc(13px + env(safe-area-inset-bottom))}
 /* ⑥ 복제 날짜 선택 모달 */
 .dupmodal{max-width:400px}
 .dupmodal .dmsg{margin:2px 0 0;font-size:12.5px;font-weight:700;color:var(--slate-600);line-height:1.4;word-break:keep-all}
@@ -2705,7 +2742,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
       <strong id="sumAll">0</strong><span class="unit">㎥</span>
     </div>
     <div class="sum-target" id="sumTargetRow" hidden>
-      <span id="sumTargetSeg"><span class="tgt-month">월목표 <b id="sumTarget">0</b> ㎥ · <b id="sumRate">0%</b></span><span class="tgt-sep" aria-hidden="true"> · </span><!-- V2.9.5: 연예상 — 연목표(분모)는 계산에만 쓰고 화면에는 연예상 금액·달성률만 표시 --><span class="tgt-year" id="sumYearSeg">연예상 <b id="sumYearActual">0</b> ㎥ · <b id="sumYearRate">0%</b></span></span>
+      <span id="sumTargetSeg"><span class="tgt-month chart-trig" id="sumMonthBtn" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="chartModal" title="일간 출하량 추이 보기">월목표 <b id="sumTarget">0</b> ㎥ · <b id="sumRate">0%</b></span><span class="tgt-sep" aria-hidden="true"> · </span><!-- V2.9.5: 연예상 — 연목표(분모)는 계산에만 쓰고 화면에는 연예상 금액·달성률만 표시 --><!-- V3.0.2: 월목표·연예상 줄 = 출하량 추이 그래프 팝업 트리거(role=button) --><span class="tgt-year chart-trig" id="sumYearSeg" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="chartModal" title="월별 출하량 추이 보기">연예상 <b id="sumYearActual">0</b> ㎥ · <b id="sumYearRate">0%</b></span></span>
       <span id="sumPaceSeg" class="pacepill">페이스 예상 <b id="sumPace">0</b> ㎥<button type="button" class="paceinfo" id="paceInfoBtn" aria-label="페이스 예상 설명" aria-expanded="false" aria-controls="paceTip" hidden>?</button></span>
       <div class="pacetip" id="paceTip" role="tooltip" hidden>
         <p class="pt-head" id="paceTipHead">2026년 날씨별 출하 통계와 날씨 예보를 고려해 AI가 보수적으로 추정한 예상치입니다.</p>
@@ -2770,7 +2807,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   </section>
 
   <footer class="foot">
-    <span id="appVer">V3.0.1 · 제작자 : 이준규</span>
+    <span id="appVer">V3.0.2 · 제작자 : 이준규</span>
     <!-- V2.9.6: `시트 확인 …` 문구 제거 — footer 는 버전 한 줄 + 오른쪽 끝 버튼만 (한 줄 고정)
          V2.9.7: 📋 요약 바로 왼쪽에 ↩ 회차 버튼(회차내역 화면 토글) -->
     <button class="retbtn" id="tabReturns" type="button" title="회차내역" aria-pressed="false">↩ 회차</button>
@@ -3389,6 +3426,25 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   </div>
 </div>
 
+<!-- ============ V3.0.2: 출하량 추이 그래프 팝업 (월목표 → 일간 출하량 추이 · 연예상 → 월별 출하량 추이) ============ -->
+<div id="chartModal" class="overlay overlay-top" hidden>
+  <div class="backdrop" id="chartBackdrop"></div>
+  <div class="modal chartmodal" role="dialog" aria-modal="true" aria-labelledby="chartTitle" aria-describedby="chartSub">
+    <div class="chart-head">
+      <h2 id="chartTitle">일간 출하량 추이</h2>
+      <div class="chart-sub" id="chartSub"></div>
+      <button class="closebtn" id="chartCloseBtn" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="chart-body" id="chartBody">
+      <div class="chart-info" id="chartInfo" aria-live="polite"></div>
+      <div class="chart-legend" id="chartLegend"></div>
+      <div class="chart-svgwrap" id="chartSvgWrap"></div>
+      <p class="chart-sum" id="chartSum"></p>
+    </div>
+    <div class="dbtns chart-btns"><button type="button" class="btn-navy" id="chartOkBtn">닫기</button></div>
+  </div>
+</div>
+
 <!-- ============ V2.9.4 → V2.9.8: 오더 복제 — 복제 개수(1~5) · 세로 N단 복제 카드(날짜·규격·수량·혼화제) ============ -->
 <div id="dupDateModal" class="overlay overlay-top" hidden>
   <div class="backdrop" id="dupDateBackdrop"></div>
@@ -3530,7 +3586,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V3.0.1';                       /* V3.0.1: 서인천 탭 — 부천과 같은 요약 카드·달력 기본 틀(빈 데이터 0) */
+var APP_VER = 'V3.0.2';                       /* V3.0.2: 월목표·연예상 줄 → 출하량 추이 그래프 팝업(일간·월별, 순수 SVG) */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -5660,6 +5716,8 @@ function renderMonth(){
   $('grid').innerHTML = html;
   layoutDayBadges();   /* V2.9.7: 기온 글자와 겹치지 않게 보고 배지 최대 폭 보정 */
   scheduleHomeFit();   /* V2.4: 홈 한 화면 수납 */
+  /* V3.0.2: 출하량 추이 그래프 팝업이 열려 있으면 갱신된 데이터로 다시 그린다 */
+  if (TEAM_TAB !== 'seoincheon' && $('chartModal') && !$('chartModal').hidden) { try { refreshChartModal(); } catch (eCM) {} }
 }
 /* V2.9.7: 보고 배지(절대 배치)가 그 칸 기온 글자(wtmp)와 겹치지 않도록 남는 폭을 max-width 로 준다.
    · 기온 글자의 실제 왼쪽 좌표(Range)까지 남는 만큼만 — 배지는 통째로 보이거나(1·2·3개) 아예 안 보이게 잘라 반토막이 없다.
@@ -6291,6 +6349,8 @@ function applyView(v){
   if (v === 'meeting') v = 'calendar';   /* V2.9.5: 주간회의 화면 제거 — 요청이 와도 달력으로 */
   if (TEAM_TAB === 'seoincheon') v = 'calendar';   /* V3.0: 서인천 탭은 빈 화면 — 회차내역 등 부천 화면을 열지 않는다 */
   if (v === 'returns' && !(USER || PERMS)) v = 'calendar';
+  /* V3.0.2: 화면을 전환하면 출하량 추이 그래프 팝업은 닫는다(부천 그래프 내용도 비운다) */
+  if ($('chartModal') && !$('chartModal').hidden) { try { closeChartModal(false); } catch (eCM) {} }
   VIEW = v;
   /* V1.8.4: 월 이동 바(.controls)는 주간회의 탭에서도 그대로 보인다 — 달력 본문만 숨긴다
      V2.9.3: 회차내역 탭에서는 월 이동 바·요약·달력을 모두 숨긴다 */
@@ -15284,6 +15344,8 @@ document.addEventListener('keydown', function(ev){
     }
     return;
   }
+  /* V3.0.2: 출하량 추이 그래프 팝업이 열려 있으면 그것만 먼저 닫는다 */
+  if ($('chartModal') && !$('chartModal').hidden) { closeChartModal(true); return; }
   /* V2.9.4: 가동차량 입력 · 복제 날짜 선택 · 임원 요약 팝업이 열려 있으면 그것만 먼저 닫는다 */
   if ($('fleetModal') && !$('fleetModal').hidden) { closeFleetModal(true); return; }
   if ($('dupDateModal') && !$('dupDateModal').hidden) { closeDupDateModal(true); return; }
@@ -15331,7 +15393,7 @@ var KB = { open: false, lastFocus: null, timer: 0, timer2: 0, blurTimer: 0, kb: 
 var KB_MIN = 80;
 var KB_BASE_MIN = 120;
 var KB_MOBILE_MAX = 768;
-var KB_MODAL_IDS = ['codeRegModal', 'delConfirm', 'clientSheet', 'searchSheet', 'itemSheet', 'sheet', 'adminModal', 'admResetModal', 'erpCompareModal', 'erpCheckModal', 'docsModal', 'docsDelModal', 'fleetModal', 'dailyModal', 'dupDateModal', 'retDispatchPickModal'];
+var KB_MODAL_IDS = ['codeRegModal', 'delConfirm', 'clientSheet', 'searchSheet', 'itemSheet', 'sheet', 'adminModal', 'admResetModal', 'erpCompareModal', 'erpCheckModal', 'docsModal', 'docsDelModal', 'fleetModal', 'dailyModal', 'chartModal', 'dupDateModal', 'retDispatchPickModal'];
 function kbMetrics(){
   var vv = window.visualViewport;
   var ih = Math.round(window.innerHeight || 0);
@@ -16933,14 +16995,52 @@ function osNormalizePerm(p){
   } catch (e) {}
   return 'default';
 }
+function osPermGranted(){
+  /* V3.0.2: 브라우저·OneSignal 알림 권한이 허용 상태인지 */
+  try {
+    var N = OS_REF && OS_REF.Notifications;
+    if (N && typeof N.permission !== 'undefined' && N.permission !== null) return (N.permission === true || osNormalizePerm(N.permission) === 'granted');
+    if (typeof Notification !== 'undefined' && Notification.permission === 'granted') return true;
+    return OS_STATE.perm === 'granted';
+  } catch (e) { return false; }
+}
+var OS_RECHECK_TIMERS = [];
+var OS_RECHECK_DONE = false;
+function osClearRecheck(){
+  for (var i = 0; i < OS_RECHECK_TIMERS.length; i++) { try { clearTimeout(OS_RECHECK_TIMERS[i]); } catch (e) {} }
+  OS_RECHECK_TIMERS = [];
+}
+/* V3.0.2: 버전업·새로고침 직후 OneSignal SDK 가 저장된 구독을 늦게 복원하는 동안
+   PushSubscription.optedIn 이 undefined 로 비어 있어 🔔 알림이 꺼진 것처럼 보이던 문제 —
+   짧은 지연(500ms · 1500ms · 3500ms)으로 다시 확인하고 optedIn === true 가 되면(또는 사용자가 명시적으로
+   해제한 optedIn === false 면) 즉시 멈춘다. */
+function osScheduleRecheck(){
+  if (OS_RECHECK_DONE || OS_STATE.subscribed === true) return;
+  if (OS_RECHECK_TIMERS.length) return;
+  var delays = [500, 1500, 3500];
+  delays.forEach(function(ms){
+    var tid = setTimeout(function(){
+      OS_RECHECK_TIMERS = OS_RECHECK_TIMERS.filter(function(x){ return x !== tid; });
+      if (!OS_RECHECK_TIMERS.length) OS_RECHECK_DONE = true;
+      try { osRefreshState(); osRefreshUi(); } catch (e) {}
+      if (OS_STATE.subscribed === true) osClearRecheck();
+    }, ms);
+    OS_RECHECK_TIMERS.push(tid);
+  });
+}
 function osRefreshState(ev){
   try {
     if (ev && ev.current && typeof ev.current.optedIn !== 'undefined') OS_STATE.subscribed = !!ev.current.optedIn;
     var PS = OS_REF && OS_REF.User && OS_REF.User.PushSubscription;
-    if (PS && typeof PS.optedIn !== 'undefined') OS_STATE.subscribed = !!PS.optedIn;
+    var opt = (PS && typeof PS.optedIn !== 'undefined') ? PS.optedIn : undefined;
+    if (typeof opt !== 'undefined') OS_STATE.subscribed = !!opt;
     var N = OS_REF && OS_REF.Notifications;
     if (N && typeof N.permission !== 'undefined' && N.permission !== null) OS_STATE.perm = osNormalizePerm(N.permission);
     else if (typeof Notification !== 'undefined' && Notification.permission) OS_STATE.perm = String(Notification.permission);
+    /* V3.0.2: 구독값이 아직 undefined 이고 권한은 granted · 로그인 아이디가 있으면 재확인 예약
+       (명시적으로 해제한 optedIn === false 는 그대로 존중 — 재확인해도 false 유지) */
+    if (OS_STATE.subscribed === true) { osClearRecheck(); OS_RECHECK_DONE = true; }
+    else if (typeof opt === 'undefined' && OS_STATE.userId && osPermGranted()) osScheduleRecheck();
   } catch (e) {}
 }
 function osBind(){
@@ -16973,12 +17073,26 @@ function osBind(){
       });
     }
   } catch (eNC) {}
+  /* V3.0.2: 탭으로 돌아오거나 페이지가 다시 보일 때 OneSignal 구독 상태를 다시 읽는다 */
+  try {
+    document.addEventListener('visibilitychange', function(){
+      if (document.hidden) return;
+      try { OS_RECHECK_DONE = false; osRefreshState(); osRefreshUi(); } catch (e) {}
+    });
+    window.addEventListener('pageshow', function(){
+      try { OS_RECHECK_DONE = false; osRefreshState(); osRefreshUi(); } catch (e) {}
+    });
+  } catch (eEV) {}
   osRefreshState();
+  /* V3.0.2: osBind 직후 짧은 지연 재확인(500 · 1500 · 3500ms) — 새 버전 링크(?v=302)로 열 때
+     SDK 가 구독을 복원하기 전까지 🔔 알림이 꺼져 보이지 않게 */
+  osScheduleRecheck();
 }
 function osRefreshUi(){
   var b = $('notifyBtn');
   if (!b) return;
-  var on = !!(OS_STATE.inited && OS_STATE.subscribed);
+  /* V3.0.2: inited && 구독됨(true)이면 무조건 🔔 켜짐(.on) 유지 */
+  var on = !!(OS_STATE.inited && OS_STATE.subscribed === true);
   /* V2.9.5: footer 우측 끝의 작은 버튼 — 🔔 알림 / 🔔 켜짐, 상태는 초록 점(.on) · aria-label · title 로 알린다 */
   b.textContent = on ? '🔔 켜짐' : '🔔 알림';
   b.classList.toggle('on', on);
@@ -16994,8 +17108,13 @@ function osSyncUser(){
     OS_STATE.userId = id;
     if (typeof OS_REF.login === 'function') {
       var r = OS_REF.login(id);
+      if (r && typeof r.then === 'function') {
+        /* V3.0.2: login(id) 가 끝난 뒤 구독 상태를 다시 읽고 🔔 버튼을 다시 그린다 */
+        r.then(function(){ try { osRefreshState(); osRefreshUi(); } catch (e) {} });
+      }
       if (r && typeof r['catch'] === 'function') r['catch'](function(){});
     }
+    if (OS_STATE.subscribed !== true) osScheduleRecheck();
   } catch (e) {}
 }
 function osLogoutUser(){
@@ -17007,6 +17126,7 @@ function osLogoutUser(){
     }
   } catch (e) {}
   OS_STATE.subscribed = false;
+  try { osClearRecheck(); OS_RECHECK_DONE = false; } catch (e0) {}
   try { osRefreshUi(); } catch (e2) {}
 }
 function osIsIos(){
@@ -17349,6 +17469,335 @@ function openDailyModal(){
 function closeDailyModal(refocus){
   var el = $('dailyModal'); if (el) el.hidden = true;
   if (refocus) { try { var b = $('dailyBtn'); if (b) b.focus({ preventScroll: true }); } catch (e) {} }
+}
+
+/* ================= V3.0.2: 출하량 추이 그래프 팝업 =================
+   홈 요약 카드의 `월목표` 줄(일간) · `연예상` 줄(월별)을 누르면 여는 그래프 팝업.
+   · 외부 라이브러리 없이 순수 SVG — 실적 #102344 · 예정 #93b4e0 · 목표 점선 #d97706
+   · Code.gs 무변경 — 앱에 이미 로드된 데이터(실적 actuals · 예정_ERP · DAYS · monthTargets)만 쓴다
+   · 막대 호버/탭 → 상단 작은 표시줄(#chartInfo)에 날짜·구분·물량(월별은 실적/예정/합계) 표시
+   · 서인천 탭에서는 절대 열지 않는다 — 토스트 `서인천 데이터 연결 전입니다.`만 */
+var CHART = { kind: '', y: 0, m: 0, rows: null, meta: null, sel: -1, dailyTarget: 0 };
+var CHART_TRIG_LAST = null;
+
+function chartNiceAxis(v, nTicks){
+  nTicks = nTicks || 4;
+  if (!(v > 0)) v = 4;
+  var raw = v / nTicks;
+  var mag = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
+  var norm = raw / mag;
+  var step = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 2.5 ? 2.5 : norm <= 5 ? 5 : 10) * mag;
+  step = Math.max(1, Math.round(step));
+  var max = Math.ceil(v / step) * step;
+  var ticks = [], t;
+  for (t = 0; t <= max + 1e-6; t += step) ticks.push(Math.round(t));
+  return { max: max, step: step, ticks: ticks };
+}
+/* 선택된 달(y, m)의 일간 실적·예정 — renderMonth 합계와 같은 우선순위(실적 > 예정_ERP > 원본 시트 예정) */
+function dailyChartData(y, m){
+  var todayStr = getTodayStr();
+  var ym = y + '-' + pad2(m);
+  var dim = new Date(y, m, 0).getDate();
+  var prefix = ym + '-';
+  var amap = actualsMap();
+  var target = monthTarget(ym);
+  var totalDays = dispatchDayCount(y, m);
+  var rows = [], maxV = 0, actualSum = 0, planSum = 0;
+  for (var d = 1; d <= dim; d++){
+    var ds = prefix + pad2(d);
+    var a = amap[ds];
+    var act = a ? Number(a.shipped) || 0 : 0;
+    var plan = 0;
+    if (!(todayStr && ds < todayStr) && !dayShowsActual(ds)) {
+      var epp = erpPlanFor(ds);
+      if (epp) plan = erpPlanTotal(epp);
+      else if (DAYS[ds]) plan = dTotal(DAYS[ds]);
+    }
+    if (act !== 0) actualSum += act;
+    if (plan > 0) planSum += plan;
+    var av = Math.abs(act);
+    if (av > maxV) maxV = av;
+    if (plan > maxV) maxV = plan;
+    rows.push({ d: d, date: ds, actual: act, plan: plan, isDispatch: isDispatchDay(ds) });
+  }
+  var dailyTarget = (target > 0 && totalDays > 0) ? (target / totalDays) : 0;
+  return { y: y, m: m, ym: ym, label: y + '년 ' + m + '월', rows: rows, target: target, totalDays: totalDays,
+           dailyTarget: dailyTarget, actualSum: actualSum, planSum: planSum, maxV: maxV };
+}
+/* 선택된 연도(y)의 월별 실적·예정 — yearForecastFor 와 같은 기준(1~12월 실적 + 오늘 이후 예정) */
+function monthlyChartData(y){
+  var todayStr = getTodayStr();
+  var cy = todayStr ? Number(todayStr.slice(0, 4)) : 0;
+  var cm = todayStr ? Number(todayStr.slice(5, 7)) : 0;
+  var amap = actualsMap();
+  var rows = [], maxV = 0, actualSum = 0, planSum = 0, anyTarget = false, targets = [];
+  for (var m = 1; m <= 12; m++){
+    var ym = y + '-' + pad2(m);
+    var dim = new Date(y, m, 0).getDate();
+    var act = 0, plan = 0;
+    for (var d = 1; d <= dim; d++){
+      var ds = ym + '-' + pad2(d);
+      var a = amap[ds];
+      var sh = a ? Number(a.shipped) || 0 : 0;
+      if (sh !== 0) act += sh;
+      if (!(todayStr && ds < todayStr) && !dayShowsActual(ds)) {
+        var epp = erpPlanFor(ds);
+        var pv = epp ? erpPlanTotal(epp) : (DAYS[ds] ? dTotal(DAYS[ds]) : 0);
+        if (pv > 0) plan += pv;
+      }
+    }
+    var t = monthTarget(ym);
+    if (t > 0) { anyTarget = true; targets.push({ m: m, target: t }); }
+    var total = act + plan;
+    if (total > maxV) maxV = total;
+    if (t > maxV) maxV = t;
+    rows.push({ m: m, ym: ym, actual: act, plan: plan, total: total, target: t,
+                isCurrent: (y === cy && m === cm), isPast: (y < cy || (y === cy && m < cm)),
+                isFuture: (y > cy || (y === cy && m > cm)) });
+    actualSum += act; planSum += plan;
+  }
+  var yTarget = yearTargetFor(y);
+  var refLine = 0;
+  if (!anyTarget && yTarget > 0) { refLine = yTarget / 12; if (refLine > maxV) maxV = refLine; }
+  return { y: y, label: y + '년', rows: rows, yearTarget: yTarget, anyTarget: anyTarget, targets: targets,
+           refLine: refLine, actualSum: actualSum, planSum: planSum, maxV: maxV };
+}
+function chartGridSvg(axis, L, R, T, B, W, H){
+  var plotW = W - L - R, plotH = H - T - B, s = [];
+  axis.ticks.forEach(function(tk){
+    var yp = T + plotH - (tk / axis.max) * plotH;
+    s.push('<line x1="' + L + '" y1="' + yp.toFixed(1) + '" x2="' + (L + plotW) + '" y2="' + yp.toFixed(1) + '" stroke="' + (tk === 0 ? '#cbd5e1' : '#e2e8f0') + '" stroke-width="' + (tk === 0 ? 0.9 : 0.7) + '"/>');
+    s.push('<text x="' + (L - 5) + '" y="' + (yp + 2.8).toFixed(1) + '" text-anchor="end" font-size="8" fill="#94a3b8" font-weight="700">' + fmt(tk) + '</text>');
+  });
+  return s.join('');
+}
+/* 일간 SVG — 실적일 진한 남색 막대 · 예정일 연한 파란 막대 · 일평균 목표 점선(월목표 ÷ 영업일수) */
+function dailyChartSvgHtml(D){
+  var W = 340, H = 230, L = 40, R = 6, T = 12, B = 28;
+  var plotW = W - L - R, plotH = H - T - B;
+  var n = D.rows.length;
+  var slot = plotW / n;
+  var barW = Math.min(9, Math.max(3.6, slot * 0.62));
+  var axis = chartNiceAxis(Math.max(D.maxV, D.dailyTarget) * 1.04, 4);
+  var base = T + plotH;
+  function yv(v){ return T + plotH - (Math.max(0, v) / axis.max) * plotH; }
+  var todayStr = getTodayStr();
+  var s = ['<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(D.label + ' 일간 출하량 추이') + '" preserveAspectRatio="xMidYMid meet">'];
+  s.push(chartGridSvg(axis, L, R, T, B, W, H));
+  if (D.dailyTarget > 0) {
+    var yt = yv(D.dailyTarget);
+    s.push('<line class="chart-target-line" data-target-val="' + D.dailyTarget + '" x1="' + L + '" y1="' + yt.toFixed(1) + '" x2="' + (L + plotW) + '" y2="' + yt.toFixed(1) + '" stroke="#d97706" stroke-width="1.1" stroke-dasharray="4 3"/>');
+  }
+  D.rows.forEach(function(r, i){
+    var val = r.actual !== 0 ? Math.abs(r.actual) : (r.plan > 0 ? r.plan : 0);
+    if (!(val > 0)) return;
+    var kind = r.actual !== 0 ? 'actual' : 'plan';
+    var top = yv(val), h = Math.max(1.2, base - top);
+    var x = L + (i + 0.5) * slot - barW / 2;
+    s.push('<rect class="chart-bar ' + kind + '" data-date="' + r.date + '" data-kind="' + kind + '" data-val="' + val + '" x="' + x.toFixed(2) + '" y="' + top.toFixed(1) + '" width="' + barW.toFixed(2) + '" height="' + h.toFixed(1) + '" rx="1.2" fill="' + (kind === 'actual' ? '#102344' : '#93b4e0') + '"/>');
+  });
+  D.rows.forEach(function(r, i){
+    var val = r.actual !== 0 ? Math.abs(r.actual) : (r.plan > 0 ? r.plan : 0);
+    var kind = r.actual !== 0 ? 'actual' : (r.plan > 0 ? 'plan' : 'none');
+    s.push('<rect class="chart-hit" data-ci="' + i + '" data-date="' + r.date + '" data-kind="' + kind + '" data-val="' + val + '" x="' + (L + i * slot).toFixed(2) + '" y="' + T + '" width="' + slot.toFixed(2) + '" height="' + plotH + '" fill="transparent" pointer-events="all"/>');
+  });
+  var labels = [1, 5, 10, 15, 20, 25];
+  if (n > 25 && labels.indexOf(n) < 0) labels.push(n);
+  labels.forEach(function(dn){
+    if (dn > n) return;
+    var cx = L + (dn - 0.5) * slot;
+    var isTod = D.rows[dn - 1] && D.rows[dn - 1].date === todayStr;
+    s.push('<text x="' + cx.toFixed(1) + '" y="' + (base + 14) + '" text-anchor="middle" font-size="8.4" font-weight="' + (isTod ? 800 : 600) + '" fill="' + (isTod ? '#1e3a5f' : '#64748b') + '">' + dn + '</text>');
+  });
+  s.push('</svg>');
+  return s.join('');
+}
+/* 월별 SVG — 완료 월 진한 남색 · 당월(예상 포함) 실적+예정 스택 · 월별 목표 마커(없으면 연간 월평균 참고선) */
+function monthlyChartSvgHtml(D){
+  var W = 340, H = 230, L = 40, R = 6, T = 12, B = 28;
+  var plotW = W - L - R, plotH = H - T - B;
+  var slot = plotW / 12;
+  var barW = Math.min(18, Math.max(10, slot * 0.6));
+  var axis = chartNiceAxis(D.maxV * 1.04, 4);
+  var base = T + plotH;
+  function yv(v){ return T + plotH - (Math.max(0, v) / axis.max) * plotH; }
+  var s = ['<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(D.label + ' 월별 출하량 추이') + '" preserveAspectRatio="xMidYMid meet">'];
+  s.push(chartGridSvg(axis, L, R, T, B, W, H));
+  D.rows.forEach(function(r, i){
+    var cx = L + (i + 0.5) * slot;
+    var x = cx - barW / 2;
+    var act = Math.max(0, r.actual);
+    if (act > 0) {
+      var ya = yv(act), ha = Math.max(1.2, base - ya);
+      s.push('<rect class="chart-bar actual" data-month="' + r.m + '" data-kind="actual" data-val="' + act + '" x="' + x.toFixed(2) + '" y="' + ya.toFixed(1) + '" width="' + barW.toFixed(2) + '" height="' + ha.toFixed(1) + '" rx="1.2" fill="#102344"/>');
+    }
+    var pl = Math.max(0, r.plan);
+    if (pl > 0) {
+      var topP = yv(act + pl);
+      var botP = act > 0 ? yv(act) : base;
+      var hp = Math.max(1.2, botP - topP - (act > 0 ? 1 : 0));
+      s.push('<rect class="chart-bar plan" data-month="' + r.m + '" data-kind="plan" data-val="' + pl + '" x="' + x.toFixed(2) + '" y="' + topP.toFixed(1) + '" width="' + barW.toFixed(2) + '" height="' + hp.toFixed(1) + '" rx="1.2" fill="#93b4e0"/>');
+    }
+  });
+  if (D.anyTarget) {
+    D.rows.forEach(function(r, i){
+      if (!(r.target > 0)) return;
+      var cx = L + (i + 0.5) * slot;
+      var yT = yv(r.target);
+      s.push('<line class="chart-target-line" data-month="' + r.m + '" data-target="' + r.target + '" x1="' + (cx - barW / 2 - 3).toFixed(1) + '" y1="' + yT.toFixed(1) + '" x2="' + (cx + barW / 2 + 3).toFixed(1) + '" y2="' + yT.toFixed(1) + '" stroke="#d97706" stroke-width="1.6" stroke-dasharray="3 2" stroke-linecap="round"/>');
+    });
+  } else if (D.refLine > 0) {
+    var yr = yv(D.refLine);
+    s.push('<line class="chart-target-line chart-refline" x1="' + L + '" y1="' + yr.toFixed(1) + '" x2="' + (L + plotW) + '" y2="' + yr.toFixed(1) + '" stroke="#d97706" stroke-width="1.1" stroke-dasharray="4 3"/>');
+  }
+  D.rows.forEach(function(r, i){
+    var kind = (r.actual > 0 && r.plan > 0) ? 'both' : (r.actual > 0 ? 'actual' : (r.plan > 0 ? 'plan' : 'none'));
+    s.push('<rect class="chart-hit" data-ci="' + i + '" data-month="' + r.m + '" data-kind="' + kind + '" data-actual="' + r.actual + '" data-plan="' + r.plan + '" data-total="' + r.total + '" data-target="' + r.target + '" x="' + (L + i * slot).toFixed(2) + '" y="' + T + '" width="' + slot.toFixed(2) + '" height="' + plotH + '" fill="transparent" pointer-events="all"/>');
+  });
+  var todayStr = getTodayStr();
+  var tmon = todayStr ? Number(todayStr.slice(5, 7)) : 0;
+  var tyear = todayStr ? Number(todayStr.slice(0, 4)) : 0;
+  D.rows.forEach(function(r, i){
+    var cx = L + (i + 0.5) * slot;
+    var isTod = (r.m === tmon && D.y === tyear);
+    s.push('<text x="' + cx.toFixed(1) + '" y="' + (base + 14) + '" text-anchor="middle" font-size="8.2" font-weight="' + (isTod ? 800 : 600) + '" fill="' + (isTod ? '#1e3a5f' : '#64748b') + '">' + r.m + '월</text>');
+  });
+  s.push('</svg>');
+  return s.join('');
+}
+function dailyChartLegendHtml(D){
+  var s = ['<span class="cl-item"><i class="cl-sw actual"></i>실적</span>',
+           '<span class="cl-item"><i class="cl-sw plan"></i>예정</span>'];
+  if (D.dailyTarget > 0) {
+    s.push('<span class="cl-item"><i class="cl-sw target"></i>일평균 목표 <b class="cl-target-num">' + fmt(Math.round(D.dailyTarget)) + ' ㎥</b><span class="cl-note">(월목표 ' + fmt(D.target) + ' ÷ 영업일 ' + D.totalDays + '일)</span></span>');
+  }
+  return s.join('');
+}
+function dailyChartSumHtml(D){
+  return '실적 합계 <b id="chartSumActual">' + fmt(D.actualSum) + ' ㎥</b> · 예정 합계 <b id="chartSumPlan">' + fmt(D.planSum) + ' ㎥</b> · 월목표 <b id="chartSumTarget">' + fmt(D.target) + ' ㎥</b>';
+}
+function monthlyChartLegendHtml(M){
+  var s = ['<span class="cl-item"><i class="cl-sw actual"></i>실적</span>',
+           '<span class="cl-item"><i class="cl-sw plan"></i>예정</span>'];
+  if (M.anyTarget) {
+    var parts = M.targets.map(function(t){ return t.m + '월 ' + fmt(t.target) + ' ㎥'; });
+    s.push('<span class="cl-item"><i class="cl-sw target"></i>월별 목표 <b class="cl-target-num">' + esc(parts.join(' · ')) + '</b></span>');
+  } else if (M.refLine > 0) {
+    s.push('<span class="cl-item"><i class="cl-sw target"></i>월평균 참고선 <b class="cl-target-num">' + fmt(Math.round(M.refLine)) + ' ㎥</b><span class="cl-note">(연목표 ' + fmt(M.yearTarget) + ' ÷ 12)</span></span>');
+  }
+  return s.join('');
+}
+function monthlyChartSumHtml(M){
+  return '누계 실적 <b id="chartSumActual">' + fmt(M.actualSum) + ' ㎥</b> · 남은 예정 <b id="chartSumPlan">' + fmt(M.planSum) + ' ㎥</b> · 연목표 <b id="chartSumTarget">' + fmt(M.yearTarget) + ' ㎥</b>';
+}
+function dailyChartInfoHtml(D, i){
+  var r = D.rows[i];
+  if (!r) return '';
+  var hasAct = r.actual !== 0, hasPlan = r.plan > 0;
+  var s = ['<span class="ci-date">' + D.m + '/' + r.d + '</span>'];
+  if (hasAct) s.push('<span class="ci-kind actual">실적</span><span class="ci-val">' + fmt(Math.abs(r.actual)) + ' ㎥</span>');
+  if (hasPlan) s.push('<span class="ci-kind plan">예정</span><span class="ci-val">' + fmt(r.plan) + ' ㎥</span>');
+  if (!hasAct && !hasPlan) s.push('<span class="ci-kind sum">기록 없음</span><span class="ci-val">0 ㎥</span>');
+  if (D.dailyTarget > 0) s.push('<span class="ci-more">일평균 목표 ' + fmt(Math.round(D.dailyTarget)) + ' ㎥</span>');
+  return s.join('');
+}
+function monthlyChartInfoHtml(M, i){
+  var r = M.rows[i];
+  if (!r) return '';
+  var s = ['<span class="ci-date">' + r.m + '월</span>',
+           '<span class="ci-kind actual">실적</span><span class="ci-val">' + fmt(r.actual) + ' ㎥</span>',
+           '<span class="ci-kind plan">예정</span><span class="ci-val">' + fmt(r.plan) + ' ㎥</span>',
+           '<span class="ci-kind sum">합계</span><span class="ci-val">' + fmt(r.total) + ' ㎥</span>'];
+  if (r.target > 0) s.push('<span class="ci-more">목표 ' + fmt(r.target) + ' ㎥</span>');
+  return s.join('');
+}
+function chartDefaultDailyIdx(D){
+  var todayStr = getTodayStr();
+  if (todayStr && todayStr.slice(0, 7) === D.ym) {
+    var t = Number(todayStr.slice(8, 10));
+    if (t >= 1 && t <= D.rows.length) return t - 1;
+  }
+  for (var i = D.rows.length - 1; i >= 0; i--) { if (D.rows[i].actual !== 0 || D.rows[i].plan > 0) return i; }
+  return -1;
+}
+function chartDefaultMonthlyIdx(M){
+  for (var i = M.rows.length - 1; i >= 0; i--) { if (M.rows[i].isCurrent) return i; }
+  for (var j = M.rows.length - 1; j >= 0; j--) { if (M.rows[j].actual !== 0 || M.rows[j].plan > 0) return j; }
+  return -1;
+}
+function chartSelect(i){
+  var wrap = $('chartSvgWrap');
+  if (!wrap) return;
+  var hits = wrap.querySelectorAll('.chart-hit');
+  var ok = (i >= 0 && i < hits.length);
+  for (var k = 0; k < hits.length; k++) {
+    if (ok && Number(hits[k].getAttribute('data-ci')) === i) hits[k].classList.add('on');
+    else hits[k].classList.remove('on');
+  }
+  CHART.sel = ok ? i : -1;
+  var info = $('chartInfo');
+  if (!info) return;
+  if (!ok) {
+    info.innerHTML = '<span class="ci-more">' + (CHART.kind === 'daily' ? '막대를 누르면 날짜별 물량이 표시됩니다.' : '막대를 누르면 월별 물량이 표시됩니다.') + '</span>';
+    return;
+  }
+  info.innerHTML = (CHART.kind === 'daily') ? dailyChartInfoHtml(CHART.meta, i) : monthlyChartInfoHtml(CHART.meta, i);
+}
+function chartIsSeoincheon(){ return TEAM_TAB === 'seoincheon'; }
+function chartTrigger(kind){
+  CHART_TRIG_LAST = (kind === 'daily') ? $('sumMonthBtn') : $('sumYearSeg');
+  /* V3.0.2: 서인천 탭에서는 부천 그래프를 절대 열지 않는다 — 빈 안내만 */
+  if (chartIsSeoincheon()) { toast('서인천 데이터 연결 전입니다.', 2200); return; }
+  openChartModal(kind);
+}
+function openChartModal(kind, keepState){
+  if (chartIsSeoincheon()) { toast('서인천 데이터 연결 전입니다.', 2200); return; }
+  if (!USER || !DATA) { toast('출하 자료를 불러오는 중입니다. 잠시 뒤 다시 열어 주세요.', 2600); return; }
+  var el = $('chartModal');
+  if (!el) return;
+  if (!viewYM) ensureViewYM();
+  var prevSel = keepState ? CHART.sel : -1;
+  if (kind === 'monthly') {
+    var M = monthlyChartData(viewYM.y);
+    CHART = { kind: 'monthly', y: M.y, m: 0, rows: M.rows, meta: M, sel: -1, dailyTarget: 0 };
+    $('chartTitle').textContent = '월별 출하량 추이';
+    $('chartSub').textContent = M.label;
+    $('chartLegend').innerHTML = monthlyChartLegendHtml(M);
+    $('chartSvgWrap').innerHTML = monthlyChartSvgHtml(M);
+    $('chartSum').innerHTML = monthlyChartSumHtml(M);
+  } else {
+    var D = dailyChartData(viewYM.y, viewYM.m);
+    CHART = { kind: 'daily', y: D.y, m: D.m, rows: D.rows, meta: D, sel: -1, dailyTarget: D.dailyTarget };
+    $('chartTitle').textContent = '일간 출하량 추이';
+    $('chartSub').textContent = D.label;
+    $('chartLegend').innerHTML = dailyChartLegendHtml(D);
+    $('chartSvgWrap').innerHTML = dailyChartSvgHtml(D);
+    $('chartSum').innerHTML = dailyChartSumHtml(D);
+  }
+  try {
+    el.setAttribute('data-chart-kind', CHART.kind);
+    el.setAttribute('data-chart-period', CHART.kind === 'daily' ? (CHART.y + '-' + pad2(CHART.m)) : String(CHART.y));
+  } catch (e) {}
+  el.hidden = false;
+  var def = (CHART.kind === 'daily') ? chartDefaultDailyIdx(CHART.meta) : chartDefaultMonthlyIdx(CHART.meta);
+  chartSelect(prevSel >= 0 ? prevSel : def);
+  if (!keepState) { try { $('chartCloseBtn').focus({ preventScroll: true }); } catch (e2) {} }
+}
+function closeChartModal(refocus){
+  var el = $('chartModal');
+  if (el) { el.hidden = true; el.removeAttribute('data-chart-kind'); el.removeAttribute('data-chart-period'); }
+  /* 닫을 때 그래프 내용을 비운다 — 부천 데이터가 DOM에 남지 않게(서인천 탭 격리) */
+  ['chartSvgWrap', 'chartLegend', 'chartInfo', 'chartSum'].forEach(function(id){ var n = $(id); if (n) n.innerHTML = ''; });
+  var last = CHART_TRIG_LAST;
+  CHART = { kind: '', y: 0, m: 0, rows: null, meta: null, sel: -1, dailyTarget: 0 };
+  if (refocus && last) { try { last.focus({ preventScroll: true }); } catch (e) {} }
+}
+function refreshChartModal(){
+  if (!CHART.kind) return;
+  var el = $('chartModal');
+  if (!el || el.hidden) return;
+  if (chartIsSeoincheon()) { closeChartModal(false); return; }
+  openChartModal(CHART.kind, true);
 }
 
 /* ================= V2.9.4 → V2.9.8: 오더 복제 — 복제 대상 날짜 다중 선택(최대 5개) · 세로 N단 카드 =================
@@ -17743,6 +18192,56 @@ function confirmDupDate(){
       dupApplyAutoMix(Number(el.getAttribute('data-dup-idx')), el.value);   /* V2.9.9: 규격 변경 → 최근 혼화제 */
     }
     dupSyncWarn();
+  });
+})();
+/* ---------- V3.0.2 이벤트 연결 — 월목표 · 연예상 그래프 트리거 + #chartModal ---------- */
+(function(){
+  function trig(el, kind){
+    if (!el) return;
+    el.addEventListener('click', function(ev){ if (ev && ev.preventDefault) ev.preventDefault(); chartTrigger(kind); });
+    el.addEventListener('keydown', function(ev){
+      if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar') { ev.preventDefault(); chartTrigger(kind); }
+    });
+  }
+  trig($('sumMonthBtn'), 'daily');
+  trig($('sumYearSeg'), 'monthly');
+  var cm = $('chartModal');
+  if (cm) {
+    var bk = $('chartBackdrop'); if (bk) bk.addEventListener('click', function(){ closeChartModal(true); });
+    var cb = $('chartCloseBtn'); if (cb) cb.addEventListener('click', function(){ closeChartModal(true); });
+    var ok = $('chartOkBtn'); if (ok) ok.addEventListener('click', function(){ closeChartModal(true); });
+    var wrap = $('chartSvgWrap');
+    if (wrap) {
+      wrap.addEventListener('click', function(ev){
+        var h = ev.target && ev.target.closest ? ev.target.closest('.chart-hit') : null;
+        if (h) chartSelect(Number(h.getAttribute('data-ci')));
+      });
+      wrap.addEventListener('mouseover', function(ev){
+        var h = ev.target && ev.target.closest ? ev.target.closest('.chart-hit') : null;
+        if (h) { var i = Number(h.getAttribute('data-ci')); if (i !== CHART.sel) chartSelect(i); }
+      });
+    }
+    cm.addEventListener('keydown', function(ev){
+      if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+      if (!CHART.rows || !CHART.rows.length) return;
+      ev.preventDefault();
+      var i = (CHART.sel < 0 ? 0 : CHART.sel) + (ev.key === 'ArrowRight' ? 1 : -1);
+      if (i < 0) i = 0;
+      if (i > CHART.rows.length - 1) i = CHART.rows.length - 1;
+      chartSelect(i);
+    });
+  }
+  /* V3.0.2: 막대를 누른 뒤 포커스가 body 로 빠져도 ←/→ 키로 막대 선택을 옮길 수 있게 document 에서 받는다 */
+  document.addEventListener('keydown', function(ev){
+    if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+    var c = $('chartModal');
+    if (!c || c.hidden) return;
+    if (!CHART.rows || !CHART.rows.length) return;
+    ev.preventDefault();
+    var i = (CHART.sel < 0 ? 0 : CHART.sel) + (ev.key === 'ArrowRight' ? 1 : -1);
+    if (i < 0) i = 0;
+    if (i > CHART.rows.length - 1) i = CHART.rows.length - 1;
+    chartSelect(i);
   });
 })();
 osRefreshUi();
