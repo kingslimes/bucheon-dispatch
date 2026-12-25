@@ -2502,11 +2502,6 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .foot .notifybtn:hover,.foot .dailybtn:hover,.foot .retbtn:hover{background:var(--slate-100);border-color:var(--slate-200)}
 .foot .notifybtn:active,.foot .dailybtn:active,.foot .retbtn:active{background:var(--slate-200)}
 .foot .retbtn.on{color:var(--navy-strong);background:var(--navy-soft);border-color:#c7d7ea}
-/* V3.0.7: footer 왼쪽 `📘 매뉴얼` — 회색/남색 아웃라인 알약 버튼, 1줄 고정 */
-.foot .manualbtn{margin-left:0;flex:none;height:24px;padding:0 8px;border:1px solid var(--slate-300);border-radius:999px;background:var(--white);color:var(--navy-strong);font-family:inherit;font-size:11px;font-weight:800;letter-spacing:-.01em;line-height:1;display:inline-flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap;text-decoration:none;transition:background .12s,border-color .12s,color .12s}
-.foot .manualbtn:hover{background:var(--navy-soft);border-color:#c7d7ea}
-.foot .manualbtn:active{background:var(--slate-200)}
-.foot .manualbtn .manualbtn-ico{font-size:11px;line-height:1}
 .foot .notifybtn.on{color:#166534;background:#e9f7ee;border-color:#bbdfc9}
 .foot .notifybtn.on::after{content:"";position:absolute;top:1px;right:1px;width:6px;height:6px;border-radius:50%;background:#22c55e;border:1.5px solid #fff;box-sizing:content-box}
 /* ③ 모바일 액션 줄 3개(오늘·새로고침·거래처 찾기)가 390px·344px에서도 한 줄 무잘림 */
@@ -2531,14 +2526,6 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   .user{gap:4px}
   .user .adminpill{padding:0 7px}
   .foot .notifybtn,.foot .dailybtn,.foot .retbtn{font-size:10px;height:22px;padding:0 6px}
-  .foot .manualbtn{font-size:10px;height:22px;padding:0 6px;gap:2px}
-  .foot .manualbtn .manualbtn-ico{font-size:10px}
-  /* V3.0.7: 버튼 4개 + 버전 문구가 360px·344px에서도 한 줄에 들어가게 간격을 4px로 */
-  #app .foot{gap:4px}
-}
-@media (max-width:365px){
-  /* V3.0.7: 360px 이하에서는 매뉴얼 버튼 아이콘을 빼고 `매뉴얼`만 — footer 1줄 고정 */
-  .foot .manualbtn .manualbtn-ico{display:none}
 }
 @media (max-width:365px){
   .user{gap:3px}
@@ -2609,8 +2596,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    오른쪽 버튼은 flex:none 으로 같은 줄 오른쪽 끝에 항상 붙어 있다(좁은 커버 화면에서 아랫줄로 밀리지 않게)
    V2.9.7: 오른쪽 끝 `↩ 회차`(margin-left:auto) · `📋 요약` · `🔔 알림/켜짐` 3개 버튼 같은 줄 */
 #app .foot{flex-wrap:nowrap;gap:5px;align-items:center}
-/* V3.0.7: 버전 문구는 늘어나지 않고 제자리 폭만 차지 — `📘 매뉴얼`이 바로 오른쪽에 붙는다 */
-#app .foot #appVer{flex:0 1 auto;min-width:0;line-height:1.3;overflow-wrap:anywhere}
+#app .foot #appVer{flex:1 1 auto;min-width:0;line-height:1.3;overflow-wrap:anywhere}
 #app .foot .retbtn{margin-left:auto;flex:none}
 #app .foot .dailybtn{margin-left:0;flex:none}
 #app .foot .notifybtn{margin-left:0;flex:none}
@@ -2797,8 +2783,6 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 
   <footer class="foot">
     <span id="appVer">V3.0.7 · 제작자 : 이준규</span>
-    <!-- V3.0.7: 버전 문구 바로 오른쪽 `📘 매뉴얼` — 새 창으로 매뉴얼 PDF(manual_bucheon_dispatch.pdf) 열기 -->
-    <a class="manualbtn" id="manualBtn" href="manual_bucheon_dispatch.pdf" target="_blank" rel="noopener" title="업무보드 매뉴얼(PDF) 새 창으로 열기" aria-label="업무보드 매뉴얼 PDF 새 창으로 열기"><span class="manualbtn-ico" aria-hidden="true">📘</span><span class="manualbtn-lbl">매뉴얼</span></a>
     <!-- V2.9.6: `시트 확인 …` 문구 제거 — footer 는 버전 한 줄 + 오른쪽 끝 버튼만 (한 줄 고정)
          V2.9.7: 📋 요약 바로 왼쪽에 ↩ 회차 버튼(회차내역 화면 토글) -->
     <button class="retbtn" id="tabReturns" type="button" title="회차내역" aria-pressed="false">↩ 회차</button>
@@ -3579,7 +3563,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V3.0.7';                       /* V3.0.7: footer 왼쪽 `📘 매뉴얼` 버튼 → manual_bucheon_dispatch.pdf 새 창으로 열기 + 상단 왼쪽 제목 3연타 → 제작자·버전 정보 팝업 */
+var APP_VER = 'V3.0.7';                       /* V3.0.7: 상단 왼쪽 제목 3연타(1.5초 안) → 제작자·최초 제작일 팝업(#aboutModal) */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -17280,7 +17264,7 @@ function notifyConfirmApprove(){
 /* ================= V3.0.7: 제작자·버전 정보 팝업 =================
    상단 왼쪽 제목 블록(브랜드·제목)을 1.5초 안에 3번 탭하면 열린다. 바깥(배경) 클릭 · ESC · 닫기로 닫힌다. */
 var ABOUT_TAP_MAX = 3;
-var ABOUT_TAP_WINDOW = 1500;   /* ms — 3번째 탭이 1번째 탭으로부터 1.5초 안 */
+var ABOUT_TAP_WINDOW = 1500;   /* ms — 1번째 탭 기준 1.5초 안에 3번째 탭 */
 var ABOUT_TAP_TS = [];
 var ABOUT_LAST_FOCUS = null;
 function openAboutModal(){
@@ -17305,11 +17289,9 @@ function closeAboutModal(refocus){
 function aboutTap(ev){
   /* V3.0.7: 단조 시계(performance.now) — 기기 시계가 바뀌어도 1.5초 창이 흔들리지 않는다 */
   var now = (window.performance && typeof performance.now === 'function') ? performance.now() : Date.now();
-  /* 1.5초 창을 벗어난 이전 탭은 버린다 */
-  if (!ABOUT_TAP_TS.length || now - ABOUT_TAP_TS[ABOUT_TAP_TS.length - 1] > ABOUT_TAP_WINDOW) ABOUT_TAP_TS = [];
-  ABOUT_TAP_TS.push(now);
-  /* 1번째 탭 기준 1.5초를 넘은 오래된 탭은 정리 */
+  /* 1.5초 넘은 오래된 탭은 버린다 */
   while (ABOUT_TAP_TS.length && now - ABOUT_TAP_TS[0] > ABOUT_TAP_WINDOW) ABOUT_TAP_TS.shift();
+  ABOUT_TAP_TS.push(now);
   if (ABOUT_TAP_TS.length >= ABOUT_TAP_MAX) {
     ABOUT_TAP_TS = [];
     if (ev && ev.preventDefault) ev.preventDefault();
@@ -17321,7 +17303,7 @@ function aboutBind(){
   if (bt && !bt.__aboutBound) {
     bt.__aboutBound = true;
     bt.addEventListener('click', aboutTap);
-    /* 3연타 시 글자 선택·드래그 방지 */
+    /* 3연타 시 글자 선택·더블클릭 강조 방지 */
     bt.addEventListener('selectstart', function(ev){ ev.preventDefault(); });
     bt.addEventListener('dblclick', function(ev){ ev.preventDefault(); });
   }
