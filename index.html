@@ -1620,9 +1620,9 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .docs-folder{display:flex;align-items:center;gap:8px;min-width:0;padding:9px 9px 9px 10px;border:1.5px solid var(--slate-200);border-radius:12px;background:var(--white);text-align:left;font-family:inherit;box-shadow:0 1px 2px rgba(15,23,42,.04)}
 .docs-folder:active{background:var(--navy-soft);border-color:#b9cde6}
 .docs-folder-ico{flex:none;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;background:#fff7db;border:1px solid #f4dfa0;font-size:16px;line-height:1}
-.docs-folder-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px;align-items:flex-start}
-.docs-folder-name{font-size:13px;font-weight:800;color:var(--slate-900);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.docs-folder-meta{font-size:10.5px;font-weight:700;color:var(--slate-500);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.docs-folder-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;align-items:flex-start;justify-content:center;line-height:1.2}
+.docs-folder-name{display:block;font-size:13px;font-weight:800;line-height:1.3;color:var(--slate-900);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.docs-folder-meta{display:block;font-size:10.5px;font-weight:700;color:var(--slate-500);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .docs-folder-arrow{flex:none;color:var(--slate-400);font-size:15px;font-weight:800;line-height:1}
 .docs-list{display:flex;flex-direction:column}
 .docs-row{display:grid;grid-template-columns:54px minmax(0,1fr) auto;column-gap:8px;align-items:start;padding:10px 14px 10px;border-top:1px solid var(--slate-100);min-width:0}
@@ -1802,7 +1802,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .docs-colmenu-item.danger:active{background:#fee2e2}
 .docs-folder.locked{border-color:#b9cde6;background:#f5f9ff}
 .docs-folder.locked .docs-folder-ico{background:var(--navy-strong);border-color:var(--navy-strong);color:#fff;font-size:15px}
-.docs-folder-lock{display:inline-flex;align-items:center;height:17px;max-width:100%;padding:0 5px;border-radius:6px;background:var(--navy-strong);color:#fff;font-size:9.5px;font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.docs-folder-lock{display:inline-flex;align-items:center;flex:none;height:auto;min-height:16px;max-width:100%;padding:2px 6px;border-radius:6px;background:var(--navy-strong);color:#fff;font-size:10px;font-weight:800;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #docsDelModal{z-index:140}
 @media (max-width:400px){
   .docs-head{padding:12px 12px 9px 14px}
@@ -2773,7 +2773,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   </section>
 
   <footer class="foot">
-    <span id="appVer">V3.0.5 · 제작자 : 이준규</span>
+    <span id="appVer">V3.0.6 · 제작자 : 이준규</span>
     <!-- V2.9.6: `시트 확인 …` 문구 제거 — footer 는 버전 한 줄 + 오른쪽 끝 버튼만 (한 줄 고정)
          V2.9.7: 📋 요약 바로 왼쪽에 ↩ 회차 버튼(회차내역 화면 토글) -->
     <button class="retbtn" id="tabReturns" type="button" title="회차내역" aria-pressed="false">↩ 회차</button>
@@ -3543,7 +3543,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V3.0.5';                       /* V3.0.5: 그래프 팝업 제거(월목표·연예상 담백한 텍스트) + 과거 달력 일자별 날씨(2026 아카이브 내장) */
+var APP_VER = 'V3.0.6';                       /* V3.0.6: 자료실 잠금 배지 `🔒 대외비` + 폴더 카드 배지 겹침 수정 + OneSignal 구독 중인데 🔔 알림(꺼짐)으로 보이던 상태 복원 버그 수정 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -10527,10 +10527,10 @@ function docsFolderCardHtml(n){
   var meta = '항목 ' + (Number(n.count) || 0) + '개';
   if (childN) meta += ' · 폴더 ' + childN + '개';
   /* V2.7: 폴더 카드도 드래그 앤 드랍(다른 폴더로 이동) + 꾸욱/우클릭/⋮ 메뉴(폴더 이동). V2.9.1: `공장장 전용` 은 🔒 잠금 표시 */
-  return '<div class="docs-folder' + (locked ? ' locked' : '') + '" role="button" tabindex="0" draggable="true" data-docs-folder="' + esc(n.path) + '" aria-label="' + esc((locked ? '🔒 ' : '') + n.name + ' 폴더 열기, ' + meta + (locked ? ', 공장장·관리자 전용' : '')) + '">' +
+  return '<div class="docs-folder' + (locked ? ' locked' : '') + '" role="button" tabindex="0" draggable="true" data-docs-folder="' + esc(n.path) + '" aria-label="' + esc((locked ? '🔒 ' : '') + n.name + ' 폴더 열기, ' + meta + (locked ? ', 대외비' : '')) + '">' +
     '<span class="docs-folder-ico" aria-hidden="true">' + (locked ? '🔒' : '📁') + '</span>' +
     '<span class="docs-folder-main"><span class="docs-folder-name">' + esc(n.name) + '</span>' +
-    (locked ? '<span class="docs-folder-lock">🔒 공장장·관리자 전용</span>' : '') +
+    (locked ? '<span class="docs-folder-lock">🔒 대외비</span>' : '') +
     '<span class="docs-folder-meta">' + esc(meta) + '</span></span>' +
     '<button type="button" class="docs-folder-more" data-folder-more="' + esc(n.path) + '" aria-label="' + esc(n.name + ' 폴더 메뉴') + '" tabindex="-1">⋮</button>' +
     '<span class="docs-folder-arrow" aria-hidden="true">›</span></div>';
@@ -16987,18 +16987,32 @@ function osPermGranted(){
 }
 var OS_RECHECK_TIMERS = [];
 var OS_RECHECK_DONE = false;
+/* V3.0.6: 사용자가 `알림 끄기` 확인 모달에서 명시적으로 끈 경우에만 남기는 표시.
+   이 값이 '1' 이면 SDK 가 optedIn === false 로 복원돼도 다시 켜라고 재확인하지 않는다. */
+var OS_OPT_OUT_KEY = 'os_user_opted_out';
+var OS_RECHECK_DELAYS = [300, 800, 1500, 3000, 6000];
+function osUserOptedOut(){
+  try { return localStorage.getItem(OS_OPT_OUT_KEY) === '1'; } catch (e) { return false; }
+}
+function osSetUserOptedOut(v){
+  try {
+    if (v) localStorage.setItem(OS_OPT_OUT_KEY, '1');
+    else localStorage.removeItem(OS_OPT_OUT_KEY);
+  } catch (e) {}
+}
 function osClearRecheck(){
   for (var i = 0; i < OS_RECHECK_TIMERS.length; i++) { try { clearTimeout(OS_RECHECK_TIMERS[i]); } catch (e) {} }
   OS_RECHECK_TIMERS = [];
 }
-/* V3.0.2: 버전업·새로고침 직후 OneSignal SDK 가 저장된 구독을 늦게 복원하는 동안
-   PushSubscription.optedIn 이 undefined 로 비어 있어 🔔 알림이 꺼진 것처럼 보이던 문제 —
-   짧은 지연(500ms · 1500ms · 3500ms)으로 다시 확인하고 optedIn === true 가 되면(또는 사용자가 명시적으로
-   해제한 optedIn === false 면) 즉시 멈춘다. */
+/* V3.0.6: 버전업·새로고침 직후 OneSignal SDK 가 저장된 구독을 늦게 복원하는 동안
+   PushSubscription.optedIn 이 undefined 이거나 잠깐 false 로 보이는 구간이 있어 🔔 알림(꺼짐)으로 굳던 문제.
+   사용자가 명시적으로 끈 것(os_user_opted_out = '1')이 아니고 권한이 granted · 로그인 아이디가 있으면
+   optedIn === true 가 될 때까지 300 · 800 · 1500 · 3000 · 6000ms 로 다시 확인한다.
+   true 가 되면 즉시 모든 타이머를 지우고 멈추며, 6초까지 false/undefined 로 남으면(실제 구독 없음) 멈춘다. */
 function osScheduleRecheck(){
-  if (OS_RECHECK_DONE || OS_STATE.subscribed === true) return;
-  if (OS_RECHECK_TIMERS.length) return;
-  var delays = [500, 1500, 3500];
+  if (OS_STATE.subscribed === true) return;
+  if (OS_RECHECK_DONE || OS_RECHECK_TIMERS.length) return;
+  var delays = OS_RECHECK_DELAYS;
   delays.forEach(function(ms){
     var tid = setTimeout(function(){
       OS_RECHECK_TIMERS = OS_RECHECK_TIMERS.filter(function(x){ return x !== tid; });
@@ -17009,6 +17023,10 @@ function osScheduleRecheck(){
     OS_RECHECK_TIMERS.push(tid);
   });
 }
+/* V3.0.6: 로그인 복원·탭 복귀 등 — 처음부터 다시 300~6000ms 재확인을 돌린다. */
+function osRestartRecheck(){
+  try { osClearRecheck(); OS_RECHECK_DONE = false; osRefreshState(); osRefreshUi(); } catch (e) {}
+}
 function osRefreshState(ev){
   try {
     if (ev && ev.current && typeof ev.current.optedIn !== 'undefined') OS_STATE.subscribed = !!ev.current.optedIn;
@@ -17018,10 +17036,12 @@ function osRefreshState(ev){
     var N = OS_REF && OS_REF.Notifications;
     if (N && typeof N.permission !== 'undefined' && N.permission !== null) OS_STATE.perm = osNormalizePerm(N.permission);
     else if (typeof Notification !== 'undefined' && Notification.permission) OS_STATE.perm = String(Notification.permission);
-    /* V3.0.2: 구독값이 아직 undefined 이고 권한은 granted · 로그인 아이디가 있으면 재확인 예약
-       (명시적으로 해제한 optedIn === false 는 그대로 존중 — 재확인해도 false 유지) */
-    if (OS_STATE.subscribed === true) { osClearRecheck(); OS_RECHECK_DONE = true; }
-    else if (typeof opt === 'undefined' && OS_STATE.userId && osPermGranted()) osScheduleRecheck();
+    /* V3.0.6: 이미 켜짐(true) → 재확인 불필요. 명시적 해제 플래그 → 꺼짐 유지(재확인 안 함).
+       그 밖에 권한 granted · 로그인 아이디가 있으면 optedIn === true 가 될 때까지 재확인 예약
+       (undefined 뿐 아니라 SDK 초기화 직후 잠깐 보이는 false 도 포함) */
+    if (OS_STATE.subscribed === true) { osClearRecheck(); OS_RECHECK_DONE = true; return; }
+    if (osUserOptedOut()) { osClearRecheck(); OS_RECHECK_DONE = true; return; }
+    if (OS_STATE.userId && osPermGranted()) osScheduleRecheck();
   } catch (e) {}
 }
 function osBind(){
@@ -17054,19 +17074,19 @@ function osBind(){
       });
     }
   } catch (eNC) {}
-  /* V3.0.2: 탭으로 돌아오거나 페이지가 다시 보일 때 OneSignal 구독 상태를 다시 읽는다 */
+  /* V3.0.2/V3.0.6: 탭으로 돌아오거나 페이지가 다시 보일 때 OneSignal 구독 상태를 처음부터 다시 읽는다 */
   try {
     document.addEventListener('visibilitychange', function(){
       if (document.hidden) return;
-      try { OS_RECHECK_DONE = false; osRefreshState(); osRefreshUi(); } catch (e) {}
+      try { osRestartRecheck(); } catch (e) {}
     });
     window.addEventListener('pageshow', function(){
-      try { OS_RECHECK_DONE = false; osRefreshState(); osRefreshUi(); } catch (e) {}
+      try { osRestartRecheck(); } catch (e) {}
     });
   } catch (eEV) {}
   osRefreshState();
-  /* V3.0.2: osBind 직후 짧은 지연 재확인(500 · 1500 · 3500ms) — 새 버전 링크(?v=302)로 열 때
-     SDK 가 구독을 복원하기 전까지 🔔 알림이 꺼져 보이지 않게 */
+  osRefreshUi();
+  /* V3.0.6: osBind 직후에도 재확인 예약(로그인 아이디가 아직 없으면 osSyncUser 가 login 후 다시 돌린다) */
   osScheduleRecheck();
 }
 function osRefreshUi(){
@@ -17090,12 +17110,12 @@ function osSyncUser(){
     if (typeof OS_REF.login === 'function') {
       var r = OS_REF.login(id);
       if (r && typeof r.then === 'function') {
-        /* V3.0.2: login(id) 가 끝난 뒤 구독 상태를 다시 읽고 🔔 버튼을 다시 그린다 */
-        r.then(function(){ try { osRefreshState(); osRefreshUi(); } catch (e) {} });
+        /* V3.0.6: login(id) 가 끝난 뒤 구독 상태를 다시 읽고, 처음부터 재확인(300~6000ms)을 다시 돌린다 */
+        r.then(function(){ try { osRestartRecheck(); } catch (e) {} });
       }
       if (r && typeof r['catch'] === 'function') r['catch'](function(){});
     }
-    if (OS_STATE.subscribed !== true) osScheduleRecheck();
+    if (OS_STATE.subscribed !== true) osRestartRecheck();
   } catch (e) {}
 }
 function osLogoutUser(){
@@ -17163,6 +17183,9 @@ function osRequestEnable(){
         return;
       }
       return Promise.resolve(PS.optIn()).then(function(){
+        /* V3.0.6: 사용자가 직접 켰으므로 명시적 해제 표시를 지운 뒤 상태를 다시 읽는다 */
+        osSetUserOptedOut(false);
+        OS_RECHECK_DONE = false;
         osRefreshState();
         osRefreshUi();
         if (OS_STATE.subscribed) toast('알림을 켰습니다. 오후 5시 출하 마감 알림을 받게 됩니다.', 3000);
@@ -17186,6 +17209,8 @@ function notifyConfirmIsOn(){ return !!(OS_STATE.inited && OS_STATE.subscribed =
 function openNotifyConfirm(){
   var el = $('notifyConfirm');
   if (!el) return;
+  /* V3.0.6: 창을 열기 직전에 OneSignal 실제 구독 상태를 한 번 더 읽어 문구(알림 켜기/알림 끄기)를 맞춘다 */
+  try { osRefreshState(); osRefreshUi(); } catch (eR) {}
   NOTIFY_CONFIRM_LAST = $('notifyBtn');
   var on = notifyConfirmIsOn();
   el.setAttribute('data-notify-mode', on ? 'disable' : 'enable');
@@ -17227,6 +17252,8 @@ function osRequestDisable(){
     }
     return Promise.resolve(PS.optOut()).then(function(){
       osRefreshState();
+      /* V3.0.6: `알림 끄기` 확인 모달에서 명시적으로 끈 경우에만 재확인 금지 표시를 남긴다 */
+      if (!OS_STATE.subscribed) { osSetUserOptedOut(true); try { osClearRecheck(); OS_RECHECK_DONE = true; } catch (e0) {} }
       osRefreshUi();
       if (!OS_STATE.subscribed) toast('알림을 껐습니다. 오후 5시 출하 마감 알림을 받지 않습니다.', 3000);
       else toast('알림을 끄지 못했습니다. 잠시 뒤 다시 시도해 주세요.', 3000);
