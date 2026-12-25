@@ -142,6 +142,13 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .summary{background:var(--white);border:1px solid var(--slate-100);border-radius:var(--radius);
   padding:14px 14px 12px;box-shadow:var(--shadow);margin-bottom:12px;position:relative;overflow:visible}
 .summary::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(#2b4f80,#17304f);border-radius:var(--radius) 0 0 var(--radius)}
+/* V3.0.13 (사용자 확정): 상단 요약 카드 라벨 줄 — 왼쪽 라벨 · 오른쪽 `실적요약` 버튼, 그 아래 큰 숫자 줄 */
+.sum-top{display:flex;align-items:center;justify-content:space-between;gap:6px;padding-left:4px;min-width:0}
+.sum-top .lab{font-size:12.5px;font-weight:700;color:var(--slate-500);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.perfbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;height:22px;padding:0 9px;border-radius:8px;border:1px solid #c9d8ea;background:#eef4fb;color:var(--navy-strong);font-family:inherit;font-size:11px;font-weight:800;line-height:1;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.perfbtn:active{background:#dbe7f5}
+.perfbtn:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
+.perfbtn[hidden]{display:none}
 .sum-main{display:flex;align-items:baseline;gap:6px;padding-left:4px}
 .sum-main .lab{font-size:12.5px;font-weight:700;color:var(--slate-500)}
 .sum-main strong{margin-left:auto;font-size:27px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--slate-900)}
@@ -152,17 +159,14 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .sum-sub b{font-size:14.5px;font-weight:800;color:var(--slate-800);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .sum-sub b .sum-u{font-size:10px;font-weight:700;color:var(--slate-500);margin-left:2px;letter-spacing:0}
 /* V3.0.12 (사용자 확정): 상단 월 요약 하단 KPI — 회색 3상자 제거, 얇은 세로 구분선 1줄의 슬림 요약 바 (실적 | 예정 | 잔여)
-   · 실적 옆 %(#sumActualRate) = 실적 ÷ ((월목표 ÷ 당월 총 영업일) × 실적이 잡힌 영업일 수) — 숫자만, 목표 없음/실적일 0이면 숨김
+   · V3.0.13: 실적 옆 % 제거(실적요약 팝업으로 이동) — `실적 27,188 ㎥ | 예정 2,835 ㎥ | 잔여 4일`
    · 기간 보조 텍스트(#sumActualRange, 예: 12/1~12/22)는 숫자 아래 작게 */
 .sum-actual{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:7px;padding:6px 0 0 4px;border-top:1px solid var(--slate-200)}
 .sum-actual>div{background:none;border:none;border-radius:0;padding:0 9px;display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0}
 .sum-actual>div:first-child{padding-left:0}
 .sum-actual>div:last-child{padding-right:0}
 .sum-actual>div+div{border-left:1px solid var(--slate-200)}
-.sum-actual .sa-head{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap;min-width:0;max-width:100%}
 .sum-actual .lab{font-size:11px;font-weight:700;color:var(--slate-500);white-space:nowrap;line-height:1.2}
-.sum-actual .sa-rate{font-size:10.5px;font-weight:800;color:var(--navy-strong);font-variant-numeric:tabular-nums;letter-spacing:-.01em;line-height:1.2;white-space:nowrap}
-.sum-actual .sa-rate[hidden]{display:none}
 .sum-actual em{font-style:normal;font-size:9.5px;font-weight:600;color:var(--slate-400);line-height:1.25;white-space:nowrap}
 .sum-actual em:empty{display:none}
 .sum-actual .sa-val{font-size:15.5px;font-weight:800;color:var(--slate-900);font-variant-numeric:tabular-nums;letter-spacing:-.01em;line-height:1.2;white-space:nowrap}
@@ -1486,6 +1490,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 #app.home-c2 .vtab{height:31px;font-size:12.5px}
 #app.home-c2 .summary{padding:10px 11px 8px;margin-bottom:8px}
 #app.home-c2 .sum-main strong{font-size:23px}
+#app.home-c2 .sum-top .lab{font-size:11.5px}
 #app.home-c2 .dirnote{margin-top:4px;padding:4px 7px}
 #app.home-c2 .sum-actual{margin-top:5px;padding-top:4px}
 #app.home-c2 .sum-actual .sa-val{font-size:13.5px}
@@ -1512,6 +1517,8 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 #app.home-c3 .summary{padding:8px 10px 7px;margin-bottom:6px;border-radius:13px}
 #app.home-c3 .sum-main .lab{font-size:11.5px}
 #app.home-c3 .sum-main strong{font-size:21px}
+#app.home-c3 .sum-top .lab{font-size:11px}
+#app.home-c3 .perfbtn{height:20px;padding:0 7px;font-size:10px}
 #app.home-c3 .sum-target{margin-top:2px;gap:4px 6px}
 #app.home-c3 #sumTargetSeg{font-size:10.5px}
 #app.home-c3 .pacepill{font-size:9.5px;padding:1px 7px}
@@ -1520,7 +1527,6 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 #app.home-c3 .dirnote .dntext{font-size:10.5px}
 #app.home-c3 .sum-actual{margin-top:4px;padding-top:3px}
 #app.home-c3 .sum-actual .lab{font-size:9.5px}
-#app.home-c3 .sum-actual .sa-rate{font-size:9.5px}
 #app.home-c3 .sum-actual em{font-size:8.5px}
 #app.home-c3 .sum-actual .sa-val{font-size:12.5px}
 #app.home-c3 .calwrap{padding:6px 5px 6px;border-radius:13px}
@@ -1559,6 +1565,8 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 #app.home-c4 .summary{padding:6px 9px 5px;margin-bottom:4px}
 #app.home-c4 .sum-main strong{font-size:19px}
 #app.home-c4 .sum-main .lab{font-size:11px}
+#app.home-c4 .sum-top .lab{font-size:10.5px}
+#app.home-c4 .perfbtn{height:19px;padding:0 6px;font-size:9.5px}
 #app.home-c4 .dirnote{margin-top:3px;padding:3px 6px}
 #app.home-c4 .sum-actual{margin-top:4px;padding-top:3px}
 #app.home-c4 .sum-actual .sa-val{font-size:12px}
@@ -2481,6 +2489,30 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .dnote.dim{color:var(--slate-400);font-weight:600}
 .daily-btns{padding:10px 16px calc(14px + env(safe-area-inset-bottom))}
 .daily-btns button{flex:1}
+/* ---------- V3.0.13: 실적요약 팝업(#perfSummaryModal) — 당월/누계 × 전년·목표·실적·전년비·목표비 2×5 표 ---------- */
+#perfSummaryModal{z-index:120}
+.perfmodal{max-width:430px;padding:0;gap:0;overflow:hidden}
+.perfhead{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 12px 12px 18px;border-bottom:1px solid var(--slate-100);background:linear-gradient(180deg,#f2f6fc,#fff)}
+.perfhead h2{margin:0;min-width:0;font-size:15.5px;font-weight:800;color:var(--slate-900);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.perfbody{padding:12px 12px calc(14px + env(safe-area-inset-bottom))}
+.perftable{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-variant-numeric:tabular-nums}
+.perftable col.c-row{width:38px}
+.perftable thead th{padding:0 4px 7px;font-size:11px;font-weight:800;color:var(--slate-500);text-align:right;letter-spacing:-.02em;white-space:nowrap;line-height:1.2}
+.perftable thead th.perfrowh{text-align:left;padding-left:2px}
+.perftable tbody th{padding:10px 4px 10px 2px;font-size:12px;font-weight:800;color:var(--slate-600);text-align:left;letter-spacing:-.02em;white-space:nowrap;line-height:1.2}
+.perftable tbody td{padding:10px 4px;font-size:13px;font-weight:700;color:var(--slate-800);text-align:right;letter-spacing:-.03em;white-space:nowrap;line-height:1.2}
+.perftable tbody tr+tr th,.perftable tbody tr+tr td{border-top:1px solid var(--slate-100)}
+.perftable td.perf-na{color:var(--slate-300);font-weight:600}
+.perftable td.perf-act{font-weight:800;color:var(--slate-900)}
+.perftable td.perf-rate{color:var(--navy-strong);font-weight:800}
+.perfnote{margin:10px 2px 0;font-size:10.5px;font-weight:600;color:var(--slate-400);line-height:1.4;letter-spacing:-.01em;word-break:keep-all}
+@media (max-width:380px){
+  .perftable col.c-row{width:34px}
+  .perftable thead th{font-size:10.5px;padding:0 3px 6px}
+  .perftable tbody th{font-size:11.5px;padding:9px 3px 9px 1px}
+  .perftable tbody td{font-size:12px;padding:9px 3px}
+  .perfbody{padding:10px 9px calc(12px + env(safe-area-inset-bottom))}
+}
 /* V3.0.3: 🔔 알림 켜기/끄기 확인 모달 */
 .ncmodal{max-width:340px}
 /* V3.0.7: 제작자·버전 정보 팝업 (상단 왼쪽 제목 3연타) */
@@ -2505,6 +2537,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 /* V3.0.1: 서인천 탭 — 부천과 같은 요약 카드·달력 기본 틀을 빈 데이터(0)로 보여 준다.
    부천 전용 액션(자료실·새로고침·거래처 찾기)과 footer 버튼(회차·요약·알림)은 CSS로 숨긴다 — 부천 데이터 노출 0 */
 #app.factory-seo .controls .actions{display:none}
+#app.factory-seo #perfSummaryBtn{display:none}
 #app.factory-seo .foot .repfootbtn,#app.factory-seo .foot .retbtn,#app.factory-seo .foot .dailybtn,#app.factory-seo .foot .notifybtn{display:none}
 /* 팀 탭 아래 기능 버튼 줄은 별도 줄 — `↩ 회차내역` · `📁 자료실` 서로 분리된 독립 버튼 유지 */
 .viewtabs{margin:0 0 10px}
@@ -2769,8 +2802,12 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <!-- V2.9.7: 기능 버튼 줄(#viewTabs — ↩ 회차내역 | 📁 자료실) 제거 — 📁 자료실은 상단 액션 줄, ↩ 회차는 footer 오른쪽(📋 요약 왼쪽)으로 이동 -->
 
   <section class="summary" aria-label="이번 달 요약">
-    <div class="sum-main">
+    <!-- V3.0.13 (사용자 확정): 라벨 줄 오른쪽에 `실적요약` 버튼, 큰 숫자는 그 아래 줄 — 390px 겹침 0 -->
+    <div class="sum-top">
       <span class="lab" id="sumMainLabel">이번 달 출하 예상</span>
+      <button class="perfbtn" id="perfSummaryBtn" type="button" aria-haspopup="dialog" aria-controls="perfSummaryModal" title="당월·누계 실적요약">실적요약</button>
+    </div>
+    <div class="sum-main">
       <strong id="sumAll">0</strong><span class="unit">㎥</span>
     </div>
     <div class="sum-target" id="sumTargetRow" hidden>
@@ -2785,9 +2822,9 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
     </div>
     <!-- V2.9.5: 공장장 지시사항 칸 제거 (백엔드 설정·renderDirectorNote 함수는 그대로, DOM만 뺀다) -->
     <!-- V3.0.12 (사용자 확정): 회색 3상자 제거 — 얇은 세로 구분선 1줄의 슬림 요약 바 (실적 | 예정 | 잔여).
-         실적 옆 %(#sumActualRate)는 일별목표(월목표 ÷ 당월 총 영업일) × 실적 영업일 대비 실적 — 숫자만 표시, 목표 없음/실적일 0이면 숨김 -->
+         V3.0.13: 실적 옆 % 제거 — `실적 27,188 ㎥ | 예정 2,835 ㎥ | 잔여 4일` -->
     <div class="sum-actual" id="sumActualRow">
-      <div><span class="sa-head"><span class="lab">실적</span><span class="sa-rate" id="sumActualRate" hidden></span></span><b class="sa-val"><span id="sumActual">0</span><span class="u">㎥</span></b><em id="sumActualRange"></em></div>
+      <div><span class="lab">실적</span><b class="sa-val"><span id="sumActual">0</span><span class="u">㎥</span></b><em id="sumActualRange"></em></div>
       <div class="total"><span class="lab">예정</span><b class="sa-val"><span id="sumTotal">0</span><span class="u">㎥</span></b></div>
       <div><span class="lab">잔여</span><b class="sa-val" id="sumDays">0일</b></div>
     </div>
@@ -3492,6 +3529,27 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   </div>
 </div>
 
+<!-- ============ V3.0.13: 실적요약 팝업 — 당월/누계 × 전년·목표·실적·전년비·목표비 (2행 × 5열) ============ -->
+<div id="perfSummaryModal" class="overlay overlay-top" hidden>
+  <div class="backdrop" id="perfSummaryBackdrop"></div>
+  <div class="modal dmodal perfmodal" role="dialog" aria-modal="true" aria-labelledby="perfSummaryTitle">
+    <div class="perfhead">
+      <h2 id="perfSummaryTitle">📊 실적요약</h2>
+      <button class="closebtn" id="perfSummaryClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="perfbody">
+      <table class="perftable" id="perfSummaryTable" aria-label="실적요약 표">
+        <colgroup><col class="c-row"><col><col><col><col><col></colgroup>
+        <thead>
+          <tr><th scope="col" class="perfrowh" aria-label="구분"></th><th scope="col">전년</th><th scope="col">목표</th><th scope="col">실적</th><th scope="col">전년비</th><th scope="col">목표비</th></tr>
+        </thead>
+        <tbody id="perfSummaryBody"></tbody>
+      </table>
+      <p class="perfnote" id="perfSummaryNote">단위: ㎥ · 전년/누계 실적 기준 (진행 중 월은 확정 실적 합계)</p>
+    </div>
+  </div>
+</div>
+
 <!-- ============ V3.0.3: 🔔 알림 켜기/끄기 확인 모달 ============ -->
 <!-- ============ V3.0.7: 제작자·버전 정보 팝업 (상단 왼쪽 제목 3연타) ============ -->
 <div id="aboutModal" class="overlay overlay-top" hidden>
@@ -3654,7 +3712,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V3.0.12';                      /* V3.0.12: 공휴일 칸 보고 배지 겹침 수정 + 상단 요약 세로선 1줄(실적·예정·잔여) + 실적 옆 % */
+var APP_VER = 'V3.0.13';                      /* V3.0.13: 실적요약 버튼 + 2×5 표 팝업(전년·목표·실적·전년비·목표비 × 당월/누계) + 홈 실적 옆 % 제거 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -5540,7 +5598,7 @@ function renderSeoincheonMonth(){
   $('sumTotal').textContent = '0';
   $('sumActual').textContent = '0';
   $('sumActualRange').textContent = '';
-  var seoRateEl = $('sumActualRate'); if (seoRateEl) { seoRateEl.textContent = ''; seoRateEl.hidden = true; }   /* V3.0.12: 서인천은 실적 0 — % 숨김 */
+  var perfBtnSeo = $('perfSummaryBtn'); if (perfBtnSeo) perfBtnSeo.hidden = true;   /* V3.0.13: 서인천 탭은 실적 데이터 연결 전 — 실적요약 버튼 숨김(부천 데이터 섞임 금지) */
   var sumRow = $('sumActualRow'); if (sumRow) sumRow.hidden = false;
   $('sumDays').textContent = remainDays + '일';
   var tgtRow = $('sumTargetRow');
@@ -5676,29 +5734,8 @@ function renderMonth(){
   var ym = y + '-' + pad2(m);
   var target = monthTarget(ym);
   var totalDays = dispatchDayCount(y, m), elapsedDays = elapsedDispatchDays(y, m, todayStr);
-  /* V3.0.12 (사용자 확정): 실적 옆 % — 실적 ÷ ((월목표 ÷ 당월 총 영업일) × 실적이 잡힌 영업일 수).
-     목표 없음(target 0)·총 영업일 0·실적 영업일 0이면 숨긴다(NaN%·Infinity% 금지). */
-  var rateEl = $('sumActualRate');
-  if (rateEl) {
-    var rateTxt = '';
-    if (target > 0 && totalDays > 0 && actualTotal > 0) {
-      var actualDays = 0;
-      for (var adn = 1; adn <= dim; adn++) {
-        var ads = prefix + pad2(adn);
-        if (!isDispatchDay(ads)) continue;
-        var am0 = actualsMap()[ads];
-        if (am0 && Number(am0.shipped) > 0) actualDays++;
-      }
-      var dayTarget = target / totalDays;
-      var baseTarget = dayTarget * actualDays;
-      if (actualDays > 0 && isFinite(baseTarget) && baseTarget > 0) {
-        var rateVal = Math.round(actualTotal / baseTarget * 1000) / 10;
-        if (isFinite(rateVal)) rateTxt = rateVal.toFixed(1).replace(/\.0$/, '') + '%';
-      }
-    }
-    rateEl.textContent = rateTxt;
-    rateEl.hidden = !rateTxt;
-  }
+  /* V3.0.13: 실적 옆 % 제거 — 실적요약 팝업(#perfSummaryModal)으로 이동. 부천 탭에서는 버튼 노출 */
+  var perfBtnBc = $('perfSummaryBtn'); if (perfBtnBc) perfBtnBc.hidden = false;
   var paceCalc = (!isPastMonth && actualTotal > 0 && elapsedDays > 0 && totalDays > 0) ? computeConservativePace(y, m, todayStr, actualTotal) : null;
   var pace = paceCalc ? paceCalc.pace : null;
   var tgtRow = $('sumTargetRow');
@@ -15839,6 +15876,8 @@ document.addEventListener('keydown', function(ev){
     }
     return;
   }
+  /* V3.0.13: 실적요약 팝업이 열려 있으면 그것만 먼저 닫는다 */
+  if ($('perfSummaryModal') && !$('perfSummaryModal').hidden) { closePerfSummaryModal(true); return; }
   /* V3.0.11: 보고작성 전용 팝업이 열려 있으면 그것만 먼저 닫는다 */
   if ($('reportOnlyModal') && !$('reportOnlyModal').hidden) { closeReportOnlyModal(true); return; }
   /* V3.0.7: 제작자·버전 정보 팝업이 열려 있으면 그것만 먼저 닫는다 */
@@ -15892,7 +15931,7 @@ var KB = { open: false, lastFocus: null, timer: 0, timer2: 0, blurTimer: 0, kb: 
 var KB_MIN = 80;
 var KB_BASE_MIN = 120;
 var KB_MOBILE_MAX = 768;
-var KB_MODAL_IDS = ['codeRegModal', 'delConfirm', 'notifyConfirm', 'clientSheet', 'searchSheet', 'itemSheet', 'sheet', 'adminModal', 'admResetModal', 'erpCompareModal', 'erpCheckModal', 'docsModal', 'docsDelModal', 'fleetModal', 'dailyModal', 'dupDateModal', 'retDispatchPickModal', 'reportOnlyModal'];
+var KB_MODAL_IDS = ['codeRegModal', 'delConfirm', 'notifyConfirm', 'clientSheet', 'searchSheet', 'itemSheet', 'sheet', 'adminModal', 'admResetModal', 'erpCompareModal', 'erpCheckModal', 'docsModal', 'docsDelModal', 'fleetModal', 'dailyModal', 'dupDateModal', 'retDispatchPickModal', 'reportOnlyModal', 'perfSummaryModal'];
 function kbMetrics(){
   var vv = window.visualViewport;
   var ih = Math.round(window.innerHeight || 0);
@@ -17860,6 +17899,7 @@ function loadFleet(force){
     FLEET.map = m;
     if (SHEET_DATE && $('sheet') && !$('sheet').hidden) { try { renderFleetBar(); } catch (e) {} }
     if ($('dailyModal') && !$('dailyModal').hidden) { try { renderDailyModal(); } catch (e2) {} }
+    if ($('perfSummaryModal') && !$('perfSummaryModal').hidden) { try { renderPerfSummaryModal(); } catch (e2) {} }
   })['catch'](function(e){
     FLEET.loading = false;
     FLEET.err = (e && e.message) ? e.message : String(e || '');
@@ -17965,6 +18005,7 @@ function saveFleetForm(){
     closeFleetModal(false);
     renderFleetBar();
     if ($('dailyModal') && !$('dailyModal').hidden) { try { renderDailyModal(); } catch (e) {} }
+    if ($('perfSummaryModal') && !$('perfSummaryModal').hidden) { try { renderPerfSummaryModal(); } catch (e) {} }
     toast('가동차량을 저장했습니다');
   })['catch'](function(e){
     FLEET_MODAL.busy = false;
@@ -18114,6 +18155,125 @@ function closeDailyModal(refocus){
   var el = $('dailyModal'); if (el) el.hidden = true;
   if (refocus) { try { var b = $('dailyBtn'); if (b) b.focus({ preventScroll: true }); } catch (e) {} }
 }
+
+/* ================= V3.0.13 (사용자 확정): 실적요약 표 팝업 (#perfSummaryModal) =================
+   손그림 그대로 — 행 `당월` / `누계(1~m월)`, 열 `전년 · 목표 · 실적 · 전년비 · 목표비` (2행 × 5열).
+   모든 값은 시트 실데이터(DATA.actuals · DATA.monthTargets)만 쓴다. */
+function perfMonthActual(y, m){
+  /* y년 m월 actuals.shipped 합계 — 그 달 실적 행이 하나도 없으면 null */
+  var yp = String(y) + '-' + pad2(m) + '-', amap = actualsMap(), sum = 0, has = false;
+  Object.keys(amap).forEach(function(k){
+    if (k.indexOf(yp) !== 0) return;
+    has = true;
+    sum += Number(amap[k] && amap[k].shipped) || 0;
+  });
+  return has ? sum : null;
+}
+function perfYearActualToMonth(y, m){
+  /* y년 1~m월 actuals.shipped 합계 — 그 해 1~m월 실적 행이 하나도 없으면 null */
+  var yp = String(y) + '-', amap = actualsMap(), sum = 0, has = false;
+  Object.keys(amap).forEach(function(k){
+    if (k.indexOf(yp) !== 0) return;
+    var mm = Number(k.slice(5, 7));
+    if (!(mm >= 1 && mm <= m)) return;
+    has = true;
+    sum += Number(amap[k] && amap[k].shipped) || 0;
+  });
+  return has ? sum : null;
+}
+function perfPrevYearFromNote(y){
+  /* 월목표 탭 같은 해 note 의 `전년 367,000` — 연간 전년 실적(12월 누계 전년에만 쓰는 fallback) */
+  var map = monthTargetsMap(), yp = String(y) + '-', keys = [];
+  Object.keys(map).forEach(function(k){ if (k.indexOf(yp) === 0) keys.push(k); });
+  keys.sort().reverse();   /* 12월 행 우선 */
+  for (var i = 0; i < keys.length; i++) {
+    var note = String((map[keys[i]] && map[keys[i]].note) || '');
+    var mm = note.match(/전년\s*([0-9][0-9,]*)/);
+    if (mm) {
+      var v = Number(mm[1].replace(/,/g, ''));
+      if (v > 0) return v;
+    }
+  }
+  return null;
+}
+function perfCumTarget(y, m){
+  /* y년 1~m월 월목표 합계. 12월이면 — 월별 목표가 12개월 다 차지 않은 해(2026년: 12월만 등록)는 연간 목표(yearTargetFor) 사용 */
+  var sum = 0;
+  for (var i = 1; i <= m; i++) sum += monthTarget(String(y) + '-' + pad2(i));
+  if (m >= 12) {
+    var yt = yearTargetFor(y);
+    if (yt > 0 && sum < yt) return yt;
+  }
+  return sum > 0 ? sum : null;
+}
+function perfRatioTxt(actual, base){
+  if (!(actual > 0) || !(base > 0)) return '-';
+  var r = actual / base * 100;
+  if (!isFinite(r)) return '-';
+  return r.toFixed(1) + '%';
+}
+function perfSummaryData(y, m){
+  var ym = String(y) + '-' + pad2(m);
+  var tgtRec = monthTargetsMap()[ym] || {};
+  var mTarget = Number(tgtRec.target) > 0 ? Number(tgtRec.target) : null;
+  var mActual = perfMonthActual(y, m);
+  var mPrev = perfMonthActual(y - 1, m);
+  if (!(mPrev > 0) && Number(tgtRec.prevYear) > 0) mPrev = Number(tgtRec.prevYear);
+  if (!(mPrev > 0)) mPrev = null;
+  var cTarget = perfCumTarget(y, m);
+  var cActual = perfYearActualToMonth(y, m);
+  var cPrev = perfYearActualToMonth(y - 1, m);
+  if (!(cPrev > 0) && m >= 12) cPrev = perfPrevYearFromNote(y);
+  if (!(cPrev > 0)) cPrev = null;
+  function cellVal(v){ return v == null ? '-' : fmt(v); }
+  return {
+    y: y, m: m,
+    cur: { prev: cellVal(mPrev), target: cellVal(mTarget), actual: cellVal(mActual),
+           prevRate: perfRatioTxt(mActual || 0, mPrev || 0), targetRate: perfRatioTxt(mActual || 0, mTarget || 0) },
+    cum: { prev: cellVal(cPrev), target: cellVal(cTarget), actual: cellVal(cActual),
+           prevRate: perfRatioTxt(cActual || 0, cPrev || 0), targetRate: perfRatioTxt(cActual || 0, cTarget || 0) }
+  };
+}
+function perfCellsHtml(row){
+  function td(v, cls){
+    var na = (v === '-');
+    return '<td class="' + cls + (na ? ' perf-na' : '') + '">' + esc(v) + '</td>';
+  }
+  return td(row.prev, 'perf-prev') + td(row.target, 'perf-tgt') + td(row.actual, 'perf-act')
+       + td(row.prevRate, 'perf-rate perf-prevrate') + td(row.targetRate, 'perf-rate perf-tgtrate');
+}
+function renderPerfSummaryModal(){
+  ensureViewYM();
+  var y = viewYM ? viewYM.y : new Date().getFullYear(), m = viewYM ? viewYM.m : (new Date().getMonth() + 1);
+  var ttl = $('perfSummaryTitle');
+  if (ttl) ttl.textContent = '📊 ' + y + '년 ' + m + '월 실적요약';
+  var body = $('perfSummaryBody');
+  if (!body) return;
+  var d = (TEAM_TAB === 'seoincheon') ? null : perfSummaryData(y, m);
+  if (!d) {
+    body.innerHTML = '<tr><th scope="row">당월</th><td class="perf-na">-</td><td class="perf-na">-</td><td class="perf-na">-</td><td class="perf-na">-</td><td class="perf-na">-</td></tr>'
+                   + '<tr><th scope="row">누계</th><td class="perf-na">-</td><td class="perf-na">-</td><td class="perf-na">-</td><td class="perf-na">-</td><td class="perf-na">-</td></tr>';
+    return;
+  }
+  body.innerHTML = '<tr><th scope="row">당월</th>' + perfCellsHtml(d.cur) + '</tr>'
+                 + '<tr><th scope="row">누계</th>' + perfCellsHtml(d.cum) + '</tr>';
+}
+function openPerfSummaryModal(){
+  if (!USER) return;
+  if (TEAM_TAB === 'seoincheon') return;   /* V3.0.13: 서인천 탭은 부천 실적요약을 열지 않는다 */
+  if (!DATA) { toast('출하 자료를 불러오는 중입니다. 잠시 뒤 다시 열어 주세요.', 2600); return; }
+  renderPerfSummaryModal();
+  var el = $('perfSummaryModal'); if (!el) return;
+  el.hidden = false;
+  try { var cb = $('perfSummaryClose'); if (cb) cb.focus({ preventScroll: true }); } catch (e) {}
+}
+function closePerfSummaryModal(refocus){
+  var el = $('perfSummaryModal'); if (el) el.hidden = true;
+  if (refocus) { try { var b = $('perfSummaryBtn'); if (b) b.focus({ preventScroll: true }); } catch (e) {} }
+}
+if ($('perfSummaryBtn')) $('perfSummaryBtn').addEventListener('click', openPerfSummaryModal);
+if ($('perfSummaryClose')) $('perfSummaryClose').addEventListener('click', function(){ closePerfSummaryModal(true); });
+if ($('perfSummaryBackdrop')) $('perfSummaryBackdrop').addEventListener('click', function(){ closePerfSummaryModal(true); });
 
 /* ================= V2.9.4 → V2.9.8: 오더 복제 — 복제 대상 날짜 다중 선택(최대 5개) · 세로 N단 카드 =================
    · 복제 개수 1~5 중 고르면 그 수만큼 세로로 분리된 복제 카드를 펼친다.
