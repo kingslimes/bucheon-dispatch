@@ -151,13 +151,21 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .sum-sub span{font-size:11px;font-weight:600;color:var(--slate-500)}
 .sum-sub b{font-size:14.5px;font-weight:800;color:var(--slate-800);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .sum-sub b .sum-u{font-size:10px;font-weight:700;color:var(--slate-500);margin-left:2px;letter-spacing:0}
-/* V1.8.3: 상단 월 요약 하단 KPI — 출하 실적 · 출하 예정 · 잔여 출하일 3등분 */
-.sum-actual{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;padding-left:4px}
-.sum-actual>div{background:var(--slate-100);border:1px solid var(--slate-200);border-radius:11px;padding:8px 10px 8px;display:flex;flex-direction:column;gap:2px;min-width:0}
-.sum-actual>div.total{background:var(--navy-soft);border-color:#d3dfee}
-.sum-actual .lab{font-size:11px;font-weight:700;color:var(--slate-500);white-space:nowrap}
-.sum-actual em{font-style:normal;font-size:10.5px;font-weight:600;color:var(--slate-400);margin-left:2px}
-.sum-actual .sa-val{font-size:15.5px;font-weight:800;color:var(--slate-800);font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
+/* V3.0.12 (사용자 확정): 상단 월 요약 하단 KPI — 회색 3상자 제거, 얇은 세로 구분선 1줄의 슬림 요약 바 (실적 | 예정 | 잔여)
+   · 실적 옆 %(#sumActualRate) = 실적 ÷ ((월목표 ÷ 당월 총 영업일) × 실적이 잡힌 영업일 수) — 숫자만, 목표 없음/실적일 0이면 숨김
+   · 기간 보조 텍스트(#sumActualRange, 예: 12/1~12/22)는 숫자 아래 작게 */
+.sum-actual{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:7px;padding:6px 0 0 4px;border-top:1px solid var(--slate-200)}
+.sum-actual>div{background:none;border:none;border-radius:0;padding:0 9px;display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0}
+.sum-actual>div:first-child{padding-left:0}
+.sum-actual>div:last-child{padding-right:0}
+.sum-actual>div+div{border-left:1px solid var(--slate-200)}
+.sum-actual .sa-head{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap;min-width:0;max-width:100%}
+.sum-actual .lab{font-size:11px;font-weight:700;color:var(--slate-500);white-space:nowrap;line-height:1.2}
+.sum-actual .sa-rate{font-size:10.5px;font-weight:800;color:var(--navy-strong);font-variant-numeric:tabular-nums;letter-spacing:-.01em;line-height:1.2;white-space:nowrap}
+.sum-actual .sa-rate[hidden]{display:none}
+.sum-actual em{font-style:normal;font-size:9.5px;font-weight:600;color:var(--slate-400);line-height:1.25;white-space:nowrap}
+.sum-actual em:empty{display:none}
+.sum-actual .sa-val{font-size:15.5px;font-weight:800;color:var(--slate-900);font-variant-numeric:tabular-nums;letter-spacing:-.01em;line-height:1.2;white-space:nowrap}
 .sum-actual .sa-val .u{font-size:10.5px;font-weight:700;color:var(--slate-500);margin-left:2px}
 .sum-actual>div.total .sa-val{color:var(--navy-strong)}
 .sum-actual>div.total .sa-val .u{color:var(--navy)}
@@ -510,6 +518,10 @@ html.kb-form-compact #sheet .sheet-tools{display:none}
 /* V2.9.7: 보고 배지(영·품·관·기)는 기온 줄(.dmeta) 왼쪽에 절대 배치 — 줄 높이·칸 높이를 늘리지 않는다 */
 .day .dmeta{position:relative;display:block;min-width:0}
 .day .rbadges{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:1px;height:13px;max-height:13px;margin:0;flex-wrap:nowrap;overflow:hidden;justify-content:flex-start;max-width:100%}
+/* V3.0.12: 공휴일 칸 — 절대 배치 배지가 공휴일 이름(.hname) 위에 겹치던 문제 수정.
+   공휴일 이름 아래 자기 줄(.dmeta.rbline)로 흘려보내 flex column 흐름 안에서 자연스럽게 쌓는다(layoutDayBadges 가 줄 전체 폭 기준으로 max-width 계산). */
+.day .dmeta.rbline{display:flex;align-items:center;min-width:0}
+.day .dmeta.rbline .rbadges{position:static;left:auto;top:auto;margin-top:1px;max-width:100%}
 .rbadge{flex:none;display:inline-flex;align-items:center;justify-content:center;
   min-width:0;height:13px;padding:0;border-radius:4px;font-size:8.5px;font-weight:800;line-height:1;
   letter-spacing:-.02em;font-family:inherit}
@@ -1459,8 +1471,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 #app.home-c1 .controls{margin:2px 0 6px}
 #app.home-c1 .viewtabs{margin:0 0 8px}
 #app.home-c1 .summary{padding:12px 13px 10px;margin-bottom:10px}
-#app.home-c1 .sum-actual{margin-top:6px}
-#app.home-c1 .sum-actual>div{padding:7px 9px}
+#app.home-c1 .sum-actual{margin-top:6px;padding-top:5px}
 #app.home-c1 .calwrap{padding:9px 8px 9px}
 #app.home-c1 .calnote{margin:6px 4px 0;font-size:10.5px;gap:4px 8px}
 #app.home-c1 .calnote i{width:9px;height:9px;margin-right:3px}
@@ -1476,8 +1487,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 #app.home-c2 .summary{padding:10px 11px 8px;margin-bottom:8px}
 #app.home-c2 .sum-main strong{font-size:23px}
 #app.home-c2 .dirnote{margin-top:4px;padding:4px 7px}
-#app.home-c2 .sum-actual{margin-top:4px;gap:5px}
-#app.home-c2 .sum-actual>div{padding:5px 8px}
+#app.home-c2 .sum-actual{margin-top:5px;padding-top:4px}
 #app.home-c2 .sum-actual .sa-val{font-size:13.5px}
 #app.home-c2 .calwrap{padding:8px 6px 8px}
 #app.home-c2 .weekhead{margin-bottom:2px}
@@ -1508,9 +1518,9 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 #app.home-c3 .dirnote{margin-top:4px;padding:4px 7px;border-radius:8px}
 #app.home-c3 .dirnote .dnlab{font-size:9.5px;padding:1px 6px}
 #app.home-c3 .dirnote .dntext{font-size:10.5px}
-#app.home-c3 .sum-actual{margin-top:4px;gap:4px}
-#app.home-c3 .sum-actual>div{padding:4px 6px 4px;border-radius:9px}
+#app.home-c3 .sum-actual{margin-top:4px;padding-top:3px}
 #app.home-c3 .sum-actual .lab{font-size:9.5px}
+#app.home-c3 .sum-actual .sa-rate{font-size:9.5px}
 #app.home-c3 .sum-actual em{font-size:8.5px}
 #app.home-c3 .sum-actual .sa-val{font-size:12.5px}
 #app.home-c3 .calwrap{padding:6px 5px 6px;border-radius:13px}
@@ -1550,8 +1560,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 #app.home-c4 .sum-main strong{font-size:19px}
 #app.home-c4 .sum-main .lab{font-size:11px}
 #app.home-c4 .dirnote{margin-top:3px;padding:3px 6px}
-#app.home-c4 .sum-actual{margin-top:3px}
-#app.home-c4 .sum-actual>div{padding:3px 6px 3px}
+#app.home-c4 .sum-actual{margin-top:4px;padding-top:3px}
 #app.home-c4 .sum-actual .sa-val{font-size:12px}
 #app.home-c4 .calwrap{padding:4px 4px 5px}
 #app.home-c4 .weekhead{margin-bottom:1px}
@@ -2214,7 +2223,6 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   .pacepill{font-size:10px;padding:2px 7px}
   .pacepill .paceinfo{width:13px;height:13px;margin-left:1px}
   .sum-target{gap:5px}
-  .sum-actual>div{padding:7px 8px 7px}
   .sum-actual .sa-val{font-size:14.5px}
   .dirnote{margin-top:7px;padding:6px 8px 6px 8px}
   .dirnote .dntext{font-size:11.5px}
@@ -2225,8 +2233,8 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 }
 /* ①-b 폰 전폭(≤519px): 3칸 KPI 기간 줄 내림 + 오늘 칸의 ‘오늘’·날씨 아이콘을 겹치지 않게 배치 */
 @media (max-width:519px){
-  .sum-actual .lab{display:flex;flex-direction:column;line-height:1.2}
-  .sum-actual em{margin-left:0;font-size:9.5px;line-height:1.25}
+  .sum-actual .lab{line-height:1.2}
+  .sum-actual em{font-size:9.5px;line-height:1.25}
   .day.today .dhead{display:block}
   .day.today .dtoday{position:absolute;top:6px;right:3px;margin-left:0}
   .day.today .dhead .wico{position:absolute;top:21px;right:3px;width:11px;height:11px}
@@ -2257,8 +2265,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   .sum-main strong{font-size:24px}
   .sum-target{margin-top:3px}
   .dirnote{margin-top:6px;padding:5px 8px 5px 9px}
-  .sum-actual{margin-top:6px}
-  .sum-actual>div{padding:6px 10px 6px}
+  .sum-actual{margin-top:7px;padding-top:6px}
   .sum-actual .sa-val{font-size:14.5px}
   .calwrap{padding:8px 8px 8px}
   .weekhead{margin-bottom:3px}
@@ -2575,7 +2582,6 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   html.ws920 #app .summary{padding:10px 14px 10px;margin-bottom:10px}
   html.ws920 #app .sum-main strong{font-size:24px}
   html.ws920 #app .sum-actual{margin-top:6px}
-  html.ws920 #app .sum-actual>div{padding:6px 10px 6px}
   html.ws920 #app .sum-actual .sa-val{font-size:14.5px}
   html.ws920 #app .calwrap{padding:8px 8px 8px}
   html.ws920 #app .weekhead{margin-bottom:3px}
@@ -2778,10 +2784,12 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
       </div>
     </div>
     <!-- V2.9.5: 공장장 지시사항 칸 제거 (백엔드 설정·renderDirectorNote 함수는 그대로, DOM만 뺀다) -->
+    <!-- V3.0.12 (사용자 확정): 회색 3상자 제거 — 얇은 세로 구분선 1줄의 슬림 요약 바 (실적 | 예정 | 잔여).
+         실적 옆 %(#sumActualRate)는 일별목표(월목표 ÷ 당월 총 영업일) × 실적 영업일 대비 실적 — 숫자만 표시, 목표 없음/실적일 0이면 숨김 -->
     <div class="sum-actual" id="sumActualRow">
-      <div><span class="lab">출하 실적<em id="sumActualRange"></em></span><b class="sa-val"><span id="sumActual">0</span><span class="u">㎥</span></b></div>
-      <div class="total"><span class="lab">출하 예정</span><b class="sa-val"><span id="sumTotal">0</span><span class="u">㎥</span></b></div>
-      <div><span class="lab">잔여 출하일</span><b class="sa-val" id="sumDays">0일</b></div>
+      <div><span class="sa-head"><span class="lab">실적</span><span class="sa-rate" id="sumActualRate" hidden></span></span><b class="sa-val"><span id="sumActual">0</span><span class="u">㎥</span></b><em id="sumActualRange"></em></div>
+      <div class="total"><span class="lab">예정</span><b class="sa-val"><span id="sumTotal">0</span><span class="u">㎥</span></b></div>
+      <div><span class="lab">잔여</span><b class="sa-val" id="sumDays">0일</b></div>
     </div>
   </section>
 
@@ -3646,7 +3654,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V3.0.11';                      /* V3.0.11: 푸터 `보고작성` → 보고작성 전용 간단 팝업(#reportOnlyModal) — 날짜 + 팀 자동 고정 + 입력칸만 */
+var APP_VER = 'V3.0.12';                      /* V3.0.12: 공휴일 칸 보고 배지 겹침 수정 + 상단 요약 세로선 1줄(실적·예정·잔여) + 실적 옆 % */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -5532,6 +5540,7 @@ function renderSeoincheonMonth(){
   $('sumTotal').textContent = '0';
   $('sumActual').textContent = '0';
   $('sumActualRange').textContent = '';
+  var seoRateEl = $('sumActualRate'); if (seoRateEl) { seoRateEl.textContent = ''; seoRateEl.hidden = true; }   /* V3.0.12: 서인천은 실적 0 — % 숨김 */
   var sumRow = $('sumActualRow'); if (sumRow) sumRow.hidden = false;
   $('sumDays').textContent = remainDays + '일';
   var tgtRow = $('sumTargetRow');
@@ -5570,6 +5579,7 @@ function renderSeoincheonMonth(){
     var dhead = '<span class="dhead"><span class="dnum">' + dayNum + '</span>' + ((ds === todayStr) ? '<span class="dtoday">오늘</span>' : '') + weatherIconHtml(ds) + '</span>';
     var wtmp = weatherCellTempHtml(ds);
     var dmeta = '<span class="dmeta">' + wtmp + '</span>';
+    var holBadgeRow = '';                       /* V3.0.12: 서인천은 보고 배지 없음 */
     var cls = 'day';
     if (wd === 0) cls += ' sun';
     if (wd === 6) cls += ' sat';
@@ -5577,7 +5587,7 @@ function renderSeoincheonMonth(){
     if (ds === todayStr) cls += ' today';
     if (isPast) cls += ' past';
     html += '<div class="' + cls + '" data-date="' + ds + '" role="button" tabindex="0" aria-label="' + m + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일' + holAria + ', 서인천 데이터 연결 전">' +
-      dhead + dmeta + holHtml + '</div>';
+      dhead + dmeta + holHtml + holBadgeRow + '</div>';
   }
   $('grid').innerHTML = html;
   layoutDayBadges();
@@ -5666,6 +5676,29 @@ function renderMonth(){
   var ym = y + '-' + pad2(m);
   var target = monthTarget(ym);
   var totalDays = dispatchDayCount(y, m), elapsedDays = elapsedDispatchDays(y, m, todayStr);
+  /* V3.0.12 (사용자 확정): 실적 옆 % — 실적 ÷ ((월목표 ÷ 당월 총 영업일) × 실적이 잡힌 영업일 수).
+     목표 없음(target 0)·총 영업일 0·실적 영업일 0이면 숨긴다(NaN%·Infinity% 금지). */
+  var rateEl = $('sumActualRate');
+  if (rateEl) {
+    var rateTxt = '';
+    if (target > 0 && totalDays > 0 && actualTotal > 0) {
+      var actualDays = 0;
+      for (var adn = 1; adn <= dim; adn++) {
+        var ads = prefix + pad2(adn);
+        if (!isDispatchDay(ads)) continue;
+        var am0 = actualsMap()[ads];
+        if (am0 && Number(am0.shipped) > 0) actualDays++;
+      }
+      var dayTarget = target / totalDays;
+      var baseTarget = dayTarget * actualDays;
+      if (actualDays > 0 && isFinite(baseTarget) && baseTarget > 0) {
+        var rateVal = Math.round(actualTotal / baseTarget * 1000) / 10;
+        if (isFinite(rateVal)) rateTxt = rateVal.toFixed(1).replace(/\.0$/, '') + '%';
+      }
+    }
+    rateEl.textContent = rateTxt;
+    rateEl.hidden = !rateTxt;
+  }
   var paceCalc = (!isPastMonth && actualTotal > 0 && elapsedDays > 0 && totalDays > 0) ? computeConservativePace(y, m, todayStr, actualTotal) : null;
   var pace = paceCalc ? paceCalc.pace : null;
   var tgtRow = $('sumTargetRow');
@@ -5785,8 +5818,13 @@ function renderMonth(){
         var dhead = '<span class="dhead"><span class="dnum">' + dayNum + '</span>' + ((ds === todayStr) ? '<span class="dtoday">오늘</span>' : '') + weatherIconHtml(ds) + '</span>';
     var wtmp = weatherCellTempHtml(ds);
     /* V2.9.7: 팀장 보고 미니 배지(영·품·관·기)는 기온 줄(wtmp) 왼쪽에 절대 배치 — 칸 높이를 늘리지 않아
-       물량 알약 바닥선이 모든 칸에서 칼같이 맞는다(layoutDayBadges 가 기온 글자 폭을 빼고 최대 폭을 정한다) */
-    var dmeta = '<span class="dmeta">' + reportBadgesHtml(ds) + wtmp + '</span>';
+       물량 알약 바닥선이 모든 칸에서 칼같이 맞는다(layoutDayBadges 가 기온 글자 폭을 빼고 최대 폭을 정한다)
+       V3.0.12: 공휴일 칸은 절대 배치를 쓰지 않는다 — 공휴일 이름(.hname) 아래 자기 줄(.dmeta.rbline)에 배지를 쌓아
+                `신정`·`성탄절` 글자와 겹치지 않게 한다(평일 칸은 기존 그대로). */
+    var rbadges = reportBadgesHtml(ds);
+    var dmeta = hol ? ('<span class="dmeta">' + wtmp + '</span>')
+                    : ('<span class="dmeta">' + rbadges + wtmp + '</span>');
+    var holBadgeRow = (hol && rbadges) ? ('<span class="dmeta rbline">' + rbadges + '</span>') : '';
     var cls = 'day';
     if (wd === 0) cls += ' sun';
     if (wd === 6) cls += ' sat';
@@ -5801,13 +5839,13 @@ function renderMonth(){
       if (act) {
         html += '<div class="' + cls + ' past actual" data-date="' + ds + '" data-past="1" role="button" tabindex="0" aria-label="' +
           (m) + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일' + pastHolAria + ', 실적 ' + fmt(act.shipped) + ' 세제곱미터, 상세 보기">' +
-          dhead + dmeta + holHtml +
+          dhead + dmeta + holHtml + holBadgeRow +
           '<span class="vol actual">' + fmt(act.shipped) + '</span></div>';
         continue;
       }
       html += '<div class="' + cls + ' past" data-date="' + ds + '" data-past="1" role="button" tabindex="0" aria-label="' +
         (m) + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일' + pastHolAria + ', 과거 날짜 (실적 반영 예정)">' +
-        dhead + dmeta + holHtml + '</div>';
+        dhead + dmeta + holHtml + holBadgeRow + '</div>';
       continue;
     }
     /* V1.8.1: 오늘 날짜에 실적(actuals[date].shipped>0)이 있으면 예정 대신 실적 배지로 표시 */
@@ -5815,7 +5853,7 @@ function renderMonth(){
     if (todayAct) {
       html += '<div class="' + cls + ' actual" data-date="' + ds + '" role="button" tabindex="0" aria-label="' +
         (m) + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일' + holAria + ', 실적 ' + fmt(todayAct.shipped) + ' 세제곱미터, 상세 보기">' +
-        dhead + dmeta + holHtml +
+        dhead + dmeta + holHtml + holBadgeRow +
         '<span class="vol actual">' + fmt(todayAct.shipped) + '</span></div>';
       continue;
     }
@@ -5827,7 +5865,7 @@ function renderMonth(){
         cls += ' has';
         html += '<div class="' + cls + '" data-date="' + ds + '" data-erp="1" role="button" tabindex="0" aria-label="' +
           (m) + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일' + holAria + ', 자동 예상 ' + fmt(epTotal) + ' 세제곱미터, 상세 보기">' +
-          dhead + dmeta + holHtml +
+          dhead + dmeta + holHtml + holBadgeRow +
           '<span class="vol erp">' + fmt(epTotal) + '</span></div>';
         continue;
       }
@@ -5839,31 +5877,31 @@ function renderMonth(){
         /* V1.5 지시: 출하량 히트맵 제거 — 물량 배지는 한 가지 네이비 톤(#edf2f9 / #1e3a5f)으로 통일 */
         html += '<div class="' + cls + '" data-date="' + ds + '" role="button" tabindex="0" aria-label="' +
           (m) + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일' + holAria + ', ' + fmt(tt2) + ' 세제곱미터, 상세 보기">' +
-          dhead + dmeta + holHtml +
+          dhead + dmeta + holHtml + holBadgeRow +
           '<span class="vol">' + fmt(tt2) + '</span></div>';
       } else if (withinHorizon) {
         /* V1.8.4: 오늘~+14일 평일 중 데이터 0 — 점선 알약 `입력값 없음` */
         cls += ' zero noneinput';
         html += '<div class="' + cls + '" data-date="' + ds + '" role="button" tabindex="0" aria-label="' +
           (m) + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일' + holAria + ', 입력값 없음, 상세 보기">' +
-          dhead + dmeta + holHtml +
+          dhead + dmeta + holHtml + holBadgeRow +
           '<span class="vol none">입력값 없음</span></div>';
       } else {
         /* V1.8.4: 2주를 넘는 먼 미래의 0 — 배지 없는 빈 칸 유지(탭은 열림) */
         html += '<div class="' + cls + '" data-date="' + ds + '" role="button" tabindex="0" aria-label="' +
           (m) + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일' + holAria + ', 입력값 없음, 상세 보기">' +
-          dhead + dmeta + holHtml + '</div>';
+          dhead + dmeta + holHtml + holBadgeRow + '</div>';
       }
     } else if (withinHorizon) {
       /* V1.8.4: 오늘~+14일 평일인데 데이터가 없는 날 — 점선 알약 `입력값 없음` */
       cls += ' zero noneinput';
       html += '<div class="' + cls + '" aria-label="' +
         (m) + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일' + holAria + ', 입력값 없음">' +
-        dhead + dmeta + holHtml +
+        dhead + dmeta + holHtml + holBadgeRow +
         '<span class="vol none">입력값 없음</span></div>';
     } else {
       html += '<div class="' + cls + '"' + (hol ? ' aria-label="' + m + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일, ' + esc(hol) + '"' : '') + '>' +
-        dhead + dmeta + holHtml + '</div>';
+        dhead + dmeta + holHtml + holBadgeRow + '</div>';
     }
   }
   $('grid').innerHTML = html;
