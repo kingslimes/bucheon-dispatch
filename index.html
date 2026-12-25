@@ -2628,6 +2628,29 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 #app .foot .retbtn{margin-left:auto;flex:none}
 #app .foot .dailybtn{margin-left:0;flex:none}
 #app .foot .notifybtn{margin-left:0;flex:none}
+/* ---------- V3.0.11: 보고작성 전용 간단 팝업(#reportOnlyModal) — 헤더 · 팀 배지 · 날짜 · 입력칸 · 완료/취소만 ---------- */
+#reportOnlyModal{z-index:135;align-items:center;padding:16px}
+#reportOnlyModal .romodal{max-width:420px;padding:0;gap:0;border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(15,23,42,.28)}
+#reportOnlyModal .rohead{flex:none;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:15px 13px 12px 18px;border-bottom:1px solid var(--slate-100);background:linear-gradient(180deg,#f2f6fc,#fff)}
+#reportOnlyModal .rohead-main{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;flex:1 1 auto}
+#reportOnlyModal .rohead h2{margin:0;font-size:15px;font-weight:800;color:var(--slate-700);letter-spacing:-.01em;white-space:nowrap}
+#reportOnlyModal .rohead .hidebadge{transform:translateY(-3px);margin-left:6px}
+#reportOnlyModal .ro-teambadge{display:inline-flex;align-items:center;justify-content:center;height:21px;padding:0 9px;border-radius:7px;font-size:11px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+#reportOnlyModal .ro-teambadge.sales{background:#dbeafe;color:#1d4ed8;border:1px solid #93c5fd}
+#reportOnlyModal .ro-teambadge.quality{background:#fef3c7;color:#b45309;border:1px solid #fcd34d}
+#reportOnlyModal .ro-teambadge.admin{background:#d1fae5;color:#047857;border:1px solid #6ee7b7}
+#reportOnlyModal .ro-teambadge.etc{background:#f3e8ff;color:#7e22ce;border:1px solid #d8b4fe}
+#reportOnlyModal .roform{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:10px;padding:13px 18px calc(15px + env(safe-area-inset-bottom))}
+#reportOnlyModal .roform .fld{display:flex;flex-direction:column;gap:5px}
+#reportOnlyModal .roform .fld label{font-size:11.5px;font-weight:800;color:var(--slate-600);letter-spacing:-.01em}
+#reportOnlyModal .roform input[type="date"]{width:100%;height:40px;padding:0 11px;border:1.5px solid var(--slate-200);border-radius:10px;background:var(--white);color:var(--slate-900);font-family:inherit;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;outline:none}
+#reportOnlyModal .roform input[type="date"]:focus{border-color:var(--navy);box-shadow:0 0 0 3px rgba(30,58,95,.13)}
+#reportOnlyModal .roform .rotext{min-height:132px;font-size:14.5px}
+#reportOnlyModal .robtns{display:flex;gap:8px;margin-top:2px}
+#reportOnlyModal .robtns button{flex:1 1 0;height:40px;padding:0 10px;border-radius:11px;font-size:13.5px;font-weight:800}
+@media (max-width:639px){
+  #reportOnlyModal .romodal{border-radius:20px}
+}
 </style>
 </head>
 <body>
@@ -3399,6 +3422,36 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   </div>
 </div>
 
+<!-- ============ V3.0.11: 보고작성 전용 간단 팝업 — 날짜 + 팀 자동 고정 + 입력칸만 (물량·날씨·차량 없음) ============ -->
+<div id="reportOnlyModal" class="overlay overlay-top rover" hidden>
+  <div class="backdrop" id="reportOnlyBackdrop"></div>
+  <div class="modal dmodal romodal" role="dialog" aria-modal="true" aria-labelledby="reportOnlyTitle">
+    <div class="rohead">
+      <div class="rohead-main">
+        <h2 id="reportOnlyTitle">팀장 보고 작성<span class="hidebadge" title="공장장·팀장·관리자 전용 비공개" aria-label="공장장·팀장·관리자 전용 비공개">🔒 秘</span></h2>
+        <span class="ro-teambadge etc" id="reportOnlyTeamBadge">기타</span>
+      </div>
+      <button class="closebtn" id="closeReportOnly" type="button" aria-label="닫기">✕</button>
+    </div>
+    <form id="reportOnlyForm" class="roform" novalidate>
+      <div class="fld">
+        <label for="reportOnlyDate">날짜</label>
+        <input id="reportOnlyDate" type="date" autocomplete="off">
+      </div>
+      <div class="fld">
+        <label for="reportOnlyText">보고 내용</label>
+        <textarea class="reptextarea rotext" id="reportOnlyText" maxlength="1000" placeholder="기타 보고 내용을 입력하세요"></textarea>
+      </div>
+      <p class="rephint" id="reportOnlyHint">비워 두고 완료를 누르면 그 날짜의 기타 보고가 삭제됩니다.</p>
+      <p class="formerr" id="reportOnlyErr" hidden></p>
+      <div class="dbtns robtns">
+        <button type="button" class="btn-ghost" id="reportOnlyCancelBtn">취소</button>
+        <button type="submit" class="btn-navy" id="reportOnlySaveBtn">완료</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <!-- ============ V2.9.4: 임원 요약 팝업 (?popup=daily 자동 오픈 · 📋 요약 버튼으로 다시 열기) ============ -->
 <div id="dailyModal" class="overlay overlay-top" hidden>
   <div class="backdrop" id="dailyBackdrop"></div>
@@ -3593,7 +3646,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V3.0.10';                      /* V3.0.10: 1줄 `월목표 00,000 대비 00%` · 2~11월 `누계 00,000 목표대비 00%`(당월 누계 목표) · 12월만 `연예상` */
+var APP_VER = 'V3.0.11';                      /* V3.0.11: 푸터 `보고작성` → 보고작성 전용 간단 팝업(#reportOnlyModal) — 날짜 + 팀 자동 고정 + 입력칸만 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -4400,12 +4453,14 @@ function matchPlanEntry(planName){
   return res;
 }
 function reportBadgesHtml(ds){
-  if (!canViewReports()) return '';
+  /* V3.0.11: `기타` 보고 배지는 로그인한 모든 사용자에게 — 영업·품질·관리는 기존대로 canViewReports() 권한자만 */
   var rb = REPORTS && REPORTS[ds];
   if (!rb) return '';
   var out = '';
   REPORT_TEAM_ORDER.forEach(function(t){
-    if (rb[t] && rb[t].content) out += '<span class="rbadge ' + t + '">' + REPORT_TEAM_LABEL[t].charAt(0) + '</span>';
+    if (!(rb[t] && rb[t].content)) return;
+    if (t !== 'etc' && !canViewReports()) return;
+    out += '<span class="rbadge ' + t + '">' + REPORT_TEAM_LABEL[t].charAt(0) + '</span>';
   });
   return out ? '<span class="rbadges">' + out + '</span>' : '';
 }
@@ -6468,7 +6523,7 @@ if ($('tabReturns')) $('tabReturns').addEventListener('click', function(){
   if (!(USER || PERMS)) return;
   applyView(VIEW === 'returns' ? 'calendar' : 'returns');
 });
-if ($('footReportBtn')) $('footReportBtn').addEventListener('click', onFootReportOpen);   /* V3.0.10: 푸터 보고작성 → 팀장 보고 작성 폼 */
+if ($('footReportBtn')) $('footReportBtn').addEventListener('click', onFootReportOpen);   /* V3.0.11: 푸터 보고작성 → 전용 간단 팝업(#reportOnlyModal) */
 /* V3.0: 공장 탭 바 — 부천 | 서인천. 서인천은 준비 중 빈 화면, 부천은 기존 달력 화면 그대로 */
 if ($('teamTabs')) $('teamTabs').addEventListener('click', function(ev){
   var b = ev.target.closest ? ev.target.closest('.ttab') : null;
@@ -6785,12 +6840,17 @@ function editFormHtml(sec, it){
 }
 function reportCardHtml(){
   var rb = dayReports(SHEET_DATE) || {};
-  var teams = REPORT_TEAM_ORDER.filter(function(t){ return rb[t] && rb[t].content; });
+  /* V3.0.11: `기타` 보고는 모든 로그인 사용자에게, 영업·품질·관리는 canViewReports() 권한자만 */
+  var teams = REPORT_TEAM_ORDER.filter(function(t){
+    if (!(rb[t] && rb[t].content)) return false;
+    return t === 'etc' || canViewReports();
+  });
   var wt = writableTeams();
-  var html = '<section class="repcard" id="reportCard"><div class="repcard-head"><span class="repcard-title">팀장 보고<span class="hidebadge" title="공장장·팀장·관리자 전용 비공개" aria-label="공장장·팀장·관리자 전용 비공개">秘</span></span>';
-  /* V3.0.10: 보고작성 버튼은 푸터(#footReportBtn)로 이동 — 보드 안에는 작성 버튼을 두지 않는다(이미 작성된 보고 읽기는 그대로) */
-  html += '</div>';
-  if (!teams.length) html += '<div class="repempty">작성된 보고가 없습니다</div>';
+  var showForm = !!(REPORT_OPEN && wt.length > 0);
+  /* V3.0.11 (사용자 지시): 카드 맨 위 `팀장 보고 秘` 헤더 줄 제거 — 보고 내용만 컴팩트하게.
+     보고가 0건이면 빈 카드 자체를 숨긴다. */
+  if (!teams.length && !showForm) return '';
+  var html = '<section class="repcard" id="reportCard">';
   teams.forEach(function(t){
     var r = rb[t];
     html += '<div class="repitem" data-team="' + t + '">' +
@@ -6799,7 +6859,7 @@ function reportCardHtml(){
       '<span class="repmeta">' + esc(r.author || '') + (r.updatedAt ? ' · ' + esc(r.updatedAt) : '') + '</span></div>' +
       '<p class="repcontent">' + esc(r.content) + '</p></div>';
   });
-  if (REPORT_OPEN && wt.length > 0) html += reportFormHtml();
+  if (showForm) html += reportFormHtml();
   html += '</section>';
   return html;
 }
@@ -8145,7 +8205,7 @@ function buildSheetBody(d){
     var detPos = det.filter(detailRowShown);
     if (detPos.length) html += detailListHtml(detPos);
     else html += '<div class="sheet-empty">이 날짜에는 출하 실적이 없습니다.</div>';
-    if (canViewReports()) html += reportCardHtml();
+    html += reportCardHtml();
     return html;
   }
   /* V2.2: 예정_ERP 자동 예상 날짜 — 원본 시트의 구분·소계·수정/삭제를 무시하고 seq 순서 그대로 단일 읽기 전용 리스트 */
@@ -8153,7 +8213,7 @@ function buildSheetBody(d){
   if (erpP) {
     var dstateE = (canDeleteDispatch() && !isAfterErpCutoff()) ? erpDiffFor(SHEET_DATE) : null;   /* V2.3.4: 직전 ERP 복사 대비 변경 상태 · V2.5.6: 17시 이후 숨김 */
     html += erpDiffBarHtml(SHEET_DATE, dstateE);
-    if (canViewReports()) html += reportCardHtml();
+    html += reportCardHtml();
     if (canDeleteDispatch()) {
       html += '<div class="sheet-tools"><button class="erpcopy" id="erpCopyBtn" type="button" title="이 날짜 예정 오더를 유니 ERP 일괄 입력용 TSV로 복사" aria-label="이 날짜 예정 오더 ERP 복사">ERP 복사</button></div>';
     }
@@ -8161,7 +8221,7 @@ function buildSheetBody(d){
     return html;
   }
   /* V1.7 지시: 팀장 보고 카드가 + 현장 추가 버튼/폼보다 위 */
-  if (canViewReports()) html += reportCardHtml();
+  html += reportCardHtml();
   if (!d) return html;
   var addAllowed = canAddDispatch();
   var editable = !!(d.tab && SHEET_DATE && SHEET_DATE >= t);
@@ -14930,25 +14990,135 @@ function footReportDate(){
   Object.keys(emap).forEach(function(k){ if (k <= t && k > best) best = k; });
   return best;
 }
-function onFootReportOpen(){
-  if (REPORT_BUSY || !canViewReports() || !writableTeams().length) return;
+/* ---------- V3.0.11 (사용자 지시): 보고작성 전용 간단 팝업(#reportOnlyModal) ----------
+   푸터 `보고작성` → 날짜 상세(#sheet: 물량·날씨·차량·ERP)를 열지 않고 `팀장 보고 작성` 팝업만 띄운다.
+   · 날짜 `<input type="date">` 기본값 = 오늘. 바꾸면 그 날짜의 기존 보고를 REPORTS 에서 불러와 수정/삭제.
+   · 팀 선택 탭 없음 — 계정으로 자동 고정:
+       관리자(복수 권한 · role admin/factory_manager) → `기타(etc)`
+       영업팀장 → `영업(sales)` · 품질팀장 → `품질(quality)` · 관리팀장 → `관리(admin)` (단일 권한은 writableTeams()[0])
+   · 저장은 기존 saveTeamReport 그대로 → adoptCalendar → renderMonth(달력 배지 갱신) → 토스트. */
+var REPORT_ONLY = { open: false, date: '', team: '', busy: false, lastFocus: null };
+function reportOnlyTeam(){
+  var wt = writableTeams();
+  if (!wt.length) return '';
+  var role = String((PERMS && PERMS.role) || '');
+  var multi = wt.length > 1 || role === 'admin' || role === 'factory_manager';
+  if (multi) return wt.indexOf('etc') >= 0 ? 'etc' : wt[0];
+  return wt[0];
+}
+function reportOnlyContent(ds, team){
+  var rb = (REPORTS && REPORTS[ds]) || null;
+  var r = rb ? rb[team] : null;
+  return (r && r.content) ? r.content : '';
+}
+function reportOnlyFill(){
+  var team = REPORT_ONLY.team || reportOnlyTeam();
+  REPORT_ONLY.team = team;
+  var lab = REPORT_TEAM_LABEL[team] || '';
+  var badge = $('reportOnlyTeamBadge');
+  if (badge) {
+    badge.textContent = lab;
+    badge.className = 'ro-teambadge ' + team;
+  }
+  var ta = $('reportOnlyText');
+  if (ta) {
+    ta.value = REPORT_ONLY.date ? reportOnlyContent(REPORT_ONLY.date, team) : '';
+    ta.placeholder = lab + ' 보고 내용을 입력하세요';
+  }
+  var hint = $('reportOnlyHint');
+  if (hint) hint.textContent = '비워 두고 완료를 누르면 그 날짜의 ' + lab + ' 보고가 삭제됩니다.';
+  var di = $('reportOnlyDate');
+  if (di && REPORT_ONLY.date && di.value !== REPORT_ONLY.date) di.value = REPORT_ONLY.date;
+  showFormErr('reportOnlyErr', '');
+}
+function openReportOnlyModal(){
+  if (REPORT_BUSY || REPORT_ONLY.busy || !canViewReports() || !writableTeams().length) return;
   if (TEAM_TAB === 'seoincheon') { toast('서인천 데이터 연결 전입니다.', 2200); return; }
-  var today = getTodayStr();
-  var ds = SHEET_DATE || footReportDate();
+  var team = reportOnlyTeam();
+  var ds = getTodayStr();
+  if (!team) return;
   if (!ds) { toast('팀장 보고를 작성할 날짜가 없습니다.', 2200); return; }
-  if (VIEW !== 'calendar') applyView('calendar');
-  var fallback = !SHEET_DATE && today && ds !== today;
-  if ($('sheet').hidden || SHEET_DATE !== ds) openDay(ds);
-  if ($('sheet').hidden) return;
-  if (fallback) toast(ds.slice(5, 7).replace(/^0/, '') + '월 ' + ds.slice(8, 10).replace(/^0/, '') + '일 팀장 보고로 엽니다', 2200);
-  REPORT_OPEN = true; REPORT_TEAM = writableTeams()[0] || ''; EDIT_ROW = 0; EDIT_SEC = ''; ADD_OPEN = false;
-  renderSheet(false);
-  $('sheetBody').scrollTop = 0;
+  var el = $('reportOnlyModal');
+  if (!el) return;
+  REPORT_ONLY.open = true;
+  REPORT_ONLY.date = ds;
+  REPORT_ONLY.team = team;
+  REPORT_ONLY.busy = false;
+  REPORT_ONLY.lastFocus = document.activeElement;
+  var di = $('reportOnlyDate');
+  if (di) di.value = ds;
+  var sb = $('reportOnlySaveBtn'), cb = $('reportOnlyCancelBtn');
+  if (sb) { sb.disabled = false; sb.textContent = '완료'; }
+  if (cb) cb.disabled = false;
+  reportOnlyFill();
+  el.hidden = false;
   try {
-    var tx = $('reportText');
+    var tx = $('reportOnlyText');
     if (tx) { tx.focus({ preventScroll: true }); tx.setSelectionRange(tx.value.length, tx.value.length); }
   } catch (e) {}
 }
+function closeReportOnlyModal(refocus){
+  if (REPORT_BUSY || REPORT_ONLY.busy) return;
+  var el = $('reportOnlyModal');
+  if (!el || el.hidden) return;
+  el.hidden = true;
+  REPORT_ONLY.open = false; REPORT_ONLY.date = ''; REPORT_ONLY.team = '';
+  showFormErr('reportOnlyErr', '');
+  var last = REPORT_ONLY.lastFocus;
+  REPORT_ONLY.lastFocus = null;
+  if (refocus && last && last.focus) { try { last.focus({ preventScroll: true }); } catch (e) {} }
+}
+function onReportOnlyDateChange(){
+  var di = $('reportOnlyDate');
+  var v = di ? String(di.value || '') : '';
+  REPORT_ONLY.date = /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '';
+  var ta = $('reportOnlyText');
+  if (ta) ta.value = REPORT_ONLY.date ? reportOnlyContent(REPORT_ONLY.date, REPORT_ONLY.team) : '';
+  showFormErr('reportOnlyErr', '');
+}
+function onReportOnlySubmit(ev){
+  if (ev && ev.preventDefault) ev.preventDefault();
+  if (REPORT_BUSY || REPORT_ONLY.busy) return;
+  var team = REPORT_ONLY.team || reportOnlyTeam();
+  var date = REPORT_ONLY.date;
+  var ta = $('reportOnlyText');
+  var content = ta ? ta.value : '';
+  if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) { showFormErr('reportOnlyErr', '날짜를 선택해 주세요.'); return; }
+  if (/^\s*=/.test(content)) { showFormErr('reportOnlyErr', '수식(=)으로 시작하는 내용은 저장할 수 없어요.'); return; }
+  if (!team || writableTeams().indexOf(team) < 0) { showFormErr('reportOnlyErr', '이 보고를 작성할 권한이 없어요.'); return; }
+  showFormErr('reportOnlyErr', '');
+  REPORT_BUSY = true; REPORT_ONLY.busy = true;
+  var sb = $('reportOnlySaveBtn'), cb = $('reportOnlyCancelBtn');
+  if (sb) { sb.disabled = true; sb.innerHTML = '<span class="sp" aria-hidden="true"></span>저장 중…'; }
+  if (cb) cb.disabled = true;
+  dataApi('saveTeamReport', [TOK, deviceName(), { date: date, team: team, content: content }]).then(function(res){
+    REPORT_BUSY = false; REPORT_ONLY.busy = false;
+    if (sb) { sb.disabled = false; sb.textContent = '완료'; }
+    if (cb) cb.disabled = false;
+    if (!res || res.ok === false) { showFormErr('reportOnlyErr', '보고를 저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.'); return; }
+    if (res.calendar) adoptCalendar(res.calendar);
+    REPORT_ONLY.open = false; REPORT_ONLY.date = ''; REPORT_ONLY.team = '';
+    var el = $('reportOnlyModal'); if (el) el.hidden = true;
+    renderMonth();
+    if (!$('sheet').hidden) renderSheet(false);
+    toast('보고를 저장했어요');
+  }).catch(function(e){
+    REPORT_BUSY = false; REPORT_ONLY.busy = false;
+    if (sb) { sb.disabled = false; sb.textContent = '완료'; }
+    if (cb) cb.disabled = false;
+    var m = (e && e.message) ? e.message : String(e || '');
+    if (m.indexOf('AUTH_REQUIRED') >= 0) { closeReportOnlyModal(false); handleAuthRequiredInApp(); return; }
+    var msg = reportErrMsg(e);
+    showFormErr('reportOnlyErr', msg);
+    toast(msg, 3200);
+  });
+}
+if ($('reportOnlyForm')) $('reportOnlyForm').addEventListener('submit', onReportOnlySubmit);
+if ($('reportOnlyDate')) $('reportOnlyDate').addEventListener('change', onReportOnlyDateChange);
+if ($('reportOnlyCancelBtn')) $('reportOnlyCancelBtn').addEventListener('click', function(){ closeReportOnlyModal(true); });
+if ($('closeReportOnly')) $('closeReportOnly').addEventListener('click', function(){ closeReportOnlyModal(true); });
+if ($('reportOnlyBackdrop')) $('reportOnlyBackdrop').addEventListener('click', function(){ closeReportOnlyModal(true); });
+function onFootReportOpen(){ openReportOnlyModal(); }
 function cancelReport(){
   if (REPORT_BUSY) return;
   REPORT_OPEN = false; REPORT_TEAM = '';
@@ -15631,6 +15801,8 @@ document.addEventListener('keydown', function(ev){
     }
     return;
   }
+  /* V3.0.11: 보고작성 전용 팝업이 열려 있으면 그것만 먼저 닫는다 */
+  if ($('reportOnlyModal') && !$('reportOnlyModal').hidden) { closeReportOnlyModal(true); return; }
   /* V3.0.7: 제작자·버전 정보 팝업이 열려 있으면 그것만 먼저 닫는다 */
   if ($('aboutModal') && !$('aboutModal').hidden) { closeAboutModal(true); return; }
   /* V3.0.3: 🔔 알림 켜기/끄기 확인 모달이 열려 있으면 그것만 먼저 닫는다 (취소와 같다) */
@@ -15682,7 +15854,7 @@ var KB = { open: false, lastFocus: null, timer: 0, timer2: 0, blurTimer: 0, kb: 
 var KB_MIN = 80;
 var KB_BASE_MIN = 120;
 var KB_MOBILE_MAX = 768;
-var KB_MODAL_IDS = ['codeRegModal', 'delConfirm', 'notifyConfirm', 'clientSheet', 'searchSheet', 'itemSheet', 'sheet', 'adminModal', 'admResetModal', 'erpCompareModal', 'erpCheckModal', 'docsModal', 'docsDelModal', 'fleetModal', 'dailyModal', 'dupDateModal', 'retDispatchPickModal'];
+var KB_MODAL_IDS = ['codeRegModal', 'delConfirm', 'notifyConfirm', 'clientSheet', 'searchSheet', 'itemSheet', 'sheet', 'adminModal', 'admResetModal', 'erpCompareModal', 'erpCheckModal', 'docsModal', 'docsDelModal', 'fleetModal', 'dailyModal', 'dupDateModal', 'retDispatchPickModal', 'reportOnlyModal'];
 function kbMetrics(){
   var vv = window.visualViewport;
   var ih = Math.round(window.innerHeight || 0);
@@ -15748,7 +15920,7 @@ function kbActiveFormInput(){
   if (tag !== 'input' && tag !== 'textarea') return null;
   if (a.readOnly || a.disabled || a.type === 'hidden') return null;
   if (!kbOverlayOf(a)) return null;
-  if (!a.closest || !a.closest('#addForm, #editForm, #reportForm')) return null;
+  if (!a.closest || !a.closest('#addForm, #editForm, #reportForm, #reportOnlyForm')) return null;
   return a;
 }
 function kbIsMobileW(){
@@ -15766,7 +15938,7 @@ function kbRunFocusScroll(){
   if ((!el || !kbOverlayOf(el)) && a && kbOverlayOf(a)) el = a;
   if (!el) return;
   var box = kbFieldBox(el);
-  var isForm = !!(el.closest && el.closest('#addForm, #editForm, #reportForm'));
+  var isForm = !!(el.closest && el.closest('#addForm, #editForm, #reportForm, #reportOnlyForm'));
   kbScrollElIntoView(box, true, isForm);   /* V2.5.7: 폼 입력칸은 보이는 영역 상단 16px 아래로 */
 }
 function kbScheduleFocusScroll(delay){
@@ -15776,7 +15948,7 @@ function kbScheduleFocusScroll(delay){
   KB.timer = setTimeout(kbRunFocusScroll, d);
   /* V2.5.7: 키보드 애니메이션이 끝날 무렵(약 260ms) 한 번 더 확인해 입력칸을 상단에 안착시킨다 */
   var a = document.activeElement;
-  if (a && a.closest && a.closest('#addForm, #editForm, #reportForm')) {
+  if (a && a.closest && a.closest('#addForm, #editForm, #reportForm, #reportOnlyForm')) {
     KB.timer2 = setTimeout(function(){
       KB.timer2 = 0;
       if (!document.documentElement.classList.contains('kb-open')) return;
@@ -15860,7 +16032,7 @@ function initKbAvoid(){
     kbApply();   /* V2.5.7: 포커스 즉시 kb-open·상단 컴팩트 판정 + --kb-h 갱신 */
     if (root.classList.contains('kb-open')) {
       kbScheduleFocusScroll(tag === 'select' ? 120 : 60);
-      if (t.closest && t.closest('#addForm, #editForm, #reportForm')) {
+      if (t.closest && t.closest('#addForm, #editForm, #reportForm, #reportOnlyForm')) {
         setTimeout(function(){ if (document.documentElement.classList.contains('kb-open')) kbRunFocusScroll(); }, 260);
       }
     }
@@ -17400,8 +17572,11 @@ function osBind(){
 function osRefreshUi(){
   var b = $('notifyBtn');
   if (!b) return;
-  /* V3.0.2: inited && 구독됨(true)이면 무조건 🔔 켜짐(.on) 유지 */
-  var on = !!(OS_STATE.inited && OS_STATE.subscribed === true);
+  /* V3.0.2: inited && 구독됨(true)이면 무조건 🔔 켜짐(.on) 유지
+     V3.0.11: OneSignal 서버 구독은 ON 인데 SDK v16 이 PushSubscription.optedIn 복원을 늦게 하거나
+       undefined/false 로 남겨도 — 권한 granted · 로그인 아이디 있음 · 명시적 해제(os_user_opted_out) 아님 → 🔔 켜짐.
+       명시적 끄기('1') 또는 권한 거부/미허용이면 무조건 🔔 알림(꺼짐). */
+  var on = !!(OS_STATE.inited && (OS_STATE.subscribed === true || (OS_STATE.userId && osPermGranted() && !osUserOptedOut())));
   /* V2.9.5: footer 우측 끝의 작은 버튼 — 🔔 알림 / 🔔 켜짐, 상태는 초록 점(.on) · aria-label · title 로 알린다 */
   b.textContent = on ? '🔔 켜짐' : '🔔 알림';
   b.classList.toggle('on', on);
