@@ -153,14 +153,9 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .perfbtn:active{background:#dbe7f5}
 .perfbtn:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
 .perfbtn[hidden]{display:none}
-/* V3.0.14 추가: 월목표·연예상 문구 + 실적요약 버튼 묶음 — 평소에는 문구 오른쪽에 나란히, 좁은 화면은 버튼이 아래로 내려가 오른쪽 끝에 붙는다 */
+/* V3.0.14 추가: 월목표·연예상 문구 + 실적요약 버튼 묶음 — 평소에는 문구 오른쪽에 나란히 */
 .sum-tgt-main{display:flex;align-items:center;gap:5px;flex:1 1 auto;min-width:0}
 .sum-tgt-main #perfSummaryBtn{align-self:center}
-@media (max-width:519px){
-  .sum-tgt-main{flex-direction:column;align-items:flex-end;gap:2px}
-  .sum-tgt-main #sumTargetSeg{width:100%}
-  .sum-tgt-main #perfSummaryBtn{align-self:flex-end}
-}
 .sum-sub{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;padding-left:4px}
 .sum-sub>div{background:var(--slate-50);border-radius:11px;padding:8px 8px 7px;display:flex;flex-direction:column;gap:2px}
 .sum-sub span{font-size:11px;font-weight:600;color:var(--slate-500)}
@@ -617,6 +612,19 @@ html.kb-form-compact #sheet .sheet-tools{display:none}
 .pacetip .pt-calc{margin-top:4px;padding:6px 8px;border-radius:8px;background:var(--slate-50);border:1px solid var(--slate-100);font-weight:800;color:var(--navy-strong);font-variant-numeric:tabular-nums}
 .pacetip .pt-foot{margin-top:5px;font-weight:600;color:var(--slate-500);font-size:11px}
 .pacetip .pt-note{margin-top:4px;font-weight:600;color:var(--slate-400);font-size:10.5px;letter-spacing:-.01em}
+/* V3.0.15 (사용자 확정): 모바일 ≤519px — 월목표·연예상·실적요약·AI 예상 2줄 수납
+   1줄 `월목표 (40,000㎥) 대비 75.1%`
+   2줄 `연예상 441,058 ㎥ · 95.9% [실적요약]` (왼쪽~중간) + `AI 예상 30,023 ㎥ ?` (오른쪽 끝)
+   · #sumTargetSeg 를 display:contents 로 풀어 tgt-month(1줄) · tgt-year(2줄 왼쪽) · 실적요약 버튼(2줄 바로 뒤)이 한 flex 흐름에 놓인다
+   · .pacepill 은 .sum-target 오른쪽에 두고 아래 정렬 → 2줄 오른쪽 끝에 딱 붙는다 */
+@media (max-width:519px){
+  .sum-target{align-items:flex-end;gap:4px}
+  .sum-tgt-main{flex-wrap:wrap;align-items:center;gap:1px 5px}
+  #sumTargetSeg{display:contents}
+  #sumTargetSeg .tgt-month{flex:0 0 100%;white-space:nowrap}
+  #sumTargetSeg .tgt-year{flex:0 0 auto;white-space:nowrap}
+  .sum-tgt-main #perfSummaryBtn{align-self:center}
+}
 /* 공장장 지시사항 1줄 스트립 */
 .dirnote{display:flex;align-items:center;gap:6px;margin:9px 4px 0;padding:7px 8px 7px 9px;border-radius:11px;background:#f5f3ff;border:1px solid #ddd6fe;min-width:0}
 .dirnote .dnlab{flex:none;font-size:10px;font-weight:800;color:#6d28d9;background:#ede9fe;border:1px solid #ddd6fe;border-radius:6px;padding:1px 5px;line-height:1.45;white-space:nowrap;letter-spacing:-.01em}
@@ -2251,6 +2259,21 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   .weekhead span{font-size:11px}
   .calnote{gap:6px 8px;font-size:10.5px}
 }
+/* V3.0.15 (사용자 확정): 360px대(≤374px) — 2줄 `연예상 … [실적요약]` + `AI 예상 …` 이 겹침·넘침 없이 들어가도록 간격·패딩만 살짝 조임 (≤400px 규칙 뒤에 둬야 이긴다) */
+@media (max-width:374px){
+  .sum-target{gap:3px}
+  .sum-tgt-main{gap:1px 3px}
+  .perfbtn{padding:0 4px}
+  .pacepill{padding:2px 6px}
+}
+/* V3.0.15: 좁은 한 줄 구간(520~585px) — 1줄 정렬 그대로 유지하며 글자만 살짝 줄여 문구·버튼·AI 예상 겹침 0 */
+@media (min-width:520px) and (max-width:585px){
+  .sum-target{font-size:10.5px;gap:4px}
+  .sum-tgt-main{gap:3px}
+  .perfbtn{height:18px;padding:0 5px;font-size:9.5px}
+  .pacepill{font-size:10px;padding:2px 8px;gap:1px}
+  .pacepill .paceinfo{width:13px;height:13px;margin-left:2px}
+}
 /* ①-b 폰 전폭(≤519px): 3칸 KPI 기간 줄 내림 + 오늘 칸의 ‘오늘’·날씨 아이콘을 겹치지 않게 배치 */
 @media (max-width:519px){
   .sum-actual .lab{line-height:1.2}
@@ -2831,7 +2854,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
         <span id="sumTargetSeg"><span class="tgt-month" id="sumMonthBtn">월목표 <b id="sumTarget" class="tgt-mval">(0㎥)</b> 대비 <b id="sumRate">0%</b></span><span class="tgt-sep" id="sumYearSep" aria-hidden="true"> · </span><!-- V2.9.5: 연예상 — 연목표(분모)는 계산에만 쓰고 화면에는 연예상 금액·달성률만 표시 --><!-- V3.0.5: 월목표·연예상 요약 줄은 누를 수 없는 담백한 일반 텍스트(그래프 팝업 제거) --><!-- V3.0.10: 1줄 `월목표 38,500 대비 13%`, 2줄은 2~11월 `누계 33,600 목표대비 43.6%` · 12월만 `연예상 444,803 ㎥ · 96.7%` (1월 숨김) --><span class="tgt-year" id="sumYearSeg"><span id="sumYearLabel">연예상</span> <b id="sumYearActual">0</b><span id="sumYearActualUnit"> ㎥</span><span id="sumYearRateWrap"><span id="sumYearRateLead"> · </span><b id="sumYearRate">0%</b></span></span></span>
         <button class="perfbtn" id="perfSummaryBtn" type="button" aria-haspopup="dialog" aria-controls="perfSummaryModal" title="당월·누계 실적요약">실적요약</button>
       </div>
-      <span id="sumPaceSeg" class="pacepill">페이스 예상 <b id="sumPace">0</b> ㎥<button type="button" class="paceinfo" id="paceInfoBtn" aria-label="페이스 예상 설명" aria-expanded="false" aria-controls="paceTip" hidden>?</button></span>
+      <span id="sumPaceSeg" class="pacepill">AI 예상 <b id="sumPace">0</b> ㎥<button type="button" class="paceinfo" id="paceInfoBtn" aria-label="AI 예상 설명" aria-expanded="false" aria-controls="paceTip" hidden>?</button></span>
       <div class="pacetip" id="paceTip" role="tooltip" hidden>
         <p class="pt-head" id="paceTipHead">2026년 날씨별 출하 통계와 날씨 예보를 고려해 AI가 보수적으로 추정한 예상치입니다.</p>
         <p class="pt-calc" id="paceTipCalc">계산: 실적 0 + 남은 평일 0일 보수 추정 0 = 0 ㎥</p>
@@ -3732,7 +3755,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V3.0.14';                      /* V3.0.14: 공장장(hysung) 전용 `공`(head) 배지·지시작성 버튼/팝업·권한자 전용 열람 */
+var APP_VER = 'V3.0.15';                      /* V3.0.15: `페이스 예상`→`AI 예상` + 모바일(≤519px) 월목표·연예상·실적요약·AI 예상 2줄 정렬 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
