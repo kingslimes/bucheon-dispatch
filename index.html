@@ -616,10 +616,8 @@ html.kb-form-compact #sheet .sheet-tools{display:none}
 .pacetip::before{content:"";position:absolute;left:var(--arrow-x, 16px);top:-6px;width:10px;height:10px;background:var(--white);border-left:1px solid var(--slate-200);border-top:1px solid var(--slate-200);transform:rotate(45deg)}
 .pacetip[hidden]{display:none}
 .pacetip p{margin:0}
-.pacetip .pt-head{font-weight:800;color:var(--slate-900);margin-bottom:4px}
-.pacetip .pt-calc{margin-top:4px;padding:6px 8px;border-radius:8px;background:var(--slate-50);border:1px solid var(--slate-100);font-weight:800;color:var(--navy-strong);font-variant-numeric:tabular-nums}
-.pacetip .pt-foot{margin-top:5px;font-weight:600;color:var(--slate-500);font-size:11px}
-.pacetip .pt-note{margin-top:4px;font-weight:600;color:var(--slate-400);font-size:10.5px;letter-spacing:-.01em}
+.pacetip .pt-head{font-weight:800;color:var(--slate-900);margin-bottom:0}
+.pacetip .pt-note{margin-top:6px;font-weight:600;color:var(--slate-400);font-size:10.5px;letter-spacing:-.01em}
 /* V3.0.16 (사용자 확정): 홈 상단 `연예상 …`·`누계 …` 문구 제거 → 모바일 ≤519px 도 1줄 수납
    `월목표 (40,000㎥) 대비 75.1% [실적요약]` (왼쪽) + `AI 예상 30,023 ㎥ ?` (오른쪽 끝)
    · #sumTargetSeg 는 한 줄 inline-flex 유지(2줄로 접지 않음) · tgt-year 는 항상 숨김 */
@@ -2869,9 +2867,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
       <span id="sumPaceSeg" class="pacepill">AI 예상 <b id="sumPace">0</b> ㎥<button type="button" class="paceinfo" id="paceInfoBtn" aria-label="AI 예상 설명" aria-expanded="false" aria-controls="paceTip" hidden>?</button></span>
       <div class="pacetip" id="paceTip" role="tooltip" hidden>
         <p class="pt-head" id="paceTipHead">2026년 날씨별 출하 통계와 날씨 예보를 고려해 AI가 보수적으로 추정한 예상치입니다. 확정 실적이 쌓여 월말이 될수록 일반 예상량과의 차이가 작아집니다.</p>
-        <p class="pt-calc" id="paceTipCalc">계산: 실적 0 + 남은 평일 0일 보수 추정 0 = 0 ㎥</p>
-        <p class="pt-foot" id="paceTipFoot"></p>
-        <p class="pt-note" id="paceTipNote">예정 입력일은 예정값 그대로(기상 악화 시 하향) · 미예정 평일은 당월 평균 90%(연말·명절 전후 65%) · 폭염 35°C↑ 35% · 강한 비 10mm↑ 50% · 한파 -10°C↓ 65%</p>
+        <p class="pt-note" id="paceTipNote">예시) 예정 입력일은 예정값 그대로(기상 악화 시 하향) · 미예정 평일은 당월 평균 90%(연말·명절 전후 65%) · 폭염 35°C↑ 35% · 강한 비 10mm↑ 50% · 한파 -10°C↓ 65% 등</p>
       </div>
     </div>
     <!-- V2.9.5: 공장장 지시사항 칸 제거 (백엔드 설정·renderDirectorNote 함수는 그대로, DOM만 뺀다) -->
@@ -3768,7 +3764,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V3.0.19';                      /* V3.0.19: 홈 `AI 예상 ?` 말풍선 설명 문구를 `확정 실적이 쌓여 월말이 될수록 일반 예상량과의 차이가 작아집니다.`로 정밀 수정 */
+var APP_VER = 'V3.0.20';                      /* V3.0.20: 홈 `AI 예상 ?` 말풍선에서 계산식 박스·기준선 줄 제거 — 머리 문구·규칙 주석(`예시) … 등`) 2문단만 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -5939,9 +5935,7 @@ function renderMonth(){
         if (pbtn) { pbtn.setAttribute('aria-expanded', 'false'); pbtn.classList.remove('open'); }
       } else {
         $('paceTipHead').textContent = '2026년 날씨별 출하 통계와 날씨 예보를 고려해 AI가 보수적으로 추정한 예상치입니다. 확정 실적이 쌓여 월말이 될수록 일반 예상량과의 차이가 작아집니다.';
-        $('paceTipCalc').textContent = '계산: 실적 ' + fmt(actualTotal) + ' + 남은 평일 ' + paceCalc.days.length + '일 보수 추정 ' + fmt(paceCalc.remainSum) + ' = ' + fmt(pace) + ' ㎥';
-        $('paceTipFoot').textContent = '평일 기준선 ' + fmt(paceCalc.baseAvg) + ' ㎥' + (paceCalc.baseSource === 'month' ? ' (경과 ' + paceCalc.baseElapsed + '일 평균)' : (paceCalc.baseSource === 'prev' ? ' (직전 월 평균)' : ' (최근 출하일 평균)')) + ' · 예정 ' + paceCalc.plannedDays + '일 · 미예정 ' + paceCalc.estDays + '일';
-        $('paceTipNote').textContent = '예정 입력일은 예정값 그대로(기상 악화 시 하향) · 미예정 평일은 당월 평균 90%(연말·명절 전후 65%) · 폭염 35°C↑ 35% · 강한 비 10mm↑ 50% · 한파 -10°C↓ 65%';
+        $('paceTipNote').textContent = '예시) 예정 입력일은 예정값 그대로(기상 악화 시 하향) · 미예정 평일은 당월 평균 90%(연말·명절 전후 65%) · 폭염 35°C↑ 35% · 강한 비 10mm↑ 50% · 한파 -10°C↓ 65% 등';
       }
     }
   }
