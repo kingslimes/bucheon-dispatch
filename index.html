@@ -1061,30 +1061,29 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .bsech .bsum{margin-left:auto;font-size:10.5px;font-weight:900;color:var(--navy);letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .bsech .bsum i{font-style:normal;font-size:7.5px;font-weight:700;color:#6b7d94;margin-left:1px}
 .brows{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;min-width:0}
-.brow{position:relative;display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;column-gap:4px;flex:1 1 auto;width:100%;min-width:0;min-height:38px;padding:4px 5px 4px 6px;border:none;border-top:1px solid var(--line);background:#fff;text-align:left;font-family:inherit;color:var(--slate-900);cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* V3.0.8: 예상물량 카드 열 정렬 통일 — 모든 행이 같은 고정 트랙(거래처명 1fr | 규격·혼화 고정 폭 | 수량 고정 폭) · 관) 는 별명 왼쪽 고정 슬롯 */
+.brow{--gws:20px;--specw:39px;--qtyw:57px;--cgap:2px;position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--specw) var(--qtyw);align-items:center;column-gap:var(--cgap);flex:1 1 auto;width:100%;min-width:0;min-height:38px;padding:4px 4px 4px 5px;border:none;border-top:1px solid var(--line);background:#fff;text-align:left;font-family:inherit;color:var(--slate-900);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .brows .brow:first-child{border-top:none}
 .brow:active{background:#f2f7fd}
 .brow:focus-visible{outline:2px solid var(--navy);outline-offset:-2px}
-.balias{display:flex;flex-direction:column;justify-content:center;min-width:0;white-space:nowrap;letter-spacing:-.03em}
+.balias{position:relative;display:flex;flex-direction:column;justify-content:center;min-width:0;white-space:nowrap;letter-spacing:-.03em;padding-left:var(--gws);box-sizing:border-box}
 .balias .ba1,.balias .ba2{display:block;font-size:12px;font-weight:800;line-height:1.14;color:#0f172a;white-space:nowrap;letter-spacing:-.03em}
-/* V2.3.1: 5자 이하 별명 1줄 표기 — 1줄도 같은 12px/800/#0f172a, 세로 가운데 정렬. 5자 한글(≈58.2px)이 54px 칸을 넘는 행만 첫 칸을 60px로 넓힌다 */
+/* V2.3.1: 5자 이하 별명 1줄 표기 — 1줄도 같은 12px/800/#0f172a, 세로 가운데 정렬 */
 .balias.one{justify-content:center}
-.brow.olwide{grid-template-columns:60px minmax(0,1fr) auto}
-/* V3.0.7: 관수분 `관)` 자동 표시 — 별명 앞 작은 파랑 칩, 첫 칸을 조금 넓힌다 */
-.balias.gwan{flex-direction:row;align-items:center;gap:2px}
-.baliax{display:flex;flex-direction:column;justify-content:center;min-width:0}
-.balias .gw{flex:none;font-style:normal;font-size:10px;font-weight:900;line-height:1;letter-spacing:-.02em;color:#1d4ed8;background:#eef5ff;border:1px solid #c7d7ea;border-radius:3px;padding:1px 2px;white-space:nowrap}
-.brow.gwanrow{grid-template-columns:68px minmax(0,1fr) auto}
-.brow.gwanrow.olwide{grid-template-columns:68px minmax(0,1fr) auto}
+/* V3.0.8: 관수분 `관)` 는 별명 왼쪽 고정 슬롯(.balias padding-left) 안에 절대 배치 — 모든 행의 거래처명 텍스트 시작 X 가 같다 */
+.balias.gwan{align-items:stretch}
+.baliax{display:flex;flex-direction:column;justify-content:center;min-width:0;max-width:100%}
+.balias .gw{position:absolute;left:0;top:50%;transform:translateY(-50%);width:calc(var(--gws) - 2px);box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:10px;font-weight:900;line-height:1;letter-spacing:-.02em;color:#1d4ed8;background:#eef5ff;border:1px solid #c7d7ea;border-radius:3px;padding:1px 0;white-space:nowrap}
 .dlist .dsname .gw.dgw{margin-right:1px;flex:none;align-self:center}
-.bmeta{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1px;min-width:0}
+.bmeta{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;min-width:0;width:100%;text-align:center}
 .bmeta span{display:block;max-width:100%;font-size:8px;font-weight:700;line-height:1.12;letter-spacing:-.01em;border-radius:3px;padding:0 2px;overflow-wrap:anywhere;word-break:break-all}
+.bmeta .bspec,.bmeta .bmix{width:100%;box-sizing:border-box;text-align:center;overflow:hidden;text-overflow:ellipsis}
 .bmeta .bspec{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'Noto Sans Mono CJK KR',monospace;font-size:7.6px;font-weight:700;color:#566578;background:#f3f6fa;white-space:nowrap}
 .bmeta .bmix{color:#1d4ed8;background:#eef5ff;white-space:nowrap}
 .bmeta .bnote{color:#6d28d9;background:#f5f2ff}
 .bmeta .bref{color:#5b21b6;background:#f1edff}
 .bmeta .btrc{color:#64748b;background:#f1f5f9;white-space:nowrap}
-.bqty{display:flex;align-items:baseline;justify-content:flex-end;font-variant-numeric:tabular-nums;line-height:1;white-space:nowrap;padding-left:1px}
+.bqty{display:flex;align-items:baseline;justify-content:flex-end;min-width:0;width:100%;font-variant-numeric:tabular-nums;line-height:1;white-space:nowrap;padding-left:1px}
 .bqty b{font-weight:900;letter-spacing:-.035em}
 .bqty i{font-style:normal;font-size:7px;font-weight:700;color:#9aa8b8;margin-left:.5px}
 .brow.hi .bqty b{font-size:16px;color:#17304f}
@@ -2144,14 +2143,32 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 #fitCols .fcard .brow{border-top:1px solid var(--line)}
 #fitCols .fcard .bsech{border-top:1px solid #e2e9f2}
 #fitCols .fcard .bsech:first-child{border-top:none}
-#fitCols.fitcols-3 .brow,#fitCols.fitcols-4 .brow{grid-template-columns:44px minmax(0,1fr) auto;column-gap:3px;padding-left:4px;padding-right:4px}
-#fitCols.fitcols-3 .brow.olwide,#fitCols.fitcols-4 .brow.olwide{grid-template-columns:50px minmax(0,1fr) auto}
-#fitCols.fitcols-3 .brow.gwanrow,#fitCols.fitcols-4 .brow.gwanrow{grid-template-columns:58px minmax(0,1fr) auto}
-#fitCols.fitcols-3 .brow.gwanrow .gw,#fitCols.fitcols-4 .brow.gwanrow .gw{font-size:9px;padding:1px}
+#fitCols.fitcols-3 .brow,#fitCols.fitcols-4 .brow{--gws:20px;--specw:40px;--qtyw:50px;--cgap:2px;padding-left:4px;padding-right:4px}
+#fitCols.fitcols-3 .brow .gw,#fitCols.fitcols-4 .brow .gw{font-size:9px;padding:1px 0}
 #fitCols.fitcols-3 .brow .balias .ba1,#fitCols.fitcols-3 .brow .balias .ba2,
 #fitCols.fitcols-4 .brow .balias .ba1,#fitCols.fitcols-4 .brow .balias .ba2{font-size:11px;line-height:1.1}
 #fitCols.fitcols-3 .brow .bmeta span,#fitCols.fitcols-4 .brow .bmeta span{font-size:7.2px}
 #fitCols.fitcols-3 .brow .bqty b,#fitCols.fitcols-4 .brow .bqty b{font-size:13.5px}
+/* V3.0.8: 열 정렬 통일 — 화면 폭별 고정 트랙. 태블릿·PC(≥640)는 규격 64 · 수량 57 · 관 슬롯 22, 좁은 폰(≤389)은 축소 트랙 */
+@media (min-width:640px){
+  .brow{--gws:22px;--specw:64px;--qtyw:57px;--cgap:6px}
+}
+@media (max-width:389px){
+  .brow{--gws:16px;--specw:36px;--qtyw:44px;--cgap:2px}
+  #sheet .brow .balias .ba1,#sheet .brow .balias .ba2{font-size:11px}
+  #sheet .brow .balias .gw{font-size:9px}
+  #sheet .brow .bmeta span{font-size:7.2px}
+  #sheet .brow .bmeta .bspec{font-size:7px}
+  #sheet .brow.hi .bqty b{font-size:15px}
+  #sheet .brow.mid .bqty b{font-size:14.4px}
+  #sheet .brow.low .bqty b{font-size:13.8px}
+  #sheet .brow.small .bqty b{font-size:12.6px}
+}
+/* V3.0.8: 네 자리 수량(1,000㎥ 이상)은 한 단계 작은 숫자로 고정 폭 안에 */
+#sheet .brow.hi .bqty.lg b,#sheet .brow.mid .bqty.lg b,#sheet .brow.low .bqty.lg b,#sheet .brow.small .bqty.lg b{font-size:13.6px}
+@media (max-width:389px){
+  #sheet .brow.hi .bqty.lg b,#sheet .brow.mid .bqty.lg b,#sheet .brow.low .bqty.lg b,#sheet .brow.small .bqty.lg b{font-size:10.5px}
+}
 /* 실적 상세 다열 — 좁은 열에서도 읽히는 컴팩트 행: 이름 1줄(말줄임) + 아래 규격·혼화제·수량 */
 #fitCols.fitmode-actual .drow{display:flex;flex-direction:column;align-items:stretch;gap:1px;padding:4px 6px 4px 7px;border-top:1px solid var(--line);min-width:0}
 #fitCols.fitmode-actual .drow:first-child{border-top:none}
@@ -3572,7 +3589,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V3.0.7';                       /* V3.0.7: 제목 3연타 제작 정보 팝업 + 예정_ERP 단가유형 그룹(본사분→관수분→개인·딜러) + 관수분 `관)` 자동 표시 */
+var APP_VER = 'V3.0.8';                       /* V3.0.8: 예상물량 카드(예정_ERP·한눈에 현황판·맞춤) 거래처명/규격·혼화/수량 열 정렬 통일 — 관) 고정 슬롯 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -3826,7 +3843,9 @@ function aliasIsWideOne(al){
 }
 function boardQtyClass(q){ q = Number(q) || 0; return q >= 500 ? 'hi' : (q >= 300 ? 'mid' : (q >= 100 ? 'low' : 'small')); }
 function boardQtyHtml(q, trucks){
-  return '<span class="bqty"><b>' + fmtVol(q) + '</b><i>㎥</i></span>';
+  /* V3.0.8: 고정 수량 폭(57px / 좁은 폰 44px) 안에 1,000㎥ 이상 네 자리 숫자도 들어가게 `lg` */
+  var s = fmtVol(q), lg = (String(s).replace(/[^0-9]/g, '').length >= 4);
+  return '<span class="bqty' + (lg ? ' lg' : '') + '"><b>' + s + '</b><i>㎥</i></span>';
 }
 /* ---------- V2.9.8: 복제 항목 표시 — 비고(note) 앞 `[복제] ` 태그 + 작은 `복제` 배지 ----------
    · 복제 저장 때 규격·수량·혼화제를 그대로 둔 카드의 비고 앞에 `[복제] ` 가 1회만 붙는다.
@@ -16282,7 +16301,7 @@ function boardMarkHtml(status){
 }
 function boardQtyColHtml(q, trucks, status, hlQty){
   var qh = boardQtyHtml(q, trucks);
-  if (hlQty) qh = qh.replace('class="bqty"', 'class="bqty ec-hl"');
+  if (hlQty) qh = qh.replace('class="bqty', 'class="bqty ec-hl');
   if (status !== 'new') return qh;
   return '<span class="bqtywrap"><span class="bnew" aria-hidden="true">NEW</span>' + qh + '</span>';
 }
