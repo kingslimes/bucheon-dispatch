@@ -2533,6 +2533,8 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   .foot .notifybtn,.foot .dailybtn,.foot .retbtn{font-size:10px;height:22px;padding:0 6px}
   .foot .manualbtn{font-size:10px;height:22px;padding:0 6px;gap:2px}
   .foot .manualbtn .manualbtn-ico{font-size:10px}
+  /* V3.0.7: 버튼 4개 + 버전 문구가 360px·344px에서도 한 줄에 들어가게 간격을 4px로 */
+  #app .foot{gap:4px}
 }
 @media (max-width:365px){
   /* V3.0.7: 360px 이하에서는 매뉴얼 버튼 아이콘을 빼고 `매뉴얼`만 — footer 1줄 고정 */
@@ -2607,7 +2609,8 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    오른쪽 버튼은 flex:none 으로 같은 줄 오른쪽 끝에 항상 붙어 있다(좁은 커버 화면에서 아랫줄로 밀리지 않게)
    V2.9.7: 오른쪽 끝 `↩ 회차`(margin-left:auto) · `📋 요약` · `🔔 알림/켜짐` 3개 버튼 같은 줄 */
 #app .foot{flex-wrap:nowrap;gap:5px;align-items:center}
-#app .foot #appVer{flex:1 1 auto;min-width:0;line-height:1.3;overflow-wrap:anywhere}
+/* V3.0.7: 버전 문구는 늘어나지 않고 제자리 폭만 차지 — `📘 매뉴얼`이 바로 오른쪽에 붙는다 */
+#app .foot #appVer{flex:0 1 auto;min-width:0;line-height:1.3;overflow-wrap:anywhere}
 #app .foot .retbtn{margin-left:auto;flex:none}
 #app .foot .dailybtn{margin-left:0;flex:none}
 #app .foot .notifybtn{margin-left:0;flex:none}
