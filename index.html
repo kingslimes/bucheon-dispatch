@@ -561,6 +561,7 @@ html.kb-form-compact #sheet .sheet-tools{display:none}
 
 /* ---------- V1.8: 기타(etc) 보고 배지 · 공장장 지시사항 · 출하 예상/목표 · 주간회의 탭 ---------- */
 .rbadge.etc{background:#f3e8ff;color:#7e22ce;border:1px solid #d8b4fe}
+.rbadge.head{background:#1e3a8a;color:#fff;border:1px solid #1e3a8a}
 .repseg{grid-template-columns:repeat(4,1fr)}
 .repseg .segbtn{font-size:11.5px;padding:0 2px}
 /* 상단 달력 | 주간회의 전환 탭 (핵심 5명만) */
@@ -1217,6 +1218,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .admp-udept.quality{background:#fef3c7;color:#b45309;border-color:#fcd34d}
 .admp-udept.admin{background:#d1fae5;color:#047857;border-color:#6ee7b7}
 .admp-udept.etc{background:#f3e8ff;color:#7e22ce;border-color:#d8b4fe}
+.admp-udept.head{background:#1e3a8a;color:#fff;border-color:#1e3a8a}
 .admp-perm{flex:none;display:inline-flex;align-items:center;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:800;line-height:1.5;letter-spacing:-.01em;white-space:nowrap;border:1px solid transparent}
 .admp-perm.sm{background:#fff7ed;color:#c8470f;border-color:#fed7aa}
 .admp-perm.board{background:var(--slate-100);color:var(--slate-600);border-color:var(--slate-200)}
@@ -2679,6 +2681,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 #reportOnlyModal .ro-teambadge.quality{background:#fef3c7;color:#b45309;border:1px solid #fcd34d}
 #reportOnlyModal .ro-teambadge.admin{background:#d1fae5;color:#047857;border:1px solid #6ee7b7}
 #reportOnlyModal .ro-teambadge.etc{background:#f3e8ff;color:#7e22ce;border:1px solid #d8b4fe}
+#reportOnlyModal .ro-teambadge.head{background:#1e3a8a;color:#fff;border:1px solid #1e3a8a}
 #reportOnlyModal .roform{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;gap:10px;padding:13px 18px calc(15px + env(safe-area-inset-bottom))}
 #reportOnlyModal .roform .fld{display:flex;flex-direction:column;gap:5px}
 #reportOnlyModal .roform .fld label{font-size:11.5px;font-weight:800;color:var(--slate-600);letter-spacing:-.01em}
@@ -2839,7 +2842,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
       <span><i style="background:#334155;border-radius:999px;border-color:#334155"></i>실적(㎥)</span>
       <span><i style="background:#edf2f9;border-radius:999px;border-color:#d3dfee"></i>예정(㎥)</span>
       <span><i class="none-sw"></i>입력값 없음</span>
-      <span id="reportLegend" class="rlegend" hidden><span class="rbadge sales">영</span> 영업<span class="rsep">·</span><span class="rbadge quality">품</span> 품질<span class="rsep">·</span><span class="rbadge admin">관</span> 관리<span class="rsep">·</span><span class="rbadge etc">기</span> 기타</span>
+      <span id="reportLegend" class="rlegend" hidden><span class="rbadge head">공</span> 공장장<span class="rsep">·</span><span class="rbadge sales">영</span> 영업<span class="rsep">·</span><span class="rbadge quality">품</span> 품질<span class="rsep">·</span><span class="rbadge admin">관</span> 관리<span class="rsep">·</span><span class="rbadge etc">기</span> 기타</span>
       <span class="calupd" id="calUpdateNote">매일 17:00·21:00 출하 실적 자동 업데이트</span>
     </div>
   </section>
@@ -3473,7 +3476,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <div class="modal dmodal romodal" role="dialog" aria-modal="true" aria-labelledby="reportOnlyTitle">
     <div class="rohead">
       <div class="rohead-main">
-        <h2 id="reportOnlyTitle">팀장 보고 작성<span class="hidebadge" title="공장장·팀장·관리자 전용 비공개" aria-label="공장장·팀장·관리자 전용 비공개">🔒 秘</span></h2>
+        <h2 id="reportOnlyTitle"><span id="reportOnlyTitleText">팀장 보고 작성</span><span class="hidebadge" title="공장장·팀장·관리자 전용 비공개" aria-label="공장장·팀장·관리자 전용 비공개">🔒 秘</span></h2>
         <span class="ro-teambadge etc" id="reportOnlyTeamBadge">기타</span>
       </div>
       <button class="closebtn" id="closeReportOnly" type="button" aria-label="닫기">✕</button>
@@ -3484,7 +3487,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
         <input id="reportOnlyDate" type="date" autocomplete="off">
       </div>
       <div class="fld">
-        <label for="reportOnlyText">보고 내용</label>
+        <label for="reportOnlyText" id="reportOnlyTextLabel">보고 내용</label>
         <textarea class="reptextarea rotext" id="reportOnlyText" maxlength="1000" placeholder="기타 보고 내용을 입력하세요"></textarea>
       </div>
       <p class="rephint" id="reportOnlyHint">비워 두고 완료를 누르면 그 날짜의 기타 보고가 삭제됩니다.</p>
@@ -3712,7 +3715,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V3.0.13';                      /* V3.0.13: 실적요약 버튼 + 2×5 표 팝업(전년·목표·실적·전년비·목표비 × 당월/누계) + 홈 실적 옆 % 제거 */
+var APP_VER = 'V3.0.14';                      /* V3.0.14: 공장장(hysung) 전용 `공`(head) 배지·지시작성 버튼/팝업·권한자 전용 열람 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -4086,8 +4089,13 @@ var CHAL = '', RESET_MODE = false, LAST_ID = '', LAST_PW = '', LOGIN_NAME = '';
 var CODE_EXP = 0, RESEND_AT = 0, TIMER_TM = null;
 
 /* V1.5: 권한·팀장 보고 도우미 (V1.8: 기타 etc 추가) */
-var REPORT_TEAM_ORDER = ['sales', 'quality', 'admin', 'etc'];
-var REPORT_TEAM_LABEL = { sales: '영업', quality: '품질', admin: '관리', etc: '기타' };
+var REPORT_TEAM_ORDER = ['head', 'sales', 'quality', 'admin', 'etc'];
+var REPORT_TEAM_LABEL = { head: '공장장', sales: '영업', quality: '품질', admin: '관리', etc: '기타' };
+function isHeadTeam(t){ return t === 'head'; }
+function reportTeamName(t){ return isHeadTeam(t) ? '공장장 지시' : (REPORT_TEAM_LABEL[t] || ''); }
+function reportOnlyTitleFor(t){ return isHeadTeam(t) ? '공장장 지시작성' : '팀장 보고 작성'; }
+function reportOnlyPlaceholderFor(t){ return isHeadTeam(t) ? '지시사항을 입력하세요' : ((REPORT_TEAM_LABEL[t] || '') + ' 보고 내용을 입력하세요'); }
+function reportOnlyHintFor(t){ return isHeadTeam(t) ? '비워 두고 완료를 누르면 그 날짜의 공장장 지시가 삭제됩니다.' : ('비워 두고 완료를 누르면 그 날짜의 ' + (REPORT_TEAM_LABEL[t] || '') + ' 보고가 삭제됩니다.'); }
 function canViewReports(){ return !!(PERMS && PERMS.canViewReports); }
 function canViewWeekly(){ return !!(PERMS && PERMS.canViewWeekly); }
 function canEditWeekly(){ return !!(PERMS && PERMS.canViewWeekly && PERMS.canEditWeeklyMeeting); }   /* V1.8.2: 인가자 6명 */
@@ -5015,9 +5023,9 @@ $('logoutBtn').addEventListener('click', function(){
 var ADMIN_EMAIL = 'hn2008@hanil.com';
 var ADM = { tab: 'logs', logs: null, logsToday: '', logsTotal: 0, logsLoading: false, logsErr: '', loadedAt: '',
             users: null, usersLoading: false, usersErr: '', filter: 'all', q: '', resetUser: null, busy: false, lastFocus: null };
-var ADM_DEPT_ORDER = ['sales', 'quality', 'admin', 'etc'];
-var ADM_DEPT_CHAR = { sales: '영', quality: '품', admin: '관', etc: '기' };
-var ADM_DEPT_NAME = { sales: '영업팀', quality: '품질관리팀', admin: '관리팀', etc: '공장장' };
+var ADM_DEPT_ORDER = ['sales', 'quality', 'admin', 'etc', 'head'];
+var ADM_DEPT_CHAR = { sales: '영', quality: '품', admin: '관', etc: '기', head: '공' };
+var ADM_DEPT_NAME = { sales: '영업팀', quality: '품질관리팀', admin: '관리팀', etc: '기타', head: '공장장' };
 function isAdminUser(){
   return !!(USER && (USER.isAdmin === true || String(USER.email || '').toLowerCase() === ADMIN_EMAIL));
 }
@@ -5174,9 +5182,9 @@ function admUsersSorted(){
   return list.map(function(x){ return x.u; });
 }
 function admDeptCountHtml(users){
-  var c = { sales: 0, quality: 0, admin: 0, etc: 0 };
+  var c = { sales: 0, quality: 0, admin: 0, etc: 0, head: 0 };
   (users || []).forEach(function(u){ if (c.hasOwnProperty(u.dept)) c[u.dept]++; else c.etc++; });
-  return '허용 <b>' + (users || []).length + '</b>명 · 영 ' + c.sales + ' · 품 ' + c.quality + ' · 관 ' + c.admin + ' · 기 ' + c.etc;
+  return '허용 <b>' + (users || []).length + '</b>명 · 영 ' + c.sales + ' · 품 ' + c.quality + ' · 관 ' + c.admin + ' · 기 ' + c.etc + ' · 공 ' + c.head;
 }
 function renderAdminUsers(){
   var box = $('admUserList');
@@ -5831,7 +5839,14 @@ function renderMonth(){
   var tdTab = $('tabDocs'); if (tdTab) tdTab.hidden = !canUseDocs();
   var trTab = $('tabReturns'); if (trTab) trTab.hidden = !retLoggedIn;
   /* V3.0.10: 푸터 `보고작성` — 보드 안 팀장 보고 카드의 보고작성 버튼을 `↩ 회차` 왼쪽으로 이동 (권한 있는 사람만) */
-  var frTab = $('footReportBtn'); if (frTab) frTab.hidden = !(canViewReports() && writableTeams().length > 0);
+  var frTab = $('footReportBtn');
+  if (frTab) {
+    frTab.hidden = !(canViewReports() && writableTeams().length > 0);
+    /* V3.0.14: hysung(공장장) 화면에서는 `보고작성` 대신 `지시작성` */
+    var frHead = (reportOnlyTeam() === 'head');
+    frTab.textContent = frHead ? '지시작성' : '보고작성';
+    frTab.title = frHead ? '공장장 지시 작성' : '팀장 보고 작성';
+  }
   if (VIEW === 'meeting') applyView('calendar');
   if (VIEW === 'returns' && !retLoggedIn) applyView('calendar');
   if (VIEW === 'returns') renderReturnsView();
@@ -6930,7 +6945,7 @@ function reportCardHtml(){
     var r = rb[t];
     html += '<div class="repitem" data-team="' + t + '">' +
       '<div class="repitem-top"><span class="rbadge ' + t + '">' + REPORT_TEAM_LABEL[t].charAt(0) + '</span>' +
-      '<span class="repteam">' + REPORT_TEAM_LABEL[t] + '</span>' +
+      '<span class="repteam">' + reportTeamName(t) + '</span>' +
       '<span class="repmeta">' + esc(r.author || '') + (r.updatedAt ? ' · ' + esc(r.updatedAt) : '') + '</span></div>' +
       '<p class="repcontent">' + esc(r.content) + '</p></div>';
   });
@@ -6951,12 +6966,12 @@ function reportFormHtml(){
     }).join('') + '</div>';
   } else if (teams.length === 1) {
     var t0 = teams[0];
-    teamSel = '<div class="repfixed"><span class="rbadge ' + t0 + '">' + REPORT_TEAM_LABEL[t0].charAt(0) + '</span>' + REPORT_TEAM_LABEL[t0] + '팀 보고<span class="ro">· 고정</span></div>';
+    teamSel = '<div class="repfixed"><span class="rbadge ' + t0 + '">' + REPORT_TEAM_LABEL[t0].charAt(0) + '</span>' + (isHeadTeam(t0) ? '공장장 지시' : (REPORT_TEAM_LABEL[t0] + '팀 보고')) + '<span class="ro">· 고정</span></div>';
   }
   return '<form class="repform" id="reportForm" novalidate>' +
     teamSel +
-    '<textarea class="reptextarea" id="reportText" maxlength="1000" placeholder="' + esc(REPORT_TEAM_LABEL[REPORT_TEAM] || '') + '팀 보고 내용을 입력하세요">' + esc(content) + '</textarea>' +
-    '<p class="rephint" id="reportHint">비워 두고 완료를 누르면 그 날짜의 ' + esc(REPORT_TEAM_LABEL[REPORT_TEAM] || '') + ' 보고가 삭제됩니다.</p>' +
+    '<textarea class="reptextarea" id="reportText" maxlength="1000" placeholder="' + esc(reportOnlyPlaceholderFor(REPORT_TEAM)) + '">' + esc(content) + '</textarea>' +
+    '<p class="rephint" id="reportHint">' + esc(reportOnlyHintFor(REPORT_TEAM)) + '</p>' +
     '<p class="formerr" id="reportErr" hidden></p>' +
     '<div class="formbtns"><button type="submit" class="btn-primary" id="reportSaveBtn">완료</button><button type="button" class="btn-ghost" id="reportCancelBtn">취소</button></div>' +
   '</form>';
@@ -15090,18 +15105,23 @@ function reportOnlyFill(){
   var team = REPORT_ONLY.team || reportOnlyTeam();
   REPORT_ONLY.team = team;
   var lab = REPORT_TEAM_LABEL[team] || '';
+  var headMode = isHeadTeam(team);
   var badge = $('reportOnlyTeamBadge');
   if (badge) {
     badge.textContent = lab;
     badge.className = 'ro-teambadge ' + team;
   }
+  var titleTxt = $('reportOnlyTitleText');
+  if (titleTxt) titleTxt.textContent = reportOnlyTitleFor(team);   /* V3.0.14: 공장장 → `공장장 지시작성` */
+  var textLab = $('reportOnlyTextLabel');
+  if (textLab) textLab.textContent = headMode ? '지시 내용' : '보고 내용';
   var ta = $('reportOnlyText');
   if (ta) {
     ta.value = REPORT_ONLY.date ? reportOnlyContent(REPORT_ONLY.date, team) : '';
-    ta.placeholder = lab + ' 보고 내용을 입력하세요';
+    ta.placeholder = reportOnlyPlaceholderFor(team);
   }
   var hint = $('reportOnlyHint');
-  if (hint) hint.textContent = '비워 두고 완료를 누르면 그 날짜의 ' + lab + ' 보고가 삭제됩니다.';
+  if (hint) hint.textContent = reportOnlyHintFor(team);
   var di = $('reportOnlyDate');
   if (di && REPORT_ONLY.date && di.value !== REPORT_ONLY.date) di.value = REPORT_ONLY.date;
   showFormErr('reportOnlyErr', '');
@@ -15176,7 +15196,7 @@ function onReportOnlySubmit(ev){
     var el = $('reportOnlyModal'); if (el) el.hidden = true;
     renderMonth();
     if (!$('sheet').hidden) renderSheet(false);
-    toast('보고를 저장했어요');
+    toast(team === 'head' ? '지시사항을 저장했어요' : '보고를 저장했어요');
   }).catch(function(e){
     REPORT_BUSY = false; REPORT_ONLY.busy = false;
     if (sb) { sb.disabled = false; sb.textContent = '완료'; }
