@@ -142,17 +142,25 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .summary{background:var(--white);border:1px solid var(--slate-100);border-radius:var(--radius);
   padding:14px 14px 12px;box-shadow:var(--shadow);margin-bottom:12px;position:relative;overflow:visible}
 .summary::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(#2b4f80,#17304f);border-radius:var(--radius) 0 0 var(--radius)}
-/* V3.0.13 (사용자 확정): 상단 요약 카드 라벨 줄 — 왼쪽 라벨 · 오른쪽 `실적요약` 버튼, 그 아래 큰 숫자 줄 */
-.sum-top{display:flex;align-items:center;justify-content:space-between;gap:6px;padding-left:4px;min-width:0}
-.sum-top .lab{font-size:12.5px;font-weight:700;color:var(--slate-500);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.perfbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;height:22px;padding:0 9px;border-radius:8px;border:1px solid #c9d8ea;background:#eef4fb;color:var(--navy-strong);font-family:inherit;font-size:11px;font-weight:800;line-height:1;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* V3.0.14 (사용자 확정 추가): 상단 요약 카드 — `12월 출하 예상` 라벨과 큰 숫자를 한 줄(baseline 정렬),
+   작아진 `실적요약` 버튼은 월목표·연예상 문구 바로 오른쪽 (모바일 ≤519px는 문구 아래 오른쪽 끝에 딱 붙게) */
+.sum-main{display:flex;align-items:baseline;gap:6px;padding-left:4px;min-width:0}
+.sum-main .lab{flex:0 1 auto;min-width:0;font-size:12.5px;font-weight:700;color:var(--slate-500);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sum-main .sum-num{flex:none;margin-left:auto;display:inline-flex;align-items:baseline;gap:4px}
+.sum-main strong{font-size:27px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--slate-900)}
+.sum-main .unit{font-size:13px;font-weight:700;color:var(--slate-500)}
+.perfbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;height:19px;padding:0 6px;border-radius:6px;border:1px solid #c9d8ea;background:#eef4fb;color:var(--navy-strong);font-family:inherit;font-size:10px;font-weight:800;line-height:1;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .perfbtn:active{background:#dbe7f5}
 .perfbtn:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
 .perfbtn[hidden]{display:none}
-.sum-main{display:flex;align-items:baseline;gap:6px;padding-left:4px}
-.sum-main .lab{font-size:12.5px;font-weight:700;color:var(--slate-500)}
-.sum-main strong{margin-left:auto;font-size:27px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--slate-900)}
-.sum-main .unit{font-size:13px;font-weight:700;color:var(--slate-500)}
+/* V3.0.14 추가: 월목표·연예상 문구 + 실적요약 버튼 묶음 — 평소에는 문구 오른쪽에 나란히, 좁은 화면은 버튼이 아래로 내려가 오른쪽 끝에 붙는다 */
+.sum-tgt-main{display:flex;align-items:center;gap:5px;flex:1 1 auto;min-width:0}
+.sum-tgt-main #perfSummaryBtn{align-self:center}
+@media (max-width:519px){
+  .sum-tgt-main{flex-direction:column;align-items:flex-end;gap:2px}
+  .sum-tgt-main #sumTargetSeg{width:100%}
+  .sum-tgt-main #perfSummaryBtn{align-self:flex-end}
+}
 .sum-sub{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;padding-left:4px}
 .sum-sub>div{background:var(--slate-50);border-radius:11px;padding:8px 8px 7px;display:flex;flex-direction:column;gap:2px}
 .sum-sub span{font-size:11px;font-weight:600;color:var(--slate-500)}
@@ -585,9 +593,10 @@ html.kb-form-compact #sheet .sheet-tools{display:none}
    1줄: 월목표 40,000 ㎥ · 92.6%   2줄: 연예상 448,200 / 460,000 ㎥ · 97.4%
    V2.9.7: 페이스 예상 배지(.pacepill)를 왼쪽 2줄 텍스트의 오른쪽 빈 자리로 끌어올림 — 한 줄(2줄 높이) 수납
    · 왼쪽 #sumTargetSeg flex:1 1 auto;min-width:0 / 오른쪽 .pacepill flex:0 0 auto;white-space:nowrap */
-#sumTargetSeg{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 2px;min-width:0;flex:1 1 auto;line-height:1.5;max-width:100%}
+#sumTargetSeg{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 2px;min-width:0;flex:0 1 auto;line-height:1.5;max-width:100%}
 #sumTargetSeg[hidden]{display:none!important}
 #sumTargetSeg .tgt-month,#sumTargetSeg .tgt-year{white-space:nowrap}
+#sumTargetSeg .tgt-mval{font-style:italic;font-size:.85em;font-weight:500;color:var(--slate-500);letter-spacing:0}
 #sumTargetSeg .tgt-sep{display:none;color:var(--slate-300);font-weight:700}
 @media (min-width:520px){ #sumTargetSeg{flex-wrap:nowrap} #sumTargetSeg .tgt-sep{display:inline} }
 @media (max-width:519px){ #sumTargetSeg .tgt-month,#sumTargetSeg .tgt-year{flex:0 0 100%} }
@@ -769,6 +778,7 @@ html.kb-form-compact #sheet .sheet-tools{display:none}
   .day{min-height:52px}
   .day .vol{font-size:11px}
   .sum-main strong{font-size:23px}
+  .sum-main .sum-num{gap:3px}
   .uname{display:none}
 }
 /* ---------- V1.8.1 반응형 행 그리드: 모바일 1~2줄(고정 열) / 520px+ 한 줄 표 고정 열 칼각 정렬 ---------- */
@@ -1492,7 +1502,8 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 #app.home-c2 .vtab{height:31px;font-size:12.5px}
 #app.home-c2 .summary{padding:10px 11px 8px;margin-bottom:8px}
 #app.home-c2 .sum-main strong{font-size:23px}
-#app.home-c2 .sum-top .lab{font-size:11.5px}
+#app.home-c2 .sum-main .lab{font-size:11.5px}
+#app.home-c2 .perfbtn{height:18px;padding:0 5px;font-size:9.5px}
 #app.home-c2 .dirnote{margin-top:4px;padding:4px 7px}
 #app.home-c2 .sum-actual{margin-top:5px;padding-top:4px}
 #app.home-c2 .sum-actual .sa-val{font-size:13.5px}
@@ -1517,10 +1528,9 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 #app.home-c3 .viewtabs{padding:3px;margin:0 0 5px;border-radius:10px}
 #app.home-c3 .vtab{height:29px;font-size:12px}
 #app.home-c3 .summary{padding:8px 10px 7px;margin-bottom:6px;border-radius:13px}
-#app.home-c3 .sum-main .lab{font-size:11.5px}
+#app.home-c3 .sum-main .lab{font-size:11px}
 #app.home-c3 .sum-main strong{font-size:21px}
-#app.home-c3 .sum-top .lab{font-size:11px}
-#app.home-c3 .perfbtn{height:20px;padding:0 7px;font-size:10px}
+#app.home-c3 .perfbtn{height:17px;padding:0 5px;font-size:9.5px}
 #app.home-c3 .sum-target{margin-top:2px;gap:4px 6px}
 #app.home-c3 #sumTargetSeg{font-size:10.5px}
 #app.home-c3 .pacepill{font-size:9.5px;padding:1px 7px}
@@ -1566,9 +1576,8 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 #app.home-c4 .vtab{height:27px;font-size:11.5px}
 #app.home-c4 .summary{padding:6px 9px 5px;margin-bottom:4px}
 #app.home-c4 .sum-main strong{font-size:19px}
-#app.home-c4 .sum-main .lab{font-size:11px}
-#app.home-c4 .sum-top .lab{font-size:10.5px}
-#app.home-c4 .perfbtn{height:19px;padding:0 6px;font-size:9.5px}
+#app.home-c4 .sum-main .lab{font-size:10.5px}
+#app.home-c4 .perfbtn{height:16px;padding:0 4px;font-size:9px}
 #app.home-c4 .dirnote{margin-top:3px;padding:3px 6px}
 #app.home-c4 .sum-actual{margin-top:4px;padding-top:3px}
 #app.home-c4 .sum-actual .sa-val{font-size:12px}
@@ -2225,6 +2234,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   /* 요약 카드: 목표·페이스 한 줄 수납 */
   .sum-main .lab{font-size:12px}
   .sum-main strong{font-size:25px}
+  .perfbtn{height:18px;padding:0 5px;font-size:9.5px}
   #sumTargetSeg{font-size:11px}
   .pacepill{font-size:10.5px;padding:2px 8px}
   .pacepill .paceinfo{width:14px;height:14px;margin-left:2px}
@@ -2507,7 +2517,13 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .perftable td.perf-na{color:var(--slate-300);font-weight:600}
 .perftable td.perf-act{font-weight:800;color:var(--slate-900)}
 .perftable td.perf-rate{color:var(--navy-strong);font-weight:800}
-.perfnote{margin:10px 2px 0;font-size:10.5px;font-weight:600;color:var(--slate-400);line-height:1.4;letter-spacing:-.01em;word-break:keep-all}
+/* V3.0.14 추가: 전년비·목표비 — 100% 이상 파랑, 100% 미만 빨강, `-`는 회색 유지 */
+.perftable td.perf-rate.perf-up{color:#2563eb}
+.perftable td.perf-rate.perf-down{color:#dc2626}
+.perftable td.perf-rate.perf-na{color:var(--slate-300);font-weight:600}
+.perfsub{margin:10px 2px 0;font-size:11.5px;font-weight:800;color:var(--slate-600);line-height:1.4;letter-spacing:-.01em;word-break:keep-all}
+.perfsub:empty{display:none}
+.perfnote{margin:3px 2px 0;font-size:10.5px;font-weight:600;color:var(--slate-400);line-height:1.4;letter-spacing:-.01em;word-break:keep-all}
 @media (max-width:380px){
   .perftable col.c-row{width:34px}
   .perftable thead th{font-size:10.5px;padding:0 3px 6px}
@@ -2805,16 +2821,16 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <!-- V2.9.7: 기능 버튼 줄(#viewTabs — ↩ 회차내역 | 📁 자료실) 제거 — 📁 자료실은 상단 액션 줄, ↩ 회차는 footer 오른쪽(📋 요약 왼쪽)으로 이동 -->
 
   <section class="summary" aria-label="이번 달 요약">
-    <!-- V3.0.13 (사용자 확정): 라벨 줄 오른쪽에 `실적요약` 버튼, 큰 숫자는 그 아래 줄 — 390px 겹침 0 -->
-    <div class="sum-top">
+    <!-- V3.0.14 추가 (사용자 확정): `12월 출하 예상` 라벨과 큰 숫자를 한 줄에 baseline 정렬 -->
+    <div class="sum-main" id="sumHead">
       <span class="lab" id="sumMainLabel">이번 달 출하 예상</span>
-      <button class="perfbtn" id="perfSummaryBtn" type="button" aria-haspopup="dialog" aria-controls="perfSummaryModal" title="당월·누계 실적요약">실적요약</button>
-    </div>
-    <div class="sum-main">
-      <strong id="sumAll">0</strong><span class="unit">㎥</span>
+      <span class="sum-num"><strong id="sumAll">0</strong><span class="unit">㎥</span></span>
     </div>
     <div class="sum-target" id="sumTargetRow" hidden>
-      <span id="sumTargetSeg"><span class="tgt-month" id="sumMonthBtn">월목표 <b id="sumTarget">0</b> 대비 <b id="sumRate">0%</b></span><span class="tgt-sep" id="sumYearSep" aria-hidden="true"> · </span><!-- V2.9.5: 연예상 — 연목표(분모)는 계산에만 쓰고 화면에는 연예상 금액·달성률만 표시 --><!-- V3.0.5: 월목표·연예상 요약 줄은 누를 수 없는 담백한 일반 텍스트(그래프 팝업 제거) --><!-- V3.0.10: 1줄 `월목표 38,500 대비 13%`, 2줄은 2~11월 `누계 33,600 목표대비 43.6%` · 12월만 `연예상 444,803 ㎥ · 96.7%` (1월 숨김) --><span class="tgt-year" id="sumYearSeg"><span id="sumYearLabel">연예상</span> <b id="sumYearActual">0</b><span id="sumYearActualUnit"> ㎥</span><span id="sumYearRateWrap"><span id="sumYearRateLead"> · </span><b id="sumYearRate">0%</b></span></span></span>
+      <div class="sum-tgt-main">
+        <span id="sumTargetSeg"><span class="tgt-month" id="sumMonthBtn">월목표 <b id="sumTarget" class="tgt-mval">(0㎥)</b> 대비 <b id="sumRate">0%</b></span><span class="tgt-sep" id="sumYearSep" aria-hidden="true"> · </span><!-- V2.9.5: 연예상 — 연목표(분모)는 계산에만 쓰고 화면에는 연예상 금액·달성률만 표시 --><!-- V3.0.5: 월목표·연예상 요약 줄은 누를 수 없는 담백한 일반 텍스트(그래프 팝업 제거) --><!-- V3.0.10: 1줄 `월목표 38,500 대비 13%`, 2줄은 2~11월 `누계 33,600 목표대비 43.6%` · 12월만 `연예상 444,803 ㎥ · 96.7%` (1월 숨김) --><span class="tgt-year" id="sumYearSeg"><span id="sumYearLabel">연예상</span> <b id="sumYearActual">0</b><span id="sumYearActualUnit"> ㎥</span><span id="sumYearRateWrap"><span id="sumYearRateLead"> · </span><b id="sumYearRate">0%</b></span></span></span>
+        <button class="perfbtn" id="perfSummaryBtn" type="button" aria-haspopup="dialog" aria-controls="perfSummaryModal" title="당월·누계 실적요약">실적요약</button>
+      </div>
       <span id="sumPaceSeg" class="pacepill">페이스 예상 <b id="sumPace">0</b> ㎥<button type="button" class="paceinfo" id="paceInfoBtn" aria-label="페이스 예상 설명" aria-expanded="false" aria-controls="paceTip" hidden>?</button></span>
       <div class="pacetip" id="paceTip" role="tooltip" hidden>
         <p class="pt-head" id="paceTipHead">2026년 날씨별 출하 통계와 날씨 예보를 고려해 AI가 보수적으로 추정한 예상치입니다.</p>
@@ -3548,7 +3564,8 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
         </thead>
         <tbody id="perfSummaryBody"></tbody>
       </table>
-      <p class="perfnote" id="perfSummaryNote">단위: ㎥ · 전년/누계 실적 기준 (진행 중 월은 확정 실적 합계)</p>
+      <p class="perfsub" id="perfSummaryTargets"></p>
+      <p class="perfnote" id="perfSummaryNote">단위: ㎥ · 전년/누계 실적 기준</p>
     </div>
   </div>
 </div>
@@ -5758,7 +5775,7 @@ function renderMonth(){
     $('sumTargetSeg').hidden = !(hasT || yearLine);
     $('sumPaceSeg').hidden = !hasP;
     if (hasT) {
-      $('sumTarget').textContent = fmt(target);
+      $('sumTarget').textContent = '(' + fmt(target) + '㎥)';
       var rate = Math.round(forecast / target * 1000) / 10;
       $('sumRate').textContent = rate.toFixed(1).replace(/\.0$/, '') + '%';
     }
@@ -18232,27 +18249,100 @@ function perfRatioTxt(actual, base){
   if (!isFinite(r)) return '-';
   return r.toFixed(1) + '%';
 }
+function perfDailyActualBetween(y, m, dayTo){
+  /* y년 m월 1일 ~ dayTo(일)까지의 일별 shipped 합계 — 그 달 실적 행이 하나도 없으면 null */
+  var yp = String(y) + '-' + pad2(m) + '-', amap = actualsMap(), sum = 0, has = false, dd = Number(dayTo) || 0;
+  Object.keys(amap).forEach(function(k){
+    if (k.indexOf(yp) !== 0) return;
+    if (Number(k.slice(8, 10)) > dd) return;
+    has = true;
+    sum += Number(amap[k] && amap[k].shipped) || 0;
+  });
+  return has ? sum : null;
+}
 function perfSummaryData(y, m){
+  var todayStr = getTodayStr();
   var ym = String(y) + '-' + pad2(m);
+  var curYM = todayStr ? todayStr.slice(0, 7) : '';
+  var isCurrent = (curYM === ym);
   var tgtRec = monthTargetsMap()[ym] || {};
-  var mTarget = Number(tgtRec.target) > 0 ? Number(tgtRec.target) : null;
+  var mTargetWhole = Number(tgtRec.target) > 0 ? Number(tgtRec.target) : null;
+  var cTargetWhole = perfCumTarget(y, m);
+  var tgtLine = '당월 목표 ' + (mTargetWhole == null ? '-' : fmt(mTargetWhole)) + ' · 누계 목표 ' + (cTargetWhole == null ? '-' : fmt(cTargetWhole));
+  function cellVal(v){ return v == null ? '-' : fmt(v); }
+  if (isCurrent) {
+    /* V3.0.14 추가 (사용자 지시): 진행 중 월은 어제(확정 영업일)까지 apples-to-apples 비교 */
+    var yd = addDaysStr(todayStr, -1);
+    var ydDay = Number(yd.slice(8, 10));
+    var totalBiz = dispatchDayCount(y, m);
+    var elapsedBiz = elapsedDispatchDays(y, m, yd);
+    var mTargetToDate = (mTargetWhole != null && totalBiz > 0 && elapsedBiz > 0) ? Math.round(mTargetWhole * elapsedBiz / totalBiz) : null;
+    /* 누계 목표(어제까지) = 1~m-1월 월목표 합 + 당월 목표(어제까지). 월별 목표가 안 찼 해(예 2026)는 연간목표 - 당월목표(전체)로 보정 */
+    var prevMonthTargets = 0;
+    for (var i = 1; i < m; i++) prevMonthTargets += monthTarget(String(y) + '-' + pad2(i));
+    var cTargetBase = 0;
+    if (m > 1) cTargetBase = prevMonthTargets > 0 ? prevMonthTargets : Math.max(0, (yearTargetFor(y) || 0) - (mTargetWhole || 0));
+    var cTargetToDate = (cTargetBase === 0 && mTargetToDate == null) ? null : (cTargetBase + (mTargetToDate || 0));
+    /* 당월 전년(어제까지) — (y-1)년 같은 달 일별 실적이 있으면 1일~어제(같은 일자) 합, 없으면 전년 월전체 × 경과영업일/전체영업일 */
+    var mPrevWhole = perfMonthActual(y - 1, m);
+    if (!(mPrevWhole > 0) && Number(tgtRec.prevYear) > 0) mPrevWhole = Number(tgtRec.prevYear);
+    if (!(mPrevWhole > 0)) mPrevWhole = null;
+    var mPrevDaily = perfDailyActualBetween(y - 1, m, ydDay);
+    var prevFallback = false, mPrevToDate = null;
+    if (mPrevDaily != null) mPrevToDate = mPrevDaily;
+    else if (mPrevWhole != null) { prevFallback = true; mPrevToDate = totalBiz > 0 ? Math.round(mPrevWhole * elapsedBiz / totalBiz) : null; }
+    /* 누계 전년(어제까지) = (y-1)년 1~m-1월 합 + 당월 전년(어제까지). 전년 월별 자료가 없으면 연간 전년(note) - 전년 월전체로 보정 */
+    var cPrevBase = 0;
+    if (m > 1) {
+      var pMonths = perfYearActualToMonth(y - 1, m - 1);
+      if (pMonths > 0) cPrevBase = pMonths;
+      else {
+        var prevYearTotal = perfPrevYearFromNote(y);
+        if (prevYearTotal != null && mPrevWhole != null) cPrevBase = Math.max(0, prevYearTotal - mPrevWhole);
+      }
+    }
+    var cPrevToDate = (mPrevToDate == null && m <= 1) ? null : (cPrevBase + (mPrevToDate || 0));
+    /* 실적: 당월/누계 모두 어제까지 확정 실적 합계 */
+    var mActualToDate = perfDailyActualBetween(y, m, ydDay);
+    var prevMonthsActual = (m > 1) ? perfYearActualToMonth(y, m - 1) : 0;
+    var cActualToDate = (mActualToDate == null && !(prevMonthsActual > 0)) ? null : ((prevMonthsActual || 0) + (mActualToDate || 0));
+    var ydLbl = Number(yd.slice(5, 7)) + '/' + Number(yd.slice(8, 10));
+    var note = '단위: ㎥ · 진행 중 월은 어제(' + ydLbl + ')까지 영업일 기준' + (prevFallback ? ' · 전년 영업일 비례' : '');
+    return {
+      y: y, m: m, mode: 'current',
+      targetLine: tgtLine, note: note,
+      cur: { prev: cellVal(mPrevToDate), target: cellVal(mTargetToDate), actual: cellVal(mActualToDate),
+             prevRate: perfRatioTxt(mActualToDate || 0, mPrevToDate || 0), targetRate: perfRatioTxt(mActualToDate || 0, mTargetToDate || 0) },
+      cum: { prev: cellVal(cPrevToDate), target: cellVal(cTargetToDate), actual: cellVal(cActualToDate),
+             prevRate: perfRatioTxt(cActualToDate || 0, cPrevToDate || 0), targetRate: perfRatioTxt(cActualToDate || 0, cTargetToDate || 0) }
+    };
+  }
+  /* 완료된 과거 월 · 진행 전 미래 월: 기존 월 전체 기준 */
+  var mTarget = mTargetWhole;
   var mActual = perfMonthActual(y, m);
   var mPrev = perfMonthActual(y - 1, m);
   if (!(mPrev > 0) && Number(tgtRec.prevYear) > 0) mPrev = Number(tgtRec.prevYear);
   if (!(mPrev > 0)) mPrev = null;
-  var cTarget = perfCumTarget(y, m);
+  var cTarget = cTargetWhole;
   var cActual = perfYearActualToMonth(y, m);
   var cPrev = perfYearActualToMonth(y - 1, m);
   if (!(cPrev > 0) && m >= 12) cPrev = perfPrevYearFromNote(y);
   if (!(cPrev > 0)) cPrev = null;
-  function cellVal(v){ return v == null ? '-' : fmt(v); }
   return {
-    y: y, m: m,
+    y: y, m: m, mode: (curYM && ym > curYM) ? 'future' : 'past',
+    targetLine: tgtLine, note: '단위: ㎥ · 전년/누계 실적 기준 (완료·예정 월은 월 전체 기준)',
     cur: { prev: cellVal(mPrev), target: cellVal(mTarget), actual: cellVal(mActual),
            prevRate: perfRatioTxt(mActual || 0, mPrev || 0), targetRate: perfRatioTxt(mActual || 0, mTarget || 0) },
     cum: { prev: cellVal(cPrev), target: cellVal(cTarget), actual: cellVal(cActual),
            prevRate: perfRatioTxt(cActual || 0, cPrev || 0), targetRate: perfRatioTxt(cActual || 0, cTarget || 0) }
   };
+}
+function perfRateDir(v){
+  /* V3.0.14 추가: 100% 이상 → 파랑(perf-up), 100% 미만 → 빨강(perf-down), `-` → 기존 회색(perf-na) */
+  if (v === '-') return '';
+  var n = parseFloat(String(v).replace('%', ''));
+  if (!isFinite(n)) return '';
+  return n >= 100 ? ' perf-up' : ' perf-down';
 }
 function perfCellsHtml(row){
   function td(v, cls){
@@ -18260,7 +18350,7 @@ function perfCellsHtml(row){
     return '<td class="' + cls + (na ? ' perf-na' : '') + '">' + esc(v) + '</td>';
   }
   return td(row.prev, 'perf-prev') + td(row.target, 'perf-tgt') + td(row.actual, 'perf-act')
-       + td(row.prevRate, 'perf-rate perf-prevrate') + td(row.targetRate, 'perf-rate perf-tgtrate');
+       + td(row.prevRate, 'perf-rate perf-prevrate' + perfRateDir(row.prevRate)) + td(row.targetRate, 'perf-rate perf-tgtrate' + perfRateDir(row.targetRate));
 }
 function renderPerfSummaryModal(){
   ensureViewYM();
@@ -18270,11 +18360,16 @@ function renderPerfSummaryModal(){
   var body = $('perfSummaryBody');
   if (!body) return;
   var d = (TEAM_TAB === 'seoincheon') ? null : perfSummaryData(y, m);
+  var tl = $('perfSummaryTargets'), nt = $('perfSummaryNote');
   if (!d) {
+    if (tl) tl.textContent = '';
+    if (nt) nt.textContent = '단위: ㎥';
     body.innerHTML = '<tr><th scope="row">당월</th><td class="perf-na">-</td><td class="perf-na">-</td><td class="perf-na">-</td><td class="perf-na">-</td><td class="perf-na">-</td></tr>'
                    + '<tr><th scope="row">누계</th><td class="perf-na">-</td><td class="perf-na">-</td><td class="perf-na">-</td><td class="perf-na">-</td><td class="perf-na">-</td></tr>';
     return;
   }
+  if (tl) tl.textContent = d.targetLine || '';
+  if (nt) nt.textContent = d.note || '';
   body.innerHTML = '<tr><th scope="row">당월</th>' + perfCellsHtml(d.cur) + '</tr>'
                  + '<tr><th scope="row">누계</th>' + perfCellsHtml(d.cum) + '</tr>';
 }
