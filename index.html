@@ -1128,6 +1128,15 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .brow.mid .bqty b{font-size:15.2px;color:#17304f}
 .brow.low .bqty b{font-size:14.5px;color:#17304f}
 .brow.small .bqty b{font-size:13.2px;color:#74859a;font-weight:800}
+/* V3.1.0: 출하 예정 현장별 품질팀 의견 — 메모가 있는 줄만 2줄째 작은 주황 `품` 칩 한 줄, 없는 줄은 기존과 100% 동일 */
+.brow .qnote{grid-column:1/-1;display:flex;align-items:center;gap:3px;max-width:100%;min-width:0;margin-top:1px;padding:1px 3px 1px 2px;border-radius:5px;background:#fffbeb;border:1px solid #fde68a;color:#92400e;font-size:9px;font-weight:800;line-height:1.25;letter-spacing:-.01em;white-space:nowrap;overflow:hidden}
+.brow .qnote em{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:14px;height:14px;padding:0 3px;border-radius:4px;background:#f59e0b;color:#fff;font-style:normal;font-size:8.5px;font-weight:900;line-height:1}
+.brow .qnote span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sheet.fit-d1 .brow .qnote{font-size:8.4px}
+#sheet.fit-d1 .brow .qnote em{height:12px;min-width:12px;font-size:7.5px}
+#sheet.fit-d2 .brow .qnote{font-size:8px;margin-top:0}
+#sheet.fit-d2 .brow .qnote em{height:11px;min-width:11px;font-size:7px;padding:0 2px}
+#sheet.fit-d3 .brow .qnote{font-size:7.6px;margin-top:0}
 .bhint{flex:none;min-height:24px;display:flex;align-items:center;justify-content:center;gap:5px;padding:4px 2px 0;font-size:10px;font-weight:700;color:#8695a8;letter-spacing:-.01em;white-space:nowrap;min-width:0}
 .bhint svg{flex:none}
 .editcard{flex:none;border:1.5px solid #b9cde4;border-radius:14px;background:#fbfdff;overflow:hidden;padding:10px 12px 12px}
@@ -1173,6 +1182,31 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .igrid .iv.mix em{font-style:normal;margin-left:4px;font-size:10.5px;font-weight:700;color:#64748b}
 .igrid .iv.refv{color:#5b21b6}
 .igrid .iv.dim{color:#94a3b8;font-weight:600}
+/* V3.1.0: 현장 상세 시트 `품질팀 의견` 섹션 — 빠른 선택 칩 4개 · 1줄 메모 · 저장 (권한자만 폼, 그 외는 작성된 의견만) */
+.qsec{margin-top:10px;border:1px solid #fde68a;border-radius:12px;background:#fffdf5;padding:9px 11px 10px;min-width:0}
+.qsec .qhead{display:flex;align-items:center;gap:5px;min-width:0;margin-bottom:6px}
+.qsec .qhead .qbadge{flex:none;display:inline-flex;align-items:center;justify-content:center;height:17px;padding:0 6px;border-radius:5px;background:#f59e0b;color:#fff;font-size:10.5px;font-weight:900;line-height:1}
+.qsec .qhead .qtitle{font-size:12px;font-weight:800;color:#92400e;letter-spacing:-.01em;white-space:nowrap}
+.qsec .qhead .qsub{margin-left:auto;font-size:10px;font-weight:700;color:#a16207;white-space:nowrap}
+.qsec .qview{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0}
+.qsec .qview + .qtags,.qsec .qview + .qempty{margin-top:8px;padding-top:8px;border-top:1px dashed #fde68a}
+.qsec .qvchip{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;background:#fef3c7;border:1px solid #fcd34d;color:#92400e;font-size:11px;font-weight:800;line-height:1;white-space:nowrap}
+.qsec .qvnote{flex:1 1 100%;font-size:12.5px;font-weight:700;color:#78350f;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+.qsec .qvmeta{flex:1 1 100%;font-size:10px;font-weight:700;color:#a16207;line-height:1.3}
+.qsec .qempty{display:block;font-size:11.5px;font-weight:600;color:#a16207;line-height:1.4}
+.qsec .qtags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px}
+.qsec .qchip[data-qtag]{height:30px;padding:0 10px;border-radius:999px;border:1px solid #fcd34d;background:#fff;color:#92400e;font-family:inherit;font-size:12px;font-weight:800;letter-spacing:-.01em;line-height:1;white-space:nowrap;cursor:pointer}
+.qsec .qchip[data-qtag][aria-pressed="true"]{background:#f59e0b;border-color:#d97706;color:#fff;box-shadow:0 2px 6px rgba(217,119,6,.25)}
+.qsec .qinput{display:block;width:100%;box-sizing:border-box;height:38px;padding:0 10px;border:1.5px solid #fcd34d;border-radius:10px;background:#fff;color:var(--slate-900);font-family:inherit;font-size:13px;font-weight:600;outline:none}
+.qsec .qinput:focus{border-color:#d97706;box-shadow:0 0 0 3px rgba(245,158,11,.18)}
+.qsec .qinput::placeholder{color:#c2a26a;font-weight:500}
+.qsec .qrow{display:flex;align-items:center;gap:6px;margin-top:7px}
+.qsec .qsave{flex:1 1 auto;height:38px;padding:0 12px;border-radius:10px;border:none;background:#d97706;color:#fff;font-family:inherit;font-size:12.5px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 3px 8px rgba(217,119,6,.22);cursor:pointer}
+.qsec .qsave:active{background:#b45309}
+.qsec .qsave:disabled{opacity:.6}
+.qsec .qhint{font-size:10.5px;font-weight:700;color:#a16207;line-height:1.35;margin-top:5px}
+.qsec .qerr{margin:6px 0 0;font-size:11px;font-weight:800;color:#dc2626;line-height:1.4}
+.qsec .qerr[hidden]{display:none}
 .itemfoot{display:flex;align-items:center;gap:6px;padding-top:10px;border-top:1px solid var(--slate-100)}
 .itemfoot:empty{display:none}
 .ibtn{flex:none;height:40px;padding:0 13px;border-radius:11px;font-family:inherit;font-size:13px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap}
@@ -3764,7 +3798,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V3.0.20';                      /* V3.0.20: 홈 `AI 예상 ?` 말풍선에서 계산식 박스·기준선 줄 제거 — 머리 문구·규칙 주석(`예시) … 등`) 2문단만 */
+var APP_VER = 'V3.1.0';                      /* V3.1.0: 출하 예정 현장별 `품질팀` 1줄 의견/태그 메모 — 메모 있는 줄만 주황 `품` 칩 · 현장 상세에 품질팀 의견 섹션(품질팀·관리자 작성, 전 팀 열람) */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -7810,6 +7844,70 @@ function planRefNote(date, section, it){
   if (!it || !it.name) return '';
   return refNotesMap()[refNoteKey(date, section, it.name, it.spec)] || '';
 }
+/* ---------- V3.1.0: 출하 예정 현장별 품질팀 의견 — `부천공장_팀장보고` 시트 `품질의견` 탭 ----------
+   DATA.qualityNotes: [{ date, rowKey, client, site, tags:[...], note, author, updatedAt }] — 로그인한 전 팀 열람.
+   rowKey 는 내용 기반 안정 키 — GPS영업 재동기화로 예정_ERP 행이 다시 쓰여도 같은 거래처·현장·규격·혼화제면 유지된다.
+     · 예정_ERP 행 : `erp:<7자리코드 또는 n정규화거래처현장>|<정규화 거래처+현장>|<규격키>|<혼화제3자리>`
+       (거래처코드는 예정_ERP 행의 7자리 clientCode 컬럼만 쓴다 — 이름 매칭 코드로 바뀌며 키가 흔들리지 않게)
+     · 예정(시트) 행: `sheet:<정규화 현장명>|<규격키>|<혼화제3자리>` */
+var QUALITY_TAG_OPTS = ['배합주의', '보온양생', '시험예정', '슬럼프 체크'];
+var QUALITY_NOTE_MAX = 120;
+function qualityRowKeyErp(r){
+  if (!r) return '';
+  var client = String(r.client != null ? r.client : '').trim();
+  var nameKey = normName(erpPlanRowName(r) || client);
+  var rawCode = String(r.clientCode != null ? r.clientCode : '').trim();
+  var ckey = /^[0-9]{7}$/.test(rawCode) ? ('c' + rawCode) : ('n' + nameKey);
+  return 'erp:' + ckey + '|' + nameKey + '|' + specNormKey(r.spec) + '|' + erpAdmix3(r.adm);
+}
+function qualityRowKeySheet(secKey, it){
+  if (!it) return '';
+  var name = String(it.name != null ? it.name : '').trim();
+  var admInfo = plannedAdm(it);
+  return 'sheet:' + normName(name) + '|' + specNormKey(it.spec) + '|' + erpAdmix3(admInfo ? admInfo.adm : '');
+}
+var QUALITY_NOTES_CACHE = { src: null, map: {} };
+function qualityNoteKey(date, rowKey){ return String(date == null ? '' : date) + '|' + String(rowKey == null ? '' : rowKey); }
+function qualityTagsOf(r){
+  var raw = r && r.tags;
+  var arr = Array.isArray(raw) ? raw : String(raw == null ? '' : raw).split(',');
+  var out = [];
+  arr.forEach(function(t){ var v = String(t == null ? '' : t).trim(); if (v && QUALITY_TAG_OPTS.indexOf(v) >= 0 && out.indexOf(v) < 0) out.push(v); });
+  return out;
+}
+function qualityNotesMap(){
+  var src = (DATA && Array.isArray(DATA.qualityNotes)) ? DATA.qualityNotes : null;
+  if (QUALITY_NOTES_CACHE.src === src) return QUALITY_NOTES_CACHE.map;
+  var map = {};
+  (src || []).forEach(function(r){
+    if (!r || !r.date || !r.rowKey) return;
+    var tags = qualityTagsOf(r);
+    var note = String(r.note == null ? '' : r.note).trim();
+    if (!tags.length && !note) return;
+    map[qualityNoteKey(r.date, r.rowKey)] = { date: String(r.date), rowKey: String(r.rowKey), tags: tags, note: note,
+      author: String(r.author == null ? '' : r.author), updatedAt: String(r.updatedAt == null ? '' : r.updatedAt) };
+  });
+  QUALITY_NOTES_CACHE = { src: src, map: map };
+  return map;
+}
+function qualityNoteFor(date, rowKey){
+  if (!date || !rowKey) return null;
+  return qualityNotesMap()[qualityNoteKey(date, rowKey)] || null;
+}
+function qualityNoteLineText(qn){
+  var parts = [];
+  if (qn && qn.tags && qn.tags.length) parts.push(qn.tags.join(' · '));
+  if (qn && qn.note) parts.push(qn.note);
+  return parts.join(' · ');
+}
+function qualityRowNoteHtml(qn){
+  if (!qn) return '';
+  return '<span class="qnote" aria-label="품질팀 의견: ' + esc(qualityNoteLineText(qn)) + '"><em aria-hidden="true">품</em><span>' + esc(qualityNoteLineText(qn)) + '</span></span>';
+}
+function canEditQualityNote(){
+  var p = PERMS || {};
+  return !!(p.canEditQualityNotes || p.role === 'admin' || p.dept === 'quality');
+}
 /* 예정 팝업 정렬 상태 — 기본: 묶음 물량 많은 순(내림차순, 동률이면 가나다순) */
 var SHEET_SORT = { key: 'qty', dir: 'desc' };
 function resetSheetSort(){ SHEET_SORT = { key: 'qty', dir: 'desc' }; }
@@ -8001,11 +8099,13 @@ function erpRowHtml(x, dateStr, dstate){
   var bstat = boardChkStatus_(dstate, 'e|' + idx);   /* V2.3.4: 직전 복사 기준 변동 없음 / 수정(V) / 신규(V NEW) */
   var em = erpMarkFor_(dateStr, 'e|' + idx);   /* V2.5.1: ERP 데이터 불일치 V 체크 */
   var hl = erpFieldHl_(em);
-  var aria = (gwan ? '관) ' : '') + al.join(' ') + ' ' + (spec ? spec + ' ' : '') + fmtVol(planned) + ' 세제곱미터' + boardDiffAria(bstat) + (em ? ' ERP 데이터 ' + erpMarkTitle(em) : '') + ' 상세 보기';
-  return '<button type="button" class="brow erp ' + (gwan ? 'gwanrow ' : '') + (aliasIsWideOne(al) ? 'olwide ' : '') + boardQtyClass(planned) + '" data-b-kind="erp" data-b-seq="' + esc(r && r.seq != null ? r.seq : '') + '" data-b-idx="' + idx + '" data-b-sec="' + esc(secKey || '기타') + '" data-erp-gwan="' + (gwan ? '1' : '0') + '" aria-label="' + esc(aria) + '">' +
+  var qn = qualityNoteFor(dateStr, qualityRowKeyErp(r));       /* V3.1.0: 품질팀 의견 — 메모 있는 줄만 `품` 칩 */
+  var aria = (gwan ? '관) ' : '') + al.join(' ') + ' ' + (spec ? spec + ' ' : '') + fmtVol(planned) + ' 세제곱미터' + boardDiffAria(bstat) + (em ? ' ERP 데이터 ' + erpMarkTitle(em) : '') + (qn ? ' 품질팀 의견 ' + qualityNoteLineText(qn) : '') + ' 상세 보기';
+  return '<button type="button" class="brow erp ' + (gwan ? 'gwanrow ' : '') + (aliasIsWideOne(al) ? 'olwide ' : '') + (qn ? 'hasq ' : '') + boardQtyClass(planned) + '" data-b-kind="erp" data-b-seq="' + esc(r && r.seq != null ? r.seq : '') + '" data-b-idx="' + idx + '" data-b-sec="' + esc(secKey || '기타') + '" data-erp-gwan="' + (gwan ? '1' : '0') + '" aria-label="' + esc(aria) + '">' +
     aliasHtml(fullName || client || site, code, gwan) +
     boardMetaHtml({ spec: spec, adm: adm, trucks: trucks, hlSpec: hl.spec, hlAdm: hl.adm }) +
     boardQtyColHtml(planned, trucks, bstat, hl.qty) +
+    qualityRowNoteHtml(qn) +
   '</button>';
 }
 function erpCardHtml(card, dateStr, dstate){
@@ -8123,11 +8223,13 @@ function boardRowSheetHtml(secKey, it, dateStr, dstate){
   var bstat = boardChkStatus_(dstate, 's|' + secKey + '|' + (Number(it && it.row) || 0));   /* V2.3.4 */
   var em = erpMarkFor_(dateStr, 's|' + secKey + '|' + (Number(it && it.row) || 0));   /* V2.5.1: ERP 데이터 불일치 V 체크 */
   var hl = erpFieldHl_(em);
-  var aria = (gwan ? '관) ' : '') + al.join(' ') + ' ' + (specR ? specR + ' ' : '') + fmtVol(q) + ' 세제곱미터' + boardDiffAria(bstat) + (em ? ' ERP 데이터 ' + erpMarkTitle(em) : '') + ' 상세 보기';
-  return '<button type="button" class="brow ' + (gwan ? 'gwanrow ' : '') + (aliasIsWideOne(al) ? 'olwide ' : '') + boardQtyClass(q) + '" data-b-kind="sheet" data-b-row="' + esc(it && it.row != null ? it.row : '') + '" data-b-sec="' + esc(secKey) + '" data-erp-gwan="' + (gwan ? '1' : '0') + '" aria-label="' + esc(aria) + '">' +
+  var qn = qualityNoteFor(dateStr, qualityRowKeySheet(secKey, it));       /* V3.1.0: 품질팀 의견 — 메모 있는 줄만 `품` 칩 */
+  var aria = (gwan ? '관) ' : '') + al.join(' ') + ' ' + (specR ? specR + ' ' : '') + fmtVol(q) + ' 세제곱미터' + boardDiffAria(bstat) + (em ? ' ERP 데이터 ' + erpMarkTitle(em) : '') + (qn ? ' 품질팀 의견 ' + qualityNoteLineText(qn) : '') + ' 상세 보기';
+  return '<button type="button" class="brow ' + (gwan ? 'gwanrow ' : '') + (aliasIsWideOne(al) ? 'olwide ' : '') + (qn ? 'hasq ' : '') + boardQtyClass(q) + '" data-b-kind="sheet" data-b-row="' + esc(it && it.row != null ? it.row : '') + '" data-b-sec="' + esc(secKey) + '" data-erp-gwan="' + (gwan ? '1' : '0') + '" aria-label="' + esc(aria) + '">' +
     aliasHtml(rawAlias, code, gwan) +
     boardMetaHtml({ spec: it && it.spec, adm: admInfo ? admInfo.adm : '', note: note, refNote: refNote, hlSpec: hl.spec, hlAdm: hl.adm }) +
     boardQtyColHtml(q, 0, bstat, hl.qty) +
+    qualityRowNoteHtml(qn) +
   '</button>';
 }
 function sortBoardEntries(entries){
@@ -8247,6 +8349,7 @@ function openItemSheet(ctx, trigger){
       editable: false, fields: [], canDelete: false, aliasRaw: fullName,
       client: client, site: r.site == null ? '' : r.site, name: fullName,
       gwan: erpRowGwan(r, '') || erpRowSectionOf(r, erpSecLookup()) === '관수분',
+      qkey: qualityRowKeyErp(r),                          /* V3.1.0: 품질팀 의견 rowKey (예정_ERP 행) */
       diff: erpDiffInfoFor_(ctx.date, 'e|' + ctx.idx) };   /* V2.3.4: 직전 복사 대비 수정/신규 안내 */
   } else {
     var d = DAYS[ctx.date];
@@ -8267,6 +8370,7 @@ function openItemSheet(ctx, trigger){
       aliasRaw: it.name || (pm ? detailDisplay(pm.client, pm.site) : ''),
       client: pm ? pm.client : '', site: pm ? pm.site : '', name: it.name || '',
       gwan: (secKey === '관수분') || isGwanText(it.name),
+      qkey: qualityRowKeySheet(secKey, it),               /* V3.1.0: 품질팀 의견 rowKey (예정 시트 행) */
       diff: erpDiffInfoFor_(ctx.date, 's|' + secKey + '|' + (Number(it.row) || 0)) };   /* V2.3.4 */
   }
   ITEM_CTX = data;
@@ -8309,6 +8413,11 @@ function renderItemSheet(){
     h += '<div class="irow" data-ifield="refnote"><span class="ik">비고(참고)</span>' + (d.refNote ? '<span class="iv refv" id="itemRef">' + esc(d.refNote) + '</span>' : '<span class="iv dim" id="itemRef">–</span>') + '</div>';
   }
   h += '</div>';
+  if (d.qkey) {                                          /* V3.1.0: 품질팀 의견 — 권한자는 입력 폼, 그 외는 작성된 의견만 */
+    var qn = qualityNoteFor(d.date, d.qkey);
+    var canQ = canEditQualityNote();
+    if (canQ || qn) h += qualitySectionHtml(d, qn, canQ);
+  }
   $('itemBody').innerHTML = h;
   var f = '';
   f += '<button type="button" class="ibtn ghost" id="itemHistoryBtn">거래처 이력 보기</button>';
@@ -8365,6 +8474,13 @@ $('itemSheet').addEventListener('click', function(ev){
     return;
   }
   if (t.closest('#itemHistoryBtn')) { openItemHistory(); return; }
+  if (t.closest('#itemQTags .qchip')) {                  /* V3.1.0: 품질 태그 빠른 선택(다중) */
+    var qchipEl = t.closest('.qchip');
+    var qon = qchipEl.getAttribute('aria-pressed') === 'true';
+    qchipEl.setAttribute('aria-pressed', qon ? 'false' : 'true');
+    return;
+  }
+  if (t.closest('#itemQSaveBtn')) { saveQualityNoteFromSheet(); return; }
   if (t.closest('#itemDupBtn')) {
     var u = ITEM_CTX;
     if (!u || u.kind !== 'sheet') return;
@@ -8392,6 +8508,86 @@ $('itemSheet').addEventListener('click', function(ev){
     return;
   }
 });
+$('itemSheet').addEventListener('keydown', function(ev){   /* V3.1.0: 품질 의견 메모에서 Enter → 저장 */
+  var t = ev.target;
+  if (ev.key === 'Enter' && t && t.id === 'itemQNote') { ev.preventDefault(); saveQualityNoteFromSheet(); }
+});
+/* ---------- V3.1.0: 품질팀 의견 섹션 (#itemSheet 안) ----------
+   작성 권한(품질팀·관리자): 태그 다중 선택 + 1줄 메모 + `품질 의견 저장` (둘 다 비우고 저장 → 삭제).
+   읽기 전용(영업·관리팀·일반 사원·공장장): 작성된 의견(태그·메모·작성자·시각)만 표시 — 폼·저장 버튼 숨김. */
+function qualitySectionHtml(d, qn, canQ){
+  var h = '<div class="qsec" id="itemQSec" data-qkey="' + esc(d.qkey || '') + '">' +
+    '<div class="qhead"><span class="qbadge" aria-hidden="true">품</span><span class="qtitle">품질팀 의견</span><span class="qsub">품질팀 · 관리자 작성</span></div>';
+  var view = '';
+  if (qn) {
+    view += '<div class="qview" id="itemQView">';
+    (qn.tags || []).forEach(function(t){ view += '<span class="qvchip">' + esc(t) + '</span>'; });
+    if (qn.note) view += '<span class="qvnote" id="itemQNoteText">' + esc(qn.note) + '</span>';
+    var meta = [qn.author, qn.updatedAt].filter(function(x){ return !!x; }).join(' · ');
+    if (meta) view += '<span class="qvmeta">' + esc(meta) + '</span>';
+    view += '</div>';
+  }
+  h += view;
+  if (!canQ) return h + '</div>';
+  var curTags = qn ? (qn.tags || []) : [];
+  var curNote = qn ? (qn.note || '') : '';
+  h += '<div class="qtags" id="itemQTags" role="group" aria-label="품질 태그 선택">';
+  QUALITY_TAG_OPTS.forEach(function(t){
+    var on = curTags.indexOf(t) >= 0;
+    h += '<button type="button" class="qchip" data-qtag="' + esc(t) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(t) + '</button>';
+  });
+  h += '</div>';
+  h += '<input type="text" class="qinput" id="itemQNote" maxlength="' + QUALITY_NOTE_MAX + '" autocomplete="off" placeholder="예: 감리 입회, 80mm Slump 확인" aria-label="품질팀 의견 메모" value="' + esc(curNote) + '">';
+  h += '<div class="qrow"><button type="button" class="qsave" id="itemQSaveBtn">품질 의견 저장</button></div>';
+  h += '<div class="qhint">태그와 메모를 모두 비우고 저장하면 이 현장의 품질 의견이 삭제됩니다.</div>';
+  h += '<div class="qerr" id="itemQErr" hidden></div>';
+  return h + '</div>';
+}
+var QUALITY_BUSY = false;
+function showQualityErr(msg){
+  var el = $('itemQErr');
+  if (!el) { if (msg) toast(msg, 3000); return; }
+  if (!msg) { el.hidden = true; el.textContent = ''; return; }
+  el.hidden = false; el.textContent = msg;
+}
+function saveQualityNoteFromSheet(){
+  var d = ITEM_CTX;
+  if (!d || !d.qkey || QUALITY_BUSY) return;
+  if (!canEditQualityNote()) return;
+  var sec = $('itemQSec');
+  if (!sec) return;
+  var picked = [];
+  Array.prototype.slice.call(sec.querySelectorAll('#itemQTags .qchip[aria-pressed="true"]')).forEach(function(b){ picked.push(b.getAttribute('data-qtag') || ''); });
+  var tags = QUALITY_TAG_OPTS.filter(function(t){ return picked.indexOf(t) >= 0; });
+  var inp = $('itemQNote');
+  var note = inp ? String(inp.value || '').replace(/\s+/g, ' ').trim() : '';
+  if (note.length > QUALITY_NOTE_MAX) note = note.slice(0, QUALITY_NOTE_MAX);
+  showQualityErr('');
+  var btn = $('itemQSaveBtn');
+  QUALITY_BUSY = true;
+  if (btn) { btn.disabled = true; btn.innerHTML = '<span class="sp" aria-hidden="true"></span>저장 중…'; }
+  dataApi('saveQualityNote', [TOK, deviceName(), { date: d.date, rowKey: d.qkey, client: d.client || d.fullName || '', site: d.site || '', tags: tags, note: note }]).then(function(res){
+    QUALITY_BUSY = false;
+    if (btn) { btn.disabled = false; btn.textContent = '품질 의견 저장'; }
+    if (!res || res.ok === false) { showQualityErr('품질 의견을 저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.'); return; }
+    if (Array.isArray(res.qualityNotes)) {
+      DATA.qualityNotes = res.qualityNotes;
+      QUALITY_NOTES_CACHE = { src: null, map: {} };
+      DATA_REV++;
+      try { saveCalCache(DATA); } catch (eC) {}
+    }
+    renderItemSheet();
+    if (!$('sheet').hidden) renderSheet(false);
+    toast(res.cleared ? '품질 의견을 삭제했어요' : '품질 의견을 저장했어요');
+  }).catch(function(e){
+    QUALITY_BUSY = false;
+    if (btn) { btn.disabled = false; btn.textContent = '품질 의견 저장'; }
+    var m = (e && e.message) ? e.message : String(e || '');
+    if (m.indexOf('AUTH_REQUIRED') >= 0) { handleAuthRequiredInApp(); return; }
+    if (m === 'FORBIDDEN') { showQualityErr('품질팀 또는 관리자만 품질 의견을 작성할 수 있어요.'); return; }
+    showQualityErr(apiErrMsg(e) || '품질 의견을 저장하지 못했어요.');
+  });
+}
 function buildSheetBody(d){
   var t = getTodayStr();
   var isPast = !!(t && SHEET_DATE && SHEET_DATE < t);
