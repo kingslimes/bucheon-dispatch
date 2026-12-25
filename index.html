@@ -2868,7 +2868,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
       </div>
       <span id="sumPaceSeg" class="pacepill">AI 예상 <b id="sumPace">0</b> ㎥<button type="button" class="paceinfo" id="paceInfoBtn" aria-label="AI 예상 설명" aria-expanded="false" aria-controls="paceTip" hidden>?</button></span>
       <div class="pacetip" id="paceTip" role="tooltip" hidden>
-        <p class="pt-head" id="paceTipHead">2026년 날씨별 출하 통계와 날씨 예보를 고려해 AI가 보수적으로 추정한 예상치입니다.</p>
+        <p class="pt-head" id="paceTipHead">2026년 날씨별 출하 통계와 날씨 예보를 고려해 AI가 보수적으로 추정한 예상치입니다. 확정 실적이 쌓여 월말이 될수록 실제 출하량과의 차이가 작아집니다.</p>
         <p class="pt-calc" id="paceTipCalc">계산: 실적 0 + 남은 평일 0일 보수 추정 0 = 0 ㎥</p>
         <p class="pt-foot" id="paceTipFoot"></p>
         <p class="pt-note" id="paceTipNote">예정 입력일은 예정값 그대로(기상 악화 시 하향) · 미예정 평일은 당월 평균 90%(연말·명절 전후 65%) · 폭염 35°C↑ 35% · 강한 비 10mm↑ 50% · 한파 -10°C↓ 65%</p>
@@ -3768,7 +3768,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V3.0.17';                      /* V3.0.17: 날짜 상세 — `본사·관수·개인·딜러` 중복 요약 줄 제거 + 날씨 아래 오전·오후 강수량(과거 실측·예보 확률) · 실적요약 주석 `단위: ㎥` 우측 정렬 · 예상 행 이탤릭 · 구분 열 가운데 정렬 */
+var APP_VER = 'V3.0.18';                      /* V3.0.18: 홈 `AI 예상 ?` 말풍선 설명에 `확정 실적이 쌓여 월말이 될수록 실제 출하량과의 차이가 작아집니다.` 한 문장 추가 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -5938,7 +5938,7 @@ function renderMonth(){
         ptip.hidden = true;
         if (pbtn) { pbtn.setAttribute('aria-expanded', 'false'); pbtn.classList.remove('open'); }
       } else {
-        $('paceTipHead').textContent = '2026년 날씨별 출하 통계와 날씨 예보를 고려해 AI가 보수적으로 추정한 예상치입니다.';
+        $('paceTipHead').textContent = '2026년 날씨별 출하 통계와 날씨 예보를 고려해 AI가 보수적으로 추정한 예상치입니다. 확정 실적이 쌓여 월말이 될수록 실제 출하량과의 차이가 작아집니다.';
         $('paceTipCalc').textContent = '계산: 실적 ' + fmt(actualTotal) + ' + 남은 평일 ' + paceCalc.days.length + '일 보수 추정 ' + fmt(paceCalc.remainSum) + ' = ' + fmt(pace) + ' ㎥';
         $('paceTipFoot').textContent = '평일 기준선 ' + fmt(paceCalc.baseAvg) + ' ㎥' + (paceCalc.baseSource === 'month' ? ' (경과 ' + paceCalc.baseElapsed + '일 평균)' : (paceCalc.baseSource === 'prev' ? ' (직전 월 평균)' : ' (최근 출하일 평균)')) + ' · 예정 ' + paceCalc.plannedDays + '일 · 미예정 ' + paceCalc.estDays + '일';
         $('paceTipNote').textContent = '예정 입력일은 예정값 그대로(기상 악화 시 하향) · 미예정 평일은 당월 평균 90%(연말·명절 전후 65%) · 폭염 35°C↑ 35% · 강한 비 10mm↑ 50% · 한파 -10°C↓ 65%';
