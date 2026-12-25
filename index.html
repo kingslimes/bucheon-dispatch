@@ -2743,7 +2743,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
       <strong id="sumAll">0</strong><span class="unit">㎥</span>
     </div>
     <div class="sum-target" id="sumTargetRow" hidden>
-      <span id="sumTargetSeg"><span class="tgt-month" id="sumMonthBtn">월목표 <b id="sumTarget">0</b> ㎥ · <b id="sumRate">0%</b></span><span class="tgt-sep" aria-hidden="true"> · </span><!-- V2.9.5: 연예상 — 연목표(분모)는 계산에만 쓰고 화면에는 연예상 금액·달성률만 표시 --><!-- V3.0.5: 월목표·연예상 요약 줄은 누를 수 없는 담백한 일반 텍스트(그래프 팝업 제거) --><span class="tgt-year" id="sumYearSeg">연예상 <b id="sumYearActual">0</b> ㎥ · <b id="sumYearRate">0%</b></span></span>
+      <span id="sumTargetSeg"><span class="tgt-month" id="sumMonthBtn">월목표 <b id="sumTarget">0</b> ㎥ · <b id="sumRate">0%</b></span><span class="tgt-sep" id="sumYearSep" aria-hidden="true"> · </span><!-- V2.9.5: 연예상 — 연목표(분모)는 계산에만 쓰고 화면에는 연예상 금액·달성률만 표시 --><!-- V3.0.5: 월목표·연예상 요약 줄은 누를 수 없는 담백한 일반 텍스트(그래프 팝업 제거) --><!-- V3.0.9: 2027년부터 연예상 → 연누계(1월은 숨김). 라벨·달성률 묶음을 각각 토글 --><span class="tgt-year" id="sumYearSeg"><span id="sumYearLabel">연예상</span> <b id="sumYearActual">0</b> ㎥<span id="sumYearRateWrap"> · <b id="sumYearRate">0%</b></span></span></span>
       <span id="sumPaceSeg" class="pacepill">페이스 예상 <b id="sumPace">0</b> ㎥<button type="button" class="paceinfo" id="paceInfoBtn" aria-label="페이스 예상 설명" aria-expanded="false" aria-controls="paceTip" hidden>?</button></span>
       <div class="pacetip" id="paceTip" role="tooltip" hidden>
         <p class="pt-head" id="paceTipHead">2026년 날씨별 출하 통계와 날씨 예보를 고려해 AI가 보수적으로 추정한 예상치입니다.</p>
@@ -3589,7 +3589,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V3.0.8';                       /* V3.0.8: 예상물량 카드(예정_ERP·한눈에 현황판·맞춤) 거래처명/규격·혼화/수량 열 정렬 통일 — 관) 고정 슬롯 */
+var APP_VER = 'V3.0.9';                       /* V3.0.9: 2027년부터 연예상 → 연누계 전환(1월은 월누계와 중복이라 연누계 줄 숨김) */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -5474,6 +5474,10 @@ function renderSeoincheonMonth(){
     tgtRow.hidden = false;
     $('sumTargetSeg').hidden = false;
     $('sumYearSeg').hidden = false;
+    /* V3.0.9: 부천 탭에서 숨긴 연누계 구분점·라벨·달성률을 서인천 기본 표기(연예상 0 ㎥ · 0%)로 되돌린다 */
+    var ySepS = $('sumYearSep'); if (ySepS) ySepS.hidden = false;
+    var yLblS = $('sumYearLabel'); if (yLblS) yLblS.textContent = '연예상';
+    var yRateWrapS = $('sumYearRateWrap'); if (yRateWrapS) yRateWrapS.hidden = false;
     $('sumPaceSeg').hidden = true;      /* 페이스 예상은 실적이 있어야 계산 — 서인천은 숨김 */
     $('sumTarget').textContent = '0';
     $('sumRate').textContent = '0%';
@@ -5609,16 +5613,45 @@ function renderMonth(){
       /* V2.9.1: 월목표 옆에 연예상 / 연목표(460,000 ㎥ · 2027년 480,000) · 연예상 달성률
          — 연예상 = 1~직전월 확정 실적 + 이번 달(실적 + 남은 예상 = 월목표 % 에 쓰는 바로 그 값) + 미래 월 예상(있으면)
          → yearForecastFor() 가 월 출하 예상과 같은 기준으로 그 해 1~12월을 합산한다. */
+      /* V3.0.9: 2027년부터 연예상 → 연누계 전환 (조회 중인 연·월 y, m 기준)
+         · y <= 2026        : 기존 연예상(연간 출하 예상) 로직·문구 그대로
+         · y >= 2027, m = 1 : 연누계가 월누계와 중복 → 연예상/연누계 줄 자체를 숨김(구분점 · 도 함께, 빈 줄·빈 여백 없음)
+         · y >= 2027, m >= 2: y년 1월 1일 ~ 해당 월 말일(또는 오늘) 실제 출하 실적(actuals) 합계 = 연누계,
+                              연간 목표(월목표 탭 12개월 합계) 대비 % — 목표 없으면 금액만 표시 */
       var yTarget = yearTargetFor(y);
       var ySeg = $('sumYearSeg');
-      if (ySeg) ySeg.hidden = !(yTarget > 0);
-      if (yTarget > 0) {
-        var yForecast = yearForecastFor(y, todayStr);
-        $('sumYearActual').textContent = fmt(yForecast);
-        var ytEl = $('sumYearTarget'); if (ytEl) ytEl.textContent = fmt(yTarget);   /* V2.9.5: 화면 표시는 뺐고 값만 유지 */
-        var yRate = Math.round(yForecast / yTarget * 1000) / 10;
-        $('sumYearRate').textContent = yRate.toFixed(1).replace(/\.0$/, '') + '%';
+      var ySep = $('sumYearSep');
+      var yLbl = $('sumYearLabel');
+      var yRateWrap = $('sumYearRateWrap');
+      var showYear = false;
+      if (y <= 2026) {
+        showYear = yTarget > 0;
+        if (showYear) {
+          var yForecast = yearForecastFor(y, todayStr);
+          if (yLbl) yLbl.textContent = '연예상';
+          $('sumYearActual').textContent = fmt(yForecast);
+          var ytEl = $('sumYearTarget'); if (ytEl) ytEl.textContent = fmt(yTarget);   /* V2.9.5: 화면 표시는 뺐고 값만 유지 */
+          if (yRateWrap) yRateWrap.hidden = false;
+          var yRate = Math.round(yForecast / yTarget * 1000) / 10;
+          $('sumYearRate').textContent = yRate.toFixed(1).replace(/\.0$/, '') + '%';
+        }
+      } else if (m >= 2) {
+        var yMonthEnd = y + '-' + pad2(m) + '-' + pad2(dim);
+        var yCutoff = (todayStr && todayStr < yMonthEnd) ? todayStr : yMonthEnd;
+        var yActual = yearActualFor(y, yCutoff);
+        showYear = true;
+        if (yLbl) yLbl.textContent = '연누계';
+        $('sumYearActual').textContent = fmt(yActual);
+        if (yTarget > 0) {
+          if (yRateWrap) yRateWrap.hidden = false;
+          var y2Rate = Math.round(yActual / yTarget * 1000) / 10;
+          $('sumYearRate').textContent = y2Rate.toFixed(1).replace(/\.0$/, '') + '%';
+        } else if (yRateWrap) {
+          yRateWrap.hidden = true;
+        }
       }
+      if (ySeg) ySeg.hidden = !showYear;
+      if (ySep) ySep.hidden = !showYear;
     }
     if (hasP) $('sumPace').textContent = fmt(pace);
     /* V1.8.1: 페이스 예상 ? 설명 말풍선 — 이번 달 실제 계산식 */
