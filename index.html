@@ -115,6 +115,8 @@ button:disabled{cursor:not-allowed;opacity:.55}
   display:flex;align-items:center;justify-content:center;box-shadow:0 5px 12px rgba(30,58,95,.26)}
 .brand-logo img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}
 .brand-txt{min-width:0;display:flex;flex-direction:column;gap:1px}
+/* V3.0.7: 상단 왼쪽 제목 블록 3연타 — 글자 선택·탭 강조 방지 */
+.brand,#brandTap{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .brand h1{margin:0;font-size:17px;line-height:1.18;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand .sub{margin:0;font-size:11px;line-height:1.2;color:var(--navy);font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .user{display:flex;align-items:center;gap:8px;flex:none}
@@ -2448,6 +2450,12 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .daily-btns button{flex:1}
 /* V3.0.3: 🔔 알림 켜기/끄기 확인 모달 */
 .ncmodal{max-width:340px}
+/* V3.0.7: 제작자·버전 정보 팝업 (상단 왼쪽 제목 3연타) */
+.aboutmodal{max-width:340px;text-align:left}
+.aboutmodal h2{margin:0;font-size:16px;font-weight:800;color:var(--slate-900);letter-spacing:-.01em;word-break:keep-all}
+.aboutmodal .aboutmeta{margin:0;font-size:13.5px;font-weight:800;color:var(--navy-strong);line-height:1.45}
+.aboutmodal .aboutnote{margin:0;font-size:12px;font-weight:600;color:var(--slate-500);line-height:1.45}
+.aboutmodal .dbtns{margin-top:2px}
 .ncmodal .dmsg{font-size:13.5px;font-weight:700;color:var(--slate-700)}
 /* ⑥ 복제 날짜 선택 모달 */
 .dupmodal{max-width:400px}
@@ -2666,7 +2674,8 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 <!-- ============ 달력 ============ -->
 <div id="app" hidden>
   <header class="topbar">
-    <div class="brand">
+    <!-- V3.0.7: 이 블록을 1.5초 안에 3번 탭하면 제작자·버전 정보 팝업(#aboutModal)이 열린다 -->
+    <div class="brand" id="brandTap">
       <div class="brand-logo" aria-hidden="true">
         <img src="icon-192.png?v=14b" alt="" width="192" height="192">
       </div>
@@ -3406,6 +3415,17 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 </div>
 
 <!-- ============ V3.0.3: 🔔 알림 켜기/끄기 확인 모달 ============ -->
+<!-- ============ V3.0.7: 제작자·버전 정보 팝업 (상단 왼쪽 제목 3연타) ============ -->
+<div id="aboutModal" class="overlay overlay-top" hidden>
+  <div class="backdrop" id="aboutBackdrop"></div>
+  <div class="modal dmodal aboutmodal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" aria-describedby="aboutMeta aboutNote">
+    <h2 id="aboutTitle">🥚 레미콘 업무보드 · V3.0.7</h2>
+    <p class="dmsg aboutmeta" id="aboutMeta">최초 제작일: 2026-12-21 · 제작자: 이준규 과장</p>
+    <p class="dmsg aboutnote" id="aboutNote">한일시멘트 부천공장 영업팀 · 사내 인증 전용</p>
+    <div class="dbtns"><button type="button" class="btn-ghost" id="aboutCloseBtn">닫기</button></div>
+  </div>
+</div>
+
 <div id="notifyConfirm" class="overlay overlay-top" hidden>
   <div class="backdrop" id="notifyBackdrop"></div>
   <div class="modal dmodal ncmodal" role="alertdialog" aria-modal="true" aria-labelledby="notifyConfirmTitle" aria-describedby="notifyConfirmMsg">
@@ -3556,7 +3576,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V3.0.7';                       /* V3.0.7: footer 왼쪽 `📘 매뉴얼` 버튼 → manual_bucheon_dispatch.pdf 새 창으로 열기 */
+var APP_VER = 'V3.0.7';                       /* V3.0.7: footer 왼쪽 `📘 매뉴얼` 버튼 → manual_bucheon_dispatch.pdf 새 창으로 열기 + 상단 왼쪽 제목 3연타 → 제작자·버전 정보 팝업 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -15338,6 +15358,8 @@ document.addEventListener('keydown', function(ev){
     }
     return;
   }
+  /* V3.0.7: 제작자·버전 정보 팝업이 열려 있으면 그것만 먼저 닫는다 */
+  if ($('aboutModal') && !$('aboutModal').hidden) { closeAboutModal(true); return; }
   /* V3.0.3: 🔔 알림 켜기/끄기 확인 모달이 열려 있으면 그것만 먼저 닫는다 (취소와 같다) */
   if ($('notifyConfirm') && !$('notifyConfirm').hidden) { closeNotifyConfirm(true); return; }
   /* V2.9.4: 가동차량 입력 · 복제 날짜 선택 · 임원 요약 팝업이 열려 있으면 그것만 먼저 닫는다 */
@@ -17252,6 +17274,61 @@ function notifyConfirmApprove(){
   if (mode === 'disable') osRequestDisable();
   else osRequestEnable();
 }
+/* ================= V3.0.7: 제작자·버전 정보 팝업 =================
+   상단 왼쪽 제목 블록(브랜드·제목)을 1.5초 안에 3번 탭하면 열린다. 바깥(배경) 클릭 · ESC · 닫기로 닫힌다. */
+var ABOUT_TAP_MAX = 3;
+var ABOUT_TAP_WINDOW = 1500;   /* ms — 3번째 탭이 1번째 탭으로부터 1.5초 안 */
+var ABOUT_TAP_TS = [];
+var ABOUT_LAST_FOCUS = null;
+function openAboutModal(){
+  var el = $('aboutModal');
+  if (!el) return;
+  var ttl = $('aboutTitle');
+  if (ttl) ttl.textContent = '🥚 레미콘 업무보드 · ' + APP_VER;
+  try { clearTimeout(toast._tm); var tst = $('toast'); if (tst) tst.classList.remove('show'); } catch (e0) {}
+  ABOUT_LAST_FOCUS = document.activeElement;
+  el.hidden = false;
+  try { var cb = $('aboutCloseBtn'); if (cb) cb.focus({ preventScroll: true }); } catch (e) {}
+}
+function closeAboutModal(refocus){
+  var el = $('aboutModal');
+  if (!el || el.hidden) return;
+  el.hidden = true;
+  ABOUT_TAP_TS = [];
+  var last = ABOUT_LAST_FOCUS;
+  ABOUT_LAST_FOCUS = null;
+  if (refocus && last && last.focus) { try { last.focus({ preventScroll: true }); } catch (e) {} }
+}
+function aboutTap(ev){
+  /* V3.0.7: 단조 시계(performance.now) — 기기 시계가 바뀌어도 1.5초 창이 흔들리지 않는다 */
+  var now = (window.performance && typeof performance.now === 'function') ? performance.now() : Date.now();
+  /* 1.5초 창을 벗어난 이전 탭은 버린다 */
+  if (!ABOUT_TAP_TS.length || now - ABOUT_TAP_TS[ABOUT_TAP_TS.length - 1] > ABOUT_TAP_WINDOW) ABOUT_TAP_TS = [];
+  ABOUT_TAP_TS.push(now);
+  /* 1번째 탭 기준 1.5초를 넘은 오래된 탭은 정리 */
+  while (ABOUT_TAP_TS.length && now - ABOUT_TAP_TS[0] > ABOUT_TAP_WINDOW) ABOUT_TAP_TS.shift();
+  if (ABOUT_TAP_TS.length >= ABOUT_TAP_MAX) {
+    ABOUT_TAP_TS = [];
+    if (ev && ev.preventDefault) ev.preventDefault();
+    openAboutModal();
+  }
+}
+function aboutBind(){
+  var bt = $('brandTap');
+  if (bt && !bt.__aboutBound) {
+    bt.__aboutBound = true;
+    bt.addEventListener('click', aboutTap);
+    /* 3연타 시 글자 선택·드래그 방지 */
+    bt.addEventListener('selectstart', function(ev){ ev.preventDefault(); });
+    bt.addEventListener('dblclick', function(ev){ ev.preventDefault(); });
+  }
+  var am = $('aboutModal');
+  if (am) {
+    var ab = $('aboutBackdrop'); if (ab) ab.addEventListener('click', function(){ closeAboutModal(true); });
+    var ac = $('aboutCloseBtn'); if (ac) ac.addEventListener('click', function(){ closeAboutModal(true); });
+  }
+}
+aboutBind();
 function osRequestDisable(){
   if (!OS_STATE.ready || !OS_REF) {
     toast('알림 서비스를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.', 3200);
