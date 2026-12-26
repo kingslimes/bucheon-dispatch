@@ -3903,7 +3903,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
     <p class="dmsg" id="erpModifyDesc"></p>
     <form id="erpModifyForm" novalidate>
       <div class="frow2">
-        <div class="fld"><label for="erpModifySpec">규격</label><input id="erpModifySpec" type="text" maxlength="60" autocomplete="off"></div>
+        <div class="fld"><label for="erpModifySpec">규격</label><input id="erpModifySpec" type="text" maxlength="60" autocomplete="off" placeholder="예: R2524012"></div>
         <div class="fld"><label for="erpModifyAdm">혼화제</label><input id="erpModifyAdm" type="text" maxlength="60" autocomplete="off"></div>
       </div>
       <div class="fld"><label for="erpModifyQty">물량 (㎥)</label><input id="erpModifyQty" type="text" inputmode="decimal" maxlength="10" autocomplete="off"></div>
@@ -4026,7 +4026,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V3.2.2';                      /* V3.2.2: ＋ 추가요청 = 12/29 추가 폼 통일 · 영업팀 전원 승인 · 입력요청·변경요청·삭제요청 3대 카드 · 롱프레스 [변경]|[삭제] */
+var APP_VER = 'V3.2.3';                      /* V3.2.3: 변경요청 카드·입력 모달·반영 확인 팝업·상세 모달의 규격 표기를 formatSpecR() R 형식으로 통일 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -8877,12 +8877,13 @@ function renderItemSheet(){
     var modE = erpModifyFor(d.date, d.qkey);   /* V3.2.2: 변경요청(승인 대기 / 적용됨) */
     if (modE) {
       var modApplied = modE.applied === true;
-      var mSpecCh = String(modE.origSpec || '').trim() !== String(modE.newSpec || '').trim();
+      var mOrigSpecR = formatSpecR(modE.origSpec || ''), mNewSpecR = formatSpecR(modE.newSpec || '');   /* V3.2.3: 규격 R 표기 통일 */
+      var mSpecCh = mOrigSpecR !== mNewSpecR;
       var mAdmCh = String(modE.origAdm || '').trim() !== String(modE.newAdm || '').trim();
       var mQtyCh = (Number(modE.origQty) || 0) !== (Number(modE.newQty) || 0);
       h += '<div class="ecsec modsec ' + (modApplied ? 'conf' : 'req') + '" id="itemModSec" data-key="' + esc(d.qkey || '') + '">' +
         '<div class="echead"><span class="ecbadge">' + (modApplied ? '변경됨' : '변경요청') + '</span><span class="ectitle">' + (modApplied ? ('원래 ' + esc(fmtVol(modE.origQty)) + '㎥ → 지금 ' + esc(fmtVol(modE.newQty)) + '㎥') : '변경 승인 대기') + '</span></div>' +
-        (mSpecCh ? '<div class="ecrow" id="itemModSpec"><span class="ek">규격</span><span class="ev">' + esc(modE.origSpec || '–') + ' → ' + esc(modE.newSpec || '–') + '</span></div>' : '') +
+        (mSpecCh ? '<div class="ecrow" id="itemModSpec"><span class="ek">규격</span><span class="ev">' + esc(mOrigSpecR || '–') + ' → ' + esc(mNewSpecR || '–') + '</span></div>' : '') +
         (mAdmCh ? '<div class="ecrow" id="itemModAdm"><span class="ek">혼화제</span><span class="ev">' + esc(modE.origAdm || '–') + ' → ' + esc(modE.newAdm || '–') + '</span></div>' : '') +
         (mQtyCh ? '<div class="ecrow" id="itemModQty"><span class="ek">물량</span><span class="ev">' + esc(fmtVol(modE.origQty)) + ' → ' + esc(fmtVol(modE.newQty)) + '㎥</span></div>' : '') +
         (modE.memo ? '<div class="ecrow"><span class="ek">메모</span><span class="ev">' + esc(modE.memo) + '</span></div>' : '') +
@@ -9163,8 +9164,8 @@ function erpModDiffText(m){
   /* V3.2.2: 좁은 카드에서도 가장 중요한 물량 변화(전 → 후)가 먼저 보이게 물량 → 규격 → 혼화제 순 */
   if ((Number(m && m.origQty) || 0) !== (Number(m && m.newQty) || 0))
     bits.push(fmtVol(m.origQty) + ' → ' + fmtVol(m.newQty) + '㎥');
-  var os = String(m && m.origSpec != null ? m.origSpec : '').trim();
-  var ns = String(m && m.newSpec != null ? m.newSpec : '').trim();
+  var os = formatSpecR(m && m.origSpec != null ? m.origSpec : '');   /* V3.2.3: 25-24-015 → R2524015 */
+  var ns = formatSpecR(m && m.newSpec != null ? m.newSpec : '');
   if (os !== ns) bits.push((os || '–') + ' → ' + (ns || '–'));
   var oaR = String(m && m.origAdm != null ? m.origAdm : '').trim();
   var naR = String(m && m.newAdm != null ? m.newAdm : '').trim();
@@ -9484,7 +9485,7 @@ function openErpModifyModal(date, rowKey){
     preQty = (pend.newQty != null && pend.newQty !== '') ? pend.newQty : curQty;
     preMemo = pend.memo || '';
   }
-  $('erpModifySpec').value = preSpec == null ? '' : String(preSpec);
+  $('erpModifySpec').value = preSpec == null ? '' : formatSpecR(String(preSpec));   /* V3.2.3: 25-24-015 대신 R2524015 로 채움 */
   $('erpModifyAdm').value = preAdm == null ? '' : String(preAdm);
   $('erpModifyQty').value = preQty == null ? '' : String(preQty);
   $('erpModifyMemo').value = preMemo;
@@ -9506,7 +9507,7 @@ function erpModifySubmit(ev){
   var u = ERP_MODIFY_UI;
   if (!u.open || u.busy) return;
   erpModifyResetInvalid();
-  var specR = String(($('erpModifySpec') || {}).value || '').replace(/\s+/g, ' ').trim();
+  var specR = formatSpecR(String(($('erpModifySpec') || {}).value || '').replace(/\s+/g, ' ').trim());   /* V3.2.3: 25-24-012 → R2524012 로 저장 */
   var admR = String(($('erpModifyAdm') || {}).value || '').replace(/\s+/g, ' ').trim();
   var qtyRaw = String(($('erpModifyQty') || {}).value || '').replace(/[,\s]/g, '');
   var memo = String(($('erpModifyMemo') || {}).value || '').trim();
@@ -9515,7 +9516,7 @@ function erpModifySubmit(ev){
   else if (/^[=+@]/.test(admR)) { bad = '혼화제 맨 앞에 = + @ 는 쓸 수 없어요.'; markInvalid('erpModifyAdm', true); }
   else if (/^=/.test(memo)) { bad = '메모 맨 앞에 = 는 쓸 수 없어요.'; markInvalid('erpModifyMemo', true); }
   else if (!qtyRaw || !isFinite(qty) || qty <= 0) { bad = '물량은 0보다 큰 숫자로 입력해 주세요.'; markInvalid('erpModifyQty', true); }
-  else if (specR === String(u.origSpec || '').trim() && admR === String(u.origAdm || '').trim() && qty === Number(u.origQty)) {
+  else if (specR === formatSpecR(u.origSpec || '') && admR === String(u.origAdm || '').trim() && qty === Number(u.origQty)) {
     bad = '바뀐 값이 없어요. 규격·혼화제·물량 중 하나 이상 바꿔 주세요.';
   }
   if (bad) { var e0 = $('erpModifyErr'); if (e0) { e0.hidden = false; e0.textContent = bad; } return; }
@@ -9777,6 +9778,15 @@ function erpLongPressConsumeClick(){
       var e = $('erpModifyErr'); if (e && !e.hidden) { e.hidden = true; e.textContent = ''; }
     });
   });
+  var mspec = $('erpModifySpec');   /* V3.2.3: 변경요청 모달 규격 입력 확정 시 R 형식 자동 변환 (25-24-012 → R2524012) */
+  if (mspec) {
+    var convModifySpec = function(){
+      var v0 = formatSpecR(String(mspec.value || '').trim());
+      if (v0 !== mspec.value) { mspec.value = v0; try { mspec.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {} }
+    };
+    mspec.addEventListener('change', convModifySpec);
+    mspec.addEventListener('blur', convModifySpec);
+  }
   var no = $('erpCancelNoBtn'); if (no) no.addEventListener('click', function(){ closeErpCancelConfirm(true); });
   var ok = $('erpCancelOkBtn'); if (ok) ok.addEventListener('click', erpCancelSubmit);
   var bd = $('erpCancelBackdrop'); if (bd) bd.addEventListener('click', function(){ if (Date.now() - (ERP_CANCEL_UI.openedAt || 0) > 350) closeErpCancelConfirm(true); });
