@@ -4078,7 +4078,7 @@ body{min-height:var(--fit-vh, 100vh);min-height:var(--fit-vh, 100dvh)}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V3.3.0';                      /* V3.3.0: 서인천 탭 자료실·새로고침·거래처 찾기 노출 + 자료실·거래처 찾기 공장별 분리 + PDF·사진 뷰어 흰 여백 자동 자르기 + 날짜 팝업 스와이프 스무스 전환 */
+var APP_VER = 'V3.3.1';                      /* V3.3.1: 로그인한 직원의 소속 공장(부천|서인천)을 첫 화면 탭으로 자동 선택 — 서인천 직원은 서인천 탭에서 시작, 새 로그인 시 초기화 · 같은 세션 새로고침은 보던 탭 유지 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -4441,6 +4441,7 @@ function apiErrMsg(e){
 /* ---------- 상태 ---------- */
 var VIEW = 'calendar';                        /* V2.9.5: 'calendar' | 'returns' (주간회의 화면 제거) */
 var TEAM_TAB = 'bucheon';                     /* V3.0: 'bucheon' | 'seoincheon' — 공장 탭(서인천은 같은 달력 틀에 빈 데이터) */
+var USER_PLANT = '';                          /* V3.3.1: 로그인한 직원의 소속 공장('bucheon' | 'seoincheon') — checkSession·loginVerify 응답 defaultPlant 로 정한다 */
 var DIR_EDITING = false;                      /* V1.8: 공장장 지시사항 입력 중 여부 */
 var MEET_OPEN = null;
 var MEET_DATE = '';                            /* V1.8.1: 선택된 주간회의 날짜(비면 최신) */
@@ -5026,6 +5027,7 @@ $('step2').addEventListener('submit', function(ev){
     if (res && res.ok) {
       adoptToken(res.token);
       USER = { name: res.name, email: res.email, isAdmin: String(res.email || '').toLowerCase() === ADMIN_EMAIL };
+      applyHomePlant(res, false);   /* V3.3.1: 새 로그인 — 소속 공장 탭으로 첫 화면 초기화 */
       if (res.mustChange) {
         stopTimer();
         $('setPwMsg').textContent = RESET_MODE
@@ -5194,7 +5196,8 @@ function loadCalCache(){
 function clearCalCache(){ try { localStorage.removeItem(CAL_CACHE_KEY); } catch (e) {} }
 function lockScreen(msg){
   DATA = null; DAYS = {}; PERMS = null; REPORTS = {};
-  DIR_EDITING = false; MEET_OPEN = null; MEET_DATE = ''; MEET_EDIT = null; MEET_BUSY = false; VIEW = 'calendar'; TEAM_TAB = 'bucheon';
+  DIR_EDITING = false; MEET_OPEN = null; MEET_DATE = ''; MEET_EDIT = null; MEET_BUSY = false; VIEW = 'calendar'; TEAM_TAB = 'bucheon'; USER_PLANT = '';
+  clearSavedTeamTab();
   try { applyView('calendar'); } catch (e) {}
   clearCalCache();
   hideNetWarn();
@@ -5374,7 +5377,8 @@ $('logoutBtn').addEventListener('click', function(){
   try { osLogoutUser(); resetFleetState(); } catch (e0) {}   /* V2.9.4: 푸시 로그아웃 · 가동차량 상태 초기화 */
   localLogout();
   USER = null; DATA = null; DAYS = {}; viewYM = null; PERMS = null; REPORTS = {};
-  DIR_EDITING = false; MEET_OPEN = null; MEET_DATE = ''; MEET_EDIT = null; MEET_BUSY = false; VIEW = 'calendar'; TEAM_TAB = 'bucheon';
+  DIR_EDITING = false; MEET_OPEN = null; MEET_DATE = ''; MEET_EDIT = null; MEET_BUSY = false; VIEW = 'calendar'; TEAM_TAB = 'bucheon'; USER_PLANT = '';
+  clearSavedTeamTab();
   DETAIL_MONTHS = {}; DETAIL_FETCHING = {}; DETAIL_FETCH_FAILED = {}; CLIENT_HISTORY_CACHE = {}; CLIENT_CTX = null;
   try { applyView('calendar'); } catch (e) {}
   clearCalCache();
@@ -6067,6 +6071,21 @@ function computeConservativePace(y, m, todayStr, actualTotal){
    숫자는 모두 0, 일자별 물량 알약은 전부 비어 있고, 부천 데이터(DAYS·실적·예정·보고·목표)는 읽지 않는다 */
 function renderSeoincheonMonth(){
   if (!viewYM) ensureViewYM();
+  /* V3.3.1: 서인천이 첫 화면(소속 공장 자동 선택)이 되어도 `부천 | 서인천` 공장 탭 바가 보이도록
+     부천 renderMonth 가 하던 탭 바·권한 버튼 노출 동기화를 서인천 달력에서도 맞춘다 */
+  var ttS = $('teamTabs');
+  var retLoggedInS = !!(USER || PERMS);
+  if (ttS) ttS.hidden = !(retLoggedInS || canViewWeekly() || canUseDocs());
+  var tdTabS = $('tabDocs'); if (tdTabS) tdTabS.hidden = !canUseDocs();
+  var trTabS = $('tabReturns'); if (trTabS) trTabS.hidden = !retLoggedInS;
+  var frTabS = $('footReportBtn');
+  if (frTabS) {
+    frTabS.hidden = !(canViewReports() && writableTeams().length > 0);
+    var frHeadS = (reportOnlyTeam() === 'head');
+    frTabS.textContent = frHeadS ? '지시작성' : '보고작성';
+    frTabS.title = frHeadS ? '공장장 지시 작성' : '팀장 보고 작성';
+  }
+  syncTeamTabs();
   var y = viewYM.y, m = viewYM.m;
   $('monthTitle').textContent = y + '년 ' + m + '월';
   var lg = $('reportLegend'); if (lg) lg.hidden = true;
@@ -7029,6 +7048,44 @@ function applyTeamTab(t){
   try { renderMonth(); } catch (e) {}
   try { scheduleHomeFit(0); } catch (e) {}
 }
+/* ================= V3.3.1: 소속 공장별 첫 화면 자동 선택 =================
+   · 부천 직원 → 첫 화면 `부천` 탭, 서인천 직원 → 첫 화면 `서인천` 탭.
+   · 판별은 로그인·세션 응답(authApi checkSession·loginVerify)의 `defaultPlant` — 레미콘 영업지도 V2.7.3 서버 defaultPlant_
+     (서인천 영업팀 4명만 seoincheon, 그 밖은 bucheon). 없으면 서인천공장 영업팀 4명 이메일 아이디로 판별.
+   · 판별 불명·공통·관리자(hn2008·hysung 등) → bucheon.
+   · 탭은 잠그지 않는다 — 수동으로 부천|서인천을 언제든 오간다.
+   · 같은 로그인 세션에서 새로고침하면 보던 탭을 유지(sessionStorage `bcd_team_tab_v1`={tok,tab}),
+     새 로그인(토큰이 바뀜)에서는 소속 공장 탭으로 초기화한다. */
+var TEAM_TAB_KEY = 'bcd_team_tab_v1';
+var SEOINCHEON_STAFF_IDS = ['alla4444', 'kmh', 'mjh0609', 'bbbbb8442'];   /* 서인천공장 영업팀 4명(정성진·곽명환·명지호·천도건) — 영업지도 SALESMAP_SEO_TEAM 과 같은 명단 */
+function plantNorm_(t){ return (t === 'seoincheon' || t === 'seo' || t === '서인천' || t === '서인천공장') ? 'seoincheon' : 'bucheon'; }
+function plantFromAuthRes(res){
+  if (res && res.defaultPlant) return plantNorm_(res.defaultPlant);
+  var em = String((res && res.email) || (USER && USER.email) || '').toLowerCase();
+  var at = em.indexOf('@');
+  var local = at >= 0 ? em.slice(0, at) : em;
+  return SEOINCHEON_STAFF_IDS.indexOf(local) >= 0 ? 'seoincheon' : 'bucheon';
+}
+function loadSavedTeamTab(tok){
+  if (!tok) return '';
+  try {
+    var o = JSON.parse(sessionStorage.getItem(TEAM_TAB_KEY) || 'null');
+    if (o && o.tok === tok && (o.tab === 'bucheon' || o.tab === 'seoincheon')) return o.tab;
+  } catch (e) {}
+  return '';
+}
+function saveTeamTab(tok, tab){
+  if (!tok) return;
+  try { sessionStorage.setItem(TEAM_TAB_KEY, JSON.stringify({ tok: tok, tab: plantNorm_(tab) })); } catch (e) {}
+}
+function clearSavedTeamTab(){ try { sessionStorage.removeItem(TEAM_TAB_KEY); } catch (e) {} }
+/** 로그인·세션 확인 직후 — 소속 공장을 첫 화면 탭으로. keepSaved=true(같은 세션 새로고침)면 사용자가 보던 탭 유지 */
+function applyHomePlant(res, keepSaved){
+  USER_PLANT = plantFromAuthRes(res);
+  var saved = keepSaved ? loadSavedTeamTab(TOK) : '';
+  if (!keepSaved) clearSavedTeamTab();
+  applyTeamTab(saved || USER_PLANT);
+}
 function applyView(v){
   if (v === 'meeting') v = 'calendar';   /* V2.9.5: 주간회의 화면 제거 — 요청이 와도 달력으로 */
   if (TEAM_TAB === 'seoincheon') v = 'calendar';   /* V3.0: 서인천 탭은 빈 화면 — 회차내역 등 부천 화면을 열지 않는다 */
@@ -7062,6 +7119,7 @@ if ($('teamTabs')) $('teamTabs').addEventListener('click', function(ev){
   var b = ev.target.closest ? ev.target.closest('.ttab') : null;
   if (!b) return;
   applyTeamTab(b.getAttribute('data-team') || 'bucheon');
+  saveTeamTab(TOK, TEAM_TAB);   /* V3.3.1: 수동 선택 — 같은 로그인 세션의 새로고침에서만 유지(새 로그인은 소속 공장으로 초기화) */
 });
 
 /* ---------- V1.9.6: 달력 좌우 스와이프 월 이동 (감도 밸런스 조정) ----------
@@ -20997,6 +21055,7 @@ function boot(){
           hideNetWarn();
           if (c.src === 'own') setToken(c.tok); else adoptToken(c.tok);
           USER = { name: res.name, email: res.email, isAdmin: String(res.email || '').toLowerCase() === ADMIN_EMAIL };
+          applyHomePlant(res, true);   /* V3.3.1: 소속 공장 첫 화면 — 같은 세션 새로고침이면 보던 탭 유지 */
           lockMsg('');
           if (res.mustChange) {
             RESET_MODE = false;
