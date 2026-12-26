@@ -4026,7 +4026,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V3.2.4';                      /* V3.2.4: 당일 요청 물량(입력요청·변경요청·삭제요청, 미승인 대기 포함)을 총 물량(erpEffectiveTotal·#sheetTotal)에 즉시 반영 */
+var APP_VER = 'V3.2.5';                      /* V3.2.5: 삭제요청 대기 중에는 예정표 줄·빨강 카드에 원래 수량 유지(총 물량 계산은 0) · [승인] 때만 1㎥ 확정 취소 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -8135,7 +8135,8 @@ function canEditQualityNote(){
    DATA.erpCancels: [{ date, rowKey, origQty, canceled, author, authorEmail, updatedAt, erpConfirmed, confirmedBy }]
    · 추가요청: checked=false → `입력요청` 배지(연한 점선 톤) · 구역 카드 합계·건수 제외 / checked=true → 배지 제거 · 정상 톤 · 구역 카드 합계 포함.
      V3.2.4: 상단 총 물량(erpEffectiveTotal)은 checked 여부와 무관하게 입력요청 물량을 즉시 합산한다(승인해도 같은 요청 1건이라 중복 없음).
-   · 취소    : 예정_ERP 행을 `취소` 하면 물량 1㎥ · 배지 `취소요청`(erpConfirmed=false) / `취소`(erpConfirmed=true) · 합계에 1㎥.
+   · 취소    : V3.2.5 — 대기 중(`삭제요청`, erpConfirmed=false)에는 예정표 줄·빨강 삭제요청 카드에 원래 수량(origQty)을 그대로 표시하고
+     총 물량(erpRowEffectiveQty)은 0㎥로 계산한다(원래 수량 전량 차감). [승인] 후(`취소`, erpConfirmed=true)에만 줄·합계 1㎥.
    · 승인자(canApproveErpRequest: 관리자 + 영업팀 전원 · V3.2.2)는 체크박스로 ERP 반영을 승인한다.
    · V3.2.2: DATA.erpModifyRequests: [{ date, rowKey, origSpec, origAdm, origQty, newSpec, newAdm, newQty, memo, applied, author, authorEmail, appliedBy, updatedAt }]
      applied=true 인 변경요청이 있으면 예정_ERP 행의 규격·혼화제·물량을 새 값으로 덮어 표시한다(원본 예정_ERP 탭 무변경).
@@ -8222,7 +8223,8 @@ function erpCancelsMap(){
 }
 function erpCancelFor(date, rowKey){ if (!date || !rowKey) return null; return erpCancelsMap()[erpCancelKey(date, rowKey)] || null; }
 function erpRowEffectiveQty(date, r){
-  if (erpCancelFor(date, qualityRowKeyErp(r))) return ERP_CANCEL_QTY;   /* V3.2.0: 삭제요청·확정 취소 모두 1㎥ */
+  var cx = erpCancelFor(date, qualityRowKeyErp(r));
+  if (cx) return cx.erpConfirmed ? ERP_CANCEL_QTY : 0;   /* V3.2.5: 삭제요청 대기 중에는 총 물량 0(원래 물량 전량 차감) · [승인] 후에만 1㎥ */
   var m = erpModifyFor(date, qualityRowKeyErp(r));
   if (m) return Number(m.newQty) || 0;   /* V3.2.4: 대기 중·승인된 변경요청의 newQty 를 applied 여부와 무관하게 총 물량에 즉시 반영 */
   return Number(r && r.planned) || 0;
@@ -8236,6 +8238,15 @@ function erpEffectiveTotal(ds){
   return Math.round(sum * 10) / 10;
 }
 function erpCancelBadgeText(cx){ return cx && cx.erpConfirmed ? '취소' : '삭제요청'; }   /* V3.2.2: 대기 삭제요청 / 확정 취소 */
+/* V3.2.5: 예정표 줄·요청 카드에 표시할 삭제요청 수량 — 대기 중에는 원래 수량(origQty) 그대로 · [승인] 후에만 1㎥ */
+function erpCancelDisplayQty(cx, date, r, fallback){
+  if (!cx) return 0;
+  if (cx.erpConfirmed) return ERP_CANCEL_QTY;
+  var oq = Number(cx.origQty) || 0;
+  if (oq > 0) return oq;
+  if (r) return erpRowEffPlanned(date, r);
+  return Number(fallback) || 0;
+}
 function approvalCheckHtml(kind, on, attrs, label){
   var txt = label || '승인';
   return '<span class="reqchk' + (on ? ' on' : '') + '" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '" aria-label="' + esc(txt) + '" data-chk-kind="' + esc(kind) + '" ' + (attrs || '') + '><i aria-hidden="true"></i><em>' + esc(txt) + '</em></span>';
@@ -8400,8 +8411,8 @@ function erpPlanGrouped(plan, dateStr){
   items.forEach(function(x){
     var sec = erpRowSectionOf(x.r, lk);
     x.sec = (sec === '본사분' || sec === '관수분') ? sec : (sec === '공장분' ? '공장분' : '');
-    x.cancel = erpCancelFor(dateStr, qualityRowKeyErp(x.r));          /* V3.2.0: 취소(물량 1㎥) 상태 */
-    x.effQty = x.cancel ? ERP_CANCEL_QTY : erpRowEffPlanned(dateStr, x.r);   /* V3.2.2: 승인된 변경요청 물량 반영(구역 카드 표시·합계 — V3.2.4 총 물량은 erpEffectiveTotal 이 대기 변경까지 즉시 반영) */
+    x.cancel = erpCancelFor(dateStr, qualityRowKeyErp(x.r));          /* V3.2.0: 취소 상태 */
+    x.effQty = x.cancel ? erpCancelDisplayQty(x.cancel, dateStr, x.r) : erpRowEffPlanned(dateStr, x.r);   /* V3.2.5: 삭제요청 대기 중에는 원래 수량 그대로 · [승인] 후 1㎥ (총 물량은 erpEffectiveTotal 이 별도 계산) */
     buckets[x.sec].push(x);
   });
   var addBuckets = { '본사분': [], '관수분': [], '공장분': [] };       /* V3.2.0: 추가요청 행 — 구분 구역 하단에 표시 */
@@ -8445,14 +8456,19 @@ function erpRowHtml(x, dateStr, dstate){
   var em = erpMarkFor_(dateStr, 'e|' + idx);   /* V2.5.1: ERP 데이터 불일치 V 체크 */
   var hl = erpFieldHl_(em);
   var rowKey = qualityRowKeyErp(r);
-  var cx = x.cancel || erpCancelFor(dateStr, rowKey);   /* V3.2.0: 취소(물량 1㎥) 상태 */
-  var effQty = cx ? ERP_CANCEL_QTY : planned;
+  var cx = x.cancel || erpCancelFor(dateStr, rowKey);   /* V3.2.0: 취소 상태 */
+  var cxOrig = cx ? (Number(cx.origQty) || planned) : 0;
+  var effQty = cx ? erpCancelDisplayQty(cx, dateStr, r, planned) : planned;   /* V3.2.5: 삭제요청 대기 중에는 원래 수량 그대로 · [승인] 후에만 1㎥ */
   var qn = qualityNoteFor(dateStr, rowKey);       /* V3.1.0: 품질팀 의견 — 메모 있는 줄만 `품` 칩 */
-  var cxTxt = cx ? ((cx.erpConfirmed ? '취소' : '취소요청') + ' 물량 ' + ERP_CANCEL_QTY + ' 세제곱미터, 원래 ' + fmtVol(planned) + ' 세제곱미터') : '';
+  var cxTxt = cx ? (cx.erpConfirmed
+    ? ('취소 물량 ' + ERP_CANCEL_QTY + ' 세제곱미터, 원래 ' + fmtVol(cxOrig) + ' 세제곱미터')
+    : ('삭제요청, 원래 ' + fmtVol(cxOrig) + ' 세제곱미터, 승인 시 ' + ERP_CANCEL_QTY + ' 세제곱미터로 변경')) : '';
   var aria = (gwan ? '관) ' : '') + al.join(' ') + ' ' + (spec ? spec + ' ' : '') + fmtVol(effQty) + ' 세제곱미터' + boardDiffAria(bstat) + (em ? ' ERP 데이터 ' + erpMarkTitle(em) : '') + (cxTxt ? ' ' + cxTxt : '') + (qn ? ' 품질팀 의견 ' + qualityNoteLineText(qn) : '') + ' 상세 보기';
   var cancelLine = '';
   if (cx) {
-    cancelLine = '<span class="rqline ' + (cx.erpConfirmed ? 'cancel-conf' : 'cancel-req') + '"><span class="rqbadge">' + erpCancelBadgeText(cx) + '</span><span class="rqmeta">원래 ' + esc(fmtVol(planned)) + '</span>' +
+    var cxMeta = cx.erpConfirmed ? ('원래 ' + fmtVol(cxOrig) + '㎥')
+      : ([String(cx.author || '').trim(), '승인 시 ' + ERP_CANCEL_QTY + '㎥'].filter(function(s){ return !!s; }).join(' · '));   /* V3.2.5: 대기 중에는 원래 수량이 수량 칸에 그대로 보이므로 안내만 */
+    cancelLine = '<span class="rqline ' + (cx.erpConfirmed ? 'cancel-conf' : 'cancel-req') + '"><span class="rqbadge">' + erpCancelBadgeText(cx) + '</span><span class="rqmeta">' + esc(cxMeta) + '</span>' +
       ((!cx.erpConfirmed && canApproveErpRequest()) ? approvalCheckHtml('cancel', false, 'data-date="' + esc(dateStr) + '" data-key="' + esc(rowKey) + '"') : '') + '</span>';
   }
   return '<button type="button" class="brow erp ' + (gwan ? 'gwanrow ' : '') + (aliasIsWideOne(al) ? 'olwide ' : '') + (qn ? 'hasq ' : '') + (cx ? 'canceled ' : '') + boardQtyClass(effQty) + '" data-b-kind="erp" data-b-seq="' + esc(r && r.seq != null ? r.seq : '') + '" data-b-idx="' + idx + '" data-b-sec="' + esc(secKey || '기타') + '" data-erp-gwan="' + (gwan ? '1' : '0') + '" data-b-key="' + esc(rowKey) + '" aria-label="' + esc(aria) + '">' +
@@ -8552,7 +8568,8 @@ function erpPlanListHtml(plan, dateStr, dstate){
      V3.2.0: 취소 행은 1㎥로 합계 계산 · 추가요청 행은 구역 하단에 붙이고 확정(checked)된 것만 구역 카드 합계·건수에 더한다
      V3.2.2: 미확인 입력요청(주황)·변경요청(파랑)·삭제요청(빨강) 3대 요청 카드를 개인·딜러 아래에 세로로 붙인다.
        · 각 카드는 0건이면 통째로 숨김 · 행 배치는 그대로 두고, V3.2.4부터 상단 총 물량(#sheetTotal · erpEffectiveTotal · 달력 칸)에는
-         세 카드의 대기 물량(입력요청 +qty, 변경요청 newQty, 삭제요청 1㎥)까지 즉시 반영한다. */
+         세 카드의 대기 물량(입력요청 +qty, 변경요청 newQty, 삭제요청은 0 = 원래 수량 전량 차감)까지 즉시 반영한다.
+     V3.2.5: 삭제요청 대기 중에는 예정표 줄·빨강 삭제요청 카드에 원래 수량(origQty)을 그대로 두고, [승인](erpConfirmed) 때만 줄·합계 1㎥. */
   var g = erpPlanGrouped(plan, dateStr);
   var groups = g.groups;
   var byKey = {};
@@ -8837,7 +8854,9 @@ function renderItemSheet(){
   h += '</div>';
   h += '<div class="igrid" id="itemGrid">';
   h += '<div class="irow" data-ifield="spec"><span class="ik">규격</span><span class="iv mono" id="itemSpec">' + (d.spec ? esc(d.spec) : '–') + '</span></div>';
-  h += '<div class="irow" data-ifield="qty"><span class="ik">수량</span><span class="iv num" id="itemQty">' + esc(fmtVol((d.kind === 'erp' && erpCancelFor(d.date, d.qkey)) ? ERP_CANCEL_QTY : d.qty)) + ' ㎥' + (d.trucks > 0 ? ' <span class="btrc" style="font-size:11px;color:#64748b;font-weight:700">' + fmt(d.trucks) + '대</span>' : '') + '</span></div>';
+  var cxItem = (d.kind === 'erp') ? erpCancelFor(d.date, d.qkey) : null;   /* V3.2.5: 삭제요청 대기 중에는 원래 수량 그대로 · [승인] 후 1㎥ */
+  var itemQtyVal = cxItem ? erpCancelDisplayQty(cxItem, d.date, null, d.qty) : d.qty;
+  h += '<div class="irow" data-ifield="qty"><span class="ik">수량</span><span class="iv num" id="itemQty">' + esc(fmtVol(itemQtyVal)) + ' ㎥' + (d.trucks > 0 ? ' <span class="btrc" style="font-size:11px;color:#64748b;font-weight:700">' + fmt(d.trucks) + '대</span>' : '') + '</span></div>';
   h += '<div class="irow" data-ifield="adm"><span class="ik">혼화제</span>' + (d.adm ? '<span class="iv mix" id="itemAdm">' + esc(d.adm) + (d.admAuto ? '<em>과거 실적 기준 자동</em>' : '') + '</span>' : '<span class="iv dim" id="itemAdm">–</span>') + '</div>';
   if (d.kind === 'sheet') {
     var noteBadge = dupNoteBadgeHtml(d.note), noteRest = dupNoteRest(d.note);
@@ -8873,8 +8892,12 @@ function renderItemSheet(){
     var cxE = erpCancelFor(d.date, d.qkey);
     if (cxE) {
       var confE = !!cxE.erpConfirmed;
+      var cxOrigE = Number(cxE.origQty) || d.qty;
       h += '<div class="ecsec cancelsec ' + (confE ? 'conf' : 'req') + '" id="itemCancelSec" data-key="' + esc(d.qkey || '') + '">' +
-        '<div class="echead"><span class="ecbadge">' + erpCancelBadgeText(cxE) + '</span><span class="ectitle">원래 물량 ' + esc(fmtVol(cxE.origQty || d.qty)) + '㎥ · 지금 물량 ' + ERP_CANCEL_QTY + '㎥</span></div>' +
+        '<div class="echead"><span class="ecbadge">' + erpCancelBadgeText(cxE) + '</span><span class="ectitle">' + (confE
+          ? ('원래 물량 ' + esc(fmtVol(cxOrigE)) + '㎥ · 지금 물량 ' + ERP_CANCEL_QTY + '㎥')
+          : ('원래 물량 ' + esc(fmtVol(cxOrigE)) + '㎥ · 승인 시 ' + ERP_CANCEL_QTY + '㎥')) + '</span></div>' +
+        (confE ? '' : '<div class="ecrow" id="itemCancelNote"><span class="ek">안내</span><span class="ev">승인하면 ' + ERP_CANCEL_QTY + '㎥로 변경되고 확정 취소로 표시됩니다.</span></div>') +
         '<div class="ecrow"><span class="ek">요청자</span><span class="ev">' + esc([cxE.author, cxE.updatedAt].filter(function(x){ return !!x; }).join(' · ') || '–') + '</span></div>' +
         (confE ? '<div class="ecrow"><span class="ek">ERP 반영 확인</span><span class="ev">' + esc(cxE.confirmedBy || '확인됨') + '</span></div>' : '') +
         (canApproveErpRequest() ? approvalCheckHtml('cancel', confE, 'data-date="' + esc(d.date) + '" data-key="' + esc(d.qkey || '') + '"', '승인') : '') +
@@ -9073,7 +9096,8 @@ function saveQualityNoteFromSheet(){
 /* ---------- V3.2.0: 예정_ERP 추가요청 등록 · 취소(1㎥) 확인 · ERP 반영 확인 ----------
    · `+ 추가요청` 모달(#erpAddReqModal) — 영업팀·관리자(canRequestErpChange)만 열림. 등록 시 checked=false(`입력요청`).
    · 예정_ERP 행 롱프레스(약 550ms, pointer 이벤트 · 스크롤/이동 시 취소 · contextmenu 억제) → 확인 모달(#erpCancelConfirm)
-     → 확인 시 setErpCancel(canceled:true) → 취소 배지(`취소요청`) + 물량 1㎥ + 합계 자동 반영.
+     → 확인 시 setErpCancel(canceled:true) → 배지 `삭제요청` · 예정표 줄·카드에 원래 수량 그대로 · 총 물량 0(전량 차감).
+       [승인](confirmErpCancel) 후에만 배지 `취소` · 물량 1㎥.
      이미 취소된 행은 `취소 복구` 확인 후 setErpCancel(canceled:false).
    · 상세 모달(#itemSheet) 안 `취소` / `취소 복구` 버튼과 `ERP 반영 확인` 체크박스도 같은 확인 모달·API 를 쓴다. */
 var ERP_CHANGE_BUSY = false;
@@ -9235,14 +9259,14 @@ function erpCancelReqRowHtml(cx, dateStr, hit){
   var origQ = Number(cx.origQty) || (hit ? erpRowEffPlanned(dateStr, hit.r) : 0);
   var who = String(cx.author || '').trim();
   var al = formatAliasLines(nm || '(예정에서 사라진 행)', code);
-  var aria = '삭제요청 ' + al.join(' ') + ' 원래 ' + fmtVol(origQ) + ' 세제곱미터 → 1 세제곱미터, 상세 보기';
+  var aria = '삭제요청 ' + al.join(' ') + ' 원래 ' + fmtVol(origQ) + ' 세제곱미터, 승인 시 ' + ERP_CANCEL_QTY + ' 세제곱미터로 변경, 상세 보기';
   var chk = canApproveErpRequest() ? approvalCheckHtml('cancel', false, 'data-date="' + esc(dateStr) + '" data-key="' + esc(cx.rowKey) + '" data-reqcf="1"', '반영') : '';
   return '<button type="button" class="brow addrow delrow ' + (aliasIsWideOne(al) ? 'olwide ' : '') + 'small" data-b-kind="' + (hit ? 'erp' : 'erpmodinfo') + '" data-b-date="' + esc(dateStr) + '"' +
       (hit ? ' data-b-idx="' + hit.idx + '"' : '') + ' data-b-key="' + esc(cx.rowKey) + '" data-b-sec="삭제요청" aria-label="' + esc(aria) + '">' +
     aliasHtml(nm || '(예정에서 사라진 행)', code, false) +
     boardMetaHtml({ spec: spec, adm: adm }) +
-    boardQtyColHtml(ERP_CANCEL_QTY, 0, null, false) +
-    '<span class="rqline delline"><span class="rqtxt">' + esc((who ? who + ' · ' : '') + '원래 ' + fmtVol(origQ) + '㎥ → ' + ERP_CANCEL_QTY + '㎥') + '</span>' + chk + '</span>' +
+    boardQtyColHtml(origQ, 0, null, false) +   /* V3.2.5: 삭제요청 카드에도 원래 수량 그대로 */
+    '<span class="rqline delline"><span class="rqtxt">' + esc((who ? who + ' · ' : '') + '승인 시 ' + ERP_CANCEL_QTY + '㎥로 변경') + '</span>' + chk + '</span>' +
   '</button>';
 }
 function erpPendingCardHtml(pending, dateStr){
@@ -9263,9 +9287,14 @@ function erpModifyCardHtml(mods, byKey, dateStr){
 }
 function erpCancelReqCardHtml(cancels, byKey, dateStr){
   if (!cancels || !cancels.length) return '';
-  var sum = cancels.length * ERP_CANCEL_QTY;
+  var sum = 0;
+  cancels.forEach(function(cx){   /* V3.2.5: 카드 머리 합계 = 원래 수량 합계(대기 중에는 줄에 원래 수량 그대로) */
+    var hit = byKey[cx.rowKey] || null;
+    sum += Number(cx.origQty) || (hit ? erpRowEffPlanned(dateStr, hit.r) : 0);
+  });
+  sum = Math.round(sum * 10) / 10;
   var rows = cancels.map(function(cx){ return erpCancelReqRowHtml(cx, dateStr, byKey[cx.rowKey] || null); }).join('');
-  return erpReqCardHtml('삭제요청', cancels.length, sum, rows, 'erpCancelReqCard', 'dreqcard', '1㎥ 처리 합계 — 승인하면 삭제 확정');
+  return erpReqCardHtml('삭제요청', cancels.length, sum, rows, 'erpCancelReqCard', 'dreqcard', '원래 물량 합계 — 총 물량에서 바로 차감 · 승인하면 1㎥ 확정');
 }
 
 /* ---------- V3.2.2: `☐ 반영` 체크 → 반영 확인 팝업(#erpReqConfirmModal) ---------- */
@@ -9301,10 +9330,11 @@ function erpReqConfirmInfo(kind, date, id){
     var cx = erpCancelFor(date, id); if (!cx || cx.erpConfirmed) return null;
     var hit2 = erpModifyRowHit(date, id);
     var nm2 = hit2 ? (erpPlanRowName(hit2.r) || String(hit2.r.client || '')) : '(예정에서 사라진 행)';
+    var oq2 = Number(cx.origQty) || (hit2 ? erpRowEffPlanned(date, hit2.r) : 0);
     return { kind: 'cancel', date: date, reqId: '', rowKey: String(id),
       title: '삭제요청 반영',
-      summary: '삭제요청: ' + nm2 + ' (원래 ' + fmtVol(cx.origQty) + '㎥ → ' + ERP_CANCEL_QTY + '㎥)',
-      hint: '승인하면 이 줄을 ' + ERP_CANCEL_QTY + '㎥로 삭제 확정해요.',
+      summary: '삭제요청: ' + nm2 + ' (원래 ' + fmtVol(oq2) + '㎥)',
+      hint: '승인하면 ' + ERP_CANCEL_QTY + '㎥로 변경되고 확정 취소로 표시됩니다. 대기 중에는 이 물량이 총 물량에서 빠져 있어요.',
       delHint: '요청 삭제는 삭제요청을 취소하고 원래 물량으로 되돌려요.' };
   }
   return null;
@@ -9456,7 +9486,7 @@ function erpRowMenuPickDelete(){
     erpApplyCancels(res.erpCancels);
     closeErpRowMenu(false);
     erpRefreshViews();
-    toast('삭제요청을 올렸어요 · 승인하면 삭제 확정돼요');
+    toast('삭제요청을 올렸어요 · 총 물량에서 ' + fmt(u.origQty) + '㎥ 뺐어요 (승인 시 ' + ERP_CANCEL_QTY + '㎥)');
   }).catch(function(e){
     u.busy = false;
     if (db) { db.disabled = false; db.textContent = '삭제'; }
@@ -9570,7 +9600,7 @@ function openErpCancelConfirm(date, rowKey, origQty, canceled, name){
   var nm = ERP_CANCEL_UI.name || '이 오더';
   $('erpCancelMsg').textContent = canceled
     ? ('삭제를 복구하시겠습니까?\n원래 물량 ' + fmt(ERP_CANCEL_UI.origQty) + '㎥로 되돌립니다.')
-    : (nm + '을(를) 삭제요청하시겠습니까?\n물량이 ' + ERP_CANCEL_QTY + '㎥로 변경됩니다.');
+    : (nm + '을(를) 삭제요청하시겠습니까?\n삭제요청 중에는 총 물량에서 ' + fmt(ERP_CANCEL_UI.origQty) + '㎥가 빠지고, 승인하면 ' + ERP_CANCEL_QTY + '㎥로 변경됩니다.');
   var er = $('erpCancelErr'); if (er) { er.hidden = true; er.textContent = ''; }
   var ok = $('erpCancelOkBtn'); if (ok) { ok.disabled = false; ok.textContent = '확인'; }
   el.hidden = false;
@@ -9605,7 +9635,7 @@ function erpCancelSubmit(){
     var el = $('erpCancelConfirm'); if (el) el.hidden = true;
     ERP_CANCEL_UI.open = false;
     erpRefreshViews();
-    toast(payload.canceled ? ('삭제요청으로 물량 ' + ERP_CANCEL_QTY + '㎥ 처리했어요') : '삭제를 복구했어요');
+    toast(payload.canceled ? ('삭제요청 · 총 물량에서 ' + fmt(u.origQty) + '㎥ 뺐어요 (승인 시 ' + ERP_CANCEL_QTY + '㎥)') : '삭제를 복구했어요');
   }).catch(function(e){
     ERP_CANCEL_UI.busy = false;
     if (ok) { ok.disabled = false; ok.textContent = '확인'; }
