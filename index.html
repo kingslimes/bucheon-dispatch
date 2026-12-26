@@ -922,11 +922,7 @@ html.kb-form-compact #sheet .sheet-tools{display:none}
 /* `입력값 없음` 점선 알약 — 오늘~+14일 평일 중 데이터 없음/0 인 칸에만 */
 .day .vol.none{background:#f8fafc;color:#64748b;border:1px dashed #cbd5e1;font-weight:700;font-size:9.5px;letter-spacing:-.04em;padding:2px 5px}
 .day.noneinput{border-style:dashed;border-color:var(--slate-200);background:var(--white)}
-.calnote i.none-sw{background:#f8fafc;border:1px dashed #cbd5e1;border-radius:999px}
-/* V1.9: 범례 한 줄 정리 — 안내 문구 삭제, 자동 업데이트 문구를 첫째 줄 오른쪽 끝으로 이동(좁은 폰은 자연 줄바꿈) */
-.calnote .calupd{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;color:var(--slate-400);letter-spacing:-.01em;white-space:nowrap}
-.calnote .calupd:before{content:"";width:5px;height:5px;border-radius:50%;background:#22c55e;flex:none}
-@media (max-width:519px){ .calnote .calupd{margin-left:0} }
+/* V3.2.6: 삭제한 범례 2줄(스와치 3종·자동 업데이트 문구)의 전용 스타일 제거 */
 /* 거래처 팝업 3칸 KPI — 이번 달 | 3개월 | 1년 */
 .client-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:7px}
 .ckpi{background:var(--slate-50);border:1px solid var(--slate-200);border-radius:11px;padding:7px 8px 6px;display:flex;flex-direction:column;gap:1px;min-width:0}
@@ -1800,7 +1796,6 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 #app.home-c4 .day .vol{font-size:9px;padding:0 2px}
 #app.home-c4 .day .vol.none{font-size:7.8px}
 #app.home-c4 .calnote{margin:3px 2px 0;font-size:9px;gap:1px 5px}
-#app.home-c4 .calnote .calupd{display:none}
 #app.home-c4 .foot{margin-top:2px;font-size:9.5px}
 
 /* ---------- V2.4.1: 홈 달력 뷰가 화면보다 짧을 때 세로 가운데 정렬(위·아래 여백 동일) ----------
@@ -2503,7 +2498,6 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 /* ② 넓은 화면: 요약·달력이 화면 폭을 꽉 채우지 않도록 최대 폭 안에서 균형 */
 @media (min-width:900px){
   #app{max-width:760px}
-  .calnote .calupd{margin-left:auto}
 }
 /* ③ 가로로 넓지만 세로가 짧은 화면(1024×768·1280×800) — 달력 칸 높이와 위 여백을 줄여 한 화면에 균형 있게 */
 @media (min-width:900px) and (max-height:860px){
@@ -3085,12 +3079,9 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
       <span class="su">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="sa">토</span>
     </div>
     <div id="grid" class="grid"></div>
-    <div class="calnote">
-      <span><i style="background:#334155;border-radius:999px;border-color:#334155"></i>실적(㎥)</span>
-      <span><i style="background:#edf2f9;border-radius:999px;border-color:#d3dfee"></i>예정(㎥)</span>
-      <span><i class="none-sw"></i>입력값 없음</span>
+    <!-- V3.2.6: 달력 하단 범례 2줄(실적·예정·입력 없음 스와치 / 자동 업데이트 문구) 삭제 — 공·영·품·관·기 보고 배지 범례 1줄만 유지 -->
+    <div class="calnote" id="calnote">
       <span id="reportLegend" class="rlegend" hidden><span class="rbadge head">공</span> 공장장<span class="rsep">·</span><span class="rbadge sales">영</span> 영업<span class="rsep">·</span><span class="rbadge quality">품</span> 품질<span class="rsep">·</span><span class="rbadge admin">관</span> 관리<span class="rsep">·</span><span class="rbadge etc">기</span> 기타</span>
-      <span class="calupd" id="calUpdateNote">매일 17:00·21:00 출하 실적 자동 업데이트</span>
     </div>
   </section>
 
@@ -4026,7 +4017,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V3.2.5';                      /* V3.2.5: 삭제요청 대기 중에는 예정표 줄·빨강 카드에 원래 수량 유지(총 물량 계산은 0) · [승인] 때만 1㎥ 확정 취소 */
+var APP_VER = 'V3.2.6';                      /* V3.2.6: 달력 하단 안내 2줄 삭제(공·영·품·관·기 보고 배지 범례만 유지) */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -6008,6 +5999,7 @@ function renderSeoincheonMonth(){
   var y = viewYM.y, m = viewYM.m;
   $('monthTitle').textContent = y + '년 ' + m + '월';
   var lg = $('reportLegend'); if (lg) lg.hidden = true;
+  var cnS = $('calnote'); if (cnS) cnS.hidden = true;   /* V3.2.6: 남는 범례가 없고 서인천은 보고 배지도 없음 → 빈 범례 줄 숨김 */
   var first = new Date(y, m - 1, 1).getDay();
   var dim = new Date(y, m, 0).getDate();
   var rows = Math.ceil((first + dim) / 7);
@@ -6045,7 +6037,6 @@ function renderSeoincheonMonth(){
   var pbtn = $('paceInfoBtn'), ptip = $('paceTip');
   if (pbtn) { pbtn.hidden = true; pbtn.setAttribute('aria-expanded', 'false'); pbtn.classList.remove('open'); }
   if (ptip) ptip.hidden = true;
-  var upd = $('calUpdateNote'); if (upd) upd.textContent = '서인천 데이터 연결 전입니다.';
   var html = '';
   for (var i = 0; i < rows * 7; i++) {
     if (i < first) { html += '<div class="day out" aria-hidden="true"></div>'; continue; }
@@ -6078,11 +6069,11 @@ function renderMonth(){
   /* V3.0.1: 서인천 탭 — 부천 데이터를 읽지 않는 빈 달력 틀만 그린다 */
   if (TEAM_TAB === 'seoincheon') { renderSeoincheonMonth(); return; }
   var y = viewYM.y, m = viewYM.m;
-  var updNote = $('calUpdateNote'); if (updNote) updNote.textContent = '매일 17:00·21:00 출하 실적 자동 업데이트';
   $('monthTitle').textContent = y + '년 ' + m + '월';
   ensureMonthDetails(y + '-' + pad2(m));   /* V1.8.4: 보이는 달의 실적상세가 없으면 getMonthDetails 로 읽어 온다 */
   var lg = $('reportLegend');
   if (lg) lg.hidden = !canViewReports();
+  var cn = $('calnote'); if (cn) cn.hidden = !canViewReports();   /* V3.2.6: 보고 배지 범례가 안 보이는 권한이면 빈 범례 줄 숨김 */
   var first = new Date(y, m - 1, 1).getDay();
   var dim = new Date(y, m, 0).getDate();
   var rows = Math.ceil((first + dim) / 7);
