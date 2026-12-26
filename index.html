@@ -3112,7 +3112,7 @@ body{min-height:var(--fit-vh, 100vh);min-height:var(--fit-vh, 100dvh)}
       </div>
     </div>
     <!-- V2.9.5: 공장장 지시사항 칸 제거 (백엔드 설정·renderDirectorNote 함수는 그대로, DOM만 뺀다) -->
-    <!-- V3.3.2 (사용자 승인): 상단 요약 2칸 대칭 — `실적 / 12/1~12/24` | `예정 / 12/28~12/31 · 4일` (잔여 3번째 칸 제거) -->
+    <!-- V3.3.2 (사용자 승인): 상단 요약 2칸 대칭 — `실적 / 12/1~12/24` | `예정 / 12/28~12/31 · 4일간` (잔여 3번째 칸 제거) -->
     <div class="sum-actual" id="sumActualRow">
       <div><span class="lab">실적</span><b class="sa-val"><span id="sumActual">0</span><span class="u">㎥</span></b><em id="sumActualRange"></em></div>
       <div class="total"><span class="lab">예정</span><b class="sa-val"><span id="sumTotal">0</span><span class="u">㎥</span></b><em id="sumTotalRange"></em></div>
@@ -6241,14 +6241,14 @@ function renderMonth(){
     if (actualLast && actualLast !== actualFirst) rangeTxt += '~' + Number(al[1]) + '/' + Number(al[2]);
   }
   $('sumActualRange').textContent = rangeTxt;
-  /* V3.3.2: 예정 아래 보조 줄 — `12/28~12/31 · 4일` (하루면 `12/28 · 1일`, 월 경계는 양쪽 모두 월 표기)
+  /* V3.3.2: 예정 아래 보조 줄 — `12/28~12/31 · 4일간` (하루면 `12/28 · 1일간`, 월 경계는 양쪽 모두 월 표기, 2026-12-26 사용자 확정 4일→4일간)
      예정이 0일이면 빈 칸, 남은 출하일도 0일이면 `잔여 0일` */
   var planRangeTxt = '';
   if (planFirst) {
     var pf = planFirst.split('-'), pl = (planLast || planFirst).split('-');
     planRangeTxt = Number(pf[1]) + '/' + Number(pf[2]);
     if (planLast && planLast !== planFirst) planRangeTxt += '~' + Number(pl[1]) + '/' + Number(pl[2]);
-    planRangeTxt += ' · ' + planDayN + '일';
+    planRangeTxt += ' · ' + planDayN + '일간';
   } else if (remainDays === 0) {
     planRangeTxt = '잔여 0일';
   }
