@@ -2126,7 +2126,15 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 /* PDF 페이지별 인앱 뷰어 */
 #pdfViewer{position:fixed;inset:0;z-index:137;display:flex;flex-direction:column;background:#0b1220;color:#f8fafc;touch-action:none;-webkit-user-select:none;user-select:none}
 #pdfViewer[hidden]{display:none!important}
-.pdfv-top{flex:none;display:flex;align-items:center;gap:7px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;background:#0f172a;border-bottom:1px solid rgba(255,255,255,.08);min-width:0}
+.pdfv-top{flex:none;display:flex;align-items:center;flex-wrap:wrap;gap:7px;row-gap:5px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;background:#0f172a;border-bottom:1px solid rgba(255,255,255,.08);min-width:0}
+/* V3.3.0: PDF·사진 뷰어 흰 여백 자르기 토글(여백 자르기 | 원본) — 좁은 화면에서는 윗줄 오른쪽으로 자연스럽게 내려온다 */
+.pdfv-crop{flex:none;margin-left:auto;display:inline-flex;align-items:center;height:30px;border:1px solid rgba(255,255,255,.28);border-radius:10px;background:rgba(255,255,255,.08);overflow:hidden}
+.pdfv-crop[hidden]{display:none}
+.pdfv-cropbtn{height:100%;padding:0 9px;border:none;background:transparent;color:#cbd5e1;font-family:inherit;font-size:11px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.pdfv-cropbtn.on{background:#dbeafe;color:var(--navy-strong)}
+.pdfv-cropbtn:active{filter:brightness(.94)}
+.docs-vcrop{height:28px;pointer-events:auto}
+.docs-vcrop .pdfv-cropbtn{padding:0 7px;font-size:10.5px}
 .pdfv-back{flex:none;height:36px;padding:0 11px;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:rgba(255,255,255,.1);color:#fff;font-family:inherit;font-size:12.5px;font-weight:800;line-height:1;white-space:nowrap}
 .pdfv-back:active{background:rgba(255,255,255,.22)}
 .pdfv-mid{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:flex-end;gap:8px}
@@ -2780,8 +2788,8 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .ttab.active{color:#fff}
 .teamtabs.nocal .teamthumb{opacity:0}
 /* V3.0.1: 서인천 탭 — 부천과 같은 요약 카드·달력 기본 틀을 빈 데이터(0)로 보여 준다.
-   부천 전용 액션(자료실·새로고침·거래처 찾기)과 footer 버튼(회차·요약·알림)은 CSS로 숨긴다 — 부천 데이터 노출 0 */
-#app.factory-seo .controls .actions{display:none}
+   V3.3.0: 상단 `자료실 | 새로고침 | 거래처 찾기` 바는 서인천 탭에도 그대로 보이고 공장별로 분리된다.
+   footer 버튼(보고작성·회차·요약·알림)은 지금처럼 서인천 탭에서 숨긴다 */
 #app.factory-seo #perfSummaryBtn{display:none}
 #app.factory-seo .foot .repfootbtn,#app.factory-seo .foot .retbtn,#app.factory-seo .foot .dailybtn,#app.factory-seo .foot .notifybtn{display:none}
 /* 팀 탭 아래 기능 버튼 줄은 별도 줄 — `↩ 회차내역` · `📁 자료실` 서로 분리된 독립 버튼 유지 */
@@ -2973,9 +2981,7 @@ body{min-height:var(--fit-vh, 100vh);min-height:var(--fit-vh, 100dvh)}
 .daynavbtn:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
 @keyframes sheetDayNext{from{transform:translateX(22px);opacity:.35}to{transform:translateX(0);opacity:1}}
 @keyframes sheetDayPrev{from{transform:translateX(-22px);opacity:.35}to{transform:translateX(0);opacity:1}}
-#sheet.day-next .modal{animation:sheetDayNext .18s ease-out both}
-#sheet.day-prev .modal{animation:sheetDayPrev .18s ease-out both}
-@media (prefers-reduced-motion: reduce){#sheet.day-next .modal,#sheet.day-prev .modal{animation:none}}
+/* V3.3.0: 바깥 .modal 틀은 움직이지 않는다 — 날짜 전환은 #sheetBody·#sheetTitle 내용만 JS 로 슬라이드(위 sheetSlideGo) */
 </style>
 </head>
 <body>
@@ -3423,6 +3429,11 @@ body{min-height:var(--fit-vh, 100vh);min-height:var(--fit-vh, 100dvh)}
   </div>
   <div class="docs-viewer-top">
     <span class="docs-viewer-name" id="docsViewerName"></span>
+    <!-- V3.3.0: 사진 뷰어 흰 여백 자동 자르기 토글 -->
+    <div class="pdfv-crop docs-vcrop" id="docsViewerCrop" role="group" aria-label="흰 여백 자르기" hidden>
+      <button type="button" class="pdfv-cropbtn on" id="docsViewerCropOn" aria-pressed="true">여백 자르기</button>
+      <button type="button" class="pdfv-cropbtn" id="docsViewerCropOff" aria-pressed="false">원본</button>
+    </div>
     <button type="button" class="closebtn docs-viewer-close" id="docsViewerClose" aria-label="확대 닫기">✕</button>
   </div>
   <div class="docs-viewer-tools" role="group" aria-label="확대 도구">
@@ -3507,6 +3518,11 @@ body{min-height:var(--fit-vh, 100vh);min-height:var(--fit-vh, 100dvh)}
     </div>
     <button type="button" class="pdfv-add" id="pdfvAdd" aria-pressed="false">+ 이 페이지 담기</button>
     <button type="button" class="pdfv-dl" id="pdfvDl">받기</button>
+    <!-- V3.3.0: 흰 여백이 큰 페이지(콘텐츠 면적 < 75%) 자동 자르기 토글 — 기본 자동 ON, `원본`으로 언제든 전환 -->
+    <div class="pdfv-crop" id="pdfvCrop" role="group" aria-label="흰 여백 자르기" hidden>
+      <button type="button" class="pdfv-cropbtn on" id="pdfvCropOn" aria-pressed="true">여백 자르기</button>
+      <button type="button" class="pdfv-cropbtn" id="pdfvCropOff" aria-pressed="false">원본</button>
+    </div>
   </div>
   <div class="pdfv-stage" id="pdfvStage">
     <div class="pdfv-scroll" id="pdfvScroll">
@@ -4062,7 +4078,7 @@ body{min-height:var(--fit-vh, 100vh);min-height:var(--fit-vh, 100dvh)}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V3.2.7';                      /* V3.2.7: 상하 여백 축소로 헤더~푸터 한 화면 맞춤 + 날짜 팝업 좌우 스와이프(이전/다음 날) + 공휴일·주말 보고 있는 날 열기 */
+var APP_VER = 'V3.3.0';                      /* V3.3.0: 서인천 탭 자료실·새로고침·거래처 찾기 노출 + 자료실·거래처 찾기 공장별 분리 + PDF·사진 뷰어 흰 여백 자동 자르기 + 날짜 팝업 스와이프 스무스 전환 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -7035,7 +7051,7 @@ function applyView(v){
   scheduleHomeFit();   /* V2.4: 달력 탭이면 한 화면 수납 다시 계산, 회의 탭이면 단계 해제 */
 }
 /* V2.9.7: 기능 버튼 줄 제거 — 📁 자료실은 상단 액션 줄(#tabDocs→모달), ↩ 회차는 footer 오른쪽 버튼(#tabReturns→화면 토글) */
-if ($('tabDocs')) $('tabDocs').addEventListener('click', function(){ openDocsModal(); });
+if ($('tabDocs')) $('tabDocs').addEventListener('click', function(){ openDocsModal(TEAM_TAB); });
 if ($('tabReturns')) $('tabReturns').addEventListener('click', function(){
   if (!(USER || PERMS)) return;
   applyView(VIEW === 'returns' ? 'calendar' : 'returns');
@@ -10648,6 +10664,9 @@ var SEARCH_LAST_FOCUS = null;
 var SEARCH_CACHE = { src: null, ym: null, list: null };
 var SEARCH_ROWS = [];
 var SEARCH_LIMIT_DEFAULT = 30;
+/* V3.3.0: 거래처 찾기 공장별 분리 — 부천 탭은 부천 자료만, 서인천 탭은 서인천 자료만 */
+var SEARCH_PLANT = 'bucheon';
+function searchPlant(){ return SEARCH_PLANT === 'seoincheon' ? 'seoincheon' : 'bucheon'; }
 function mdLabel(ds){
   var p = String(ds || '').split('-');
   if (p.length < 3) return String(ds || '');
@@ -10687,10 +10706,17 @@ function searchPlanItems(){
   return out;
 }
 function searchItems(){
-  var src = detailSourceKey();
+  var plant = searchPlant();
+  var src = detailSourceKey() + '|' + plant;   /* V3.3.0: 공장별 분리 — 캐시도 공장별로 따로 */
   var ym = viewYM ? (viewYM.y + '-' + pad2(viewYM.m)) : '';
   if (SEARCH_CACHE.src === src && SEARCH_CACHE.ym === ym && SEARCH_CACHE.list) return SEARCH_CACHE.list;
   var out = [], byKey = {};
+  /* V3.3.0: 서인천 탭 거래처 찾기 — 지금은 서인천 출하·예정 데이터가 없어 결과 0곳(부천 데이터를 절대 섞지 않는다).
+     서인천 데이터가 연결되면 여기에 서인천 소스만 더한다. */
+  if (plant === 'seoincheon') {
+    SEARCH_CACHE = { src: src, ym: ym, list: out };
+    return out;
+  }
   var vols = searchMonthVolumes(ym);
   (clientEntries() || []).forEach(function(e){
     var key = 'd:' + e.key;
@@ -10797,12 +10823,14 @@ function renderSearchResults(){
   SEARCH_ROWS = rows;
   var metaEl = $('searchMetaText');
   if (metaEl) {
-    if (f.q) metaEl.innerHTML = '‘' + esc(f.q) + '’ 검색 결과 <b>' + fmt(all.length) + '</b>곳';
+    if (searchPlant() === 'seoincheon' && !list.length) metaEl.innerHTML = '서인천 거래처 <b>0</b>곳 <span style="font-weight:600;color:var(--slate-400)">· 서인천 출하 데이터 연결 전</span>';
+    else if (f.q) metaEl.innerHTML = '‘' + esc(f.q) + '’ 검색 결과 <b>' + fmt(all.length) + '</b>곳';
     else metaEl.innerHTML = '최근 출하순 상위 <b>' + fmt(rows.length) + '</b>곳 <span style="font-weight:600;color:var(--slate-400)">· 전체 ' + fmt(list.length) + '곳</span>';
   }
   var body = $('searchBody');
   if (!rows.length) {
-    body.innerHTML = '<div class="sheet-empty">' + (f.q ? ('‘' + esc(f.q) + '’과 일치하는 거래처가 없습니다.') : '검색할 거래처가 없습니다.') + '</div>';
+    body.innerHTML = '<div class="sheet-empty">' + (f.q ? ('‘' + esc(f.q) + '’과 일치하는 거래처가 없습니다.')
+      : (searchPlant() === 'seoincheon' ? '서인천 거래처 데이터가 아직 없습니다.' : '검색할 거래처가 없습니다.')) + '</div>';
   } else {
     var html = '<div class="search-list">';
     for (var i = 0; i < rows.length; i++) html += searchResultHtml(rows[i], f.q);
@@ -10812,14 +10840,16 @@ function renderSearchResults(){
   var clr = $('searchClear');
   if (clr) clr.hidden = !$('searchInput').value;
   var ncb = $('searchNewCodeBtn');
-  if (ncb) ncb.hidden = !canDeleteDispatch();   /* V2.1: 신규 거래처 코드 등록 버튼 — 영업팀·관리자만 */
+  if (ncb) ncb.hidden = !canDeleteDispatch() || searchPlant() === 'seoincheon';   /* V2.1: 신규 거래처 코드 등록 버튼 — 영업팀·관리자만(V3.3.0 서인천 자료실에는 숨김) */
 }
-function openSearchModal(){
+function openSearchModal(plant){
+  SEARCH_PLANT = (plant === 'seoincheon') ? 'seoincheon' : 'bucheon';   /* V3.3.0: 탭의 공장 거래처만 검색 */
+  var st = $('searchTitle'); if (st) st.textContent = (SEARCH_PLANT === 'seoincheon' ? '서인천 거래처 찾기' : '부천 거래처 찾기');
   SEARCH_LAST_FOCUS = document.activeElement;
   $('searchInput').value = '';
   SEARCH_CACHE = { src: null, ym: null, list: null };
   var ncb = $('searchNewCodeBtn');
-  if (ncb) ncb.hidden = !canDeleteDispatch();   /* V2.1: 권한 없으면 `+ 신규 코드` 버튼 숨김 */
+  if (ncb) ncb.hidden = !canDeleteDispatch() || SEARCH_PLANT === 'seoincheon';   /* V2.1: 권한 없으면 `+ 신규 코드` 버튼 숨김 */
   $('searchSheet').hidden = false;
   try { document.body.style.overflow = 'hidden'; } catch (e) {}
   renderSearchResults();
@@ -12288,7 +12318,7 @@ var DOCS_UI = { docs: [], loadedAt: 0, loading: false, openToken: 0, q: '', path
   uploadFolder: '', newFolderOpen: false, chosenFile: null, uploadErr: '', delId: '', delBusy: false, openBusyId: '',
   replaceId: '', replaceBusy: false, replaceFromViewer: false, viewerUrl: '', viewerName: '',
   treeOpen: null, treeClosed: {}, menuId: '', menuFresh: false, rowSuppressClick: 0, folderMenuPath: '', moveBusy: false, pdfBusyId: '',
-  selectMode: false, selIds: {}, selAnchor: '', bulkBusy: false, delFolderPath: '' };
+  selectMode: false, selIds: {}, selAnchor: '', bulkBusy: false, delFolderPath: '', plant: 'bucheon' };   /* V3.3.0: plant = 지금 열린 자료실의 공장('bucheon' | 'seoincheon') */
 var DOCS_SEQ = { active: false, mode: '', total: 0, done: 0, current: '' };   /* V2.9.2: 순차 업로드·삭제 진행 상태 */
 var DOCS_BLOB_CACHE = {};    /* id -> { url, mime, fileName } */
 /* ================= V2.9 성능: 자료 바이트 IndexedDB 영구 캐시 =================
@@ -12380,9 +12410,32 @@ var DOCS_COL = { list: [], loadedAt: 0, loading: false, activeId: '', items: [],
 var DOCS_SLIDE = { open: false, index: 0, token: 0, zoomable: false, pdfToken: 0, pdfSlide: false, pdfZoom: 1, pdfCx: 0.5, pdfCy: 0.5, pdfBusy: 0, pdfPending: 0, seq: [], seqBuilt: false, itemIdx: 0, buildToken: 0 };   /* V2.9: seq = 모음집 항목을 페이지별로 펼친 연속 슬라이드 시퀀스 */
 var DOCS_MOVE = { mode: '', id: '', src: '' };
 var DOCS_PDF = { libPromise: null, libIdx: -1, docs: {}, thumbs: {} };   /* V2.7: PDF 문서·썸네일 캐시(바이트는 PDF 당 1번만) */
-var DOCS_PDFV = { open: false, id: '', dlId: '', page: 1, pages: 0, token: 0, zoom: 1, zoomCx: 0.5, zoomCy: 0.5, busy: 0, pending: 0 };
+var DOCS_PDFV = { open: false, id: '', dlId: '', page: 1, pages: 0, token: 0, zoom: 1, zoomCx: 0.5, zoomCy: 0.5, busy: 0, pending: 0, crop: true };
+/* V3.3.0: PDF 페이지 흰 여백 스캔 캐시 — key `docId#p=N` → { big, box:{x,y,w,h}(0~1 정규화), ratio } · crop=false 면 사용자가 `원본`을 고른 상태 */
+var DOCS_PDF_META = {};
+var PDFV_CROP_RATIO = 0.75;   /* 콘텐츠 면적이 페이지의 75% 미만이면 여백이 큰 페이지(자동 자르기 후보) */
+var PDFV_CROP_PAD = 14;       /* 잘라 낸 콘텐츠 둘레에 남기는 여유(화면 px) */
 
 function canUseDocs(){ return !!(PERMS && PERMS.canUseDocs); }
+/* ================= V3.3.0: 자료실 공장별 분리(부천 | 서인천) =================
+   · DOCS_UI.docs 는 서버(getDocs, plant 생략)가 내려준 전체(두 공장) 목록 — 모음집이 공장을 넘나들어도 깨지지 않게.
+   · 화면(폴더 트리 · 목록 · 검색 · 이동)은 docsCurPlant() 의 자료만 걸러 보여 준다.
+   · 업로드·삭제·이동·PDF 변환 API 에는 지금 공장(docsCurPlant())을 plant 인자로 넘긴다(서버가 다시 검증). */
+var DOCS_PLANT_META = {
+  bucheon:    { label: '부천공장 자료실',   top: '부천공장',   defaultUpload: '부천공장/공용' },
+  seoincheon: { label: '서인천공장 자료실', top: '서인천공장', defaultUpload: '서인천공장/공용' }
+};
+function docsCurPlant(){ return DOCS_UI.plant === 'seoincheon' ? 'seoincheon' : 'bucheon'; }
+function docsPlantOf(d){
+  var p = String((d && d.plant) || '').toLowerCase();
+  if (p === 'seoincheon' || p === 'bucheon') return p;
+  var f = docsNormPath(d && d.folder);
+  if (f === '서인천공장' || f.indexOf('서인천공장/') === 0) return 'seoincheon';
+  return 'bucheon';
+}
+function docsPlantDocs(){ var p = docsCurPlant(); return (DOCS_UI.docs || []).filter(function(d){ return docsPlantOf(d) === p; }); }
+function docsDefaultUploadFolder(){ return (DOCS_PLANT_META[docsCurPlant()] || DOCS_PLANT_META.bucheon).defaultUpload; }
+function docsPlantTitle(){ return '📁 ' + (DOCS_PLANT_META[docsCurPlant()] || DOCS_PLANT_META.bucheon).label; }
 /* V2.9.1 (사용자 확정): `공장장 전용` 서버 잠금 복원 — 성하윤 공장장(hysung)·이준규 관리자(hn2008) 2명에게만 그 폴더가 보인다.
    서버 buildPerms_.canUseExecDocs 가 기준이며, 잠긴 자료는 서버가 아예 내려주지 않는다(FORBIDDEN). */
 function docsExecFolderAllowed(){ return !!(PERMS && PERMS.canUseExecDocs === true); }
@@ -12467,6 +12520,8 @@ function docsFolderCmp(a, b){
   try { return an.localeCompare(bn, 'ko', { numeric: true }); } catch (e) { return an < bn ? -1 : (an > bn ? 1 : 0); }
 }
 function docsTreeBuild(docs){
+  docs = (docs || []).filter(function(d){ return docsPlantOf(d) === docsCurPlant(); });   /* V3.3.0: 지금 공장 자료만 */
+  var seo = (docsCurPlant() === 'seoincheon');
   var nodes = {};
   function ensure(path){
     if (nodes[path]) return nodes[path];
@@ -12484,16 +12539,14 @@ function docsTreeBuild(docs){
     ensure(p).files.push(d);
   });
   /* V2.6.6 → V2.9.1: 자료실 기본 폴더 트리 — 자료가 없어도 항상 보인다.
-     부천공장 · 서인천공장 아래 `공용 · 영업팀 · 품질팀 · 관리팀` 4개씩.
-     V2.9.1 (사용자 확정): 최상위 `🔒 공장장 전용` 폴더 복원 — 서버 잠금 2명(성하윤 공장장·이준규 관리자)에게만 노출. */
-  if (docsExecFolderAllowed()) ensure(DOCS_LOCK_FOLDER);
-  ['부천공장', '서인천공장'].forEach(function(top){ ensure(top); });
-  ['부천공장', '서인천공장'].forEach(function(top){
-    ['공용', '영업팀', '품질팀', '관리팀'].forEach(function(sub){ ensure(top + '/' + sub); });
-  });
-  /* V2.9: 좌측 트리 맨 위 `공장장` 가상 미러링 뷰 — 실제 폴더가 아니라 부천공장 + 서인천공장 전체 파일을 평면으로 보여 준다. */
-  var mir = ensure(DOCS_MIRROR_PATH);
-  mir.virtual = true;
+     V3.3.0: 공장별 분리 — 부천 자료실은 `부천공장`(+4), 서인천 자료실은 `서인천공장`(+4) 만 기본 폴더로 보인다.
+     V2.9.1 (사용자 확정): 최상위 `🔒 공장장 전용` 폴더 — 서버 잠금 2명에게만 노출(부천 자료실에만). */
+  if (!seo && docsExecFolderAllowed()) ensure(DOCS_LOCK_FOLDER);
+  var top = seo ? '서인천공장' : '부천공장';
+  ensure(top);
+  ['공용', '영업팀', '품질팀', '관리팀'].forEach(function(sub){ ensure(top + '/' + sub); });
+  /* V2.9: 좌측 트리 맨 위 `공장장` 가상 미러링 뷰 — 부천 자료실에서만(부천공장 전체 파일 평면) */
+  if (!seo) { var mir = ensure(DOCS_MIRROR_PATH); mir.virtual = true; }
   Object.keys(nodes).forEach(function(p){
     if (!p) return;
     var n = nodes[p], par = nodes[n.parent || ''];
@@ -12563,7 +12616,7 @@ function syncDocsUploadBox(){
 function docsSearchMatches(q){
   var s = String(q || '').trim().toLowerCase();
   if (!s) return [];
-  return (DOCS_UI.docs || []).filter(function(d){
+  return docsPlantDocs().filter(function(d){   /* V3.3.0: 지금 공장 자료만 검색 */
     var hay = [d.fileName, d.memo, docsUploaderName(d), d.folder].join(' ').toLowerCase();
     return hay.indexOf(s) >= 0;
   });
@@ -12743,7 +12796,9 @@ function docsLoadThumbs(files){
 function renderDocsModal(){
   var loading = $('docsLoading'), empty = $('docsEmpty'), listEl = $('docsList'), foldersEl = $('docsFolders');
   if (!listEl) return;
-  var all = DOCS_UI.docs || [];
+  var all = docsPlantDocs();   /* V3.3.0: 지금 열린 공장(부천|서인천) 자료만 */
+  var seo = (docsCurPlant() === 'seoincheon');
+  var dt = $('docsTitle'); if (dt) dt.textContent = docsPlantTitle();
   if (loading) loading.hidden = !(DOCS_UI.loading && !all.length);
   var tree = docsTreeBuild(all);
   var cur = docsCurPath();
@@ -12777,7 +12832,8 @@ function renderDocsModal(){
       empty.hidden = false;
       empty.textContent = q ? '검색어에 맞는 자료가 없습니다.'
         : (cur ? '이 폴더에는 자료가 없습니다. `+ 파일 올리기`로 올려 보세요.'
-               : '올라온 자료가 없습니다. `+ 새 폴더` → `+ 파일 올리기`로 첫 자료를 올려 보세요.');
+               : (seo ? '서인천공장 자료가 아직 없습니다. `+ 파일 올리기`로 첫 자료를 올려 보세요.'
+                      : '올라온 자료가 없습니다. `+ 새 폴더` → `+ 파일 올리기`로 첫 자료를 올려 보세요.'));
     }
   }
   var sub = $('docsSub');
@@ -12814,8 +12870,9 @@ function loadDocsList(force){
     return DOCS_UI.docs || [];
   });
 }
-function openDocsModal(){
+function openDocsModal(plant){
   if (!canUseDocs()) return;
+  DOCS_UI.plant = (plant === 'seoincheon') ? 'seoincheon' : 'bucheon';   /* V3.3.0: 탭의 공장 — 부천/서인천 자료실 분리 */
   closeDocsViewer(); closeDocsDelete(false);
   closeDocsSlide(false); closeDocsColPicker(true); docsColCloseDelete(false);
   closePdfViewer(); closeDocsPageAdd(); docsRowMenuClose(false); docsFolderMenuClose(false); closeDocsMoveModal();
@@ -13013,7 +13070,7 @@ function docsConvertPdfRun(id){
   DOCS_UI.pdfBusyId = id;
   docsSetRowActionsDisabled(id, true);
   toast('PDF 미리보기를 만드는 중…', 1800);
-  dataApi('convertDocToPdf', [TOK, deviceName(), id, false]).then(function(res){
+  dataApi('convertDocToPdf', [TOK, deviceName(), id, false, docsCurPlant()]).then(function(res){
     DOCS_UI.pdfBusyId = '';
     docsSetRowActionsDisabled(id, false);
     if (res && Array.isArray(res.docs)) { DOCS_UI.docs = res.docs; DOCS_UI.loadedAt = Date.now(); }
@@ -13095,7 +13152,7 @@ function docsFolderProtectedClient(p){
 }
 
 /* ================= V2.9.2: 자료실 다중·드래그앤드랍 업로드 · 다중 선택 삭제 · 폴더 우클릭 메뉴 ================= */
-var DOCS_DEFAULT_UPLOAD_FOLDER = '부천공장/공용';
+var DOCS_DEFAULT_UPLOAD_FOLDER = '부천공장/공용';   /* V3.3.0: 기본값 — 공장별 기본 폴더는 docsDefaultUploadFolder() */
 function docsModalOpen(){ var m = $('docsModal'); return !!(m && !m.hidden); }
 /** OS 탐색기에서 끌어온 파일 드래그인지 — dataTransfer.types 에 'Files' 가 있을 때만 참.
     앱 내부의 파일 행·폴더 드래그(이동·모음집 담기)와는 절대 섞이지 않는다. */
@@ -13196,7 +13253,7 @@ function docsSeqTargetFolder(){
   var folder = '';
   if (DOCS_UI.uploadOpen && up && !docsIsMirrorPath(up)) folder = up;
   else if (cur && !docsIsMirrorPath(cur)) folder = cur;
-  if (!folder) return { folder: DOCS_DEFAULT_UPLOAD_FOLDER, fallback: true };
+  if (!folder) return { folder: docsDefaultUploadFolder(), fallback: true };
   return { folder: folder, fallback: false };
 }
 function docsDropZoneShow(on){
@@ -13217,12 +13274,12 @@ function docsUploadOneFile(file, folder, memo, onProgress){
   if (file.size <= DOCS_CHUNK_BYTES) {
     return docsReadBase64(file).then(function(b64){
       pr(35, '');
-      return dataApi('uploadDoc', [TOK, deviceName(), folder, file.name, mime, b64, memo]);
+      return dataApi('uploadDoc', [TOK, deviceName(), folder, file.name, mime, b64, memo, '', '', docsCurPlant()]);
     });
   }
   var total = Math.ceil(file.size / DOCS_CHUNK_BYTES);
   var uploadId = '';
-  return dataApi('beginDocUpload', [TOK, deviceName(), folder, file.name, mime, file.size, memo]).then(function(res){
+  return dataApi('beginDocUpload', [TOK, deviceName(), folder, file.name, mime, file.size, memo, '', '', docsCurPlant()]).then(function(res){
     uploadId = (res && res.uploadId) ? String(res.uploadId) : '';
     if (!uploadId) throw new Error('UPLOAD_FAILED');
     var chain = Promise.resolve();
@@ -13257,7 +13314,7 @@ function docsStartSequentialUpload(files, folderOpt){
   var tgt = docsSeqTargetFolder();
   var folder = docsNormPath(folderOpt || tgt.folder);
   var fallback = !!tgt.fallback;
-  if (!folder || docsIsMirrorPath(folder)) { folder = DOCS_DEFAULT_UPLOAD_FOLDER; fallback = true; }
+  if (!folder || docsIsMirrorPath(folder)) { folder = docsDefaultUploadFolder(); fallback = true; }
   var todo = [], fails = [];
   list.forEach(function(f){
     var bad = docsFileCheck(f);
@@ -13358,7 +13415,7 @@ function docsDeleteIdsSequential(ids, label){
       var nm = d ? (docsDisplayName(d) || d.fileName || id) : id;
       if (authAbort) { fails.push({ name: nm, text: '다시 로그인 필요' }); return; }
       docsSeqUi(true, Math.round(idx / total * 100), (label || '삭제 중') + ' ' + (idx + 1) + '/' + total + ' · ' + nm, '');
-      return dataApi('deleteDoc', [TOK, deviceName(), id]).then(function(res){
+      return dataApi('deleteDoc', [TOK, deviceName(), id, docsCurPlant()]).then(function(res){
         done++;
         docsCleanupDeletedId(id);
         if (res && Array.isArray(res.docs)) { DOCS_UI.docs = res.docs; DOCS_UI.loadedAt = Date.now(); }
@@ -13571,7 +13628,7 @@ function docsMoveDocRun(id, target){
   DOCS_UI.moveBusy = true;
   var lastRes = null, chain = Promise.resolve();
   ids.forEach(function(x){
-    chain = chain.then(function(){ return dataApi('moveDoc', [TOK, deviceName(), x, to]).then(function(res){ lastRes = res || null; }); });
+    chain = chain.then(function(){ return dataApi('moveDoc', [TOK, deviceName(), x, to, docsCurPlant()]).then(function(res){ lastRes = res || null; }); });
   });
   chain.then(function(){
     DOCS_UI.moveBusy = false;
@@ -13595,7 +13652,7 @@ function docsMoveFolderRun(source, targetParent){
   if (docsFolderProtectedClient(src)) { toast('기본 폴더는 옮길 수 없습니다.', 3000); return; }
   if (DOCS_UI.moveBusy) return;
   DOCS_UI.moveBusy = true;
-  dataApi('moveDocFolder', [TOK, deviceName(), src, tp]).then(function(res){
+  dataApi('moveDocFolder', [TOK, deviceName(), src, tp, docsCurPlant()]).then(function(res){
     DOCS_UI.moveBusy = false;
     var base = src.split('/').pop();
     var to = (res && res.to) || (tp ? (tp + '/' + base) : base);
@@ -13887,22 +13944,73 @@ function docsPdfGetDoc(docId){
   DOCS_PDF.docs[docId] = rec;
   return rec.promise;
 }
+/* V3.3.0: 캔버스 픽셀 스캔으로 흰 여백(배경 R,G,B ≥ 245) 아닌 콘텐츠의 바운딩 박스를 찾는다.
+   아주 작은 점(1~2px)은 행·열 최소 3픽셀 기준으로 무시. 면적이 페이지의 75% 미만일 때만 big=true. */
+function pdfvScanCanvasBox(canvas){
+  try {
+    var w = canvas && canvas.width, h = canvas && canvas.height;
+    if (!(w > 16 && h > 16)) return null;
+    var ctx = canvas.getContext('2d');
+    var data = ctx.getImageData(0, 0, w, h).data;
+    var rows = new Int32Array(h), cols = new Int32Array(w), x, y, i, o;
+    for (y = 0; y < h; y++) {
+      o = y * w * 4;
+      for (x = 0; x < w; x++) {
+        i = o + x * 4;
+        if (data[i] < 245 || data[i + 1] < 245 || data[i + 2] < 245) { rows[y]++; cols[x]++; }
+      }
+    }
+    var minY = -1, maxY = -1, minX = -1, maxX = -1;
+    for (y = 0; y < h; y++) if (rows[y] >= 3) { if (minY < 0) minY = y; maxY = y; }
+    for (x = 0; x < w; x++) if (cols[x] >= 3) { if (minX < 0) minX = x; maxX = x; }
+    if (minY < 0 || minX < 0 || maxY < minY || maxX < minX) return null;
+    var bw = maxX - minX + 1, bh = maxY - minY + 1;
+    var ratio = (bw * bh) / (w * h);
+    return { x: minX / w, y: minY / h, w: bw / w, h: bh / h, ratio: ratio, big: ratio < PDFV_CROP_RATIO };
+  } catch (e) { return null; }   /* CORS tainted canvas 등 → 자르기 없이 원본 */
+}
+/** PDF 페이지 한 장을 캔버스에 그린다. box(0~1 정규화)가 있으면 그 영역만 잘라 화면에 꽉 차게 고해상도로 다시 그린다. */
+function docsPdfDrawPage(page, canvas, cssW, cssH, dpr, box, pad){
+  var base = page.getViewport({ scale: 1 });
+  var bx = 0, by = 0, bw = base.width, bh = base.height;
+  if (box) {
+    bx = Math.max(0, Math.min(1, box.x)) * base.width;
+    by = Math.max(0, Math.min(1, box.y)) * base.height;
+    bw = Math.max(1, Math.min(1, box.w) * base.width);
+    bh = Math.max(1, Math.min(1, box.h) * base.height);
+  }
+  var availW = cssW - (box ? (pad || 0) * 2 : 0), availH = cssH - (box ? (pad || 0) * 2 : 0);
+  if (!(availW > 40)) availW = cssW;
+  if (!(availH > 40)) availH = cssH;
+  var scale = Math.min(availW / bw, availH / bh);
+  if (!(scale > 0)) scale = 1;
+  var vp = page.getViewport({ scale: scale * dpr });
+  canvas.width = Math.max(1, Math.round(bw * scale * dpr));
+  canvas.height = Math.max(1, Math.round(bh * scale * dpr));
+  canvas.style.width = Math.max(1, Math.round(bw * scale)) + 'px';
+  canvas.style.height = Math.max(1, Math.round(bh * scale)) + 'px';
+  var ctx = canvas.getContext('2d');
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.save();
+  if (box) ctx.translate(-bx * scale * dpr, -by * scale * dpr);
+  return page.render({ canvasContext: ctx, viewport: vp }).promise.then(function(){ try { ctx.restore(); } catch (eR) {} });
+}
 function docsPdfRenderToCanvas(pdf, pageNum, canvas, cssW, cssH, dpr){
   return pdf.getPage(pageNum).then(function(page){
-    var base = page.getViewport({ scale: 1 });
-    var scale = Math.min(cssW / base.width, cssH / base.height);
-    if (!(scale > 0)) scale = 1;
-    var vp = page.getViewport({ scale: scale * dpr });
-    canvas.width = Math.max(1, Math.floor(vp.width));
-    canvas.height = Math.max(1, Math.floor(vp.height));
-    canvas.style.width = Math.floor(vp.width / dpr) + 'px';
-    canvas.style.height = Math.floor(vp.height / dpr) + 'px';
-    var ctx = canvas.getContext('2d');
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    return page.render({ canvasContext: ctx, viewport: vp }).promise;
+    return docsPdfDrawPage(page, canvas, cssW, cssH, dpr, null, 0);
   });
+}
+/** 흰 여백이 큰 페이지일 때만 보이는 `여백 자르기 | 원본` 토글 상태를 맞춘다. */
+function docsPdfvCropUi(meta){
+  var box = $('pdfvCrop'); if (!box) return;
+  var big = !!(meta && meta.big);
+  var on = (DOCS_PDFV.crop !== false);
+  box.hidden = !big;
+  var b1 = $('pdfvCropOn'), b2 = $('pdfvCropOff');
+  if (b1) { b1.classList.toggle('on', on); b1.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  if (b2) { b2.classList.toggle('on', !on); b2.setAttribute('aria-pressed', !on ? 'true' : 'false'); }
 }
 /** 페이지 썸네일(작은 dataURL) — 한 번 만들면 캐시한다. */
 function docsPdfThumb(docId, pageNum){
@@ -14060,16 +14168,40 @@ function docsPdfvRender(){
     var z = DOCS_PDFV.zoom || 1;
     var sw = Math.max(120, stage.clientWidth - 100) * z, sh = Math.max(120, stage.clientHeight - 14) * z;
     var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-    return docsPdfRenderToCanvas(rec.pdf, DOCS_PDFV.page, canvas, sw, sh, dpr).then(function(){
+    /* V3.3.0: 흰 여백이 큰 페이지(콘텐츠 면적 < 75%) → 기본 자동 자르기 · `원본`을 고르면(DOCS_PDFV.crop=false) 원본 그대로.
+       첫 렌더에서 원본으로 한 번 그려 스캔하고(캐시), 자를 페이지면 그 영역만 화면에 꽉 차게 고해상도로 다시 그린다. */
+    var pageNo = DOCS_PDFV.page;
+    var cropKey = id + '#p=' + pageNo;
+    var meta = DOCS_PDF_META[cropKey] || null;
+    function finishRender(m){
       if (token !== DOCS_PDFV.token) { done(); return; }
       if (ld) ld.hidden = true;
       docsPdfvZoomUi();
+      docsPdfvCropUi(m);
       var sc = $('pdfvScroll');
       if (sc && z > 1) { try { sc.scrollLeft = Math.max(0, DOCS_PDFV.zoomCx * sc.scrollWidth - sc.clientWidth / 2); sc.scrollTop = Math.max(0, DOCS_PDFV.zoomCy * sc.scrollHeight - sc.clientHeight / 2); } catch (eSp) {} }
       docsPdfvSetCounter();
       docsPdfvAddLabelUpdate();
       docsPdfvScrollActive();
       done();
+    }
+    return rec.pdf.getPage(pageNo).then(function(page){
+      if (token !== DOCS_PDFV.token) { done(); return; }
+      if (meta) {
+        var wantCrop = !!(meta.big && DOCS_PDFV.crop !== false);
+        return docsPdfDrawPage(page, canvas, sw, sh, dpr, wantCrop ? meta.box : null, PDFV_CROP_PAD).then(function(){ finishRender(meta); });
+      }
+      return docsPdfDrawPage(page, canvas, sw, sh, dpr, null, 0).then(function(){
+        if (token !== DOCS_PDFV.token) { done(); return; }
+        var det = pdfvScanCanvasBox(canvas);
+        var m = det ? { big: !!det.big, box: det.big ? { x: det.x, y: det.y, w: det.w, h: det.h } : null, ratio: det.ratio }
+                    : { big: false, box: null, ratio: 1 };
+        DOCS_PDF_META[cropKey] = m;
+        if (m.big && DOCS_PDFV.crop !== false) {
+          return docsPdfDrawPage(page, canvas, sw, sh, dpr, m.box, PDFV_CROP_PAD).then(function(){ finishRender(m); });
+        }
+        finishRender(m);
+      });
     });
   }).catch(function(e){
     if (token !== DOCS_PDFV.token) { done(); return; }
@@ -14096,6 +14228,7 @@ function openPdfViewer(docId, page, dlDocId){
   DOCS_PDFV.page = Math.max(1, Number(page) || 1);
   DOCS_PDFV.pages = 0;
   DOCS_PDFV.zoom = 1; DOCS_PDFV.zoomCx = 0.5; DOCS_PDFV.zoomCy = 0.5;
+  DOCS_PDFV.crop = true;   /* V3.3.0: 새 PDF 는 흰 여백이 큰 페이지를 기본 자동 자르기(상단 `원본`으로 전환 가능) */
   var scOpen = $('pdfvScroll'); if (scOpen) { scOpen.scrollLeft = 0; scOpen.scrollTop = 0; }
   var v = $('pdfViewer'); if (v) v.hidden = false;
   var nm = $('pdfvName'); if (nm) nm.textContent = d.fileName || '';
@@ -14285,7 +14418,96 @@ function docsOpenItem(id){
 /* ---------- V2.5.3: 자료실 사진 확대 뷰어 (핀치 · 더블탭 2배 확대/원복 · + − 1:1 · 드래그 이동 · 원본 저장 · 교체 · 삭제) ---------- */
 var DOCS_VIEW = { open: false, id: '', scale: 1, tx: 0, ty: 0, baseW: 0, baseH: 0, natW: 0, natH: 0,
   naturalScale: 1, maxScale: 6, imgLoaded: false, pointers: {}, pinch: null, panLast: null,
-  moved: false, downAt: 0, downX: 0, downY: 0, lastTap: 0, lastTapX: 0, lastTapY: 0 };
+  moved: false, downAt: 0, downX: 0, downY: 0, lastTap: 0, lastTapX: 0, lastTapY: 0,
+  crop: true, cropBig: false, cropInfo: null, cropUrl: '', cropObjectUrl: '', cropToken: 0 };   /* V3.3.0: 사진 흰 여백 자동 자르기 */
+/* ================= V3.3.0: 사진 뷰어 흰 여백 자동 자르기 =================
+   · 원본 사진을 480px 이하로 줄여 그려 배경(R,G,B ≥ 245) 아닌 콘텐츠 박스를 스캔(pdfvScanCanvasBox 공용).
+   · 면적이 75% 미만(여백이 큰 사진)일 때만 자동 자르기 후보 · 기본 ON, 상단 `원본`으로 언제든 전환. */
+function docsViewerCropUi(){
+  var box = $('docsViewerCrop'); if (!box) return;
+  box.hidden = !DOCS_VIEW.cropBig;
+  var on = (DOCS_VIEW.crop !== false);
+  var b1 = $('docsViewerCropOn'), b2 = $('docsViewerCropOff');
+  if (b1) { b1.classList.toggle('on', on); b1.setAttribute('aria-pressed', on ? 'true' : 'false'); }
+  if (b2) { b2.classList.toggle('on', !on); b2.setAttribute('aria-pressed', !on ? 'true' : 'false'); }
+}
+function docsViewerCropReset(){
+  if (DOCS_VIEW.cropObjectUrl) { try { URL.revokeObjectURL(DOCS_VIEW.cropObjectUrl); } catch (e) {} }
+  DOCS_VIEW.crop = true; DOCS_VIEW.cropBig = false; DOCS_VIEW.cropInfo = null;
+  DOCS_VIEW.cropUrl = ''; DOCS_VIEW.cropObjectUrl = ''; DOCS_VIEW.cropToken = (DOCS_VIEW.cropToken || 0) + 1;
+  docsViewerCropUi();
+}
+function docsViewerCropProbe(img, origUrl){
+  var det = null;
+  try {
+    var nw = img.naturalWidth, nh = img.naturalHeight;
+    if (nw > 16 && nh > 16) {
+      var sc = Math.min(1, 480 / Math.max(nw, nh));
+      var c = document.createElement('canvas');
+      c.width = Math.max(1, Math.round(nw * sc)); c.height = Math.max(1, Math.round(nh * sc));
+      var ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      det = pdfvScanCanvasBox(c);
+    }
+  } catch (e) { det = null; }
+  DOCS_VIEW.cropInfo = det;
+  DOCS_VIEW.cropBig = !!(det && det.big);
+  docsViewerCropUi();
+  if (!DOCS_VIEW.cropBig || DOCS_VIEW.crop === false) return;
+  docsViewerCropLoad(img, det);
+}
+function docsViewerCropLoad(img, box){
+  try {
+    var nw = img.naturalWidth, nh = img.naturalHeight;
+    var x = Math.max(0, Math.floor(box.x * nw)), y = Math.max(0, Math.floor(box.y * nh));
+    var w = Math.min(nw - x, Math.max(1, Math.round(box.w * nw))), h = Math.min(nh - y, Math.max(1, Math.round(box.h * nh)));
+    var maxSide = 2800;
+    var sc = Math.min(1, maxSide / Math.max(w, h));
+    var c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(w * sc)); c.height = Math.max(1, Math.round(h * sc));
+    var ctx = c.getContext('2d');
+    ctx.drawImage(img, x, y, w, h, 0, 0, c.width, c.height);
+    var token = DOCS_VIEW.cropToken = (DOCS_VIEW.cropToken || 0) + 1;
+    function use(url){
+      if (!DOCS_VIEW.open || token !== DOCS_VIEW.cropToken || !url) return;
+      DOCS_VIEW.cropUrl = url;
+      var im = $('docsViewerImg'); if (!im) return;
+      DOCS_VIEW.scale = 1; DOCS_VIEW.tx = 0; DOCS_VIEW.ty = 0;
+      im.onload = function(){ docsViewerLayout(); docsViewerCropUi(); };
+      im.src = url;
+    }
+    if (c.toBlob) {
+      c.toBlob(function(blob){
+        if (!blob) { use(c.toDataURL('image/jpeg', 0.92)); return; }
+        try { DOCS_VIEW.cropObjectUrl = URL.createObjectURL(blob); } catch (e) { DOCS_VIEW.cropObjectUrl = ''; }
+        use(DOCS_VIEW.cropObjectUrl || c.toDataURL('image/jpeg', 0.92));
+      }, 'image/jpeg', 0.92);
+    } else use(c.toDataURL('image/jpeg', 0.92));
+  } catch (e) {}
+}
+function docsViewerCropToggle(on){
+  if (!DOCS_VIEW.open || !DOCS_VIEW.cropBig || !DOCS_UI.viewerUrl) return;
+  on = !!on;
+  if (on === (DOCS_VIEW.crop !== false)) return;
+  DOCS_VIEW.crop = on;
+  docsViewerCropUi();
+  var img = $('docsViewerImg'); if (!img) return;
+  var ld = $('docsViewerLoading'); if (ld) ld.hidden = false;
+  DOCS_VIEW.scale = 1; DOCS_VIEW.tx = 0; DOCS_VIEW.ty = 0; DOCS_VIEW.moved = false;
+  if (on && DOCS_VIEW.cropUrl) {
+    img.onload = function(){ docsViewerLayout(); };
+    img.src = DOCS_VIEW.cropUrl;
+    return;
+  }
+  if (on) {
+    img.onload = function(){ docsViewerLayout(); docsViewerCropProbe(img, DOCS_UI.viewerUrl); };
+    img.src = DOCS_UI.viewerUrl;
+    return;
+  }
+  img.onload = function(){ docsViewerLayout(); };
+  img.src = DOCS_UI.viewerUrl;
+}
 
 function docsZoomIsSlide(){ return !!(DOCS_SLIDE && DOCS_SLIDE.open); }   /* V2.6: 모아보기 슬라이드 사진도 같은 핀치/더블탭 확대 뷰어를 쓴다 */
 function docsViewerStageEl(){ return docsZoomIsSlide() ? $('dslStage') : $('docsViewerStage'); }
@@ -14369,6 +14591,7 @@ function openDocsViewer(entry, docId){
   DOCS_VIEW.scale = 1; DOCS_VIEW.tx = 0; DOCS_VIEW.ty = 0;
   DOCS_VIEW.pointers = {}; DOCS_VIEW.pinch = null; DOCS_VIEW.panLast = null;
   DOCS_VIEW.moved = false; DOCS_VIEW.lastTap = 0;
+  docsViewerCropReset();   /* V3.3.0: 새 사진 → 흰 여백 자동 자르기 기본 ON */
   var v = $('docsViewer'); if (v) v.hidden = false;
   var nm = $('docsViewerName'); if (nm) nm.textContent = DOCS_UI.viewerName;
   var ld = $('docsViewerLoading'); if (ld) ld.hidden = false;
@@ -14377,7 +14600,7 @@ function openDocsViewer(entry, docId){
   if (!img) return;
   img.style.transform = 'none';
   img.style.width = ''; img.style.height = ''; img.style.maxWidth = ''; img.style.maxHeight = '';
-  img.onload = function(){ docsViewerLayout(); };
+  img.onload = function(){ docsViewerLayout(); docsViewerCropProbe(img, entry.url); };
   img.onerror = function(){ var l = $('docsViewerLoading'); if (l) l.hidden = true; };
   img.src = entry.url;
   try { $('docsViewerClose').focus({ preventScroll: true }); } catch (e) {}
@@ -14392,6 +14615,7 @@ function closeDocsViewer(){
   DOCS_VIEW.scale = 1; DOCS_VIEW.tx = 0; DOCS_VIEW.ty = 0;
   DOCS_VIEW.pointers = {}; DOCS_VIEW.pinch = null; DOCS_VIEW.panLast = null; DOCS_VIEW.moved = false; DOCS_VIEW.lastTap = 0;
   DOCS_UI.viewerUrl = ''; DOCS_UI.viewerName = '';
+  docsViewerCropReset();
 }
 function docsViewerPointerArr(){
   var arr = [], ptrs = DOCS_VIEW.pointers || {}, ks = Object.keys(ptrs);
@@ -14562,11 +14786,11 @@ function docsDoReplace(id, file){
   var chain;
   if (file.size <= DOCS_CHUNK_BYTES) {
     chain = docsReadBase64(file).then(function(b64){
-      return dataApi('uploadDoc', [TOK, deviceName(), folder, newName, mime, b64, memo, replaceId, replacePairId]);
+      return dataApi('uploadDoc', [TOK, deviceName(), folder, newName, mime, b64, memo, replaceId, replacePairId, docsCurPlant()]);
     });
   } else {
     var total = Math.ceil(file.size / DOCS_CHUNK_BYTES), uploadId = '';
-    chain = dataApi('beginDocUpload', [TOK, deviceName(), folder, newName, mime, file.size, memo, replaceId, replacePairId]).then(function(res){
+    chain = dataApi('beginDocUpload', [TOK, deviceName(), folder, newName, mime, file.size, memo, replaceId, replacePairId, docsCurPlant()]).then(function(res){
       uploadId = (res && res.uploadId) ? String(res.uploadId) : '';
       if (!uploadId) throw new Error('UPLOAD_FAILED');
       var c = Promise.resolve();
@@ -14596,7 +14820,7 @@ function docsDoReplace(id, file){
     var serverCleaned = !!(res && Array.isArray(res.replacedIds));
     var cleanup = serverCleaned
       ? Promise.resolve(res.docs)
-      : dataApi('deleteDoc', [TOK, deviceName(), target.id]).then(function(delRes){ return (delRes && Array.isArray(delRes.docs)) ? delRes.docs : null; });
+      : dataApi('deleteDoc', [TOK, deviceName(), target.id, docsCurPlant()]).then(function(delRes){ return (delRes && Array.isArray(delRes.docs)) ? delRes.docs : null; });
     return cleanup.then(function(list){
       if (list) DOCS_UI.docs = list;
       else DOCS_UI.docs = (DOCS_UI.docs || []).filter(function(x){ return oldIds.indexOf(x.id) < 0; });
@@ -14674,7 +14898,7 @@ function confirmDocsDelete(){
   var ids = delPartnerId ? [id, delPartnerId] : [id];
   var lastRes = null, chain = Promise.resolve();
   ids.forEach(function(x){
-    chain = chain.then(function(){ return dataApi('deleteDoc', [TOK, deviceName(), x]).then(function(res){ lastRes = res || null; }); });
+    chain = chain.then(function(){ return dataApi('deleteDoc', [TOK, deviceName(), x, docsCurPlant()]).then(function(res){ lastRes = res || null; }); });
   });
   chain.then(function(res){
     DOCS_UI.delBusy = false; if (okBtn) okBtn.disabled = false;
@@ -14966,6 +15190,8 @@ if ($('docsViewerDel')) $('docsViewerDel').addEventListener('click', function(){
   if (DOCS_VIEW.id) openDocsDelete(DOCS_VIEW.id);
 });
 if ($('docsZoomIn')) $('docsZoomIn').addEventListener('click', function(){ docsViewerZoomStep(1.4); });
+if ($('docsViewerCropOn')) $('docsViewerCropOn').addEventListener('click', function(){ docsViewerCropToggle(true); });
+if ($('docsViewerCropOff')) $('docsViewerCropOff').addEventListener('click', function(){ docsViewerCropToggle(false); });
 if ($('docsZoomOut')) $('docsZoomOut').addEventListener('click', function(){ docsViewerZoomStep(1 / 1.4); });
 if ($('docsZoomReset')) $('docsZoomReset').addEventListener('click', docsViewerNatural);
 (function(){
@@ -15089,6 +15315,9 @@ if ($('docsDelOk')) $('docsDelOk').addEventListener('click', confirmDocsDelete);
   if ($('pdfvZoomOut')) $('pdfvZoomOut').addEventListener('click', function(){ docsPdfvZoomStep(-1); });
   if ($('pdfvZoomIn')) $('pdfvZoomIn').addEventListener('click', function(){ docsPdfvZoomStep(1); });
   if ($('pdfvZoomPct')) $('pdfvZoomPct').addEventListener('click', docsPdfvZoomReset);
+  /* V3.3.0: 흰 여백 자르기 토글 — 상태를 바꾸고 같은 배율로 다시 그린다 */
+  if ($('pdfvCropOn')) $('pdfvCropOn').addEventListener('click', function(){ if (DOCS_PDFV.crop === false) { DOCS_PDFV.crop = true; docsPdfvCropUi(DOCS_PDF_META[DOCS_PDFV.id + '#p=' + DOCS_PDFV.page]); docsPdfvRender(); } });
+  if ($('pdfvCropOff')) $('pdfvCropOff').addEventListener('click', function(){ if (DOCS_PDFV.crop !== false) { DOCS_PDFV.crop = false; docsPdfvCropUi(DOCS_PDF_META[DOCS_PDFV.id + '#p=' + DOCS_PDFV.page]); docsPdfvRender(); } });
   if ($('dslPdfZoomOut')) $('dslPdfZoomOut').addEventListener('click', function(){ dslPdfZoomStep(-1); });
   if ($('dslPdfZoomIn')) $('dslPdfZoomIn').addEventListener('click', function(){ dslPdfZoomStep(1); });
   if ($('dslPdfZoomPct')) $('dslPdfZoomPct').addEventListener('click', function(){ dslPdfZoomSet(1); });
@@ -16605,21 +16834,72 @@ function sheetDayNavBlocked(){
   for (var i = 0; i < ovs.length; i++) { if (ovs[i] !== s && !ovs[i].hidden) return true; }
   return false;
 }
-function sheetSlideFeedback(dir){
-  var sh = $('sheet'); if (!sh || !sh.classList) return;
-  sh.classList.remove('day-next', 'day-prev');
-  void sh.offsetWidth;
-  sh.classList.add(dir === 'prev' ? 'day-prev' : 'day-next');
-  var clear = function(){ sh.classList.remove('day-next', 'day-prev'); sh.removeEventListener('animationend', clear); };
-  sh.addEventListener('animationend', clear);
-  setTimeout(clear, 420);
+/* ---------- V3.3.0: 날짜 전환을 `#sheetBody`·`#sheetTitle` 내용만 스무스하게 슬라이드 ----------
+   바깥 .modal 틀·배경·✕·ERP 데이터 버튼은 움직이지 않는다(틀은 고정 — 닫혔다 다시 열리는 느낌 제거).
+   · 드래그 중: translate3d(dx*0.45, 0, 0) · 최대 ±110px · opacity 1 → 0.72 (저항감)
+   · 손 뗌: 60px 미만 → 0.2s 스프링 복귀 / 확정 → 밖으로 ±60px·opacity 0 (110ms) → 데이터 교체 → 반대쪽에서 0.22s 이징 진입 */
+var SHEET_SLIDE = { busy: false, timer: 0 };
+var SHEET_SLIDE_DAMP = 0.45, SHEET_SLIDE_MAX = 110;
+var SHEET_SLIDE_EASE = 'cubic-bezier(0.22,1,0.36,1)';
+function sheetSlideEls(){
+  var out = [], b = $('sheetBody'), t = $('sheetTitle');
+  if (b) out.push(b);
+  if (t) out.push(t);
+  return out;
 }
-function sheetGoDay(delta){
+function sheetSlideSet(dx, op, tr){
+  var els = sheetSlideEls();
+  for (var i = 0; i < els.length; i++) {
+    var el = els[i];
+    el.style.transition = tr || '';
+    el.style.transform = 'translate3d(' + (Number(dx) || 0).toFixed(1) + 'px,0,0)';
+    el.style.opacity = (op == null) ? '' : String(op);
+  }
+}
+function sheetSlideClear(){
+  var els = sheetSlideEls();
+  for (var i = 0; i < els.length; i++) { els[i].style.transition = ''; els[i].style.transform = ''; els[i].style.opacity = ''; }
+}
+function sheetSlideFollow(dx){
+  var lim = Math.max(-SHEET_SLIDE_MAX, Math.min(SHEET_SLIDE_MAX, dx * SHEET_SLIDE_DAMP));
+  var t = Math.min(1, Math.abs(dx) / 160);
+  sheetSlideSet(lim, (1 - 0.28 * t).toFixed(3), 'none');
+}
+function sheetSlideSpringBack(){
+  if (SHEET_SLIDE.busy) return;
+  clearTimeout(SHEET_SLIDE.timer);
+  sheetSlideSet(0, 1, 'transform .2s ' + SHEET_SLIDE_EASE + ', opacity .2s ease');
+  SHEET_SLIDE.timer = setTimeout(function(){ if (!SHEET_SLIDE.busy) sheetSlideClear(); }, 230);
+}
+function sheetSlideGo(delta){
+  if (!delta || SHEET_SLIDE.busy) return false;
   var cur = SHEET_DATE;
-  if (!cur || !delta) return false;
-  var t = getTodayStr();
+  if (!cur) return false;
   var target = sheetAddDays(cur, delta);
   if (!target) return false;
+  if (sheetDayNavBlocked()) return false;
+  if (!sheetDayTargetAllowed(target)) return false;
+  SHEET_SLIDE.busy = true;
+  clearTimeout(SHEET_SLIDE.timer);
+  var outX = delta > 0 ? -60 : 60, inX = delta > 0 ? 60 : -60;
+  sheetSlideSet(outX, 0, 'transform .11s ease-in, opacity .11s ease-in');
+  SHEET_SLIDE.timer = setTimeout(function(){
+    try { sheetGoDay(delta, true); } catch (eGd) {}
+    var b = $('sheetBody');
+    sheetSlideSet(inX, 0, 'none');
+    try { void b.offsetWidth; } catch (eRf) {}
+    SHEET_SLIDE.timer = setTimeout(function(){
+      sheetSlideSet(0, 1, 'transform .22s ' + SHEET_SLIDE_EASE + ', opacity .22s ease');
+      SHEET_SLIDE.timer = setTimeout(function(){
+        SHEET_SLIDE.busy = false;
+        sheetSlideClear();
+      }, 240);
+    }, 20);
+  }, 115);
+  return true;
+}
+function sheetDayTargetAllowed(target){
+  var t = getTodayStr();
   var isPast = !!(t && target < t);
   var actView = isPast || dayShowsActual(target);
   var pastAct = actView ? dayActual(target) : null;
@@ -16627,6 +16907,15 @@ function sheetGoDay(delta){
     toast('과거 일정은 숨겨져 있습니다 (실적 반영 예정)', 2400);
     return false;
   }
+  return true;
+}
+function sheetGoDay(delta){
+  var quiet = arguments.length > 1 ? !!arguments[1] : false;   /* V3.3.0: 전환 슬라이드 중 내부 호출이면 true */
+  var cur = SHEET_DATE;
+  if (!cur || !delta) return false;
+  var target = sheetAddDays(cur, delta);
+  if (!target) return false;
+  if (!sheetDayTargetAllowed(target)) return false;
   /* openDay 와 같은 하루 단위 상태 초기화(팝업은 이미 열려 있으니 내용만 바꿔 그린다) */
   SHEET_DATE = target; EDIT_ROW = 0; EDIT_SEC = ''; EDIT_TARGET_SEC = ''; ADD_OPEN = false; ERP_ADD_REQ_MODE = false; EDIT_BUSY = false; ADD_SEC = '본사분'; DUP_MODE = false; DUP_SRC = null;
   BOARD_ZOOM.z = 1; BOARD_ZOOM.pinch.on = false; BOARD_FIT.on = false; BOARD_FIT.z = 1; BOARD_FIT.cols = 0; BOARD_FIT.tier = 0; BOARD_FIT.last = null;
@@ -16639,7 +16928,6 @@ function sheetGoDay(delta){
   SHEET_FORCE_EMPTY = false;
   loadErpCompare(target, false);
   try { $('sheetBody').scrollTop = 0; } catch (e) {}
-  sheetSlideFeedback(delta > 0 ? 'next' : 'prev');
   return true;
 }
 function sheetSwipeHScrollTarget(t){
@@ -16660,8 +16948,8 @@ function sheetSwipeStartTarget(t){
 }
 (function(){
   var sh = $('sheet'); if (!sh) return;
-  if ($('sheetPrevDay')) $('sheetPrevDay').addEventListener('click', function(){ sheetGoDay(-1); });
-  if ($('sheetNextDay')) $('sheetNextDay').addEventListener('click', function(){ sheetGoDay(1); });
+  if ($('sheetPrevDay')) $('sheetPrevDay').addEventListener('click', function(){ sheetSlideGo(-1); });
+  if ($('sheetNextDay')) $('sheetNextDay').addEventListener('click', function(){ sheetSlideGo(1); });
   /* 스와이프 직후 같은 자리에서 일어나는 실수 클릭(행 상세 열림 등) 억제 */
   sh.addEventListener('click', function(ev){
     if (sheetNowMs() < SHEET_SWIPE_SUPPRESS_CLICK_UNTIL) {
@@ -16672,15 +16960,30 @@ function sheetSwipeStartTarget(t){
   sh.addEventListener('touchstart', function(ev){
     SHEET_SWIPE = null;
     if (sh.hidden) return;
+    if (SHEET_SLIDE.busy) return;                                    /* 전환 애니메이션 중에는 새 스와이프 무시 */
     if (!ev.touches || ev.touches.length !== 1) return;             /* 멀티터치·핀치 무시 */
     if (sheetDayNavBlocked()) return;
     var t = ev.touches[0];
     if (sheetSwipeStartTarget(ev.target)) return;                    /* 입력칸·버튼 위에서 시작한 터치 무시 */
-    SHEET_SWIPE = { x: t.clientX, y: t.clientY, target: ev.target };
+    SHEET_SWIPE = { x: t.clientX, y: t.clientY, target: ev.target, axis: '', dx: 0 };
   }, { passive: true });
   sh.addEventListener('touchmove', function(ev){
     if (!SHEET_SWIPE) return;
-    if (!ev.touches || ev.touches.length !== 1) SHEET_SWIPE = null;  /* 두 손가락이 되면 취소 */
+    if (!ev.touches || ev.touches.length !== 1) { SHEET_SWIPE = null; return; }  /* 두 손가락이 되면 취소 */
+    var g = SHEET_SWIPE;
+    if (g.axis === 'v') return;                                      /* 세로 스크롤로 확정 — 끝까지 건드리지 않는다 */
+    var t = ev.touches[0];
+    var dx = t.clientX - g.x, dy = t.clientY - g.y;
+    if (!g.axis) {
+      if (Math.abs(dx) < 12 && Math.abs(dy) < 12) return;            /* 아직 판정 전 */
+      if (Math.abs(dx) > Math.abs(dy) * SHEET_SWIPE_RATIO) {
+        if (sheetSwipeHScrollTarget(g.target) || sheetDayNavBlocked()) { g.axis = 'v'; return; }
+        g.axis = 'h';
+      } else if (Math.abs(dy) >= Math.abs(dx)) { g.axis = 'v'; return; }
+      else return;                                                   /* 대각선은 더 지켜본다 */
+    }
+    g.dx = dx;
+    sheetSlideFollow(dx);                                            /* V3.3.0: #sheetBody·제목이 손가락을 따라온다 */
   }, { passive: true });
   sh.addEventListener('touchend', function(ev){
     var g = SHEET_SWIPE; SHEET_SWIPE = null;
@@ -16688,14 +16991,19 @@ function sheetSwipeStartTarget(t){
     var t = ev.changedTouches && ev.changedTouches[0];
     if (!t) return;
     var dx = t.clientX - g.x, dy = t.clientY - g.y;
-    if (Math.abs(dx) < SHEET_SWIPE_MIN_DX) return;                   /* 60px 미만은 탭·세로 스크롤 */
-    if (!(Math.abs(dx) > Math.abs(dy) * SHEET_SWIPE_RATIO)) return;  /* 세로 스크롤 방해 금지 */
-    if (sheetSwipeHScrollTarget(g.target)) return;                   /* 가로 스크롤 활성 컨테이너 안 무시 */
-    if (sheetDayNavBlocked()) return;
+    var wasFollow = (g.axis === 'h');
+    if (Math.abs(dx) < SHEET_SWIPE_MIN_DX || !(Math.abs(dx) > Math.abs(dy) * SHEET_SWIPE_RATIO)) {
+      if (wasFollow) sheetSlideSpringBack();                         /* 60px 미만 → 0.2s 스프링 복귀 */
+      return;
+    }
+    if (sheetSwipeHScrollTarget(g.target) || sheetDayNavBlocked()) { if (wasFollow) sheetSlideSpringBack(); return; }
     SHEET_SWIPE_SUPPRESS_CLICK_UNTIL = sheetNowMs() + 400;
-    sheetGoDay(dx < 0 ? 1 : -1);                                     /* 왼쪽=다음 날 / 오른쪽=이전 날 */
+    if (!sheetSlideGo(dx < 0 ? 1 : -1) && wasFollow) sheetSlideSpringBack();   /* 왼쪽=다음 날 / 오른쪽=이전 날 */
   }, { passive: true });
-  sh.addEventListener('touchcancel', function(){ SHEET_SWIPE = null; }, { passive: true });
+  sh.addEventListener('touchcancel', function(){
+    if (SHEET_SWIPE && SHEET_SWIPE.axis === 'h') sheetSlideSpringBack();
+    SHEET_SWIPE = null;
+  }, { passive: true });
 })();
 function startEdit(row, secKey, focusField){
   if (EDIT_BUSY || !editableFields().length) return;
@@ -17630,6 +17938,8 @@ window.addEventListener('popstate', function(){
 });
 function closeSheet(){
   if ($('sheet').hidden) return;
+  /* V3.3.0: 날짜 슬라이드 전환이 중이었다면 정리 — 다음에 열 때 이전 transform/opacity 가 남지 않게 */
+  try { if (SHEET_SLIDE.timer) { clearTimeout(SHEET_SLIDE.timer); SHEET_SLIDE.timer = 0; } SHEET_SLIDE.busy = false; SHEET_SWIPE = null; sheetSlideClear(); } catch (eSl) {}
   closeErpCheckModal(false);
   closeErpCompareModal(false);
   closeErpReqConfirm(false);
@@ -17652,7 +17962,7 @@ $('closeSheet').addEventListener('click', closeSheet);
 $('backdrop').addEventListener('click', function(ev){ ev.preventDefault(); });
 $('closeClient').addEventListener('click', closeClientModal);
 $('clientBackdrop').addEventListener('click', closeClientModal);
-$('clientSearchBtn').addEventListener('click', openSearchModal);
+$('clientSearchBtn').addEventListener('click', function(){ openSearchModal(TEAM_TAB); });
 $('closeSearch').addEventListener('click', function(){ closeSearchModal(); });
 $('searchBackdrop').addEventListener('click', function(){ closeSearchModal(); });
 $('searchInput').addEventListener('input', function(){ renderSearchResults(); });
@@ -17680,7 +17990,7 @@ document.addEventListener('keydown', function(ev){
       var tgK = aeK && aeK.tagName ? String(aeK.tagName).toLowerCase() : '';
       if (tgK !== 'input' && tgK !== 'textarea' && tgK !== 'select') {
         ev.preventDefault();
-        sheetGoDay(ev.key === 'ArrowRight' ? 1 : -1);
+        sheetSlideGo(ev.key === 'ArrowRight' ? 1 : -1);
         return;
       }
     }
