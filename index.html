@@ -1182,11 +1182,12 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .igrid .iv.mix em{font-style:normal;margin-left:4px;font-size:10.5px;font-weight:700;color:#64748b}
 .igrid .iv.refv{color:#5b21b6}
 .igrid .iv.dim{color:#94a3b8;font-weight:600}
-/* V3.1.1: 현장 상세 시트 `품질팀 의견` 섹션 — 1줄 메모 · 저장 (권한자만 폼, 그 외는 작성된 메모만) · V3.1.0 빠른 선택 칩 제거 */
-.qsec{margin-top:10px;border:1px solid #fde68a;border-radius:12px;background:#fffdf5;padding:9px 11px 10px;min-width:0}
+/* V3.1.1: 현장 상세 시트 `품질팀 의견` 섹션 — 1줄 메모 · 저장 (권한자만 폼, 그 외는 작성된 메모만) · V3.1.0 빠른 선택 칩 제거
+   V3.1.2: 카드 색상을 기존 `품` 배지(.rbadge.quality) 연노랑 톤으로 통일 — 배경 #fffbeb · 테두리 #fcd34d · 배지 #fef3c7/#b45309 · 저장 버튼 차분한 앰버브라운 #b45309 */
+.qsec{margin-top:10px;border:1px solid #fcd34d;border-radius:12px;background:#fffbeb;padding:9px 11px 10px;min-width:0}
 .qsec .qhead{display:flex;align-items:center;gap:5px;min-width:0;margin-bottom:6px}
-.qsec .qhead .qbadge{flex:none;display:inline-flex;align-items:center;justify-content:center;height:17px;padding:0 6px;border-radius:5px;background:#f59e0b;color:#fff;font-size:10.5px;font-weight:900;line-height:1}
-.qsec .qhead .qtitle{font-size:12px;font-weight:800;color:#92400e;letter-spacing:-.01em;white-space:nowrap}
+.qsec .qhead .qbadge{flex:none;display:inline-flex;align-items:center;justify-content:center;height:17px;padding:0 6px;border-radius:5px;background:#fef3c7;color:#b45309;border:1px solid #fcd34d;font-size:10.5px;font-weight:900;line-height:1}
+.qsec .qhead .qtitle{font-size:12px;font-weight:800;color:#b45309;letter-spacing:-.01em;white-space:nowrap}
 .qsec .qhead .qsub{margin-left:auto;font-size:10px;font-weight:700;color:#a16207;white-space:nowrap}
 .qsec .qview{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0}
 .qsec .qview + .qinput{margin-top:8px}
@@ -1194,11 +1195,11 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 .qsec .qvmeta{flex:1 1 100%;font-size:10px;font-weight:700;color:#a16207;line-height:1.3}
 .qsec .qempty{display:block;font-size:11.5px;font-weight:600;color:#a16207;line-height:1.4}
 .qsec .qinput{display:block;width:100%;box-sizing:border-box;height:38px;padding:0 10px;border:1.5px solid #fcd34d;border-radius:10px;background:#fff;color:var(--slate-900);font-family:inherit;font-size:13px;font-weight:600;outline:none}
-.qsec .qinput:focus{border-color:#d97706;box-shadow:0 0 0 3px rgba(245,158,11,.18)}
+.qsec .qinput:focus{border-color:#b45309;box-shadow:0 0 0 3px rgba(180,83,9,.16)}
 .qsec .qinput::placeholder{color:#c2a26a;font-weight:500}
 .qsec .qrow{display:flex;align-items:center;gap:6px;margin-top:7px}
-.qsec .qsave{flex:1 1 auto;height:38px;padding:0 12px;border-radius:10px;border:none;background:#d97706;color:#fff;font-family:inherit;font-size:12.5px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 3px 8px rgba(217,119,6,.22);cursor:pointer}
-.qsec .qsave:active{background:#b45309}
+.qsec .qsave{flex:1 1 auto;height:38px;padding:0 12px;border-radius:10px;border:none;background:#b45309;color:#fff;font-family:inherit;font-size:12.5px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 2px 6px rgba(180,83,9,.18);cursor:pointer}
+.qsec .qsave:active{background:#92400e}
 .qsec .qsave:disabled{opacity:.6}
 .qsec .qhint{font-size:10.5px;font-weight:700;color:#a16207;line-height:1.35;margin-top:5px}
 .qsec .qerr{margin:6px 0 0;font-size:11px;font-weight:800;color:#dc2626;line-height:1.4}
@@ -3794,7 +3795,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V3.1.1';                      /* V3.1.1: 품질팀 의견 1줄 메모만 유지 — V3.1.0 빠른 선택 칩 4개 제거 · 메모 있는 줄만 주황 `품` 칩 · 현장 상세에 품질팀 의견 섹션(품질팀·관리자 작성, 전 팀 열람) */
+var APP_VER = 'V3.1.2';                      /* V3.1.2: 품질팀 의견 입력 카드(.qsec) 색상을 기존 `품` 배지(.rbadge.quality) 연노랑 톤(#fef3c7·#b45309·#fcd34d)으로 통일 — 저장 버튼은 차분한 앰버브라운 · V3.1.1 1줄 메모만 유지 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
