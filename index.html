@@ -4026,7 +4026,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V3.2.3';                      /* V3.2.3: 변경요청 카드·입력 모달·반영 확인 팝업·상세 모달의 규격 표기를 formatSpecR() R 형식으로 통일 */
+var APP_VER = 'V3.2.4';                      /* V3.2.4: 당일 요청 물량(입력요청·변경요청·삭제요청, 미승인 대기 포함)을 총 물량(erpEffectiveTotal·#sheetTotal)에 즉시 반영 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -7362,7 +7362,7 @@ function addFormHtml(){
         : '<header class="sech"><span class="secname">새 현장 추가</span><span class="seccount">시트에 바로 저장됩니다</span></header>')) +
     '<form class="addform" id="addForm" novalidate>' +
       (dup ? '<p class="duphint" id="addDupHint" role="status">복제됨 — 규격·혼화제·수량만 고쳐서 저장하세요.</p>' : '') +
-      (erpAdd ? '<p class="duphint erphint" id="addErpHint" role="status">이 날짜 예정에 없는 거래처를 추가요청으로 올려요. 등록하면 입력요청 카드에 모이고, 승인하면 예정표와 합계에 포함돼요.</p>' : '') +
+      (erpAdd ? '<p class="duphint erphint" id="addErpHint" role="status">이 날짜 예정에 없는 거래처를 추가요청으로 올려요. 등록하면 입력요청 카드에 모이고 총 물량에 바로 포함돼요. 승인하면 예정표에 들어가요.</p>' : '') +
       secSegHtml('add', ADD_SEC, false) +
       '<div class="fld"><label for="addName">현장명</label><div class="acwrap"><input id="addName" type="text" maxlength="80" placeholder="거래처·현장명·7자리 코드 검색 (단축명·풀네임)" autocomplete="off" aria-autocomplete="list" aria-expanded="false" aria-controls="addNameList"><div class="aclist" id="addNameList" role="listbox" hidden></div></div>' +
         '<div class="codehint" id="addCodeHint" aria-live="polite" hidden><span class="ck">거래처 코드</span><span class="cv" id="addCodeVal"></span><button type="button" class="ccopy" id="addCodeCopy" aria-label="거래처 코드 복사">복사</button></div></div>' +
@@ -8133,11 +8133,13 @@ function canEditQualityNote(){
 /* ---------- V3.2.0: 예정_ERP 추가요청 · 체크 확정 · 취소(물량 1㎥) — `부천공장_팀장보고` `ERP추가요청`·`ERP취소` 탭 ----------
    DATA.erpAddRequests: [{ date, reqId, priceType, client, site, spec, adm, qty, checked, author, authorEmail, checkedBy, updatedAt }]
    DATA.erpCancels: [{ date, rowKey, origQty, canceled, author, authorEmail, updatedAt, erpConfirmed, confirmedBy }]
-   · 추가요청: checked=false → `입력요청` 배지(연한 점선 톤) · 구역·일자 합계 제외 / checked=true → 배지 제거 · 정상 톤 · 합계 포함.
+   · 추가요청: checked=false → `입력요청` 배지(연한 점선 톤) · 구역 카드 합계·건수 제외 / checked=true → 배지 제거 · 정상 톤 · 구역 카드 합계 포함.
+     V3.2.4: 상단 총 물량(erpEffectiveTotal)은 checked 여부와 무관하게 입력요청 물량을 즉시 합산한다(승인해도 같은 요청 1건이라 중복 없음).
    · 취소    : 예정_ERP 행을 `취소` 하면 물량 1㎥ · 배지 `취소요청`(erpConfirmed=false) / `취소`(erpConfirmed=true) · 합계에 1㎥.
    · 승인자(canApproveErpRequest: 관리자 + 영업팀 전원 · V3.2.2)는 체크박스로 ERP 반영을 승인한다.
    · V3.2.2: DATA.erpModifyRequests: [{ date, rowKey, origSpec, origAdm, origQty, newSpec, newAdm, newQty, memo, applied, author, authorEmail, appliedBy, updatedAt }]
-     applied=true 인 변경요청이 있으면 예정_ERP 행의 규격·혼화제·물량을 새 값으로 덮어 표시한다(원본 예정_ERP 탭 무변경). */
+     applied=true 인 변경요청이 있으면 예정_ERP 행의 규격·혼화제·물량을 새 값으로 덮어 표시한다(원본 예정_ERP 탭 무변경).
+     V3.2.4: 총 물량(erpEffectiveTotal)은 applied 여부와 무관하게 변경요청의 newQty 를 즉시 반영한다(줄 표시는 승인 때만 새 값). */
 var ERP_CANCEL_QTY = 1;
 function canRequestErpChange(){ var p = PERMS || {}; return !!p.canRequestErpChange; }
 function canApproveErpRequest(){ var p = PERMS || {}; return !!p.canApproveErpRequest; }
@@ -8220,15 +8222,17 @@ function erpCancelsMap(){
 }
 function erpCancelFor(date, rowKey){ if (!date || !rowKey) return null; return erpCancelsMap()[erpCancelKey(date, rowKey)] || null; }
 function erpRowEffectiveQty(date, r){
-  if (erpCancelFor(date, qualityRowKeyErp(r))) return ERP_CANCEL_QTY;
-  return erpRowEffPlanned(date, r);   /* V3.2.2: 승인된 변경요청(applied) 물량 반영 */
+  if (erpCancelFor(date, qualityRowKeyErp(r))) return ERP_CANCEL_QTY;   /* V3.2.0: 삭제요청·확정 취소 모두 1㎥ */
+  var m = erpModifyFor(date, qualityRowKeyErp(r));
+  if (m) return Number(m.newQty) || 0;   /* V3.2.4: 대기 중·승인된 변경요청의 newQty 를 applied 여부와 무관하게 총 물량에 즉시 반영 */
+  return Number(r && r.planned) || 0;
 }
 function erpEffectiveTotal(ds){
   var p = erpPlanFor(ds);
   if (!p) return 0;
   var sum = 0;
   (p.items || []).forEach(function(r){ sum += erpRowEffectiveQty(ds, r); });
-  erpAddRequestsFor(ds).forEach(function(r){ if (erpAddChecked(r)) sum += erpAddQty(r); });
+  erpAddRequestsFor(ds).forEach(function(r){ sum += erpAddQty(r); });   /* V3.2.4: 미승인 입력요청(checked=false)까지 즉시 합산 — 승인돼도 목록 1건이라 중복 없음 */
   return Math.round(sum * 10) / 10;
 }
 function erpCancelBadgeText(cx){ return cx && cx.erpConfirmed ? '취소' : '삭제요청'; }   /* V3.2.2: 대기 삭제요청 / 확정 취소 */
@@ -8397,7 +8401,7 @@ function erpPlanGrouped(plan, dateStr){
     var sec = erpRowSectionOf(x.r, lk);
     x.sec = (sec === '본사분' || sec === '관수분') ? sec : (sec === '공장분' ? '공장분' : '');
     x.cancel = erpCancelFor(dateStr, qualityRowKeyErp(x.r));          /* V3.2.0: 취소(물량 1㎥) 상태 */
-    x.effQty = x.cancel ? ERP_CANCEL_QTY : erpRowEffPlanned(dateStr, x.r);   /* V3.2.2: 승인된 변경요청 물량 반영 */
+    x.effQty = x.cancel ? ERP_CANCEL_QTY : erpRowEffPlanned(dateStr, x.r);   /* V3.2.2: 승인된 변경요청 물량 반영(구역 카드 표시·합계 — V3.2.4 총 물량은 erpEffectiveTotal 이 대기 변경까지 즉시 반영) */
     buckets[x.sec].push(x);
   });
   var addBuckets = { '본사분': [], '관수분': [], '공장분': [] };       /* V3.2.0: 추가요청 행 — 구분 구역 하단에 표시 */
@@ -8415,7 +8419,7 @@ function erpPlanGrouped(plan, dateStr){
     if (!arr.length && !adds.length) return;
     var sum = 0; arr.forEach(function(x){ sum += x.effQty; });
     var cnt = arr.length;
-    adds.forEach(function(rq){ if (erpAddChecked(rq)) { sum += erpAddQty(rq); cnt++; } });   /* 미확인 입력요청은 합계·건수 제외 */
+    adds.forEach(function(rq){ if (erpAddChecked(rq)) { sum += erpAddQty(rq); cnt++; } });   /* 미확인 입력요청은 구역 카드 합계·건수 제외(총 물량 erpEffectiveTotal 은 포함) */
     groups.push({ key: d[0] || '기타', title: d[1], cls: d[2], items: arr, adds: adds, sum: Math.round(sum * 10) / 10, count: cnt });
   });
   return { groups: groups, items: items, pendingAdds: pendingAdds };
@@ -8460,8 +8464,9 @@ function erpRowHtml(x, dateStr, dstate){
   '</button>';
 }
 /* V3.2.0: 예정_ERP 추가요청 행 — 해당 구분 구역 하단에 표시.
-   checked=false → `입력요청` 배지(연한 점선 톤) · 구역·일자 합계 제외 · 승인자는 `ERP 반영 확인` 체크박스로 확정.
-   checked=true → 배지 제거 · 정상 톤 · 합계 포함. */
+   checked=false → `입력요청` 배지(연한 점선 톤) · 구역 카드 합계 제외 · 승인자는 `ERP 반영 확인` 체크박스로 확정.
+   checked=true → 배지 제거 · 정상 톤 · 구역 카드 합계 포함.
+   V3.2.4: 어느 쪽이든 총 물량(erpEffectiveTotal)에는 즉시 포함된다. */
 function erpAddRowHtml(rq, dateStr, dstate, groupKey){
   var client = String(rq && rq.client != null ? rq.client : '').trim();
   var fullName = erpAddFullName(rq);
@@ -8544,9 +8549,10 @@ function sortErpItems(items){
 }
 function erpPlanListHtml(plan, dateStr, dstate){
   /* V3.0.7: 예정_ERP 도 단가유형 그룹 카드(본사분 → 관수분 → 개인·딜러 → 기타)로 — 한눈에 현황판과 같은 카드 모양
-     V3.2.0: 취소 행은 1㎥로 합계 계산 · 추가요청 행은 구역 하단에 붙이고 확정(checked)된 것만 합계·건수에 더한다
+     V3.2.0: 취소 행은 1㎥로 합계 계산 · 추가요청 행은 구역 하단에 붙이고 확정(checked)된 것만 구역 카드 합계·건수에 더한다
      V3.2.2: 미확인 입력요청(주황)·변경요청(파랑)·삭제요청(빨강) 3대 요청 카드를 개인·딜러 아래에 세로로 붙인다.
-       · 각 카드는 0건이면 통째로 숨김 · 세 카드의 물량은 상단 총 물량 합계에 넣지 않는다(입력요청 대기분. 삭제요청은 원래 줄이 이미 1㎥로 합계에 들어가 있음). */
+       · 각 카드는 0건이면 통째로 숨김 · 행 배치는 그대로 두고, V3.2.4부터 상단 총 물량(#sheetTotal · erpEffectiveTotal · 달력 칸)에는
+         세 카드의 대기 물량(입력요청 +qty, 변경요청 newQty, 삭제요청 1㎥)까지 즉시 반영한다. */
   var g = erpPlanGrouped(plan, dateStr);
   var groups = g.groups;
   var byKey = {};
@@ -9245,7 +9251,7 @@ function erpPendingCardHtml(pending, dateStr){
   pending.forEach(function(rq){ sum += erpAddQty(rq); });
   sum = Math.round(sum * 10) / 10;
   var rows = pending.map(function(rq){ return erpPendingRowHtml(rq, dateStr); }).join('');
-  return erpReqCardHtml('입력요청', pending.length, sum, rows, 'erpInputReqCard', 'ireqcard', '대기 물량 — 승인하면 예정표 합계에 포함');
+  return erpReqCardHtml('입력요청', pending.length, sum, rows, 'erpInputReqCard', 'ireqcard', '입력요청 물량 — 총 물량에 바로 포함 · 승인하면 예정표 구역으로 이동');
 }
 function erpModifyCardHtml(mods, byKey, dateStr){
   if (!mods || !mods.length) return '';
@@ -9253,7 +9259,7 @@ function erpModifyCardHtml(mods, byKey, dateStr){
   mods.forEach(function(m){ sum += Number(m.newQty) || 0; });
   sum = Math.round(sum * 10) / 10;
   var rows = mods.map(function(m){ return erpModifyRowHtml(m, dateStr, byKey[m.rowKey] || null); }).join('');
-  return erpReqCardHtml('변경요청', mods.length, sum, rows, 'erpModifyReqCard', 'mreqcard', '변경 후 물량 합계 — 승인하면 예정표에 반영');
+  return erpReqCardHtml('변경요청', mods.length, sum, rows, 'erpModifyReqCard', 'mreqcard', '변경 후 물량 — 총 물량에 바로 반영 · 승인하면 예정표 줄 변경');
 }
 function erpCancelReqCardHtml(cancels, byKey, dateStr){
   if (!cancels || !cancels.length) return '';
@@ -9278,7 +9284,7 @@ function erpReqConfirmInfo(kind, date, id){
     return { kind: 'input', date: date, reqId: String(rq.reqId || ''), rowKey: '',
       title: '입력요청 반영',
       summary: '입력요청: ' + (erpAddFullName(rq) || '(현장명 없음)') + ' ' + fmtVol(erpAddQty(rq)) + '㎥',
-      hint: '승인하면 예정표의 해당 구역에 넣고 합계에 반영해요.',
+      hint: '승인하면 예정표의 해당 구역으로 옮겨요. 물량은 이미 총 물량에 포함돼 있어요.',
       delHint: '요청 삭제는 이 입력요청을 지워요.' };
   }
   if (kind === 'modify') {
@@ -9288,7 +9294,7 @@ function erpReqConfirmInfo(kind, date, id){
     return { kind: 'modify', date: date, reqId: '', rowKey: String(id),
       title: '변경요청 반영',
       summary: '변경요청: ' + nm + ' ' + erpModDiffText(m),
-      hint: '승인하면 예정표 줄의 규격·혼화제·물량을 새 값으로 바꿔요.',
+      hint: '승인하면 예정표 줄의 규격·혼화제·물량을 새 값으로 바꿔요. 물량은 이미 총 물량에 반영돼 있어요.',
       delHint: '요청 삭제는 이 변경요청을 지워요.' };
   }
   if (kind === 'cancel') {
