@@ -163,8 +163,9 @@ button:disabled{cursor:not-allowed;opacity:.55}
 .sum-sub b .sum-u{font-size:10px;font-weight:700;color:var(--slate-500);margin-left:2px;letter-spacing:0}
 /* V3.0.12 (사용자 확정): 상단 월 요약 하단 KPI — 회색 3상자 제거, 얇은 세로 구분선 1줄의 슬림 요약 바 (실적 | 예정 | 잔여)
    · V3.0.13: 실적 옆 % 제거(실적요약 팝업으로 이동) — `실적 27,188 ㎥ | 예정 2,835 ㎥ | 잔여 4일`
-   · 기간 보조 텍스트(#sumActualRange, 예: 12/1~12/22)는 숫자 아래 작게 */
-.sum-actual{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:7px;padding:6px 0 0 4px;border-top:1px solid var(--slate-200)}
+   · V3.3.2 (사용자 승인): 3칸 → 2칸 대칭 — `실적 | 예정` · 잔여 칸을 없애고 예정 아래 보조 줄에 `12/28~12/31 · 4일`
+   · 기간 보조 텍스트(#sumActualRange·#sumTotalRange, 예: 12/1~12/22)는 숫자 아래 작게 */
+.sum-actual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:7px;padding:6px 0 0 4px;border-top:1px solid var(--slate-200)}
 .sum-actual>div{background:none;border:none;border-radius:0;padding:0 9px;display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0}
 .sum-actual>div:first-child{padding-left:0}
 .sum-actual>div:last-child{padding-right:0}
@@ -3111,12 +3112,10 @@ body{min-height:var(--fit-vh, 100vh);min-height:var(--fit-vh, 100dvh)}
       </div>
     </div>
     <!-- V2.9.5: 공장장 지시사항 칸 제거 (백엔드 설정·renderDirectorNote 함수는 그대로, DOM만 뺀다) -->
-    <!-- V3.0.12 (사용자 확정): 회색 3상자 제거 — 얇은 세로 구분선 1줄의 슬림 요약 바 (실적 | 예정 | 잔여).
-         V3.0.13: 실적 옆 % 제거 — `실적 27,188 ㎥ | 예정 2,835 ㎥ | 잔여 4일` -->
+    <!-- V3.3.2 (사용자 승인): 상단 요약 2칸 대칭 — `실적 / 12/1~12/24` | `예정 / 12/28~12/31 · 4일` (잔여 3번째 칸 제거) -->
     <div class="sum-actual" id="sumActualRow">
       <div><span class="lab">실적</span><b class="sa-val"><span id="sumActual">0</span><span class="u">㎥</span></b><em id="sumActualRange"></em></div>
-      <div class="total"><span class="lab">예정</span><b class="sa-val"><span id="sumTotal">0</span><span class="u">㎥</span></b></div>
-      <div><span class="lab">잔여</span><b class="sa-val" id="sumDays">0일</b></div>
+      <div class="total"><span class="lab">예정</span><b class="sa-val"><span id="sumTotal">0</span><span class="u">㎥</span></b><em id="sumTotalRange"></em></div>
     </div>
   </section>
 
@@ -4078,7 +4077,7 @@ body{min-height:var(--fit-vh, 100vh);min-height:var(--fit-vh, 100dvh)}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V3.3.1';                      /* V3.3.1: 로그인한 직원의 소속 공장(부천|서인천)을 첫 화면 탭으로 자동 선택 — 서인천 직원은 서인천 탭에서 시작, 새 로그인 시 초기화 · 같은 세션 새로고침은 보던 탭 유지 */
+var APP_VER = 'V3.3.2';                      /* V3.3.2: 예정_ERP rowKey에 seq 포함(동일 거래처·현장·규격·혼화제 2줄 분리) · 서인천 자료실 공장별 권한 · ERP 복사는 예정_ERP 있는 날 미승인 입력요청만 복사 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -6076,7 +6075,7 @@ function renderSeoincheonMonth(){
   var ttS = $('teamTabs');
   var retLoggedInS = !!(USER || PERMS);
   if (ttS) ttS.hidden = !(retLoggedInS || canViewWeekly() || canUseDocs());
-  var tdTabS = $('tabDocs'); if (tdTabS) tdTabS.hidden = !canUseDocs();
+  var tdTabS = $('tabDocs'); if (tdTabS) tdTabS.hidden = !canUseDocs(TEAM_TAB);   /* V3.3.2: 지금 공장 탭의 자료실 권한으로 판단 */
   var trTabS = $('tabReturns'); if (trTabS) trTabS.hidden = !retLoggedInS;
   var frTabS = $('footReportBtn');
   if (frTabS) {
@@ -6106,7 +6105,8 @@ function renderSeoincheonMonth(){
   $('sumActualRange').textContent = '';
   var perfBtnSeo = $('perfSummaryBtn'); if (perfBtnSeo) perfBtnSeo.hidden = true;   /* V3.0.13: 서인천 탭은 실적 데이터 연결 전 — 실적요약 버튼 숨김(부천 데이터 섞임 금지) */
   var sumRow = $('sumActualRow'); if (sumRow) sumRow.hidden = false;
-  $('sumDays').textContent = remainDays + '일';
+  /* V3.3.2: 잔여 칸 제거 — 예정 아래 보조 줄은 서인천(예정 0)에선 빈 칸(남은 날도 0일 때만 `잔여 0일`) */
+  var sumRangeSeo = $('sumTotalRange'); if (sumRangeSeo) sumRangeSeo.textContent = remainDays === 0 ? '잔여 0일' : '';
   var tgtRow = $('sumTargetRow');
   if (tgtRow) {
     tgtRow.hidden = false;
@@ -6170,6 +6170,14 @@ function renderMonth(){
   var prefix = y + '-' + pad2(m) + '-';
   var todayStr = getTodayStr();
   var total = 0, left = 0, right = 0, dayCnt = 0, maxTotal = 0;
+  /* V3.3.2: 예정이 있는 날의 첫날·마지막날·일수 — 예정 아래 보조 줄 `12/28~12/31 · 4일` */
+  var planFirst = '', planLast = '', planDayN = 0;
+  function notePlanDay(k, tt){
+    if (!(tt > 0)) return;
+    planDayN++;
+    if (!planFirst || k < planFirst) planFirst = k;
+    if (!planLast || k > planLast) planLast = k;
+  }
   Object.keys(DAYS).forEach(function(k){
     if (k.indexOf(prefix) !== 0) return;
     if (todayStr && k < todayStr) return; /* V1.2: 오늘 이전 과거 일정은 합계에서 제외 */
@@ -6180,6 +6188,7 @@ function renderMonth(){
     if (epp) { tt = erpEffectiveTotal(k); lf = 0; rt = 0; }
     else { tt = dTotal(d); lf = dLeft(d); rt = dRight(d); }
     total += tt; left += lf; right += rt; dayCnt++;
+    notePlanDay(k, tt);
     if (tt > maxTotal) maxTotal = tt;
   });
   /* V2.2: 원본 시트에 날짜 탭이 없는 날이어도 예정_ERP 항목이 있는 이번 달 미래 날짜는 합계에 포함 */
@@ -6191,6 +6200,7 @@ function renderMonth(){
     if (!eppU) return;
     var ttU = erpEffectiveTotal(k);
     total += ttU; dayCnt++;
+    notePlanDay(k, ttU);
     if (ttU > maxTotal) maxTotal = ttU;
   });
   $('sumTotal').textContent = fmt(total);
@@ -6208,8 +6218,7 @@ function renderMonth(){
     remainDays = dispatchDayCount(y, m);
   }
   if (remainDays < 0) remainDays = 0;
-  $('sumDays').textContent = remainDays + '일';
-  /* V1.8: 월 출하 예상(실적 + 확정 예정) · 실적/예정 합계 · 목표/달성률/페이스 예상 */
+  /* (V3.3.2: 잔여 3번째 칸 제거 — 남은 날 표시는 예정 아래 보조 줄로 합쳐진다) */
   var actualTotal = 0, actualFirst = '', actualLast = '', amap = actualsMap();
   Object.keys(amap).forEach(function(k){
     if (k.indexOf(prefix) !== 0) return;
@@ -6232,6 +6241,18 @@ function renderMonth(){
     if (actualLast && actualLast !== actualFirst) rangeTxt += '~' + Number(al[1]) + '/' + Number(al[2]);
   }
   $('sumActualRange').textContent = rangeTxt;
+  /* V3.3.2: 예정 아래 보조 줄 — `12/28~12/31 · 4일` (하루면 `12/28 · 1일`, 월 경계는 양쪽 모두 월 표기)
+     예정이 0일이면 빈 칸, 남은 출하일도 0일이면 `잔여 0일` */
+  var planRangeTxt = '';
+  if (planFirst) {
+    var pf = planFirst.split('-'), pl = (planLast || planFirst).split('-');
+    planRangeTxt = Number(pf[1]) + '/' + Number(pf[2]);
+    if (planLast && planLast !== planFirst) planRangeTxt += '~' + Number(pl[1]) + '/' + Number(pl[2]);
+    planRangeTxt += ' · ' + planDayN + '일';
+  } else if (remainDays === 0) {
+    planRangeTxt = '잔여 0일';
+  }
+  $('sumTotalRange').textContent = planRangeTxt;
   var sumRow = $('sumActualRow');
   if (sumRow) sumRow.hidden = false;
   /* 목표·달성률·페이스 예상 — 목표 없는 달은 목표·달성률 숨김, 실적 없는 달은 페이스 숨김 */
@@ -6289,7 +6310,7 @@ function renderMonth(){
   var retLoggedIn = !!(USER || PERMS);
   var tabsShown = !!(retLoggedIn || canViewWeekly() || canUseDocs());
   if (tt) tt.hidden = !tabsShown;
-  var tdTab = $('tabDocs'); if (tdTab) tdTab.hidden = !canUseDocs();
+  var tdTab = $('tabDocs'); if (tdTab) tdTab.hidden = !canUseDocs(TEAM_TAB);   /* V3.3.2: 지금 공장 탭의 자료실 권한으로 판단 */
   var trTab = $('tabReturns'); if (trTab) trTab.hidden = !retLoggedIn;
   /* V3.0.10: 푸터 `보고작성` — 보드 안 팀장 보고 카드의 보고작성 버튼을 `↩ 회차` 왼쪽으로 이동 (권한 있는 사람만) */
   var frTab = $('footReportBtn');
@@ -8228,13 +8249,74 @@ function planRefNote(date, section, it){
        (거래처코드는 예정_ERP 행의 7자리 clientCode 컬럼만 쓴다 — 이름 매칭 코드로 바뀌며 키가 흔들리지 않게)
      · 예정(시트) 행: `sheet:<정규화 현장명>|<규격키>|<혼화제3자리>` */
 var QUALITY_NOTE_MAX = 120;
-function qualityRowKeyErp(r){
+/* V3.3.2: 같은 거래처·현장·규격·혼화제가 완전히 같은 2줄(12/28 김포고촌2 A 270㎥·1㎥)을 구분하도록 seq 를 키에 포함한다.
+   · 신규 저장은 항상 seq 포함 키(`erp:…|s8`) · 기존 시트에 저장된 seq 없는 구형 키(`erp:…`)는 조회 호환으로만 쓴다. */
+function erpRowSeqKey(r){ var n = Number(r && r.seq); return (isFinite(n) && n > 0) ? String(Math.round(n)) : ''; }
+function qualityRowKeyErpLegacy(r){
   if (!r) return '';
   var client = String(r.client != null ? r.client : '').trim();
   var nameKey = normName(erpPlanRowName(r) || client);
   var rawCode = String(r.clientCode != null ? r.clientCode : '').trim();
   var ckey = /^[0-9]{7}$/.test(rawCode) ? ('c' + rawCode) : ('n' + nameKey);
   return 'erp:' + ckey + '|' + nameKey + '|' + specNormKey(r.spec) + '|' + erpAdmix3(r.adm);
+}
+function qualityRowKeyErp(r){
+  if (!r) return '';
+  var base = qualityRowKeyErpLegacy(r);
+  var seq = erpRowSeqKey(r);
+  return seq ? (base + '|s' + seq) : base;
+}
+function erpLegacyKeyOf(rowKey){
+  var k = String(rowKey == null ? '' : rowKey);
+  var m = /\|s\d+$/.exec(k);
+  return m ? k.slice(0, m.index) : '';
+}
+/* V3.3.2: seq 없는 구형 키 조회 호환 — 그 날짜 예정_ERP 줄 중 내용 키가 같은 줄을 찾는다.
+   · 1줄이면 그 줄 · 여러 줄이면 요청 내용(origQty → origSpec → origAdm)으로 유일하게 가려지면 그 줄 · 그래도 못 가리면 seq 가 가장 작은 첫 줄 하나에만.
+   여러 줄이 같은 구형 키를 공유해도 한 요청이 여러 줄에 동시에 붙지 않는다. */
+var ERP_LEGACY_OWNER_CACHE = { src: null, map: {} };
+function erpLegacyRowOwnerKey(dateStr, legacyKey, rec){
+  var ds = String(dateStr == null ? '' : dateStr), lk = String(legacyKey == null ? '' : legacyKey);
+  if (!ds || !lk) return '';
+  var src = (DATA && DATA.erpPlans) ? DATA.erpPlans : null;
+  if (ERP_LEGACY_OWNER_CACHE.src !== src) ERP_LEGACY_OWNER_CACHE = { src: src, map: {} };
+  var oq = (rec && rec.origQty != null) ? String(Number(rec.origQty) || 0) : '';
+  var os = (rec && rec.origSpec != null) ? String(rec.origSpec) : '';
+  var oa = (rec && rec.origAdm != null) ? String(rec.origAdm) : '';
+  var ck = ds + '|' + lk + '|' + oq + '|' + os + '|' + oa;
+  var map = ERP_LEGACY_OWNER_CACHE.map;
+  if (Object.prototype.hasOwnProperty.call(map, ck)) return map[ck];
+  var plans = src ? src[ds] : null;
+  var items = (plans && Array.isArray(plans.items)) ? plans.items : [];
+  var cand = [];
+  for (var i = 0; i < items.length; i++) if (qualityRowKeyErpLegacy(items[i]) === lk) cand.push(items[i]);
+  var owner = '';
+  if (cand.length === 1) owner = qualityRowKeyErp(cand[0]);
+  else if (cand.length > 1) {
+    var pick = cand;
+    if (oq !== '') {
+      var byQty = [];
+      for (var a = 0; a < pick.length; a++) if (String(Number(pick[a].planned) || 0) === oq) byQty.push(pick[a]);
+      if (byQty.length) pick = byQty;
+    }
+    if (pick.length > 1 && os !== '') {
+      var bySpec = [];
+      for (var b = 0; b < pick.length; b++) if (String(pick[b].spec == null ? '' : pick[b].spec) === os) bySpec.push(pick[b]);
+      if (bySpec.length) pick = bySpec;
+    }
+    if (pick.length > 1 && oa !== '') {
+      var byAdm = [];
+      for (var c = 0; c < pick.length; c++) if (String(pick[c].adm == null ? '' : pick[c].adm) === oa) byAdm.push(pick[c]);
+      if (byAdm.length) pick = byAdm;
+    }
+    var best = pick[0];
+    for (var d = 1; d < pick.length; d++) {
+      if ((Number(pick[d].seq) || 0) < (Number(best.seq) || 0)) best = pick[d];
+    }
+    if (best) owner = qualityRowKeyErp(best);
+  }
+  map[ck] = owner;
+  return owner;
 }
 function qualityRowKeySheet(secKey, it){
   if (!it) return '';
@@ -8260,7 +8342,16 @@ function qualityNotesMap(){
 }
 function qualityNoteFor(date, rowKey){
   if (!date || !rowKey) return null;
-  return qualityNotesMap()[qualityNoteKey(date, rowKey)] || null;
+  var map = qualityNotesMap();
+  var hit = map[qualityNoteKey(date, rowKey)];
+  if (hit) return hit;
+  /* V3.3.2: seq 없는 구형 키 호환 — 그 키가 가리키는 한 줄(owner)에만 매칭 */
+  var leg = erpLegacyKeyOf(rowKey);
+  if (leg) {
+    var old = map[qualityNoteKey(date, leg)];
+    if (old && erpLegacyRowOwnerKey(date, leg, old) === rowKey) return old;
+  }
+  return null;
 }
 function qualityNoteLineText(qn){
   return (qn && qn.note) ? String(qn.note) : '';   /* V3.1.1: 메모만 — 태그를 붙이지 않아 앞에 `·` 구분자가 남지 않는다 */
@@ -8329,7 +8420,19 @@ function erpModifyMap(){
   ERP_MODS_CACHE = { src: src, map: map };
   return map;
 }
-function erpModifyFor(date, rowKey){ if (!date || !rowKey) return null; return erpModifyMap()[erpModifyKey(date, rowKey)] || null; }
+function erpModifyFor(date, rowKey){
+  if (!date || !rowKey) return null;
+  var map = erpModifyMap();
+  var hit = map[erpModifyKey(date, rowKey)];
+  if (hit) return hit;
+  /* V3.3.2: seq 없는 구형 키 호환 — 그 키가 가리키는 한 줄(owner)에만 매칭 */
+  var leg = erpLegacyKeyOf(rowKey);
+  if (leg) {
+    var old = map[erpModifyKey(date, leg)];
+    if (old && erpLegacyRowOwnerKey(date, leg, old) === rowKey) return old;
+  }
+  return null;
+}
 function erpCancelsForDate(date){
   var out = [], map = erpCancelsMap(), seen = {};
   Object.keys(map).forEach(function(k){
@@ -8365,7 +8468,19 @@ function erpCancelsMap(){
   ERP_CANCELS_CACHE = { src: src, map: map };
   return map;
 }
-function erpCancelFor(date, rowKey){ if (!date || !rowKey) return null; return erpCancelsMap()[erpCancelKey(date, rowKey)] || null; }
+function erpCancelFor(date, rowKey){
+  if (!date || !rowKey) return null;
+  var map = erpCancelsMap();
+  var hit = map[erpCancelKey(date, rowKey)];
+  if (hit) return hit;
+  /* V3.3.2: seq 없는 구형 키 호환 — 그 키가 가리키는 한 줄(owner)에만 매칭 */
+  var leg = erpLegacyKeyOf(rowKey);
+  if (leg) {
+    var old = map[erpCancelKey(date, leg)];
+    if (old && erpLegacyRowOwnerKey(date, leg, old) === rowKey) return old;
+  }
+  return null;
+}
 function erpRowEffectiveQty(date, r){
   var cx = erpCancelFor(date, qualityRowKeyErp(r));
   if (cx) return cx.erpConfirmed ? ERP_CANCEL_QTY : 0;   /* V3.2.5: 삭제요청 대기 중에는 총 물량 0(원래 물량 전량 차감) · [승인] 후에만 1㎥ */
@@ -9215,7 +9330,10 @@ function saveQualityNoteFromSheet(){
   var btn = $('itemQSaveBtn');
   QUALITY_BUSY = true;
   if (btn) { btn.disabled = true; btn.innerHTML = '<span class="sp" aria-hidden="true"></span>저장 중…'; }
-  dataApi('saveQualityNote', [TOK, deviceName(), { date: d.date, rowKey: d.qkey, client: d.client || d.fullName || '', site: d.site || '', tags: tags, note: note }]).then(function(res){
+  /* V3.3.2: 기존에 저장된 의견(구형 키 행 포함)을 고치거나 지울 때는 그 행의 키로 보낸다 — 신규 저장은 항상 seq 포함 키 */
+  var curNoteRec = qualityNoteFor(d.date, d.qkey);
+  var noteSaveKey = (curNoteRec && curNoteRec.rowKey) ? curNoteRec.rowKey : d.qkey;
+  dataApi('saveQualityNote', [TOK, deviceName(), { date: d.date, rowKey: noteSaveKey, client: d.client || d.fullName || '', site: d.site || '', tags: tags, note: note }]).then(function(res){
     QUALITY_BUSY = false;
     if (btn) { btn.disabled = false; btn.textContent = '품질 의견 저장'; }
     if (!res || res.ok === false) { showQualityErr('품질 의견을 저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.'); return; }
@@ -9421,23 +9539,30 @@ function erpPendingCardHtml(pending, dateStr){
   var rows = pending.map(function(rq){ return erpPendingRowHtml(rq, dateStr); }).join('');
   return erpReqCardHtml('입력요청', pending.length, sum, rows, 'erpInputReqCard', 'ireqcard', '입력요청 물량 — 총 물량에 바로 포함 · 승인하면 예정표 구역으로 이동');
 }
+/* V3.3.2: 요청 레코드의 rowKey 로 예정표 줄을 찾는다 — 새 seq 키가 정확히 맞으면 그것, 구형 키면 owner 한 줄. */
+function erpReqHitFor(dateStr, byKey, rec){
+  if (!rec || !byKey) return null;
+  if (byKey[rec.rowKey]) return byKey[rec.rowKey];
+  var owner = erpLegacyRowOwnerKey(dateStr, rec.rowKey, rec);
+  return (owner && byKey[owner]) ? byKey[owner] : null;
+}
 function erpModifyCardHtml(mods, byKey, dateStr){
   if (!mods || !mods.length) return '';
   var sum = 0;
   mods.forEach(function(m){ sum += Number(m.newQty) || 0; });
   sum = Math.round(sum * 10) / 10;
-  var rows = mods.map(function(m){ return erpModifyRowHtml(m, dateStr, byKey[m.rowKey] || null); }).join('');
+  var rows = mods.map(function(m){ return erpModifyRowHtml(m, dateStr, erpReqHitFor(dateStr, byKey, m)); }).join('');
   return erpReqCardHtml('변경요청', mods.length, sum, rows, 'erpModifyReqCard', 'mreqcard', '변경 후 물량 — 총 물량에 바로 반영 · 승인하면 예정표 줄 변경');
 }
 function erpCancelReqCardHtml(cancels, byKey, dateStr){
   if (!cancels || !cancels.length) return '';
   var sum = 0;
   cancels.forEach(function(cx){   /* V3.2.5: 카드 머리 합계 = 원래 수량 합계(대기 중에는 줄에 원래 수량 그대로) */
-    var hit = byKey[cx.rowKey] || null;
+    var hit = erpReqHitFor(dateStr, byKey, cx);
     sum += Number(cx.origQty) || (hit ? erpRowEffPlanned(dateStr, hit.r) : 0);
   });
   sum = Math.round(sum * 10) / 10;
-  var rows = cancels.map(function(cx){ return erpCancelReqRowHtml(cx, dateStr, byKey[cx.rowKey] || null); }).join('');
+  var rows = cancels.map(function(cx){ return erpCancelReqRowHtml(cx, dateStr, erpReqHitFor(dateStr, byKey, cx)); }).join('');
   return erpReqCardHtml('삭제요청', cancels.length, sum, rows, 'erpCancelReqCard', 'dreqcard', '원래 물량 합계 — 총 물량에서 바로 차감 · 승인하면 1㎥ 확정');
 }
 
@@ -9446,6 +9571,10 @@ function erpModifyRowHit(date, rowKey){
   var p = erpPlanFor(date); if (!p) return null;
   var items = p.items || [];
   for (var i = 0; i < items.length; i++) { if (qualityRowKeyErp(items[i]) === rowKey) return { r: items[i], idx: i }; }
+  /* V3.3.2: seq 없는 구형 키(기존 탭 행·구형 키 요청 카드)도 그 키가 가리키는 한 줄을 찾는다 */
+  var rec = erpModifyFor(date, rowKey) || erpCancelFor(date, rowKey) || qualityNoteFor(date, rowKey) || null;
+  var owner = erpLegacyRowOwnerKey(date, rowKey, rec);
+  if (owner) { for (var j = 0; j < items.length; j++) if (qualityRowKeyErp(items[j]) === owner) return { r: items[j], idx: j }; }
   return null;
 }
 var ERP_REQ_CF = { open: false, kind: '', date: '', reqId: '', rowKey: '', busy: false, lastFocus: null };
@@ -9584,12 +9713,12 @@ function erpReqConfirmOk(){ erpReqConfirmRun('ok'); }
 function erpReqConfirmDelete(){ erpReqConfirmRun('delete'); }
 
 /* ---------- V3.2.2: 예정_ERP 행 롱프레스(550ms) → [변경] | [삭제] 메뉴 · 변경요청 입력 모달 ---------- */
-var ERP_ROW_MENU = { open: false, date: '', rowKey: '', origQty: 0, name: '', busy: false, lastFocus: null };
-function openErpRowMenu(date, rowKey, origQty, name){
+var ERP_ROW_MENU = { open: false, date: '', rowKey: '', recKey: '', origQty: 0, name: '', busy: false, lastFocus: null };
+function openErpRowMenu(date, rowKey, origQty, name, recKey){
   var el = $('erpRowMenuModal'); if (!el) return;
   if (!canRequestErpChange() || !date || !rowKey) return;
   var u = ERP_ROW_MENU;
-  u.open = true; u.busy = false; u.date = date; u.rowKey = rowKey; u.origQty = Number(origQty) || 0; u.name = name || '';
+  u.open = true; u.busy = false; u.date = date; u.rowKey = rowKey; u.recKey = recKey || ''; u.origQty = Number(origQty) || 0; u.name = name || '';
   u.lastFocus = document.activeElement;
   $('erpRowMenuTitle').textContent = u.name || '예정 오더';
   $('erpRowMenuSub').textContent = fmtVol(u.origQty) + '㎥ · 무엇을 할까요?';
@@ -9623,7 +9752,8 @@ function erpRowMenuPickDelete(){
   u.busy = true;
   erpRowMenuShowErr('');
   var db = $('erpRowMenuDeleteBtn'); if (db) { db.disabled = true; db.textContent = '처리 중…'; }
-  dataApi('setErpCancel', [TOK, deviceName(), { date: u.date, rowKey: u.rowKey, origQty: u.origQty || 1, canceled: true }]).then(function(res){
+  /* V3.3.2: 이미 있는 삭제요청(구형 키 행 포함)이 이 줄의 것이면 그 행의 키로 업서트 — 새 요청이면 seq 포함 키로 저장 */
+  dataApi('setErpCancel', [TOK, deviceName(), { date: u.date, rowKey: u.recKey || u.rowKey, origQty: u.origQty || 1, canceled: true }]).then(function(res){
     u.busy = false;
     if (db) { db.disabled = false; db.textContent = '삭제'; }
     if (!res || res.ok === false) { erpRowMenuShowErr('삭제요청을 저장하지 못했어요.'); return; }
@@ -9653,7 +9783,9 @@ function openErpModifyModal(date, rowKey){
   var curSpec = erpRowEffSpec(date, r), curAdm = erpRowEffAdm(date, r), curQty = erpRowEffPlanned(date, r);
   var pend = erpModifyFor(date, rowKey);
   var u = ERP_MODIFY_UI;
-  u.open = true; u.busy = false; u.date = date; u.rowKey = rowKey;
+  u.open = true; u.busy = false; u.date = date;
+  /* V3.3.2: 이미 있는 변경요청(구형 키 행 포함)이 이 줄의 것이면 그 행의 키로 업서트 — 새 요청이면 seq 포함 키 */
+  u.rowKey = (pend && pend.rowKey) ? pend.rowKey : rowKey;
   u.origSpec = curSpec; u.origAdm = curAdm; u.origQty = curQty;
   u.name = erpPlanRowName(r) || String(r.client || '');
   u.lastFocus = document.activeElement;
@@ -9793,7 +9925,8 @@ function onItemErpCancelClick(){
   if (!d || d.kind !== 'erp' || !canRequestErpChange()) return;
   var cx = erpCancelFor(d.date, d.qkey);
   var orig = cx && cx.origQty ? cx.origQty : d.qty;
-  openErpCancelConfirm(d.date, d.qkey, orig, !!cx, d.fullName);
+  /* V3.3.2: 이미 있는 삭제요청(구형 키 행 포함)을 복구할 때는 그 행의 키로 보낸다 — 새 요청은 seq 포함 키 */
+  openErpCancelConfirm(d.date, (cx && cx.rowKey) || d.qkey, orig, !!cx, d.fullName);
 }
 function onItemErpModRevertClick(){
   var d = ITEM_CTX;
@@ -9801,7 +9934,7 @@ function onItemErpModRevertClick(){
   var mod = erpModifyFor(d.date, d.qkey);
   if (!mod || mod.applied !== true) return;
   ERP_CHANGE_BUSY = true;
-  dataApi('toggleErpModifyRequest', [TOK, deviceName(), { date: d.date, rowKey: d.qkey, applied: false }]).then(function(res){
+  dataApi('toggleErpModifyRequest', [TOK, deviceName(), { date: d.date, rowKey: ((mod && mod.rowKey) || d.qkey), applied: false }]).then(function(res){
     ERP_CHANGE_BUSY = false;
     if (!res || res.ok === false) { toast('변경을 복구하지 못했어요.', 2400); return; }
     erpApplyModifyRequests(res.erpModifyRequests);
@@ -9895,7 +10028,7 @@ function onApprovalCheckClick(el){
 
 /* ---- 예정_ERP 행 롱프레스(약 550ms) → 취소/복구 확인 ---- */
 var ERP_LONGPRESS_MS = 550;
-var ERP_LONGPRESS = { on: false, timer: 0, x: 0, y: 0, fired: false, suppressUntil: 0, rowKey: '', date: '', origQty: 0, name: '', canceled: false };
+var ERP_LONGPRESS = { on: false, timer: 0, x: 0, y: 0, fired: false, suppressUntil: 0, rowKey: '', recKey: '', date: '', origQty: 0, name: '', canceled: false };
 function erpLongPressClear(){
   if (ERP_LONGPRESS.timer) { clearTimeout(ERP_LONGPRESS.timer); ERP_LONGPRESS.timer = 0; }
   ERP_LONGPRESS.on = false;
@@ -9917,6 +10050,7 @@ function erpLongPressStart(ev, row){
   ERP_LONGPRESS.origQty = cx && cx.origQty ? cx.origQty : erpRowEffPlanned(date, r);   /* V3.2.2: 승인된 변경 물량 기준 */
   ERP_LONGPRESS.name = erpPlanRowName(r) || String(r.client || '');
   ERP_LONGPRESS.canceled = !!cx;
+  ERP_LONGPRESS.recKey = cx ? cx.rowKey : '';   /* V3.3.2: 기존 삭제요청(구형 키 포함)의 행 키 */
   ERP_LONGPRESS.timer = setTimeout(function(){
     ERP_LONGPRESS.timer = 0;
     if (!ERP_LONGPRESS.on) return;
@@ -9924,7 +10058,7 @@ function erpLongPressStart(ev, row){
     ERP_LONGPRESS.suppressUntil = Date.now() + 900;
     try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
     /* V3.2.2: 롱프레스 → 바로 취소 confirm 대신 [변경] | [삭제] 2버튼 메뉴 모달 */
-    openErpRowMenu(ERP_LONGPRESS.date, ERP_LONGPRESS.rowKey, ERP_LONGPRESS.origQty, ERP_LONGPRESS.name);
+    openErpRowMenu(ERP_LONGPRESS.date, ERP_LONGPRESS.rowKey, ERP_LONGPRESS.origQty, ERP_LONGPRESS.name, ERP_LONGPRESS.recKey);
   }, ERP_LONGPRESS_MS);
 }
 function erpLongPressMove(ev){
@@ -12489,7 +12623,23 @@ var DOCS_PDF_META = {};
 var PDFV_CROP_RATIO = 0.75;   /* 콘텐츠 면적이 페이지의 75% 미만이면 여백이 큰 페이지(자동 자르기 후보) */
 var PDFV_CROP_PAD = 14;       /* 잘라 낸 콘텐츠 둘레에 남기는 여유(화면 px) */
 
-function canUseDocs(){ return !!(PERMS && PERMS.canUseDocs); }
+/* V3.3.2: 자료실은 공장별 권한 — 부천(기존 5명) · 서인천(공통 3명 + 서인천 영업팀 4명).
+   서버 buildPerms_ 의 docsPlants(['bucheon'] | ['seoincheon'] | 둘 다 | []) 가 기준이다.
+   canUseDocs() 인자 없음 = 어느 공장이든 허용 · canUseDocs('seoincheon') = 그 공장 권한.
+   구 서버·구 mock(canUseDocs 불리언만)은 부천 권한으로 본다. */
+function docsAllowedPlantsList(){
+  var p = PERMS || {};
+  if (Array.isArray(p.docsPlants)) return p.docsPlants;
+  var out = [];
+  if (p.canUseDocsBucheon === true || (p.canUseDocs === true && p.canUseDocsSeoincheon !== true)) out.push('bucheon');
+  if (p.canUseDocsSeoincheon === true) out.push('seoincheon');
+  return out;
+}
+function canUseDocsFor(plant){ return docsAllowedPlantsList().indexOf(plant === 'seoincheon' ? 'seoincheon' : 'bucheon') >= 0; }
+function canUseDocs(plant){
+  if (plant === 'seoincheon' || plant === 'bucheon') return canUseDocsFor(plant);
+  return docsAllowedPlantsList().length > 0;
+}
 /* ================= V3.3.0: 자료실 공장별 분리(부천 | 서인천) =================
    · DOCS_UI.docs 는 서버(getDocs, plant 생략)가 내려준 전체(두 공장) 목록 — 모음집이 공장을 넘나들어도 깨지지 않게.
    · 화면(폴더 트리 · 목록 · 검색 · 이동)은 docsCurPlant() 의 자료만 걸러 보여 준다.
@@ -12944,8 +13094,9 @@ function loadDocsList(force){
   });
 }
 function openDocsModal(plant){
-  if (!canUseDocs()) return;
-  DOCS_UI.plant = (plant === 'seoincheon') ? 'seoincheon' : 'bucheon';   /* V3.3.0: 탭의 공장 — 부천/서인천 자료실 분리 */
+  var plDocs = (plant === 'seoincheon') ? 'seoincheon' : 'bucheon';
+  if (!canUseDocsFor(plDocs)) return;   /* V3.3.2: 그 공장 자료실 권한이 있어야 열린다 */
+  DOCS_UI.plant = plDocs;   /* V3.3.0: 탭의 공장 — 부천/서인천 자료실 분리 */
   closeDocsViewer(); closeDocsDelete(false);
   closeDocsSlide(false); closeDocsColPicker(true); docsColCloseDelete(false);
   closePdfViewer(); closeDocsPageAdd(); docsRowMenuClose(false); docsFolderMenuClose(false); closeDocsMoveModal();
@@ -18636,8 +18787,59 @@ function erpTsvWrite_(text, done, fail){
   } catch (e) {}
   if (legacyCopyText(text)) done(); else fail();
 }
+/* V3.3.2: 예정_ERP 가 이미 있는 날의 `ERP 복사` — 예정_ERP에는 이미 ERP에 등록된 줄이 있으므로,
+   아직 승인되지 않은 입력요청(ERP추가요청 탭, checked !== true)만 ERP 매크로용 TSV 로 복사한다.
+   형식은 예정_ERP 날의 ERP 복사와 같은 7열(거래처코드 · 품목코드 · 수량 · 단가유형 · 비고 · 혼화제3자리 · 현장명) + 첫 줄 BUCHEON_ERP_V1<TAB>날짜. */
+function buildErpAddOnlyTsv(dateStr){
+  var out = { text: '', n: 0, nocode: 0, rows: [] };
+  var rows = [];
+  ['본사분', '관수분', '공장분'].forEach(function(secKey){
+    erpAddRequestsFor(dateStr).forEach(function(rq){
+      if (erpAddChecked(rq)) return;                 /* 승인 완료 = 이미 예정_ERP에 있음 → 제외 */
+      if (erpAddReqSecKey(rq) !== secKey) return;
+      var qa = erpAddQty(rq);
+      if (!(qa > 0)) return;
+      var client = String(rq.client || '').trim();
+      var fullName = erpAddFullName(rq);
+      var code = String(rq.clientCode != null ? rq.clientCode : '').trim();
+      if (!/^[0-9]{7}$/.test(code)) code = '';
+      if (!code) {
+        var cc = null;
+        try { cc = customCodeExact(fullName) || customCodeExact(client); } catch (e) { cc = null; }
+        code = (cc && /^[0-9]{7}$/.test(String(cc.clientCode || ''))) ? String(cc.clientCode) : '';
+      }
+      if (!code) { try { code = planRowCode(fullName, matchPlanEntry(fullName)) || ''; } catch (e2) { code = ''; } }
+      rows.push({ key: 'a|' + rq.reqId, code: code, secKey: secKey, secRank: 0,
+        itemCode: erpCleanCell(formatSpecR(rq.spec)), qty: String(qa), note: '',
+        admix: erpAdmix3(rq.adm), rawName: erpCleanCell(fullName), _idx: rows.length + 1 });
+    });
+  });
+  var lines = [ERP_HEADER_TAG + '\t' + dateStr];
+  var nocode = 0;
+  rows.forEach(function(r){
+    if (!r.code) nocode++;
+    lines.push([r.code, r.itemCode, r.qty, erpCleanCell(r.secKey), '', r.admix, r.rawName].join('\t'));
+  });
+  out.text = lines.join('\n');
+  out.n = rows.length; out.nocode = nocode; out.rows = rows;
+  return out;
+}
 function copyErpTsv(){
   if (!SHEET_DATE || !canDeleteDispatch()) return;
+  /* V3.3.2: 예정_ERP 가 이미 있는 날은 이미 ERP에 등록된 예정_ERP 줄은 빼고,
+     아직 승인되지 않은 입력요청(ERP추가요청 탭, checked !== true)만 ERP 매크로용 TSV 로 복사한다.
+     · 미승인 입력요청이 0건이면 클립보드를 건드리지 않고 안내만 한다.
+     · 예정_ERP 가 없는 날은 기존 동작 그대로 전체 예정 행 복사. */
+  if (erpPlanFor(SHEET_DATE)) {
+    var addOnly = buildErpAddOnlyTsv(SHEET_DATE);
+    if (!addOnly.n) { toast('복사할 추가 입력요청이 없습니다.'); return; }
+    var addMsg = '추가 입력요청 ' + addOnly.n + '건 복사 완료 (ERP 매크로용)' + (addOnly.nocode > 0 ? ' (코드 없음 ' + addOnly.nocode + '건 확인)' : '');
+    erpTsvWrite_(addOnly.text, function(){
+      toast(addMsg);
+      if (SHEET_DATE && $('sheet') && !$('sheet').hidden) renderSheet(false);
+    }, function(){ toast('복사하지 못했어요', 2000); });
+    return;
+  }
   var erp = buildErpTsv(SHEET_DATE);
   if (!erp.n) return;
   var msg = 'ERP용 ' + erp.n + '건 복사됨' + (erp.nocode > 0 ? ' (코드 없음 ' + erp.nocode + '건 확인)' : '');
