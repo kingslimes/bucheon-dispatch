@@ -2936,6 +2936,46 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
 @media (max-width:639px){
   #reportOnlyModal .romodal{border-radius:20px}
 }
+/* ================= V3.2.7 ================= */
+/* ① 홈 한 화면 맞춤 — 실측한 보이는 높이(--fit-vh)로 body·#app 최소 높이를 맞춘다.
+   Android Chrome(주소창·시스템 내비게이션 바)에서 100dvh 가 실제 보이는 높이보다 커서
+   푸터 아래에 빈 스크롤 여백이 남던 문제 방지(fitHomeToViewport 가 --fit-vh 를 설정). */
+body{min-height:var(--fit-vh, 100vh);min-height:var(--fit-vh, 100dvh)}
+/* ② 모바일(≤520px) 상하 여백·간격만 컴팩트하게 — 글자 크기·버튼 높이·터치 영역은 그대로 */
+@media (max-width:520px){
+  #app{padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+  .topbar{padding:9px 0 5px}
+  .controls{row-gap:5px;margin:1px 0 5px}
+  .teamtabs{margin:0 0 5px;padding:2px}
+  .teamthumb{top:2px;bottom:2px;left:2px;width:calc((100% - 4px) / 2)}
+  .summary{padding:10px 12px 8px;margin-bottom:8px}
+  .sum-target{margin-top:3px}
+  .sum-actual{margin-top:5px;padding-top:5px}
+  .calwrap{padding:7px 7px 6px}
+  .weekhead{margin-bottom:3px}
+  .grid{gap:3px}
+  .calnote{margin:6px 4px 0}
+  .foot{margin-top:8px}
+}
+@media (max-width:400px){
+  .topbar{padding:9px 0 5px}
+  .controls{row-gap:5px;margin:1px 0 5px}
+  .summary{padding:10px 11px 8px;margin-bottom:8px}
+  .calwrap{padding:7px 6px 6px}
+  .calnote{margin:6px 3px 0}
+  .foot{margin-top:8px}
+}
+/* ③ 날짜 상세 팝업(#sheet) — 제목 줄 좌우 ‹ › 이전 날 / 다음 날 버튼 · 좌우 스와이프 슬라이드 */
+.sheet-title-row{display:flex;align-items:center;gap:5px;min-width:0}
+.sheet-title-row h2{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.daynavbtn{flex:none;width:23px;height:23px;border-radius:8px;border:1px solid var(--slate-200);background:var(--white);color:var(--navy);font-family:inherit;font-size:15px;font-weight:800;line-height:1;padding:0;display:inline-flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+.daynavbtn:active{background:var(--navy-soft)}
+.daynavbtn:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
+@keyframes sheetDayNext{from{transform:translateX(22px);opacity:.35}to{transform:translateX(0);opacity:1}}
+@keyframes sheetDayPrev{from{transform:translateX(-22px);opacity:.35}to{transform:translateX(0);opacity:1}}
+#sheet.day-next .modal{animation:sheetDayNext .18s ease-out both}
+#sheet.day-prev .modal{animation:sheetDayPrev .18s ease-out both}
+@media (prefers-reduced-motion: reduce){#sheet.day-next .modal,#sheet.day-prev .modal{animation:none}}
 </style>
 </head>
 <body>
@@ -3136,7 +3176,12 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <div class="sheet-head">
       <div>
-        <h2 id="sheetTitle"></h2>
+        <!-- V3.2.7: 제목 좌우 ‹ › 이전 날 / 다음 날 버튼 (PC·태블릿 클릭용, 모바일은 좌우 스와이프도 가능) -->
+        <div class="sheet-title-row">
+          <button type="button" class="daynavbtn" id="sheetPrevDay" aria-label="이전 날" title="이전 날 (←)">‹</button>
+          <h2 id="sheetTitle"></h2>
+          <button type="button" class="daynavbtn" id="sheetNextDay" aria-label="다음 날" title="다음 날 (→)">›</button>
+        </div>
         <div class="sheet-weather" id="sheetWeather" hidden></div>
         <!-- V3.0.17: 날씨 줄 바로 아래 — 오전(06~11시)·오후(12~17시) 강수량 (과거 실측 · 예보 확률) -->
         <div class="sheet-rain" id="sheetRain" hidden></div>
@@ -4017,7 +4062,7 @@ mark.shit{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}
    - AUTH_API : 레미콘 영업지도 /exec — 로그인·인증·세션의 단일 계정 저장소 (V1.1 계정 통합) */
 var EXEC_URL = 'https://script.google.com/macros/s/AKfycbxVxPn9bGFXp-9E6435PulzZyIdB6usNCGE9JxTSwFM-5luIoumG_Y-8Cnx2sxZwY0W/exec';
 var AUTH_API = 'https://script.google.com/macros/s/AKfycbwKSNcpkhlOCIB80C0whxG408GDNBQoWOCICzXzxmcGd55BXM2KRPNBinCSzqLMIKlJ/exec';
-var APP_VER = 'V3.2.6';                      /* V3.2.6: 달력 하단 안내 2줄 삭제(공·영·품·관·기 보고 배지 범례만 유지) */
+var APP_VER = 'V3.2.7';                      /* V3.2.7: 상하 여백 축소로 헤더~푸터 한 화면 맞춤 + 날짜 팝업 좌우 스와이프(이전/다음 날) + 공휴일·주말 보고 있는 날 열기 */
 
 var TOK_KEY = 'bcd_tok_v1';
 var ID_KEY = 'bcd_last_id';
@@ -4408,6 +4453,16 @@ function canAddDispatch(){ return !!(PERMS && PERMS.canAddDispatch); }
 /* V1.9.8: 서버 deleteDispatchItem 의 삭제 허용 조건과 동일 — 현장명(name) 수정 권한(영업팀·관리자)만 */
 function canDeleteDispatch(){ return editableFields().indexOf('name') >= 0; }
 function dayReports(ds){ return (REPORTS && REPORTS[ds]) || null; }
+/* V3.2.7: 이 날짜에 열어 볼 수 있는 보고가 1건 이상 있는지 — 팀장 보고는 canViewReports() 권한자만, `기타` 보고는 전원 */
+function dayHasVisibleReports(ds){
+  var rb = dayReports(ds);
+  if (!rb) return false;
+  for (var i = 0; i < REPORT_TEAM_ORDER.length; i++) {
+    var t = REPORT_TEAM_ORDER[i];
+    if (rb[t] && rb[t].content && (t === 'etc' || canViewReports())) return true;
+  }
+  return false;
+}
 /* V1.8: 월 목표(월목표 탭)·공장장 지시사항(설정 탭)·주간회의(주간회의 탭) */
 function monthTargetsMap(){ return (DATA && DATA.monthTargets && typeof DATA.monthTargets === 'object') ? DATA.monthTargets : {}; }
 function monthTarget(ym){ var t = monthTargetsMap()[ym]; return (t && Number(t.target) > 0) ? Number(t.target) : 0; }
@@ -5602,7 +5657,7 @@ function doAdmReset(){
 })();
 
 /* ---------- 달력 그리기 ---------- */
-function dTotal(d){ return (d.sheetTotal == null) ? d.total : d.sheetTotal; }
+function dTotal(d){ if (!d) return 0; return (d.sheetTotal == null) ? d.total : d.sheetTotal; }   /* V3.2.7: 보고만 있는 휴일·주말(데이터 없음) 날짜 대비 */
 function dLeft(d){ return (d.sheetLeft == null) ? d.left : d.sheetLeft; }
 function dRight(d){ return (d.sheetRight == null) ? d.right : d.sheetRight; }
 
@@ -6308,12 +6363,21 @@ function renderMonth(){
           dhead + dmeta + holHtml + holBadgeRow + '</div>';
       }
     } else if (withinHorizon) {
-      /* V1.8.4: 오늘~+14일 평일인데 데이터가 없는 날 — 점선 알약 `입력값 없음` */
+      /* V1.8.4: 오늘~+14일 평일인데 데이터가 없는 날 — 점선 알약 `입력값 없음`
+         V3.2.7: 보고(영·품·관·기)가 있는 날은 눌러서 열 수 있다 */
       cls += ' zero noneinput';
-      html += '<div class="' + cls + '" aria-label="' +
-        (m) + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일' + holAria + ', 입력값 없음">' +
+      var hzRep = !!rbadges;
+      if (hzRep) cls += ' has';
+      html += '<div class="' + cls + '"' + (hzRep ? ' data-date="' + ds + '" role="button" tabindex="0"' : '') + ' aria-label="' +
+        (m) + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일' + holAria + ', 입력값 없음' + (hzRep ? ', 보고 보기' : '') + '">' +
         dhead + dmeta + holHtml + holBadgeRow +
         '<span class="vol none">입력값 없음</span></div>';
+    } else if (rbadges) {
+      /* V3.2.7: 데이터 없는 공휴일·주말이라도 보고(팀장 보고·공장장 지시·기타)가 있으면 눌러서 연다 */
+      cls += ' has';
+      html += '<div class="' + cls + '" data-date="' + ds + '" role="button" tabindex="0" aria-label="' +
+        (m) + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일' + holAria + ', 보고 보기">' +
+        dhead + dmeta + holHtml + holBadgeRow + '</div>';
     } else {
       html += '<div class="' + cls + '"' + (hol ? ' aria-label="' + m + '월 ' + dayNum + '일 ' + WEEK_KO[wd] + '요일, ' + esc(hol) + '"' : '') + '>' +
         dhead + dmeta + holHtml + holBadgeRow + '</div>';
@@ -9872,7 +9936,11 @@ function buildSheetBody(d){
   }
   /* V1.7 지시: 팀장 보고 카드가 + 현장 추가 버튼/폼보다 위 */
   html += reportCardHtml();
-  if (!d) return html;
+  if (!d) {
+    /* V3.2.7: 데이터 없는 날(휴일·주말 보고만 있거나 스와이프로 빈 날짜로 이동) — 보고 카드 아래 안내 */
+    html += '<div class="sheet-empty">이 날짜에는 등록된 출하 예정이 없습니다.</div>';
+    return html;
+  }
   var addAllowed = canAddDispatch();
   var editable = !!(d.tab && SHEET_DATE && SHEET_DATE >= t);
   var fields = editableFields();
@@ -11994,8 +12062,8 @@ if ($('erpDownloadBtn')) $('erpDownloadBtn').addEventListener('click', downloadE
               rAF 즉시 + 150ms 디바운스로 다시 맞추고, 로드 직후 0/150/400/900/1600ms 에도 한 번 더 맞춘다 */
 var HOME_FIT_CLASSES = ['home-c1', 'home-c2', 'home-c3', 'home-c4'];
 var HOME_FIT_WIDE_STEPS = ['home-w1', 'home-w2', 'home-c2', 'home-c3', 'home-c4'];   /* V2.9.6: 넓고 짧은 화면(ws920) 전용 완만한 단계 */
-var HOME_FIT_TOP_GAP = 12;        /* V2.9.6: 홈 달력 위 여백(px) — 달을 바꿔도 머리글은 늘 같은 자리 */
-var HOME_FIT_BOTTOM_GAP = 8;      /* V2.9.6: 홈 달력 아래 여백(px) — footer 가 화면 아래 끝에 바짝 붙지 않게 */
+var HOME_FIT_TOP_GAP = 8;         /* V3.2.7: 홈 달력 위 여백(px) 12→8 — 헤더~푸터 한 화면에 조금 더 빡빡하게 */
+var HOME_FIT_BOTTOM_GAP = 4;      /* V3.2.7: 홈 달력 아래 여백(px) 8→4 — 푸터 아래 남는 빈 공간 제거 */
 var HOME_FIT_ROW_GROW_MAX = 40;   /* V2.9.6: 남는 세로 공간을 달력 칸에 나눠 줄 때 한 줄에 더 키우는 최대(px) */
 var HOME_FIT_QUEUED = false;
 var HOME_FIT_TIMER = 0;
@@ -12034,6 +12102,7 @@ function homeFitClear(app){
   app.style.paddingBottom = '';
   app.style.minHeight = '';
   app.style.removeProperty('--hd-row-h');
+  try { document.documentElement.style.removeProperty('--fit-vh'); } catch (eFv) {}   /* V3.2.7 */
 }
 function homeFitMeasure(app){
   /* V2.9.6: 압축 단계가 없는 자연 상태(home-center 의 위·아래 패딩 0, topbar 위 패딩 0)에서
@@ -12148,10 +12217,14 @@ function fitHomeToViewport(){
   }
   if (ch <= avail + 1) {
     /* 한 화면에 들어간다 — 위 여백은 HOME_FIT_TOP_GAP 고정(달을 바꿔도 머리글이 같은 자리).
-       남은 세로 공간은 달력 칸을 고르게 키워 채운다(하단 과도한 공백 방지). */
+       남은 세로 공간은 달력 칸을 고르게 키워 채운다(하단 과도한 공백 방지).
+       V3.2.7: 최소 높이는 100dvh 대신 지금 실제로 보이는 높이(vh)로 고정한다 — Android Chrome 에서
+       100dvh 가 보이는 화면보다 커서 푸터 아래로 빈 스크롤 여백이 남던 문제(푸터 밑 회색 빈칸) 방지. */
     app.classList.add('home-center');
     app.style.paddingTop = HOME_FIT_TOP_GAP + 'px';
     app.style.paddingBottom = bottom + 'px';
+    app.style.minHeight = vh + 'px';
+    try { document.documentElement.style.setProperty('--fit-vh', vh + 'px'); } catch (eFv) {}
     homeFitGrowCalendar(app, avail - ch);
   } else {
     /* 가장 깊은 단계에서도 안 들어가면(아주 작은 화면) 압축을 모두 풀고 스크롤을 허용한다 */
@@ -16317,7 +16390,10 @@ function renderSheet(resetScroll){
   var t = getTodayStr();
   var isPast = !!(t && dateStr < t);
   var actView = isPast || dayShowsActual(dateStr); /* V1.8.1: 오늘 실적 있으면 실적 팝업 */
-  if (!actView && !d && !erpPlanFor(dateStr)) return;
+  /* V3.2.7: 데이터(예정·실적)가 없는 공휴일·주말이라도 팀장 보고·공장장 지시·기타 보고가 있으면 연다
+     (스와이프로 빈 날짜에 온 경우 SHEET_FORCE_EMPTY 로 열린다) */
+  if (!actView && !d && !erpPlanFor(dateStr) && !dayHasVisibleReports(dateStr) && !SHEET_FORCE_EMPTY) return;
+  SHEET_FORCE_EMPTY = false;
   ERP_MARK_CACHE = {};   /* V2.5: 대조 V 체크 계산 캐시 초기화 */
   var p = dateStr.split('-');
   var y = Number(p[0]), m = Number(p[1]), dd = Number(p[2]);
@@ -16478,16 +16554,17 @@ function openDay(dateStr){
   var isPast = !!(t && dateStr < t);
   var actView = isPast || dayShowsActual(dateStr); /* V1.8.1: 오늘 실적 있으면 실적 팝업 */
   var pastAct = actView ? dayActual(dateStr) : null;
-  if (actView && !pastAct && !canViewReports()) {
+  if (actView && !pastAct && !canViewReports() && !dayHasVisibleReports(dateStr)) {
     /* V1.2: 과거 날짜는 예정 상세 팝업을 열지 않고 안내만.
-       V1.5: 인가된 5명은 팀장 보고 팝업. V1.6: 실적(actuals)이 있는 과거 날짜는 모든 로그인 사용자가 실적 요약 팝업을 연다 */
+       V1.5: 인가된 5명은 팀장 보고 팝업. V1.6: 실적(actuals)이 있는 과거 날짜는 모든 로그인 사용자가 실적 요약 팝업을 연다
+       V3.2.7: 실적이 없어도 `기타` 등 열람 가능한 보고가 있는 날은 연다 */
     toast('과거 일정은 숨겨져 있습니다 (실적 반영 예정)', 2400);
     return;
   }
   var d = DAYS[dateStr];
-  if (!actView && !d && !erpPlanFor(dateStr)) return;
+  if (!actView && !d && !erpPlanFor(dateStr) && !dayHasVisibleReports(dateStr)) return;
   lastFocus = document.activeElement;
-  SHEET_DATE = dateStr; EDIT_ROW = 0; EDIT_SEC = ''; EDIT_TARGET_SEC = ''; ADD_OPEN = false; ERP_ADD_REQ_MODE = false; EDIT_BUSY = false; ADD_SEC = '본사분'; DUP_MODE = false; DUP_SRC = null;
+  SHEET_DATE = dateStr; EDIT_ROW = 0; EDIT_SEC = ''; EDIT_TARGET_SEC = ''; ADD_OPEN = false; ERP_ADD_REQ_MODE = false; EDIT_BUSY = false; ADD_SEC = '본사분'; DUP_MODE = false; DUP_SRC = null; SHEET_FORCE_EMPTY = false;
   BOARD_ZOOM.z = 1; BOARD_ZOOM.pinch.on = false; BOARD_FIT.on = false; BOARD_FIT.z = 1; BOARD_FIT.cols = 0; BOARD_FIT.tier = 0; BOARD_FIT.last = null;   /* V2.5.4: 새 날짜는 항상 100%(자동 맞춤)에서 시작 · V2.6.4: 맞춤 모드도 해제 */
   resetSheetSort();                              /* V1.9: 팝업을 새로 열 때는 기본 정렬(묶음 물량 많은 순) */
   REPORT_OPEN = false; REPORT_TEAM = ''; REPORT_BUSY = false;
@@ -16500,6 +16577,126 @@ function openDay(dateStr){
   loadErpCompare(dateStr, false);
   try { $('closeSheet').focus({ preventScroll: true }); } catch (e) {}
 }
+/* ---------- V3.2.7: 날짜 상세 팝업(#sheet) 좌우 스와이프 · ‹ › 버튼 · ←/→ 키로 이전 날 / 다음 날 ----------
+   · 왼쪽으로 밀기(dx < -60) = 다음 날(+1일) · 오른쪽으로 밀기(dx > +60) = 이전 날(-1일)
+     · 월말이면 다음 달 1일로, 월초면 이전 달 말일로 자연스럽게 넘어간다(휴일·주말도 하루씩).
+   · |dx| >= 60 이고 |dx| > |dy| * 1.4 일 때만 인정 — 세로 스크롤은 건드리지 않는다(passive).
+   · input·textarea·select·button 위에서 시작한 터치 무시(단 목록 행 `.brow/.drow` 은 큰 내용 버튼이라 허용).
+   · 확대(z>1, .bz-scroll) 등 가로 스크롤이 살아 있는 컨테이너 안에서는 무시(가로 스크롤과 충돌 방지).
+   · 입력폼·보고 작성 중이거나 다른 팝업이 위에 떠 있으면 무시. */
+var SHEET_FORCE_EMPTY = false;   /* V3.2.7: 스와이프로 빈 날짜(예정·보고 없음)를 열 때 renderSheet 조기 반환 방지 */
+var SHEET_SWIPE = null;
+var SHEET_SWIPE_MIN_DX = 60;
+var SHEET_SWIPE_RATIO = 1.4;
+var SHEET_SWIPE_SUPPRESS_CLICK_UNTIL = 0;
+function sheetNowMs(){ try { return performance.now(); } catch (e) { return 0; } }   /* Date.now 는 테스트에서 고정되므로 performance.now 사용 */
+function sheetAddDays(ds, delta){
+  var p = String(ds == null ? '' : ds).split('-');
+  if (p.length !== 3) return '';
+  var dt = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]) + (Number(delta) || 0));
+  if (isNaN(dt.getTime())) return '';
+  return dt.getFullYear() + '-' + pad2(dt.getMonth() + 1) + '-' + pad2(dt.getDate());
+}
+function sheetDayNavBlocked(){
+  var s = $('sheet');
+  if (!s || s.hidden) return true;
+  if (EDIT_ROW || ADD_OPEN || REPORT_OPEN) return true;
+  var ovs = document.querySelectorAll('.overlay');
+  for (var i = 0; i < ovs.length; i++) { if (ovs[i] !== s && !ovs[i].hidden) return true; }
+  return false;
+}
+function sheetSlideFeedback(dir){
+  var sh = $('sheet'); if (!sh || !sh.classList) return;
+  sh.classList.remove('day-next', 'day-prev');
+  void sh.offsetWidth;
+  sh.classList.add(dir === 'prev' ? 'day-prev' : 'day-next');
+  var clear = function(){ sh.classList.remove('day-next', 'day-prev'); sh.removeEventListener('animationend', clear); };
+  sh.addEventListener('animationend', clear);
+  setTimeout(clear, 420);
+}
+function sheetGoDay(delta){
+  var cur = SHEET_DATE;
+  if (!cur || !delta) return false;
+  var t = getTodayStr();
+  var target = sheetAddDays(cur, delta);
+  if (!target) return false;
+  var isPast = !!(t && target < t);
+  var actView = isPast || dayShowsActual(target);
+  var pastAct = actView ? dayActual(target) : null;
+  if (actView && !pastAct && !canViewReports() && !dayHasVisibleReports(target)) {
+    toast('과거 일정은 숨겨져 있습니다 (실적 반영 예정)', 2400);
+    return false;
+  }
+  /* openDay 와 같은 하루 단위 상태 초기화(팝업은 이미 열려 있으니 내용만 바꿔 그린다) */
+  SHEET_DATE = target; EDIT_ROW = 0; EDIT_SEC = ''; EDIT_TARGET_SEC = ''; ADD_OPEN = false; ERP_ADD_REQ_MODE = false; EDIT_BUSY = false; ADD_SEC = '본사분'; DUP_MODE = false; DUP_SRC = null;
+  BOARD_ZOOM.z = 1; BOARD_ZOOM.pinch.on = false; BOARD_FIT.on = false; BOARD_FIT.z = 1; BOARD_FIT.cols = 0; BOARD_FIT.tier = 0; BOARD_FIT.last = null;
+  resetSheetSort();
+  REPORT_OPEN = false; REPORT_TEAM = ''; REPORT_BUSY = false;
+  $('clientSheet').hidden = true; CLIENT_CTX = null;
+  closeItemSheet(false);
+  SHEET_FORCE_EMPTY = true;
+  renderSheet(true);
+  SHEET_FORCE_EMPTY = false;
+  loadErpCompare(target, false);
+  try { $('sheetBody').scrollTop = 0; } catch (e) {}
+  sheetSlideFeedback(delta > 0 ? 'next' : 'prev');
+  return true;
+}
+function sheetSwipeHScrollTarget(t){
+  var el = t;
+  var s = $('sheet');
+  while (el && el !== s && el !== document.body && el.nodeType === 1) {
+    var ox = '';
+    try { ox = getComputedStyle(el).overflowX; } catch (e) {}
+    if ((ox === 'auto' || ox === 'scroll') && el.scrollWidth > el.clientWidth + 1) return true;
+    el = el.parentElement;
+  }
+  return false;
+}
+function sheetSwipeStartTarget(t){
+  if (!t || t.nodeType !== 1) return false;
+  if (t.closest && t.closest('.brow, .drow')) return false;   /* 목록 행은 큰 내용 버튼 — 스와이프 허용 */
+  return !!(t.closest && t.closest('input, textarea, select, option, button, a, [contenteditable="true"], [contenteditable=""]'));
+}
+(function(){
+  var sh = $('sheet'); if (!sh) return;
+  if ($('sheetPrevDay')) $('sheetPrevDay').addEventListener('click', function(){ sheetGoDay(-1); });
+  if ($('sheetNextDay')) $('sheetNextDay').addEventListener('click', function(){ sheetGoDay(1); });
+  /* 스와이프 직후 같은 자리에서 일어나는 실수 클릭(행 상세 열림 등) 억제 */
+  sh.addEventListener('click', function(ev){
+    if (sheetNowMs() < SHEET_SWIPE_SUPPRESS_CLICK_UNTIL) {
+      ev.preventDefault(); ev.stopPropagation();
+      SHEET_SWIPE_SUPPRESS_CLICK_UNTIL = 0;
+    }
+  }, true);
+  sh.addEventListener('touchstart', function(ev){
+    SHEET_SWIPE = null;
+    if (sh.hidden) return;
+    if (!ev.touches || ev.touches.length !== 1) return;             /* 멀티터치·핀치 무시 */
+    if (sheetDayNavBlocked()) return;
+    var t = ev.touches[0];
+    if (sheetSwipeStartTarget(ev.target)) return;                    /* 입력칸·버튼 위에서 시작한 터치 무시 */
+    SHEET_SWIPE = { x: t.clientX, y: t.clientY, target: ev.target };
+  }, { passive: true });
+  sh.addEventListener('touchmove', function(ev){
+    if (!SHEET_SWIPE) return;
+    if (!ev.touches || ev.touches.length !== 1) SHEET_SWIPE = null;  /* 두 손가락이 되면 취소 */
+  }, { passive: true });
+  sh.addEventListener('touchend', function(ev){
+    var g = SHEET_SWIPE; SHEET_SWIPE = null;
+    if (!g) return;
+    var t = ev.changedTouches && ev.changedTouches[0];
+    if (!t) return;
+    var dx = t.clientX - g.x, dy = t.clientY - g.y;
+    if (Math.abs(dx) < SHEET_SWIPE_MIN_DX) return;                   /* 60px 미만은 탭·세로 스크롤 */
+    if (!(Math.abs(dx) > Math.abs(dy) * SHEET_SWIPE_RATIO)) return;  /* 세로 스크롤 방해 금지 */
+    if (sheetSwipeHScrollTarget(g.target)) return;                   /* 가로 스크롤 활성 컨테이너 안 무시 */
+    if (sheetDayNavBlocked()) return;
+    SHEET_SWIPE_SUPPRESS_CLICK_UNTIL = sheetNowMs() + 400;
+    sheetGoDay(dx < 0 ? 1 : -1);                                     /* 왼쪽=다음 날 / 오른쪽=이전 날 */
+  }, { passive: true });
+  sh.addEventListener('touchcancel', function(){ SHEET_SWIPE = null; }, { passive: true });
+})();
 function startEdit(row, secKey, focusField){
   if (EDIT_BUSY || !editableFields().length) return;
   var d = DAYS[SHEET_DATE];
@@ -17476,6 +17673,16 @@ document.addEventListener('keydown', function(ev){
     if ($('docsSlide') && !$('docsSlide').hidden) {
       if (ev.key === 'ArrowLeft') { ev.preventDefault(); docsSlideGo(-1); return; }
       if (ev.key === 'ArrowRight') { ev.preventDefault(); docsSlideGo(1); return; }
+    }
+    /* V3.2.7: 날짜 상세 팝업(#sheet) — ← / → 로 이전 날 / 다음 날 (입력칸·팝업 안에서는 무시) */
+    if ($('sheet') && !$('sheet').hidden && (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') && !sheetDayNavBlocked()) {
+      var aeK = document.activeElement;
+      var tgK = aeK && aeK.tagName ? String(aeK.tagName).toLowerCase() : '';
+      if (tgK !== 'input' && tgK !== 'textarea' && tgK !== 'select') {
+        ev.preventDefault();
+        sheetGoDay(ev.key === 'ArrowRight' ? 1 : -1);
+        return;
+      }
     }
     return;
   }
